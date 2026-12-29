@@ -29545,9 +29545,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Bourbon jus bridges the barrel flavors; herb butter and roasted chicken add a savory contrast.",
+            "reason": "Oak and vanilla on the palate may echo the bourbon jus, while the creamy, softly spiced finish offers contrast to the savory chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.makersmark.com/en-us/bourbons/makers-mark",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Maker’s Mark producer for original Kentucky Straight Bourbon separates sweet oak, vanilla, fruit and wheat in the nose, oak/vanilla/fruit taste, and a creamy clean softly spiced finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Maker’s Mark, not Maker’s Mark 46, Cask Strength or Wood Finishing Series. Sensory sweetness is not a sugar-content claim; the bourbon in the jus is not established as this brand or proof. The suggested contrast depends on the actual served drink and preparation; confirm both."
+            }
           },
           {
             "dishId": "prime-rib-po-boy",
@@ -55231,8 +55240,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "The 2016 reference’s baked apple, vanilla and caramel offer an aromatic accompaniment to roasted chicken and bourbon jus; body and oak-spice intensity are not documented.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2016 reference’s baked apple and pineapple could contrast the savory roast, with vanilla and caramel echoing the bourbon jus. Body and oak-spice intensity are not documented.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bandoncrossings.com/images/Beverages/Proverb_Brand_Presentation_2018_Final.pdf#page=9",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "The 2016 Chardonnay producer presentation describes baked apple and pineapple with vanilla and caramel, without separate stage labels or body description.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical 2016 California Chardonnay, not a verified current vintage or venue bottle. Source does not establish body or oak spice, and the fruit/vanilla/caramel impressions are not ingredient or sugar measurements. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           }
         ]
       },
@@ -55440,8 +55460,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle is the 2024 Sonoma Coast reference, toasty oak and baking-spice notes offer an aromatic link to roast chicken; lemon-curd flavor contrasts with the rich jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "For the 2024 Sonoma Coast reference, lemon curd and melon offer fruit contrast while toasty oak and baking spice echo the savory roast and bourbon jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.chalkhill.com/wp-content/uploads/sites/8/2026/06/chardonnay-2024-sonoma-coast-fact-sheet.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "The 2024 Sonoma Coast producer fact sheet groups apple, lemon curd, honeydew, toasty oak and baking spice under aromas and flavors, with minerality and nutmeg impressions.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2024 Sonoma Coast Chardonnay, not the separate Chalk Hill Estate Chardonnay or verified venue bottle. Source combines aromas and flavors; do not assign these descriptors to a specific stage or infer measured acidity. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           }
         ]
       },
@@ -56894,8 +56925,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "The 2022 reference’s caramel-apple and toffee notes suggest an aromatic accompaniment to roasted chicken and bourbon jus; oak spice is not separately asserted.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "In the 2022 reference, caramel apple and lemon pith on the palate contrast the roast, while the supple texture and late toffee impression echo the bourbon jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2022-mannequin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer’s 2022 Mannequin California Chardonnay notes yellow peach, crème fraiche and graham-cracker aromas; white peach, pear, caramel apple, candied walnut and lemon pith palate; supple texture and round finish with a little toffee.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Mannequin Chardonnay only, not a confirmed venue bottle or another vintage. Walnut-like taste is not an allergen declaration; dessert-like descriptors are not added ingredients or a sugar measurement. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "charred-broccolini-cauliflower",
@@ -57417,8 +57459,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "The historical 2017 reference’s berry fruit and toasty mocha offer an aromatic accompaniment to roasted chicken and bourbon jus; the source describes supple tannins.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2017 reference’s berry palate with toasty mocha and supple tannins could complement the browned chicken and bourbon jus without expecting a highly drying contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://products.bottlecollective.com/assets/images/products/media/Meiomi-2017-Pinot-Noir-Tasting-Notes.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer’s 2017 Pinot Noir sheet separates strawberry/jammy fruit, mocha, vanilla and toasted oak aromas from boysenberry, blackberry, dark cherry, strawberry and toasty mocha on the palate; describes a silky texture, supple tannins and balanced acidity.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical 2017 release only, not the current vintage or verified venue bottle. Texture, tannin and acidity descriptors are the producer’s impressions; no measured tannin or acidity inferred. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "red-beans-rice",
@@ -57631,9 +57684,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Rich fruit and baking-spice aromas can complement the roast chicken and bourbon jus.",
+            "reason": "In the 2018 Clark & Telephone reference, clove and cedar aroma connect with the roast, while ripe cherry and cranberry on the palate and a structured finish offer fruit contrast to the bourbon jus.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://belleglos.com/wp-content/uploads/sites/6/2019/12/2018-Belle-Glos-Clark-Telephone-Pinot-Noir-Tech-Sheet.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer 2018 Clark & Telephone Pinot Noir sheet describes cranberry/raspberry jam, clove, cedar and baking spice aromas; ripe cherry, cranberry and blueberry-pie palate; rich texture and warm structured finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2018 Santa Maria Valley Clark & Telephone, not other vineyard bottlings or a verified venue bottle. Structured finish does not establish a tannin measurement, and baked-fruit descriptors are not ingredient or sugar claims. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           }
         ]
       },
@@ -60375,8 +60438,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Rosemary and bourbon meet the herb butter and bourbon jus; blackberry and lemon add contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Rosemary and Benchmark Bourbon could echo the herb butter and bourbon jus; the recorded blackberry and lemon provide fruit and tart contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/black-magic-lemonade.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet lists blackberries, lemon juice, rosemary syrup and Benchmark Bourbon with pellet ice and torched rosemary through a lemon wheel. Retrieved menu names Benchmark Bourbon, blackberries, lemon and torched rosemary.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured cocktail balance or smoke flavor. The torched garnish is not evidence of a smoke-flavored bourbon. Menu and infused batch training remain separate; actual dilution, measures and strength not confirmed. The suggested contrast depends on the actual served drink and preparation; confirm both."
+            }
           },
           {
             "dishId": "pear",
@@ -60800,8 +60873,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "If the supplied yuzu/green-apple recipe is used, citrus and herbs could accompany the citrus tomato water and vegetables; the strong botanical liqueur may dominate delicate fish.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical build is served, green apple and yuzu could echo the tomato water, honey and the frothy build could round the contrast, and Chartreuse herbs may dominate the delicate catch. Consider combined chile and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/pimp-chalice.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Original Pimp Chalice sheet lists Grey Whale Gin, Grey Goose, Chartreuse (expression unspecified), green apple juice, yuzu juice, honey, egg white and Pimp Bitters; the build uses two named batch portions and dry/wet shake.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Historical Pimp Chalice build only, not verified current menu availability or discontinuation. Chartreuse color and bitters composition unspecified; batch composition and actual dilution cannot be inferred. Egg white is on the original sheet, not a dietary or current recipe guarantee. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           }
         ]
       },
@@ -61048,8 +61132,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If this historical recipe is served: cinnamon and whiskey link to bourbon jus, while citrus adds brightness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical recipe is available, cinnamon demerara and the whiskey combination could echo bourbon jus; yuzu, pomegranate and blood orange would contrast the savory roast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/voodoo-child.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original Voodoo Child sheet lists yuzu, pomegranate, cinnamon demerara, blood orange puree, Bulleit Bourbon, Macallan 12, egg white and activated charcoal in a batched build.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical recipe only, not confirmed on the current retrieved menu. Ingredient-based expectation; activated charcoal does not establish smoky flavor. Exact batch and served whiskey expression, dilution and strength unresolved; egg white is a historical recipe ingredient, not a dietary guarantee. The suggested contrast depends on the actual served drink and preparation; confirm both."
+            }
           }
         ]
       },
@@ -61511,8 +61605,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "If the historical Vol. 2 recipe is served, grapefruit, lemon and elderflower could accompany the citrus tomato water; confirm the version first.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical Vol. 2 recipe is served, grapefruit and lemon could echo the citrus tomato water; elderflower and cinnamon-vanilla sweetness may soften the fruit-led contrast. Consider jalapeño and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Original Vol. 2 sheet lists Corazón Reposado, St-Germain, lemon and cinnamon-vanilla demerara in the ingredient list; its build separately names grapefruit juice and lemon. The retrieved menu lists a Blanche Patrick’s Edition with Corazón Reposado, amaretto, grapefruit, lime, orgeat and cinnamon.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Historical Vol. 2 only; Patrick’s Edition is a separate menu version, not evidence of the original current recipe. Do not reconcile infusion/build volumes or transfer ingredients between versions. Actual sweetness/heat not guaranteed. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           }
         ]
       },
@@ -61748,8 +61853,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "Lemon and sparkling wine could accompany citrus tomato water and vegetables; lavender intensity may overwhelm a delicate catch.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon and Champagne could echo the citrus tomato water, while lavender syrup could add floral sweetness and the sparkling top a lighter contrast. Lavender intensity may overshadow the delicate catch; consider jalapeño heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/lavender-love.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Original Lavender Love Spell sheet lists lavender syrup, lemon juice, Empress Gin and Champagne BTG, with a shaken and strained build topped with Champagne. Retrieved menu names Empress Gin, lemon, lavender syrup and Champagne Brut.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Both menu and training references name the components; the menu does not confirm training measures, exact gin expression, garnish composition or actual level of carbonation. No inferred actual served sweetness or strength. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           }
         ]
       },
@@ -64707,9 +64823,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the pour matches the reference, gentle caramel/toffee malt impressions can complement browned chicken and bourbon jus; herb butter supplies savory contrast. Editorial suggestion.",
+            "reason": "Caramel and toffee impressions can echo browned chicken and bourbon jus, while the slight hop note in the finish provides a contrasting bitter edge.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Florida Keys Brewing Company’s keg page describes Spearfish Amber as American amber ale with subtle caramel/toffee impressions and a slight hop note on the finish. The seasonal page separately names a hop backbone.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Spearfish Amber reference, not Hurricane Hole Irish Red or its whiskey barrel-aged variant. No claim of barrel aging, malt quantities or current venue keg, package, ABV or availability; the slight hop note does not establish a measured bitterness or intensity. The suggested contrast depends on the actual served drink and preparation; confirm both. WSET general beer pairing guidance describes matching intensity and finding common or contrasting flavors, not testing this exact dish and beer.",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/"
+            }
           },
           {
             "dishId": "jambalaya",
@@ -66970,8 +67096,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Rosemary connects with herb butter; blackberry and lemon contrast with the rich jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Rosemary could connect to the herb butter, and the blackberries and lemon can offer fruit and tart contrast to bourbon jus without selecting an alcoholic menu drink.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu’s nonalcoholic section names Blackberry Lemonade with blackberries, lemon and torched rosemary. No batch measures or tasting stages are supplied.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Menu-designated nonalcoholic option, not an independently verified ABV or dietary guarantee. Ingredient-based expectation only; no actual sweetness, smoke flavor, sugar, strength or preparation quantities inferred. The suggested contrast depends on the actual served drink and preparation; confirm both."
+            }
           },
           {
             "dishId": "pear",
@@ -71985,8 +72121,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "Lime and fresh herbs connect with the ceviche’s citrus tomato water, onion and jalapeños. The catch itself is unspecified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lime and fresh herbs could echo the citrus tomato water and red onion; recorded pear and aromatized wines suggest a fruit-and-herbal contrast rather than citrus alone. Consider jalapeño and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/verdita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Retrieved menu lists Breckenridge Gin, pear, cilantro, mint, aloe liqueur, lime, Carpano Bianco, Cocchi Americano and vanilla; original sheet lists pear Verdita and Lady Creme Syrup, Chareau Aloe, gin, both aromatized wines and lime as separate components of an infused build. The sheet calls it herbaceous and suggests fish or salad generally.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Menu ingredients and training batch wording remain separate. Neither batch ingredients nor quantities are reconstructed; the sheet’s general fish statement is not a test of this exact Ceviche. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           },
           {
             "dishId": "salmon-tartare",
@@ -72154,8 +72301,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "Savory pepper and lime echo the vegetable and citrus elements without assuming a particular fish species.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Savory pepper and lime could echo the vegetables and citrus tomato water; the recorded pineapple component and roasted bell pepper add a fruit-and-vegetal direction. Consider jalapeño and spirit heat, without assuming this cocktail is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/gris-gris-rita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Menu lists Corazón Blanco, Munyon’s Paw-Paw, roasted bell pepper, pineapple, lime and Tony Chachere’s; the original Gris Gris Margarita sheet lists Pepper & Pineapple Cordial, Roasted Bell Pepper Oleo and lime, with an infused batch, dirty dump and half rim.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Menu and training remain separate; bell pepper taste is not evidence of chile heat or quantified spice intensity. The rim wording differs between recipe and menu; do not infer composition or actual strength. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           },
           {
             "dishId": "corn-ribs",
