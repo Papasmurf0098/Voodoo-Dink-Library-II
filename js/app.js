@@ -37,7 +37,7 @@ import {
   findSupplementalProductMatches,
   filterCatalog, countTastingStageOptions,
   getCategories,
-  getRelated, getRelatedForReviewedDishes,
+  getRelated, getRelatedForReviewedDishes, createRelatedSelectionReader,
   relatedReasons,
   normalizeText, resolveExactListedDrink, resolveExactAvailabilityDrink, parseMenuAvailabilityQuery,
   sortCatalog,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1871;
+const APP_REVISION = 1876;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -237,6 +237,7 @@ state.density = preferences.density;
 state.shortcuts = preferences.shortcuts;
 
 let facets = null;
+let relatedSelectionReader=null;
 let ingredientReferences={forward:new Map(),reverse:new Map(),trainingForward:new Map(),trainingReverse:new Map()};
 let supplementalRecipeReferences=new Map();
 let renderedSupplementalMarkup=null;
@@ -382,6 +383,7 @@ async function boot() {
     let foodResult;
     const foodTask=loadFood().then(value=>foodResult={status:'fulfilled',value},reason=>foodResult={status:'rejected',reason});
     state.entries = await loadCatalog();
+    relatedSelectionReader=createRelatedSelectionReader(state.entries);
     state.food = foodResult?.status === 'fulfilled' ? foodResult.value : [];
     state.foodUnavailable = foodResult?.status !== 'fulfilled';
     state.foodLoading = !foodResult;
@@ -2840,8 +2842,12 @@ function handleClick(event) {
     copyPublicPairingReference(actionTarget);
   } else if(action==='copy-reviewed-related'){
     copyReviewedRelatedPairings(actionTarget);
-  } else if(action==='show-more-reviewed-related'){
-    expandReviewedRelated(actionTarget);
+  } else if(action==='related-return-copy'){
+    const section=elements.profilePanel.querySelector('#profileRelated'),button=section?.querySelector('[data-action="copy-reviewed-related"]'),entry=state.entries.find(e=>e.id===state.selectedId);
+    if(!button||actionTarget!==section.querySelector('[data-action="related-return-copy"]')||actionTarget.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending||!relatedPairingCopyText(entry))return;
+    focusProfileReadingTarget(button);rememberProfilePosition(button);flushProfilePosition();
+  } else if(action==='show-more-reviewed-related'||action==='show-first-reviewed-related'){
+    changeReviewedRelated(actionTarget,action==='show-first-reviewed-related');
   } else if(action==='close-reviewed-related-copy'){
     const controls=relatedPairingCopyControls(),{button,fallback}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="close-reviewed-related-copy"]')||fallback.hidden||!button?.isConnected)return;
@@ -8522,6 +8528,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
        latest.pairingNavFocus&&profilePairingNavFocusToken(document.activeElement,profilePairingNavControls())===latest.pairingNavFocus)return;
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.trainingFocus!==position.trainingFocus&&latest.trainingFocus&&trainingFocusToken(document.activeElement)===latest.trainingFocus)return;
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.namedBrunchFocus!==position.namedBrunchFocus&&latest.namedBrunchFocus&&namedBrunchFocusToken(document.activeElement)===latest.namedBrunchFocus)return;
+    if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.relatedCopyFocus===true&&document.activeElement===elements.profilePanel.querySelector('#profileRelated [data-action="copy-reviewed-related"]'))return;
 
     if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected||ingredientCompareTarget?.isConnected||pairingCompareTarget?.isConnected||independentCompareTarget?.isConnected){
       focusProfileSource(strengthCompareTarget||priceCompareTarget||tastingCompareTarget||buildCompareTarget||ingredientCompareTarget||pairingCompareTarget||independentCompareTarget,id,true);
@@ -8557,6 +8564,9 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
         ? [...elements.profilePanel.querySelectorAll('.ingredient-reference-link')].find(button=>button.dataset.referenceSource+'|'+button.dataset.drinkId===position.referenceFocus):null;
       const relatedTrigger = position?.selectedId===id && position.relatedFocus
         ? [...elements.profilePanel.querySelectorAll('.related-card,.ingredient-reference-link')].find(button=>button.dataset.drinkId===position.relatedFocus) : null;
+      const relatedSection=elements.profilePanel.querySelector('#profileRelated');
+      const relatedCopyTrigger=position?.selectedId===id&&position.relatedCopyFocus&&position.relatedScope===relatedSection?.dataset.relatedScope
+        ?relatedSection?.querySelector('[data-action="copy-reviewed-related"]'):null;
       const pairingTrigger=position?.selectedId===id && position.pairingFocus
         ? [...elements.profilePanel.querySelectorAll('.pairing-explore:not(:disabled)')].find(button=>button.dataset.dish===position.pairingFocus) : null;
       const labelQueueTrigger=position?.selectedId===id&&position.labelQueueFocus?elements.profilePanel.querySelector('[data-action="browse-label-checks"]:not([hidden])')||elements.profilePanel.querySelector('[data-action="label-check-queue"]'):null;
@@ -8574,7 +8584,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
       const trainingRestored=position?.selectedId===id?restoreTrainingFocusTarget(position):null;
       const availabilityRestored=position?.selectedId===id?restoreMenuAvailabilityFocus(position):null;
       const namedBrunchRestored=position?.selectedId===id?restoreNamedBrunchFocus(position):null;
-      const destination=restored || trainingRestored || availabilityRestored || namedBrunchRestored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
+      const destination=restored || trainingRestored || availabilityRestored || namedBrunchRestored || pairingNavTarget || referenceTrigger || relatedTrigger || relatedCopyTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
       destination?.focus({preventScroll:true});
       if((destination===exploreTrigger||destination===availabilityRestored||destination===namedBrunchRestored)&&document.activeElement===destination){rememberProfilePosition(destination);flushProfilePosition();}
     }
@@ -9129,6 +9139,7 @@ function rememberProfilePosition(trigger) {
     comparePairingRightOpen:Boolean(output&&!output.hidden&&output.querySelector('[data-compare-pair-list="right"]')?.open),
     compareFocus:comparisonFocusToken(active,compare),
     relatedFocus:active?.matches?.('.related-card') ? active.dataset.drinkId : '',
+    relatedCopyFocus:active===elements.profilePanel.querySelector('#profileRelated [data-action="copy-reviewed-related"]'),
     relatedScope:elements.profilePanel.querySelector('#profileRelated')?.dataset.relatedScope||(state.foodUnavailable?currentProfilePosition()?.relatedScope:'')||'',
     relatedVisible:Number(elements.profilePanel.querySelector('#profileRelated')?.dataset.relatedVisible)||(state.foodUnavailable?Number(currentProfilePosition()?.relatedVisible):0)||6,
     referenceFocus:active?.matches?.('.ingredient-reference-link') ? active.dataset.referenceSource+'|'+active.dataset.drinkId : '',
@@ -9270,6 +9281,7 @@ function syncUrl({ push = false, depth, parentProfileId, relatedPairing, pairing
     comparePairingLeftOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.comparePairingLeftOpen===true,
     comparePairingRightOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.comparePairingRightOpen===true,
     relatedFocus: previous?.selectedId === state.selectedId ? previous?.relatedFocus || '' : '',
+    relatedCopyFocus:previous?.selectedId===state.selectedId&&previous?.relatedCopyFocus===true,
     relatedScope:previous?.selectedId===state.selectedId?previous.relatedScope||'':'',
     relatedVisible:previous?.selectedId===state.selectedId?Number(previous.relatedVisible)||6:6,
     referenceFocus: previous?.selectedId === state.selectedId ? previous?.referenceFocus || '' : '',
@@ -11253,7 +11265,7 @@ function relatedPairingRecord(entry,snapshot=history.state?.voodoo,{allowPending
   if(!source)return null;
   const visible=row.visible===undefined?6:row.visible;
   if(!Number.isSafeInteger(visible)||visible<6||visible>Math.max(6,state.entries.length))return null;
-  const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,visible);
+  const related=readRelatedSelection(source,row.dishIds,visible);
   return related.reviewedIds.has(entry.id)?{source,row}:null;
 }
 function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
@@ -11291,26 +11303,27 @@ function relatedProfileDishScope(entry){
 }
 // Expanded results are bounded and private to the current profile entry
 // and exact dish IDs. Fresh public links retain the original six.
+function readRelatedSelection(entry,ids,limit){return relatedSelectionReader?relatedSelectionReader(entry,ids,limit):getRelatedForReviewedDishes(state.entries,entry,ids,limit);}
 function relatedSelectionForProfile(entry,dishes,wanted=undefined){
-  const ids=dishes.map(d=>d.id),base=getRelatedForReviewedDishes(state.entries,entry,ids,6);
+  const ids=dishes.map(d=>d.id),base=readRelatedSelection(entry,ids,6);
   if(!base.scoped||base.eligibleCount<=6)return base;
   const position=currentProfilePosition(),stored=position?.selectedId===entry.id&&position.relatedScope===ids.join('|')?Number(position.relatedVisible):6;
   const limit=wanted===undefined?stored:wanted;
-  return Number.isSafeInteger(limit)&&limit>6?getRelatedForReviewedDishes(state.entries,entry,ids,Math.min(limit,base.eligibleCount)):base;
+  return Number.isSafeInteger(limit)&&limit>6?readRelatedSelection(entry,ids,Math.min(limit,base.eligibleCount)):base;
 }
 function displayedRelatedSelection(entry,dishes){
   const scope=elements.profilePanel.querySelector('#profileRelated'),key=dishes.map(d=>d.id).join('|');
   const visible=scope?.dataset.relatedScope===key?Number(scope.dataset.relatedVisible):6;
   return relatedSelectionForProfile(entry,dishes,visible);
 }
-function expandReviewedRelated(button){
+function changeReviewedRelated(button,collapse=false){
   const entry=state.entries.find(e=>e.id===state.selectedId),section=elements.profilePanel.querySelector('#profileRelated'),dishes=relatedProfileDishScope(entry);
-  if(!entry||!section||button!==section.querySelector('[data-action="show-more-reviewed-related"]')||button.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return;
+  if(!entry||!section||button!==section.querySelector(collapse?'[data-action="show-first-reviewed-related"]':'[data-action="show-more-reviewed-related"]')||button.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return;
   const selection=displayedRelatedSelection(entry,dishes),shown=[...section.querySelectorAll('.related-card')].map(b=>b.dataset.drinkId);
-  if(!selection.scoped||selection.eligibleCount<=selection.entries.length||JSON.stringify(shown)!==JSON.stringify(selection.entries.map(e=>e.id)))return;
-  const next=relatedSelectionForProfile(entry,dishes,selection.entries.length+6),template=document.createElement('template');
+  if(!selection.scoped||(collapse?selection.entries.length<=6:selection.eligibleCount<=selection.entries.length)||JSON.stringify(shown)!==JSON.stringify(selection.entries.map(e=>e.id)))return;
+  const next=relatedSelectionForProfile(entry,dishes,collapse?6:selection.entries.length+6),template=document.createElement('template');
   template.innerHTML=relatedMarkup(entry,next.entries,next,dishes);
-  const replacement=template.content.querySelector('#profileRelated'),first=replacement?.querySelectorAll('.related-card')[shown.length];
+  const replacement=template.content.querySelector('#profileRelated'),first=replacement?.querySelectorAll('.related-card')[collapse?0:shown.length];
   if(!replacement||!first)return;
   if(activeProfileCopyKind==='related-pairing'){++serviceBriefCopySequence;activeProfileCopyKind='';}
   section.replaceWith(replacement);
@@ -11335,6 +11348,8 @@ function relatedMarkup(origin,related,selection,dishes) {
           ${relatedReasonMarkup(origin,entry)}
         </button>`).join('')}</div>
       ${scoped&&selection.eligibleCount>copyCount?'<button type="button" class="text-button service-pairing-jump" data-action="show-more-reviewed-related" aria-describedby="relatedDishScope" aria-controls="profileRelated">Show '+Math.min(6,selection.eligibleCount-copyCount)+' more reviewed choices · '+copyCount+' of '+selection.eligibleCount+'</button>':''}
+      ${scoped&&copyCount>6?'<button type="button" class="text-button service-pairing-jump" data-action="show-first-reviewed-related" aria-describedby="relatedDishScope" aria-controls="profileRelated">Show first 6 reviewed choices</button>':''}
+      ${scoped&&copyCount>6?'<button type="button" class="text-button service-pairing-jump" data-action="related-return-copy" aria-describedby="relatedDishScope" aria-controls="profileRelated">Back to copy reviewed choices ↑</button>':''}
     </section>`;
 }
 

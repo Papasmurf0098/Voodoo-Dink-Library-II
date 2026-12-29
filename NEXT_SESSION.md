@@ -118,11 +118,8 @@ Audit:359/360,265 spirits;67/70 dishes,858 pairs;65 NA,301 supplements.
 [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
 
-Candidate 1864
-Candidate 1865
-Candidate 1866
-Candidate 1867
-Candidate 1868
-Candidate 1869
-Candidate 1870
-Candidate 1871
+Candidate 1872
+Candidate 1873
+Candidate 1874
+Candidate 1875
+Candidate 1876
