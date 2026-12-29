@@ -1,13 +1,11 @@
 # Backlog
 [Index](README.md)
-
-1. Service UX (exact scope); strength (17 alternate,22 conditional; no venue inference).
-2. Evidence:301 supplements; labels.
+1. Service UX; strength:17 alt/22 conditional; no venue inference.
+2. 301 references; labels.
 3. Menu:67/838;65 NA; no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
-5. History/tests/deploy.
+5. History, QA, deploy.
 [Handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
-
 [499](BACKLOG_HISTORY_through-499.md);[635](BACKLOG_HISTORY_through-635.md);[710](BACKLOG_HISTORY_through-710.md);[813](BACKLOG_HISTORY_through-813.md);[899](BACKLOG_HISTORY_through-899.md)
 [916](BACKLOG_HISTORY_through-916.md)
 [929](BACKLOG_HISTORY_through-929.md)
@@ -97,6 +95,6 @@
 [1529](BACKLOG_HISTORY_through-1529.md)
 [1541](BACKLOG_HISTORY_through-1541.md)
 [1554](BACKLOG_HISTORY_through-1554.md)
-
 [1568](BACKLOG_HISTORY_through-1568.md)
 [1583](BACKLOG_HISTORY_through-1583.md)
+[1597](BACKLOG_HISTORY_through-1597.md)

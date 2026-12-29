@@ -1,22 +1,22 @@
 # Voodoo Drink Library II
 
-[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline service and study.
+[Open library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1588: [PR356](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/356),3294 tests/zone,744 paths.
+Verified1597: [PR359](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/359),3312 tests/zone,744 paths.
 
 ## Quick guide
 
-- **Search/refine:** names, exact tasting stages, price, proof, training, family, dish and source. Compare recorded amounts by placement: same dated placement/unit.
-- **Profiles/compare:** sourced tasting, strength, recipe and pairing. Confirm bottle and venue.
-- **Food:** menu portions/prices and specials; distinct scopes, no allergen clearance. No shared match? Separate options retain budget, name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
-- **Study:** Study action beside references; Reveal, inspect, pause/resume, reload; no streaks.
-- **Training:** 25 originals; source versions stay separate. [Verified workflows](README_HISTORY_through-999.md).
+- **Search:** names, tasting stages, price, proof, training, family, dish, source. Compare recorded amounts by placement: same dated placement/unit.
+- **Profiles/compare:** taste, strength, recipe, pairing; confirm bottle/venue.
+- **Food:** portions/prices/specials separate; no allergen clearance. No shared match? Separate options retain budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
+- **Study:** Study action beside references; Reveal/inspect/pause/resume/reload; no streaks.
+- **Training:** 25 originals; versions separate. [Workflows](README_HISTORY_through-999.md).
 
 ## Privacy & offline
 
-No accounts/keys/telemetry/fees. Local saves; Restore merges. Preserve unreadable `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees. Local saves/merge restore. Preserve unreadable `nightcap:v2:*`/backups.
 
-Offline repair; 25 PDFs (14 MB); storage evictable. Reopen after updates. Physical iPhone unverified.
+Offline repair;25 PDFs(14MB), evictable; reopen after updates. iPhone unverified.
 
 ## Development
 
@@ -30,37 +30,37 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI22/NY,24/UTC,4 public shards/zone; local unsharded. [Responsive QA fixture](tests/browser/layout.html): simulated.
+No build. CI22/NY,24/UTC,4 public shards/zone; local unsharded. [QA fixture](tests/browser/layout.html): simulated.
 
 `data/`; PDFs `assets/build-sheets/`.
 
-**Never regenerate from legacy DOCX.** Preserve reviewed data, provenance, IDs/links, identical catalogs. No invented flavor or venue claims.
+**Never regenerate from legacy DOCX.** Preserve data/provenance/IDs/links and identical catalogs. No invented flavor/venue claims.
 
 ## Records
 
-[Verified archive index](audits/docs-archive-index.json)
+[Archive index](audits/docs-archive-index.json)
 
-[Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original guide](README_HISTORY_2026-12-24.md) · [Through121](CHECKPOINT_HISTORY_001-121.md).
+[Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original](README_HISTORY_2026-12-24.md) · [Through121](CHECKPOINT_HISTORY_001-121.md).
 Archive: H handoff,B backlog,M metrics,N notes,X manifest
 - [499](README_HISTORY_through-499.md)[H](NEXT_SESSION_HISTORY_through-499.md)[B](BACKLOG_HISTORY_through-499.md)[M](METRICS_HISTORY_through-499.md)[N](RELEASE_NOTES_HISTORY_through-499.md) [635](README_HISTORY_through-635.md)[H](NEXT_SESSION_HISTORY_through-635.md)[B](BACKLOG_HISTORY_through-635.md)[M](METRICS_HISTORY_through-635.md)[N](RELEASE_NOTES_HISTORY_through-635.md) [710](README_HISTORY_through-710.md)[H](NEXT_SESSION_HISTORY_through-710.md)[B](BACKLOG_HISTORY_through-710.md)[M](METRICS_HISTORY_through-710.md)[N](RELEASE_NOTES_HISTORY_through-710.md) [813](README_HISTORY_through-813.md)[H](NEXT_SESSION_HISTORY_through-813.md)[B](BACKLOG_HISTORY_through-813.md)[M](METRICS_HISTORY_through-813.md)[N](RELEASE_NOTES_HISTORY_through-813.md) [899](README_HISTORY_through-899.md)[H](NEXT_SESSION_HISTORY_through-899.md)[B](BACKLOG_HISTORY_through-899.md)[M](METRICS_HISTORY_through-899.md)[N](RELEASE_NOTES_HISTORY_through-899.md) [916](README_HISTORY_through-916.md)[H](NEXT_SESSION_HISTORY_through-916.md)[B](BACKLOG_HISTORY_through-916.md)[M](METRICS_HISTORY_through-916.md)[N](RELEASE_NOTES_HISTORY_through-916.md)
 - [929](README_HISTORY_through-929.md)[H](NEXT_SESSION_HISTORY_through-929.md)[B](BACKLOG_HISTORY_through-929.md)[M](METRICS_HISTORY_through-929.md)[N](RELEASE_NOTES_HISTORY_through-929.md) [939](README_HISTORY_through-939.md)[H](NEXT_SESSION_HISTORY_through-939.md)[B](BACKLOG_HISTORY_through-939.md)[M](METRICS_HISTORY_through-939.md)[N](RELEASE_NOTES_HISTORY_through-939.md) [947](README_HISTORY_through-947.md)[H](NEXT_SESSION_HISTORY_through-947.md)[B](BACKLOG_HISTORY_through-947.md)[M](METRICS_HISTORY_through-947.md)[N](RELEASE_NOTES_HISTORY_through-947.md) [954](README_HISTORY_through-954.md)[H](NEXT_SESSION_HISTORY_through-954.md)[B](BACKLOG_HISTORY_through-954.md)[M](METRICS_HISTORY_through-954.md)[N](RELEASE_NOTES_HISTORY_through-954.md) [959](README_HISTORY_through-959.md)[H](NEXT_SESSION_HISTORY_through-959.md)[B](BACKLOG_HISTORY_through-959.md)[M](METRICS_HISTORY_through-959.md)[N](RELEASE_NOTES_HISTORY_through-959.md) [965](README_HISTORY_through-965.md)[H](NEXT_SESSION_HISTORY_through-965.md)[B](BACKLOG_HISTORY_through-965.md)[M](METRICS_HISTORY_through-965.md)[N](RELEASE_NOTES_HISTORY_through-965.md)
 - [971](README_HISTORY_through-971.md)[H](NEXT_SESSION_HISTORY_through-971.md)[B](BACKLOG_HISTORY_through-971.md)[M](METRICS_HISTORY_through-971.md)[N](RELEASE_NOTES_HISTORY_through-971.md) [976](README_HISTORY_through-976.md)[H](NEXT_SESSION_HISTORY_through-976.md)[B](BACKLOG_HISTORY_through-976.md)[M](METRICS_HISTORY_through-976.md)[N](RELEASE_NOTES_HISTORY_through-976.md) [981](README_HISTORY_through-981.md)[H](NEXT_SESSION_HISTORY_through-981.md)[B](BACKLOG_HISTORY_through-981.md)[M](METRICS_HISTORY_through-981.md)[N](RELEASE_NOTES_HISTORY_through-981.md) [987](README_HISTORY_through-987.md)[H](NEXT_SESSION_HISTORY_through-987.md)[B](BACKLOG_HISTORY_through-987.md)[M](METRICS_HISTORY_through-987.md)[N](RELEASE_NOTES_HISTORY_through-987.md)
 992: [G](README_HISTORY_through-992.md);[H](NEXT_SESSION_HISTORY_through-992.md);[B](BACKLOG_HISTORY_through-992.md);[M](METRICS_HISTORY_through-992.md);[N](RELEASE_NOTES_HISTORY_through-992.md)
-Verified CI/Pages: `python scripts/archive-verified-docs.py REV NEXT COMMIT TREE`; link/test.
+After CI/Pages: `python scripts/archive-verified-docs.py REV NEXT COMMIT TREE`; link/test.
 - 999: Guide [H](NEXT_SESSION_HISTORY_through-999.md)[B](BACKLOG_HISTORY_through-999.md)[M](METRICS_HISTORY_through-999.md)[N](RELEASE_NOTES_HISTORY_through-999.md).
 - [1006](README_HISTORY_through-1006.md)[H](NEXT_SESSION_HISTORY_through-1006.md)[B](BACKLOG_HISTORY_through-1006.md)[M](METRICS_HISTORY_through-1006.md)[N](RELEASE_NOTES_HISTORY_through-1006.md) [1012](README_HISTORY_through-1012.md)[H](NEXT_SESSION_HISTORY_through-1012.md)[B](BACKLOG_HISTORY_through-1012.md)[M](METRICS_HISTORY_through-1012.md)[N](RELEASE_NOTES_HISTORY_through-1012.md) [1018](README_HISTORY_through-1018.md)[H](NEXT_SESSION_HISTORY_through-1018.md)[B](BACKLOG_HISTORY_through-1018.md)[M](METRICS_HISTORY_through-1018.md)[N](RELEASE_NOTES_HISTORY_through-1018.md) [1024](README_HISTORY_through-1024.md)[H](NEXT_SESSION_HISTORY_through-1024.md)[B](BACKLOG_HISTORY_through-1024.md)[M](METRICS_HISTORY_through-1024.md)[N](RELEASE_NOTES_HISTORY_through-1024.md) [1030](README_HISTORY_through-1030.md)[H](NEXT_SESSION_HISTORY_through-1030.md)[B](BACKLOG_HISTORY_through-1030.md)[M](METRICS_HISTORY_through-1030.md)[N](RELEASE_NOTES_HISTORY_through-1030.md) [1035](README_HISTORY_through-1035.md)[H](NEXT_SESSION_HISTORY_through-1035.md)[B](BACKLOG_HISTORY_through-1035.md)[M](METRICS_HISTORY_through-1035.md)[N](RELEASE_NOTES_HISTORY_through-1035.md)
 - [1041](README_HISTORY_through-1041.md)[H](NEXT_SESSION_HISTORY_through-1041.md)[B](BACKLOG_HISTORY_through-1041.md)[M](METRICS_HISTORY_through-1041.md)[N](RELEASE_NOTES_HISTORY_through-1041.md)
-[Archive 1046](README_HISTORY_through-1046.md)
+[1046](README_HISTORY_through-1046.md)
 [H](NEXT_SESSION_HISTORY_through-1046.md);[B](BACKLOG_HISTORY_through-1046.md);[M](METRICS_HISTORY_through-1046.md);[N](RELEASE_NOTES_HISTORY_through-1046.md)
-[Archive 1051](README_HISTORY_through-1051.md)
+[1051](README_HISTORY_through-1051.md)
 [H](NEXT_SESSION_HISTORY_through-1051.md);[B](BACKLOG_HISTORY_through-1051.md);[M](METRICS_HISTORY_through-1051.md);[N](RELEASE_NOTES_HISTORY_through-1051.md)
-[Archive 1056](README_HISTORY_through-1056.md)
+[1056](README_HISTORY_through-1056.md)
 [H](NEXT_SESSION_HISTORY_through-1056.md);[B](BACKLOG_HISTORY_through-1056.md);[M](METRICS_HISTORY_through-1056.md);[N](RELEASE_NOTES_HISTORY_through-1056.md)
-[Archive 1061](README_HISTORY_through-1061.md)
+[1061](README_HISTORY_through-1061.md)
 [H](NEXT_SESSION_HISTORY_through-1061.md);[B](BACKLOG_HISTORY_through-1061.md);[M](METRICS_HISTORY_through-1061.md);[N](RELEASE_NOTES_HISTORY_through-1061.md)
-[Archive 1066](README_HISTORY_through-1066.md)
+[1066](README_HISTORY_through-1066.md)
 [H](NEXT_SESSION_HISTORY_through-1066.md);[B](BACKLOG_HISTORY_through-1066.md);[M](METRICS_HISTORY_through-1066.md);[N](RELEASE_NOTES_HISTORY_through-1066.md)
-[Archive 1071](README_HISTORY_through-1071.md)
+[1071](README_HISTORY_through-1071.md)
 [H](NEXT_SESSION_HISTORY_through-1071.md);[B](BACKLOG_HISTORY_through-1071.md);[M](METRICS_HISTORY_through-1071.md);[N](RELEASE_NOTES_HISTORY_through-1071.md)
 - [1076](README_HISTORY_through-1076.md)[H](NEXT_SESSION_HISTORY_through-1076.md)[B](BACKLOG_HISTORY_through-1076.md)[M](METRICS_HISTORY_through-1076.md)[N](RELEASE_NOTES_HISTORY_through-1076.md); [1082](README_HISTORY_through-1082.md)[H](NEXT_SESSION_HISTORY_through-1082.md)[B](BACKLOG_HISTORY_through-1082.md)[M](METRICS_HISTORY_through-1082.md)[N](RELEASE_NOTES_HISTORY_through-1082.md); [1087](README_HISTORY_through-1087.md)[H](NEXT_SESSION_HISTORY_through-1087.md)[B](BACKLOG_HISTORY_through-1087.md)[M](METRICS_HISTORY_through-1087.md)[N](RELEASE_NOTES_HISTORY_through-1087.md); [1092](README_HISTORY_through-1092.md)[H](NEXT_SESSION_HISTORY_through-1092.md)[B](BACKLOG_HISTORY_through-1092.md)[M](METRICS_HISTORY_through-1092.md)[N](RELEASE_NOTES_HISTORY_through-1092.md); [1102](README_HISTORY_through-1102.md)[H](NEXT_SESSION_HISTORY_through-1102.md)[B](BACKLOG_HISTORY_through-1102.md)[M](METRICS_HISTORY_through-1102.md)[N](RELEASE_NOTES_HISTORY_through-1102.md); [1107](README_HISTORY_through-1107.md)[H](NEXT_SESSION_HISTORY_through-1107.md)[B](BACKLOG_HISTORY_through-1107.md)[M](METRICS_HISTORY_through-1107.md)[N](RELEASE_NOTES_HISTORY_through-1107.md)
 - [1112](README_HISTORY_through-1112.md)[H](NEXT_SESSION_HISTORY_through-1112.md)[B](BACKLOG_HISTORY_through-1112.md)[M](METRICS_HISTORY_through-1112.md)[N](RELEASE_NOTES_HISTORY_through-1112.md) [1117](README_HISTORY_through-1117.md)[H](NEXT_SESSION_HISTORY_through-1117.md)[B](BACKLOG_HISTORY_through-1117.md)[M](METRICS_HISTORY_through-1117.md)[N](RELEASE_NOTES_HISTORY_through-1117.md) [1122](README_HISTORY_through-1122.md)[H](NEXT_SESSION_HISTORY_through-1122.md)[B](BACKLOG_HISTORY_through-1122.md)[M](METRICS_HISTORY_through-1122.md)[N](RELEASE_NOTES_HISTORY_through-1122.md) [1127](README_HISTORY_through-1127.md)[H](NEXT_SESSION_HISTORY_through-1127.md)[B](BACKLOG_HISTORY_through-1127.md)[M](METRICS_HISTORY_through-1127.md)[N](RELEASE_NOTES_HISTORY_through-1127.md) [1133](README_HISTORY_through-1133.md)[H](NEXT_SESSION_HISTORY_through-1133.md)[B](BACKLOG_HISTORY_through-1133.md)[M](METRICS_HISTORY_through-1133.md)[N](RELEASE_NOTES_HISTORY_through-1133.md) [1138](README_HISTORY_through-1138.md)[H](NEXT_SESSION_HISTORY_through-1138.md)[B](BACKLOG_HISTORY_through-1138.md)[M](METRICS_HISTORY_through-1138.md)[N](RELEASE_NOTES_HISTORY_through-1138.md)
@@ -75,3 +75,4 @@ Verified CI/Pages: `python scripts/archive-verified-docs.py REV NEXT COMMIT TREE
 - [1541](README_HISTORY_through-1541.md)[H](NEXT_SESSION_HISTORY_through-1541.md)[B](BACKLOG_HISTORY_through-1541.md)[M](METRICS_HISTORY_through-1541.md)[N](RELEASE_NOTES_HISTORY_through-1541.md)[X](audits/docs-archive-through-1541.json) [1554](README_HISTORY_through-1554.md)[H](NEXT_SESSION_HISTORY_through-1554.md)[B](BACKLOG_HISTORY_through-1554.md)[M](METRICS_HISTORY_through-1554.md)[N](RELEASE_NOTES_HISTORY_through-1554.md)[X](audits/docs-archive-through-1554.json)
 - [1568](README_HISTORY_through-1568.md)[H](NEXT_SESSION_HISTORY_through-1568.md)[B](BACKLOG_HISTORY_through-1568.md)[M](METRICS_HISTORY_through-1568.md)[N](RELEASE_NOTES_HISTORY_through-1568.md)[X](audits/docs-archive-through-1568.json)
 - [1583](README_HISTORY_through-1583.md)[H](NEXT_SESSION_HISTORY_through-1583.md)[B](BACKLOG_HISTORY_through-1583.md)[M](METRICS_HISTORY_through-1583.md)[N](RELEASE_NOTES_HISTORY_through-1583.md)[X](audits/docs-archive-through-1583.json)
+- [1597](README_HISTORY_through-1597.md)[H](NEXT_SESSION_HISTORY_through-1597.md)[B](BACKLOG_HISTORY_through-1597.md)[M](METRICS_HISTORY_through-1597.md)[N](RELEASE_NOTES_HISTORY_through-1597.md)[X](audits/docs-archive-through-1597.json)
