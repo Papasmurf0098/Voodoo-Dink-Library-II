@@ -1,6 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
+const guide = spawnSync(process.execPath, ['scripts/check-service-guide.mjs'], {stdio:'inherit'});
+if (guide.status !== 0) process.exit(guide.status || 1);
+
 const release = spawnSync(process.execPath, ['scripts/update-release-hashes.mjs','--check'], {stdio:'inherit'});
 if (release.status !== 0) process.exit(release.status || 1);
 
