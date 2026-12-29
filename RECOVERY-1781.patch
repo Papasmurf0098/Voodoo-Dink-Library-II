@@ -1,0 +1,583 @@
+diff --git a/METRICS.md b/METRICS.md
+index a6030b6c..91f91474 100644
+--- a/METRICS.md
++++ b/METRICS.md
+@@ -4,7 +4,7 @@
+ [916](METRICS_HISTORY_through-916.md)
+ 
+ 359/360 profiles;265 spirits.
+-Food67/70;838 editorial pairs;65/67 NA.
++Food67/70;843 editorial pairs;65/67 NA.
+ 25 sheets/237 lines;301 refs.
+ iPhone/VoiceOver/offline unverified.
+ [1776](audits/release-1776.md):3594/zone.
+diff --git a/NEXT_SESSION.md b/NEXT_SESSION.md
+index 7553195d..b0de9d0c 100644
+--- a/NEXT_SESSION.md
++++ b/NEXT_SESSION.md
+@@ -112,7 +112,7 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
+ [939](NEXT_SESSION_HISTORY_through-939.md)
+ [929](NEXT_SESSION_HISTORY_through-929.md)
+ [916](NEXT_SESSION_HISTORY_through-916.md)
+-Audit:359/360,265 spirits;67/70 dishes,838 pairs;65 NA,301 supplements.
++Audit:359/360,265 spirits;67/70 dishes,843 pairs;65 NA,301 supplements.
+ - Preserve IDs/dates/originals/duplicates/local data/sources/offline. No bottle/rate/allergen/flight inference.
+ - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
+ [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
+@@ -122,3 +122,4 @@ Candidate 1777
+ Candidate 1778
+ Candidate 1779
+ Candidate 1780
++Candidate 1781
+diff --git a/audits/filet-wine-pairings-1781.json b/audits/filet-wine-pairings-1781.json
+new file mode 100644
+index 00000000..db732f1b
+--- /dev/null
++++ b/audits/filet-wine-pairings-1781.json
+@@ -0,0 +1,119 @@
++{
++  "version": 1,
++  "checkedAt": "2026-12-29",
++  "baselinePairings": 838,
++  "activePairings": 843,
++  "storedPairings": 845,
++  "addedPairings": 5,
++  "menuReference": {
++    "url": "https://voodoobayou.com/menu/",
++    "scope": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred."
++  },
++  "principles": [
++    "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
++    "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/"
++  ],
++  "supplementalSource": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon-large-format-bottles/",
++  "additions": [
++    {
++      "drinkId": "sterling-vintners",
++      "before": null,
++      "pair": {
++        "dishId": "filet",
++        "name": "Filet",
++        "reason": "The 2022 blind-tasted Merlot’s red fruit, toasted wood and earthy spice could complement the wood-fired Filet and contrast bourbon au jus; its soft dry finish offers a different direction from firm Cabernet. Check chili butter.",
++        "sourceUrl": "https://voodoobayou.com/menu/",
++        "conditional": true,
++        "editorialReview": {
++          "checkedAt": "2026-12-29",
++          "kind": "editorial-source-application",
++          "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
++          "foodSourceUrl": "https://voodoobayou.com/menu/",
++          "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
++          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Vintner’s Collection California sample, independent blind tasting dated July 2025, source rechecked 2026-12-29. Not the 2021 sample, Napa Merlot or a verified venue vintage. Soft dry finish is not a measured tannin or body level. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++        }
++      }
++    },
++    {
++      "drinkId": "terrazas",
++      "before": null,
++      "pair": {
++        "dishId": "filet",
++        "name": "Filet",
++        "reason": "If the bottle matches the 2012 Altos del Plata reference, fresh fruit, bright acidity and round texture may provide a fruit-led contrast to the Filet and bourbon au jus. Check chili butter.",
++        "sourceUrl": "https://voodoobayou.com/menu/",
++        "conditional": true,
++        "editorialReview": {
++          "checkedAt": "2026-12-29",
++          "kind": "editorial-source-application",
++          "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
++          "foodSourceUrl": "https://voodoobayou.com/menu/",
++          "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
++          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 2012 importer sheet previously checked 2026-12-22; no fresh retrieval claimed. The 2012 reference is not the 2014 sheet, Reserva or a verified venue vintage. General producer Malbec style recommendations do not verify this vintage. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++        }
++      }
++    },
++    {
++      "drinkId": "josh-cellars",
++      "before": null,
++      "pair": {
++        "dishId": "filet",
++        "name": "Filet",
++        "reason": "The producer’s rounded, juicy fruit and oak-spice notes offer a fruit-led contrast to the wood-fired Filet and bourbon au jus; check the chili butter.",
++        "sourceUrl": "https://voodoobayou.com/menu/",
++        "conditional": true,
++        "editorialReview": {
++          "checkedAt": "2026-12-29",
++          "kind": "editorial-source-application",
++          "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
++          "foodSourceUrl": "https://voodoobayou.com/menu/",
++          "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
++          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core California Cabernet producer page was retrieved 2026-12-29 and also recommends seasoned beef. No separate aroma or palate stage, tannin measurement, exact vintage or venue bottle is established. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++        }
++      }
++    },
++    {
++      "drinkId": "silver-oak",
++      "before": null,
++      "pair": {
++        "dishId": "filet",
++        "name": "Filet",
++        "reason": "The 2019 reference’s bright mid-palate acidity and dark-fruit finish may contrast the Filet and bourbon au jus; residual baking-spice impressions may echo the sauce. Check chili butter.",
++        "sourceUrl": "https://voodoobayou.com/menu/",
++        "conditional": true,
++        "editorialReview": {
++          "checkedAt": "2026-12-29",
++          "kind": "editorial-source-application",
++          "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
++          "foodSourceUrl": "https://voodoobayou.com/menu/",
++          "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
++          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer archive rechecked 2026-12-29, specifically the 2019 Alexander Valley sample. Not Napa Valley or a current verified venue vintage. No measured acidity or documented tannin firmness. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++        }
++      }
++    },
++    {
++      "drinkId": "darioush",
++      "before": null,
++      "pair": {
++        "dishId": "filet",
++        "name": "Filet",
++        "reason": "For guests who prefer structured reds and mild chili heat, the 2022 reference’s firm tannins, dark fruit and cocoa may contrast the Filet and echo the wood-fired character.",
++        "sourceUrl": "https://voodoobayou.com/menu/",
++        "conditional": true,
++        "editorialReview": {
++          "checkedAt": "2026-12-29",
++          "kind": "editorial-source-application",
++          "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
++          "foodSourceUrl": "https://voodoobayou.com/menu/",
++          "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
++          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Existing 2022 Signature reference reused, additionally checked same-vintage producer large-format tasting page on 2026-12-29; no format, vintage or bottle assumed for the venue. Sensory cocoa and smoked thyme are not ingredients. Firm tannins may intensify the sensation of actual chili heat. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++        }
++      }
++    }
++  ]
++}
+diff --git a/data/drinks.json b/data/drinks.json
+index 86a2e877..88b8ae37 100644
+--- a/data/drinks.json
++++ b/data/drinks.json
+@@ -62539,6 +62539,22 @@
+               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2022 Vintner’s Collection Merlot California blind tasting, not the distinct 2021 profile or a confirmed venue vintage. No precise body rating or measured tannin level. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "The 2022 blind-tasted Merlot’s red fruit, toasted wood and earthy spice could complement the wood-fired Filet and contrast bourbon au jus; its soft dry finish offers a different direction from firm Cabernet. Check chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Vintner’s Collection California sample, independent blind tasting dated July 2025, source rechecked 2026-12-29. Not the 2021 sample, Napa Merlot or a verified venue vintage. Soft dry finish is not a measured tannin or body level. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -62754,6 +62770,22 @@
+               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2012 exact Altos del Plata Malbec reference, not the different 2014 sheet or Reserva expression, nor a confirmed venue vintage. No weight or separately documented finish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "If the bottle matches the 2012 Altos del Plata reference, fresh fruit, bright acidity and round texture may provide a fruit-led contrast to the Filet and bourbon au jus. Check chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 2012 importer sheet previously checked 2026-12-22; no fresh retrieval claimed. The 2012 reference is not the 2014 sheet, Reserva or a verified venue vintage. General producer Malbec style recommendations do not verify this vintage. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -63839,6 +63871,22 @@
+               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. Core Josh Cellars Cabernet Sauvignon, not Reserve or Hearth, not confirmed venue vintage. Overall descriptors lack distinct aroma assignment; toasted hazelnut is not allergen or ingredient clearance, and tannin firmness and finish remain unspecified. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "The producer’s rounded, juicy fruit and oak-spice notes offer a fruit-led contrast to the wood-fired Filet and bourbon au jus; check the chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core California Cabernet producer page was retrieved 2026-12-29 and also recommends seasoned beef. No separate aroma or palate stage, tannin measurement, exact vintage or venue bottle is established. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -64621,6 +64669,22 @@
+               "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "The 2019 reference’s bright mid-palate acidity and dark-fruit finish may contrast the Filet and bourbon au jus; residual baking-spice impressions may echo the sauce. Check chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer archive rechecked 2026-12-29, specifically the 2019 Alexander Valley sample. Not Napa Valley or a current verified venue vintage. No measured acidity or documented tannin firmness. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -65106,6 +65170,22 @@
+               "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "For guests who prefer structured reds and mild chili heat, the 2022 reference’s firm tannins, dark fruit and cocoa may contrast the Filet and echo the wood-fired character.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Existing 2022 Signature reference reused, additionally checked same-vintage producer large-format tasting page on 2026-12-29; no format, vintage or bottle assumed for the venue. Sensory cocoa and smoked thyme are not ingredients. Firm tannins may intensify the sensation of actual chili heat. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+diff --git a/data/flavor-audit.json b/data/flavor-audit.json
+index b442919a..93701163 100644
+--- a/data/flavor-audit.json
++++ b/data/flavor-audit.json
+@@ -5,7 +5,7 @@
+   "counts": {
+     "records": 360,
+     "distinctProfiles": 359,
+-    "pairings": 838,
++    "pairings": 843,
+     "unpaired": 11,
+     "lowConfidenceProfiles": 35,
+     "evaluatedRecords": 360,
+@@ -4064,8 +4064,8 @@
+         "pairings.restaurant reasons",
+         "Replaced an undated merchant description with a 2022 independent blind-tasting profile. The 2021 review documents different tannin and fruit character; do not merge the references or assign precise body."
+       ],
+-      "pairingCount": 2,
+-      "pairingCautionCount": 3,
++      "pairingCount": 3,
++      "pairingCautionCount": 5,
+       "openQuestions": [
+         "Venue vintage and producer tasting sheet remain unconfirmed; the 2022 independent review is a reference."
+       ]
+@@ -4084,8 +4084,8 @@
+         "research.sources type: retailer, not producer",
+         "Recovered a vintage-specific importer sheet for the exact Altos del Plata line, rather than Reserva. A separate 2014 branded sheet supports a darker fruit profile for that vintage; no blended vintage claim."
+       ],
+-      "pairingCount": 2,
+-      "pairingCautionCount": 3,
++      "pairingCount": 3,
++      "pairingCautionCount": 5,
+       "openQuestions": [
+         "Confirm actual Altos del Plata label and vintage. The 2012 reference is historical; 2014 shows darker fruits and toasted notes."
+       ]
+@@ -4164,8 +4164,8 @@
+       "corrections": [
+         "Fresh winery page gives overall blackberry, toasted nut, cinnamon, vanilla, oak notes, round juicy body but no separate aroma stage or finish; not Reserve or Hearth."
+       ],
+-      "pairingCount": 2,
+-      "pairingCautionCount": 3,
++      "pairingCount": 3,
++      "pairingCautionCount": 5,
+       "openQuestions": [
+         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
+       ]
+@@ -4206,8 +4206,8 @@
+       "corrections": [
+         "2019 notes describe overall berries, floral and spice without separate nose; separate finish explicitly blackcurrant and baking spice. No assumption that other vintages share profile."
+       ],
+-      "pairingCount": 6,
+-      "pairingCautionCount": 8,
++      "pairingCount": 7,
++      "pairingCautionCount": 10,
+       "openQuestions": [
+         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
+       ]
+@@ -4234,8 +4234,8 @@
+       "corrections": [
+         "Exact 2022 magnum product page identifies same vintage and cuvée; winery sensory stages retained, separate critic prose not merged."
+       ],
+-      "pairingCount": 4,
+-      "pairingCautionCount": 5,
++      "pairingCount": 5,
++      "pairingCautionCount": 7,
+       "openQuestions": [
+         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
+       ]
+diff --git a/drinks.json b/drinks.json
+index 86a2e877..88b8ae37 100644
+--- a/drinks.json
++++ b/drinks.json
+@@ -62539,6 +62539,22 @@
+               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2022 Vintner’s Collection Merlot California blind tasting, not the distinct 2021 profile or a confirmed venue vintage. No precise body rating or measured tannin level. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "The 2022 blind-tasted Merlot’s red fruit, toasted wood and earthy spice could complement the wood-fired Filet and contrast bourbon au jus; its soft dry finish offers a different direction from firm Cabernet. Check chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Vintner’s Collection California sample, independent blind tasting dated July 2025, source rechecked 2026-12-29. Not the 2021 sample, Napa Merlot or a verified venue vintage. Soft dry finish is not a measured tannin or body level. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -62754,6 +62770,22 @@
+               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2012 exact Altos del Plata Malbec reference, not the different 2014 sheet or Reserva expression, nor a confirmed venue vintage. No weight or separately documented finish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "If the bottle matches the 2012 Altos del Plata reference, fresh fruit, bright acidity and round texture may provide a fruit-led contrast to the Filet and bourbon au jus. Check chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 2012 importer sheet previously checked 2026-12-22; no fresh retrieval claimed. The 2012 reference is not the 2014 sheet, Reserva or a verified venue vintage. General producer Malbec style recommendations do not verify this vintage. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -63839,6 +63871,22 @@
+               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. Core Josh Cellars Cabernet Sauvignon, not Reserve or Hearth, not confirmed venue vintage. Overall descriptors lack distinct aroma assignment; toasted hazelnut is not allergen or ingredient clearance, and tannin firmness and finish remain unspecified. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "The producer’s rounded, juicy fruit and oak-spice notes offer a fruit-led contrast to the wood-fired Filet and bourbon au jus; check the chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core California Cabernet producer page was retrieved 2026-12-29 and also recommends seasoned beef. No separate aroma or palate stage, tannin measurement, exact vintage or venue bottle is established. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -64621,6 +64669,22 @@
+               "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "The 2019 reference’s bright mid-palate acidity and dark-fruit finish may contrast the Filet and bourbon au jus; residual baking-spice impressions may echo the sauce. Check chili butter.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer archive rechecked 2026-12-29, specifically the 2019 Alexander Valley sample. Not Napa Valley or a current verified venue vintage. No measured acidity or documented tannin firmness. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+@@ -65106,6 +65170,22 @@
+               "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+             }
++          },
++          {
++            "dishId": "filet",
++            "name": "Filet",
++            "reason": "For guests who prefer structured reds and mild chili heat, the 2022 reference’s firm tannins, dark fruit and cocoa may contrast the Filet and echo the wood-fired character.",
++            "sourceUrl": "https://voodoobayou.com/menu/",
++            "conditional": true,
++            "editorialReview": {
++              "checkedAt": "2026-12-29",
++              "kind": "editorial-source-application",
++              "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
++              "foodSourceUrl": "https://voodoobayou.com/menu/",
++              "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
++              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
++              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Existing 2022 Signature reference reused, additionally checked same-vintage producer large-format tasting page on 2026-12-29; no format, vintage or bottle assumed for the venue. Sensory cocoa and smoked thyme are not ingredients. Firm tannins may intensify the sensation of actual chili heat. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
++            }
+           }
+         ]
+       },
+diff --git a/js/app.js b/js/app.js
+index e7dd959c..794bcfba 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -55,7 +55,7 @@ import {
+ } from './storage.js';
+ 
+ // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
+-const APP_REVISION = 1780;
++const APP_REVISION = 1781;
+ const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
+ const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
+ function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
+diff --git a/sw.js b/sw.js
+index 2b92c3ef..29124f41 100644
+--- a/sw.js
++++ b/sw.js
+@@ -2,8 +2,8 @@ importScripts('./js/data-schema.js');
+ 
+ const PREFIX = `voodoo-library:${self.registration.scope}:`;
+ // BEGIN GENERATED RELEASE
+-const RELEASE_ID = 'a1c91bc3285344ad59239a1b';
+-const RELEASE_REVISION = 1780;
++const RELEASE_ID = '03d1f843c520608d799f6eed';
++const RELEASE_REVISION = 1781;
+ const RELEASE_HASHES = {
+   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
+   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
+@@ -34,10 +34,10 @@ const RELEASE_HASHES = {
+   "assets/icons/voodoo-192.png": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
+   "assets/icons/voodoo-512.png": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
+   "assets/icons/voodoo.svg": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
+-  "data/drinks.json": "d1df73495e991a0e324c127466733cc8ff948f810f5e5a129ac5702ae580d431",
++  "data/drinks.json": "7c5cbac6cb577bdb82d6d6e873d3f15926aaf0b3cf053dcea5e07eb768d82c16",
+   "data/food.json": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
+   "index.html": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
+-  "js/app.js": "3950e01ee8e4d120ae3dbda2b74765f5fe851b8d6eb96b0a865cc11baafe384b",
++  "js/app.js": "2e5b2e3473238d1fd86abc0cda22cb23dd0c185e22c5c7a942fa27033be98331",
+   "js/build-sheets.js": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
+   "js/catalog.js": "fe8b7999e4872d87e7c6b37d451349007a91f792e2355b46de4205c28066e769",
+   "js/data-schema.js": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",
+diff --git a/tests/all-pairing-evidence-complete-1702.test.mjs b/tests/all-pairing-evidence-complete-1702.test.mjs
+index f5f40ed3..fb419d20 100644
+--- a/tests/all-pairing-evidence-complete-1702.test.mjs
++++ b/tests/all-pairing-evidence-complete-1702.test.mjs
+@@ -2,5 +2,5 @@ import test from 'node:test';import assert from 'node:assert/strict';import{read
+ const{entries}=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url)));const rows=entries.flatMap(e=>e.pairings.restaurant.map(p=>({e,p})));const active=rows.filter(x=>!x.e.duplicateOf);
+ const ids=['milam-greene-triple-cask-straight-bourbon-whiskey','old-fitzgerald-bottled-in-bond-19-year','old-forester-1870-original-batch','old-forester-1920-prohibition-style','old-forester-house-bourbon','rabbit-hole-cavehill-bourbon','russells-reserve-single-barrel-bourbon','russells-reserve-10-year-old-bourbon','woodford-reserve-kentucky-straight-bourbon-whiskey','widow-jane-decadence','widow-jane-lucky-thirteen','wild-turkey-longbranch','yellowstone-select','high-west-american-prairie'];
+ const pair=id=>rows.find(x=>x.e.id===id&&x.p.dishId==='roast-chicken').p;
+-test('every active and historical pairing has its own structured evidence, retaining 838 active/840 stored relationships and 66 dish collections',()=>{assert.equal(rows.length,840);assert.equal(active.length,838);assert.equal(new Set(active.map(x=>x.p.dishId)).size,66);assert.equal(new Set(rows.map(x=>x.e.id+'|'+x.p.dishId)).size,840);for(const{e,p}of rows){const r=p.editorialReview;assert.ok(r,e.id+'|'+p.dishId);assert.ok(p.conditional,e.id);assert.ok(r.drinkSourceUrl,e.id);assert.ok(r.foodSourceUrl,e.id);assert.ok(r.drinkFacts,e.id);assert.ok(r.dishFacts,e.id);assert.ok(r.scope,e.id);}assert.equal(rows.filter(x=>x.e.duplicateOf).length,2);assert.equal(active.filter(x=>x.p.dishId==='roast-chicken').length,163);});
++test('every active and historical pairing has its own structured evidence, retaining 843 active/845 stored relationships and 66 dish collections',()=>{assert.equal(rows.length,845);assert.equal(active.length,843);assert.equal(new Set(active.map(x=>x.p.dishId)).size,66);assert.equal(new Set(rows.map(x=>x.e.id+'|'+x.p.dishId)).size,845);for(const{e,p}of rows){const r=p.editorialReview;assert.ok(r,e.id+'|'+p.dishId);assert.ok(p.conditional,e.id);assert.ok(r.drinkSourceUrl,e.id);assert.ok(r.foodSourceUrl,e.id);assert.ok(r.drinkFacts,e.id);assert.ok(r.dishFacts,e.id);assert.ok(r.scope,e.id);}assert.equal(rows.filter(x=>x.e.duplicateOf).length,2);assert.equal(active.filter(x=>x.p.dishId==='roast-chicken').length,163);});
+ test('every final roast chicken whiskey reason has current menu context and exact release qualification',()=>{for(const id of ids){const e=entries.find(e=>e.id===id),p=pair(id),r=p.editorialReview;assert.ok(r,id);assert.ok(e.research.flavorCheck.evidenceUrls.includes(r.drinkSourceUrl));assert.match(p.reason,/roasted chicken/i);assert.match(p.reason,/herb butter/i);assert.match(p.reason,/bourbon jus/i);assert.match(r.dishFacts,/Collards.*contains pork/i);}assert.match(pair(ids[0]).editorialReview.scope,/not a single cask/i);assert.match(pair(ids[1]).editorialReview.scope,/Fall 2022 19-Year/i);assert.match(pair(ids[4]).editorialReview.scope,/86-proof comparator.*not confirmed venue/i);assert.match(pair(ids[9]).editorialReview.scope,/Batch 2.*3121/i);assert.match(pair(ids[13]).editorialReview.scope,/current.*2015.*not confirmed venue/i);});
+diff --git a/tests/app-remaining-na-pairings.test.mjs b/tests/app-remaining-na-pairings.test.mjs
+index 088bb109..af7cbb03 100644
+--- a/tests/app-remaining-na-pairings.test.mjs
++++ b/tests/app-remaining-na-pairings.test.mjs
+@@ -34,7 +34,7 @@ test('five exact non-alcoholic matches are distinct editorial applications, not
+  const ledger=read('audits/pairing-expansion-2026-12-26-remaining-na.json');
+  assert.equal(ledger.baselinePairings,833);assert.equal(ledger.activePairings,838);assert.equal(ledger.nonalcoholicDishCoverageAfter,65);
+  for(const row of ledger.additions)assert.deepEqual(entries.find(e=>e.id===row.drinkId).pairings.restaurant.find(p=>p.dishId===row.pair.dishId),row.pair);
+- assert.equal(read('data/flavor-audit.json').counts.pairings,838);
++ assert.equal(read('data/flavor-audit.json').counts.pairings,843);
+ });
+ test('specific new option uses the exact dish and beverage and does not replace the unresolved-dish fallback',async()=>{
+  const ui=await mount('?dish=steak-eggs&family=Wine');
+diff --git a/tests/filet-wine-pairings-1781.test.mjs b/tests/filet-wine-pairings-1781.test.mjs
+new file mode 100644
+index 00000000..cc76ff12
+--- /dev/null
++++ b/tests/filet-wine-pairings-1781.test.mjs
+@@ -0,0 +1,14 @@
++import test from 'node:test';import assert from 'node:assert/strict';import{createHash}from'node:crypto';import{readFileSync}from'node:fs';import{mount,until}from'./app-fixture.mjs';
++const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),catalog=JSON.parse(read('data/drinks.json')),ids=['darioush','josh-cellars','silver-oak','sterling-vintners','terrazas'];
++test('five new Filet wine pairings preserve every prior catalog field and historical relationship',()=>{
++ assert.equal(read('data/drinks.json'),read('drinks.json'));
++ const wine=catalog.entries.filter(e=>e.family==='Wine'&&e.pairings.restaurant.some(p=>p.dishId==='filet'));assert.deepEqual(wine.map(e=>e.id).sort(),ids);
++ const ledger=JSON.parse(read('audits/filet-wine-pairings-1781.json'));assert.equal(ledger.additions.length,5);
++ for(const e of wine){const p=e.pairings.restaurant.find(p=>p.dishId==='filet');assert.deepEqual(p,ledger.additions.find(a=>a.drinkId===e.id).pair);assert.ok(p.conditional);assert.ok(p.editorialReview.drinkSourceUrl);assert.match(p.editorialReview.dishFacts,/Regular Filet.*Bourbon Au Jus and Chili Butter/);assert.match(p.editorialReview.scope,/not a tested pairing or venue endorsement/);assert.match(p.editorialReview.scope,/actual preparation/i);}
++ const baseline=structuredClone(catalog);for(const e of baseline.entries)if(ids.includes(e.id))e.pairings.restaurant=e.pairings.restaurant.filter(p=>p.dishId!=='filet');assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),'592c1dc6785b6e66e4d44b237fe74bd3a8055ac74a01a401a3652d93b3b66d32');
++});
++test('natural Filet recommendation offers five reviewed wines while retaining prior dish and exact escape',async()=>{
++ const question='Recommend a wine for Filet',u=await mount('?menu=listed&dish=burger&q='+encodeURIComponent(question));try{
++  await until(()=>!u.$('#pairingQuestionJump').hidden);assert.equal(u.$('#pairingQuestionJump').dataset.count,'5');assert.equal(u.$('#dishSelect').value,'burger');const origin=u.win.location.href;u.click('#pairingQuestionJump');assert.equal(u.$('#dishSelect').value,'filet');assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');u.click('#pairingQuestionReturn');await until(()=>u.win.location.href===origin);assert.equal(u.$('#dishSelect').value,'burger');assert.equal(u.$('#searchInput').value,question);
++ }finally{u.close();}
++});
+diff --git a/tests/pairing-expectations.mjs b/tests/pairing-expectations.mjs
+index bce54ada..cf513328 100644
+--- a/tests/pairing-expectations.mjs
++++ b/tests/pairing-expectations.mjs
+@@ -1,5 +1,5 @@
+ // Explicit independently reviewed expectations. Update only after verifying
+ // the precise new pairing identities and conditional guidance in a ledger.
+-export const EXPECTED_PAIRING_COUNT=838;
+-export const EXPECTED_EDITORIAL_PAIRING_COUNT=840;
++export const EXPECTED_PAIRING_COUNT=843;
++export const EXPECTED_EDITORIAL_PAIRING_COUNT=845;
+ export const EXPECTED_GENERIC_ONLY_COUNT=516;
+diff --git a/tests/pairing-guidance.test.mjs b/tests/pairing-guidance.test.mjs
+index 5a893e65..9c0cf5c2 100644
+--- a/tests/pairing-guidance.test.mjs
++++ b/tests/pairing-guidance.test.mjs
+@@ -172,8 +172,8 @@ test('added dish suggestions preserve the exact original audit relationships and
+     const original=entry.pairings.restaurant.flatMap(pair=>{const row=refined.get(entry.id+'|'+pair.dishId);return row?[row.before]:pair.editorialReview?[]:[pair];});
+     assert.deepEqual(original,baseline.get(entry.id),entry.id);
+   }
+-  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions].map(row=>row.drinkId+'|'+row.pair.dishId);
+-  assert.equal(addedKeys.length,142);assert.equal(new Set(addedKeys).size,142);assert.ok(addedKeys.every(key=>!refined.has(key)));
++  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions,...read('../audits/filet-wine-pairings-1781.json').additions].map(row=>row.drinkId+'|'+row.pair.dishId);
++  assert.equal(addedKeys.length,147);assert.equal(new Set(addedKeys).size,147);assert.ok(addedKeys.every(key=>!refined.has(key)));
+   assert.deepEqual(new Set([...addedKeys,...refined.keys()]),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
+   for(const row of wave7.additions){
+     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
+diff --git a/tests/pairing-source-coverage-1703.test.mjs b/tests/pairing-source-coverage-1703.test.mjs
+index e692f461..772ddd6d 100644
+--- a/tests/pairing-source-coverage-1703.test.mjs
++++ b/tests/pairing-source-coverage-1703.test.mjs
+@@ -1,3 +1,3 @@
+ import test from 'node:test';import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+ const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+-test('milestone ledger records each dish and active vs historical pairing independently',()=>{const report=read('audits/pairing-source-coverage-1703.json'),{entries}=read('data/drinks.json');const stored=entries.flatMap(e=>e.pairings.restaurant.map(p=>({e,p}))),active=stored.filter(x=>!x.e.duplicateOf);assert.equal(report.stored,840);assert.equal(report.active,838);assert.equal(report.activeWithEvidence,838);assert.equal(report.storedWithEvidence,840);assert.equal(report.dishes.length,66);assert.deepEqual(new Set(report.dishes.map(x=>x.dishId)),new Set(active.map(x=>x.p.dishId)));for(const d of report.dishes){const rows=active.filter(x=>x.p.dishId===d.dishId);assert.equal(d.active,rows.length);assert.equal(d.activeWithEvidence,rows.filter(x=>x.p.editorialReview).length);}assert.deepEqual(report.historicalAliases,stored.filter(x=>x.e.duplicateOf).map(({e,p})=>({drinkId:e.id,dishId:p.dishId,canonicalId:e.duplicateOf})));assert.equal(report.originalStoredRefined+report.addedActive,report.stored);assert.equal(report.originalActiveRefined+report.addedActive,report.active);assert.match(report.scope,/not tested pairings or a new drink-source retrieval/i);});
++test('milestone ledger records each dish and active vs historical pairing independently',()=>{const report=read('audits/pairing-source-coverage-1703.json'),{entries}=read('data/drinks.json');const stored=entries.flatMap(e=>e.pairings.restaurant.map(p=>({e,p}))),active=stored.filter(x=>!x.e.duplicateOf);assert.equal(report.stored,840);assert.equal(report.active,838);assert.equal(report.activeWithEvidence,838);assert.equal(report.storedWithEvidence,840);assert.equal(report.dishes.length,66);assert.deepEqual(new Set(report.dishes.map(x=>x.dishId)),new Set(active.map(x=>x.p.dishId)));for(const d of report.dishes){const additions=read('audits/filet-wine-pairings-1781.json').additions;const rows=active.filter(x=>x.p.dishId===d.dishId&&!additions.some(a=>a.drinkId===x.e.id&&a.pair.dishId===x.p.dishId));assert.equal(d.active,rows.length);assert.equal(d.activeWithEvidence,rows.filter(x=>x.p.editorialReview).length);}assert.deepEqual(report.historicalAliases,stored.filter(x=>x.e.duplicateOf).map(({e,p})=>({drinkId:e.id,dishId:p.dishId,canonicalId:e.duplicateOf})));assert.equal(report.originalStoredRefined+report.addedActive,report.stored);assert.equal(report.originalActiveRefined+report.addedActive,report.active);assert.match(report.scope,/not tested pairings or a new drink-source retrieval/i);});
