@@ -14,6 +14,7 @@ import subprocess
 
 INDEX = Path('audits/checkpoint-segments.json')
 SCOPE = 'exact-main-tree-and-ci-pages-ui; public-byte-comparison-unavailable'
+SELECTED_SCOPE = 'exact-main-tree-and-ci-pages; selected-public-bytes-verified; browser-ui-unavailable'
 
 
 def digest(content):
@@ -29,9 +30,13 @@ def record(revision, path):
     meta = json.loads(raw)
     file = Path(f'CHECKPOINT_HANDOFF_through-{revision}.md')
     if (meta['revision'] != revision or meta['file'] != str(file)
-        or meta['verificationScope'] != SCOPE
+        or meta['verificationScope'] not in (SCOPE, SELECTED_SCOPE)
         or not all(re.fullmatch('[0-9a-f]{40}', meta[k]) for k in ('sourceCommit','sourceTree'))):
         raise ValueError('invalid checkpoint metadata')
+    if meta['verificationScope'] == SELECTED_SCOPE:
+        evidence = Path(f'audits/public-release-{revision}-bytes.json')
+        if meta.get('publicEvidence') != str(evidence) or digest(evidence.read_bytes()) != meta.get('publicEvidenceSha256'):
+            raise ValueError('selected public-byte evidence differs')
     content = file.read_bytes()
     if len(content) != meta['bytes'] or digest(content) != meta['sha256']:
         raise ValueError('checkpoint handoff bytes differ')
@@ -44,6 +49,7 @@ def main():
     parser.add_argument('source_revision',type=int)
     parser.add_argument('source_commit')
     parser.add_argument('source_tree')
+    parser.add_argument('--selected-public-evidence', action='store_true')
     args=parser.parse_args()
     rev,commit,tree=args.source_revision,args.source_commit,args.source_tree
     if rev<=0 or not all(re.fullmatch('[0-9a-f]{40}', value) for value in (commit,tree)):
@@ -51,6 +57,22 @@ def main():
     qa=Path(f'audits/release-{rev}.md').read_text()
     if commit not in qa or tree not in qa or 'Full published byte comparison unavailable' not in qa:
         parser.error('release QA must record exact identities and unavailable public byte comparison')
+    evidence_meta={}
+    scope=SCOPE
+    if args.selected_public_evidence:
+        if 'Browser UI unavailable' not in qa or 'selected paths exact byte equality' not in qa:
+            parser.error('QA must state actual selected bytes and browser unavailable')
+        evidence=Path(f'audits/public-release-{rev}-bytes.json')
+        raw=evidence.read_bytes(); report=json.loads(raw)
+        rows=report.get('results',[])
+        if report.get('sourceCommit')!=commit or report.get('sourceTree')!=tree or report.get('revision')!=rev or not rows or len({r['path'] for r in rows})!=len(rows):
+            parser.error('invalid selected public-byte evidence identities')
+        for row in rows:
+            if not row.get('ok') or row.get('expected')!=row.get('actual') or digest(git('show',commit+':'+row['path']))!=row['expected']:
+                parser.error('public-byte evidence does not match exact source tree')
+        if not any(row['path']=='sw.js' for row in rows):parser.error('selected public-byte evidence omits service worker')
+        scope=SELECTED_SCOPE
+        evidence_meta=dict(publicEvidence=str(evidence),publicEvidenceSha256=digest(raw))
     if git('rev-parse',commit+'^{tree}').decode().strip()!=tree:
         parser.error('source tree differs')
     literal=git('show',commit+':js/app.js').decode()
@@ -76,14 +98,14 @@ def main():
     except (OSError,ValueError,KeyError,TypeError) as exc:
         parser.error(str(exc)+'; no files changed')
     meta=dict(revision=rev,sourceCommit=commit,sourceTree=tree,file=str(file),bytes=len(content),
-              sha256=digest(content),verificationScope=SCOPE)
+              sha256=digest(content),verificationScope=scope,**evidence_meta)
     raw=(json.dumps(meta,indent=2)+'\n').encode()
     file.write_bytes(content)
     manifest.write_bytes(raw)
     row=record(rev,manifest)
     updated={'version':1,'segments':sorted([*records,row],key=lambda r:r['revision'])}
     INDEX.write_text(json.dumps(updated,indent=2)+'\n')
-    print(f'Archived exact source handoff {len(content)} bytes; publication-byte comparison not established.')
+    print(f'Archived exact source handoff {len(content)} bytes; {scope}.')
 
 
 if __name__=='__main__':
