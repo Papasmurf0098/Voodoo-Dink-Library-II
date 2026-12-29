@@ -2,7 +2,7 @@
 [Index](README.md)
 1. Service UX; strength:17 alt/22 conditional; no venue inference.
 2. Reference labels (301).
-3. Menu: no allergen/stock claims (counts in Metrics).
+3. Menu: no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
 5. QA/deploy.
 [Handoff](NEXT_SESSION.md)·[Research](RESEARCH_AUDIT.md)·[Metrics](METRICS.md)·[Release notes](RELEASE_NOTES.md).

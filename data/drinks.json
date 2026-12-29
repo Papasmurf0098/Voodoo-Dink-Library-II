@@ -8930,9 +8930,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The apricot, fig and roasted nut impressions may complement fruit and pecans in the dish, with no guarantee of balance. Editorial suggestion.",
+            "reason": "Apricot and fig on the reviewed rich palate can contrast Asian pear and black cherry; a peanut-like impression may echo the pecans without implying an ingredient. Consider the whiskey’s intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.lispirits.com/spirits/rough-rider-straight/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer page attributes a rounded, rich palate with peanut, apricot, fig and pepper impressions to a named reviewer of Double Cask Straight Bourbon.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Double Cask Straight Bourbon named reviewer reference, not a verified venue bottle or other Rough Rider expression. Peanut-like taste is not an ingredient or allergen inference. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -9534,9 +9543,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Fig and cinnamon-like notes may echo pear, black cherry and pecans; editorial suggestion.",
+            "reason": "Fig and allspice on the palate may echo black cherry and candied pecan, while floral, maple and cinnamon aroma offers a spiced-fruit contrast to pear.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sites.salsify.com/c1f255a9-992a-490a-af17-0a225b7fbc83/c05cce1a-ed46-4743-a214-750a539b4a1f/product/60308001/TX-Whiskey-Straight-Bourbon-Whiskey-750-ml-Bottle-90-Proof/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Supplier reference for TX Straight Bourbon records fig, allspice and brown sugar on the palate and floral/maple/cinnamon aromatics.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Exact TX Straight Bourbon supplier reference, not TX Blended or another cask finish. Brown sugar, maple and cinnamon impressions do not establish added ingredients or sugar content. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -26192,9 +26210,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Dark fruit and toffee impressions could echo black cherry and candied pecan; oak and anise offer a savory contrast to tangy goat cheese and balsamic dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The flagship reference moves from brown-sugar and spice impressions into oak, toffee, dark fruit and anise.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Flagship Bourbon producer reference only, not a verified venue strength; the producer describes multiple markets. Overall descriptors are not separate aroma or sugar measurements. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -26600,9 +26627,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Apple and pear on the mellow reference palate may connect directly with Asian pear, while gentle floral spice and honey aroma can contrast goat cheese and balsamic dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.fourrosesbourbon.com/bourbon/four-roses-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The producer identifies apple and pear on the mellow core reference palate and gentle floral spice and honey on the nose.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. 80-proof core Bourbon reference, not the separate 100-proof or other recipes, nor verified venue bottle. Honey aroma is not an ingredient or sugar determination. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -30005,9 +30041,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Stone-fruit, caramel and vanilla impressions may echo pear, cherry and candied pecans; oak in the finish offers a savory contrast to the goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://michters.com/kentucky-straight-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The producer gives an overall profile of caramel, vanilla, stone fruit and smoke, assigning oak to the finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. US1 Small Batch Bourbon reference only, not another Michter’s expression or verified venue bottle. Overall notes are not assigned separate aroma/taste stages except oak finish; smoke is a sensory impression. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -30811,9 +30856,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Spiced dark fruit could connect to black cherry and candied pecan, while coffee and mature oak provide a stronger savory direction with tangy goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shop.oldforester.com/old-forester-1897-bottled-in-bod-750-ml/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The exact 1897 producer reference includes coffee, mature oak, spiced dark fruit, and a substantial palate; the finish remains fruit-, spice- and oak-led.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Exact 1897 Bottled in Bond producer reference, not other Whisky Row expressions. Sensory fruit/spice/oak are not ingredient, sugar or strength measurements of the served pour. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -60959,8 +61013,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Blackberry connects with black cherry, while lemon meets the goat cheese’s tang.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed blackberry and lemon could echo black cherry and balsamic tang; the rosemary garnish offers a herbal contrast to goat cheese and candied pecans.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/black-magic-lemonade.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet lists blackberries, lemon juice, rosemary syrup and Benchmark Bourbon with pellet ice and torched rosemary through a lemon wheel. Retrieved menu names Benchmark Bourbon, blackberries, lemon and torched rosemary.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Menu and original training sheet versions retained separately; ingredient-based expectation only, not actual smoke, sweetness, dilution or strength. Torch treatment does not establish smoke-flavored bourbon. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -67233,8 +67297,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Black cherry flavor connects with the salad’s cherries; sparkling water contrasts with goat cheese.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Black and red cherry flavor in the earlier exact reference may echo black cherry in the salad; light sparkling texture could contrast creamy goat cheese.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.highnoonspirits.com/black-cherry-vodka-seltzer.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved venue menu names High Noon Black Cherry Hard Seltzer. Earlier audited US Black Cherry Vodka Seltzer reference documented black/red cherry tasting impressions and light sparkling style, without dedicated aroma or finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Prior producer checked 2026-12-23; today menu was rechecked while producer detail had an age gate. Black Cherry Vodka Seltzer reference conditional, not current venue can or other type. No separate aroma, finish or actual sweetness claimed. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
@@ -67774,8 +67848,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Blackberry complements black cherry and lemon meets the goat cheese’s tang.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed blackberry and lemon offer a fruit-citrus contrast to Asian pear, black cherry and tangy goat cheese; torched rosemary may add a herbal impression. Menu-listed non-alcoholic option.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu’s nonalcoholic section names Blackberry Lemonade with blackberries, lemon and torched rosemary. No batch measures or tasting stages are supplied.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Menu-designated nonalcoholic, not independently verified ABV or dietary guarantee. Not Black Magic Lemonade. No smoke flavor, sugar, dilution or recipe measures inferred. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "gumbo",
