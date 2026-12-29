@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1579;
+const APP_REVISION = 1580;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4970,20 +4970,32 @@ function renderPausedMealPairPractice(){
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="open-paused-meal-pair" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
   if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
+// Study controls live in the Library shell and may be moved beside an
+// exact answer. Reuse the same attached node; a replaced shell must be looked
+// up again rather than updating a detached or stale button.
+const studyLabelButtonCache=new Map();
+function studyLabelButton(action){
+  const cached=studyLabelButtonCache.get(action);
+  if(cached?.isConnected&&cached.ownerDocument===document&&cached.dataset.action===action)return cached;
+  const button=document.querySelector(`[data-action="${action}"]`);
+  if(button)studyLabelButtonCache.set(action,button);else studyLabelButtonCache.delete(action);
+  return button;
+}
 function refreshStudyLabels(onlyMode=null) {
+  const referenceSelected=!onlyMode||onlyMode==='tasting'||onlyMode==='reference'?referencePracticeSelected():false;
   for (const [mode,[action,start,resume]] of Object.entries(STUDY_CONTROLS)) {
     if(onlyMode&&mode!==onlyMode)continue;
-    if((mode==='tasting'&&referencePracticeSelected())||(mode==='reference'&&!referencePracticeSelected()))continue;
+    if((mode==='tasting'&&referenceSelected)||(mode==='reference'&&!referenceSelected))continue;
     const available=availableStudySelections[mode];
     // Empty recorded-ingredient cohorts have no visible or enabled control.
     // Avoid a lookup and label recomputation on every broad Library render.
     if(!available||mode==='recorded-ingredients'&&!available.count)continue;
-    const button=document.querySelector(`[data-action="${action}"]`);
+    const button=studyLabelButton(action);if(!button)continue;
     const paused=pausedStudyRounds.get(currentStudyCheckpointSlot(mode,available.key));
     const matching=paused?.key===available.key && available.count>0;
     const position=matching && paused.index<paused.cards.length ? `${paused.index+1} of ${paused.cards.length}` : 'next round';
     const primaryStage=mode==='tasting'?primaryStudyStage():'';
-    const practiceStage=referencePracticeStage(),referenceStage=mode==='reference'&&practiceStage!==ADDITIONAL_TASTING_SCOPE?practiceStage.toLowerCase():'';
+    const practiceStage=mode==='reference'?referencePracticeStage():'',referenceStage=mode==='reference'&&practiceStage!==ADDITIONAL_TASTING_SCOPE?practiceStage.toLowerCase():'';
     const buildField=mode==='build-field'?selectedBuildStudyField():'';
     const focusStage=buildField?TRAINING_FIELDS[buildField].toLowerCase():primaryStage?primaryStage.toLowerCase():referenceStage;
     const special=mode==='price'&&specialPriceStudyScope(),programPrice=mode==='price'&&priceStudyScopeKey().startsWith('program:');
@@ -4999,7 +5011,7 @@ function refreshStudyLabels(onlyMode=null) {
     const namedPrice=mode==='price'&&available.count===2?namedPriceStudyPair():null;
     const namedStrength=mode==='strength-source'&&available.count===2?namedStrengthStudyPair():null;
     const namedReferenceSuffix=namedReference&&namedReference.stage!==ADDITIONAL_TASTING_SCOPE?' · '+namedReference.stage.slice('Additional '.length).toLowerCase():'';
-    const cross=crossStageStudyQuery(mode);
+    const cross=mode==='tasting'||mode==='reference'?crossStageStudyQuery(mode):null;
     const label=cross?(matching?`Resume ${crossStageStudyLabel(cross)} (${position})`:`Study ${crossStageStudyLabel(cross)} (${available.count})`):namedStrength?(matching?`Resume named ${namedStrengthUnitLabel(namedStrength.unit)} (${position})`:`Study named ${namedStrengthUnitLabel(namedStrength.unit)} (${available.count})`):namedPrice?(matching?`Resume named prices (${position})`:`Study named prices (${available.count})`):namedPairing?(matching?`Resume named pairings (${position})`:`Study named pairings (${available.count})`):namedReference?(matching?`Resume named independent pair${namedReferenceSuffix} (${position})`:`Study named independent pair${namedReferenceSuffix} (${available.count})`):namedBuild?(matching?`Resume named builds · ${focusStage} (${position})`:`Study named builds · ${focusStage} (${available.count})`):named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):namedMealPrice?(matching?`Resume named meal prices (${position})`:`Study named meal prices (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
     if(button.hasAttribute('data-named-study-adjacent')){

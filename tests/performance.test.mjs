@@ -19,5 +19,6 @@ test('each library render computes exactly one filtered order and reuses static 
     assert.equal($('.catalog-card'),card);
     // Every stable render updates the full roster once, plus only the two-dish label.
     assert.ok(bench.labelLookups<=145, 'redundant study-label lookups: '+bench.labelLookups);
+    assert.ok(bench.labelLookups<=14, 'stable study controls should be reused: '+bench.labelLookups);
   }finally{close();}
 });
