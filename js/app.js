@@ -2,7 +2,7 @@ import { loadCatalog, loadFood } from './data.js';
 import { BUILD_SHEET_SOURCE, COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
-import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier, getBeverageListingRecheck } from './provenance.js';
+import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier, getBeverageListingRecheck, getBeverageListingDiscrepancy } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER, DRINK_QUESTION_FAMILIES, positiveReferenceTerms, positiveReferenceGroups, regularPriceSectionSubject, regularPriceSectionQuestionWords,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1834;
+const APP_REVISION = 1841;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9296,8 +9296,14 @@ function formatServiceStrengthEvidenceLines(entry){
     ...(info.status==='label-check'&&source?.supports?['Reference scope: '+source.supports]:[])];
 }
 function formatBeverageMenuScopeLines(entry){
-  const menu=comparisonMenuAvailability(entry),checked=entry.menu?.checkedAt,recheck=getBeverageListingRecheck(entry);
+  const menu=comparisonMenuAvailability(entry),checked=entry.menu?.checkedAt,recheck=getBeverageListingRecheck(entry)||getBeverageListingDiscrepancy(entry);
   return ['Menu scope: '+menu+(checked&&!menu.includes(checked)?(recheck?' Original catalog listing checked ':' Menu checked ')+checked+'.':''),...(recheck?['Menu listing source: '+recheck.sourceUrl]:[])];
+}
+function requestedStrengthGapScope(entry){
+  const numeric=shortlistGapProfileReference(entry);
+  if(!numeric)return '';
+  const unit=numeric.unit==='proof'?'proof':'ABV';
+  return 'Requested '+unit+' source gap: no eligible explicit '+unit+' source for this match. '+shortlistGapReason(entry,numeric)+' Not verified venue strength or alcohol per serving.';
 }
 function formatServiceBriefText(entry){
   const summary=tastingSummary(entry,4),recipe=['Cocktail','Mocktail'].includes(entry.family),scope=entry.research?.profileLevel||'Reference profile';
@@ -9306,7 +9312,7 @@ function formatServiceBriefText(entry){
   const proof=strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proofDisplay||entry.strength.proof+' proof':'';
   const strength=[formatStrength(entry.strength)||'ABV not published',proof,strengthScopeLabel(entry.strength),entry.strength?.note].filter(Boolean).join(' · ');
   const ambiguity=entry.research?.ambiguityStatus;
-  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),...formatBeverageMenuScopeLines(entry),
+  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,...[requestedStrengthGapScope(entry)].filter(Boolean),'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),...formatBeverageMenuScopeLines(entry),
     ...formatServicePriceLines(entry),'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
 function formatComparisonServiceText(left,right){
@@ -9352,7 +9358,7 @@ function clearAllProfileCopyFallbacks(){
   clearProfileCopyFallback(comparisonPairingCopyControls());
   for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
 }
-function formatPairingReferenceText(entry,pair,{includeHistorical=true}={}){
+function formatPairingReferenceText(entry,pair,{includeHistorical=true,requestedEvidence=[]}={}){
   const dish=state.food.find(item=>item.id===pair.dishId),review=pair.editorialReview,programs=dish?.status==='listed'?(dish.serviceEvidence||[]):[];
   const target=new URL(profileUrl(location.href,entry.id));target.searchParams.set('dish',pair.dishId);
   const links=new Map();
@@ -9360,6 +9366,7 @@ function formatPairingReferenceText(entry,pair,{includeHistorical=true}={}){
     const url=safeUrl(raw);if(!url)continue;const roles=links.get(url)||[];roles.push(role);links.set(url,roles);
   }
   return [entry.name+' with '+pair.name,...formatMenuNoticeLines(entry),'Recorded editorial suggestion, not a tested pairing, venue endorsement, current service or dietary guarantee.',
+    ...requestedEvidence,
     'Reason: '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
     ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
     ...programs.map(note=>'Separate menu program: '+note.label+' · '+note.detail+(note.checkedAt?' · checked '+note.checkedAt:'')),
@@ -9404,14 +9411,36 @@ async function copyPublicComparisonPairing(actionTarget){
   try{await navigator.clipboard.writeText(selected.text);if(current())showToast('Pairing comparison copied');}
   catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=selected.text;field.focus();field.select();showToast('Select and copy the pairing comparison');}
 }
+// The direct requested pairing card already shows exact evidence. Copy
+// that same validated public evidence only for the foremost requested dish;
+// never add the private query, another dish's context, or inferred data.
+function requestedPairingCopyEvidence(entry,pair){
+  const request=shortlistProfilePairing(entry);
+  if(!request||request.dish.id!==pair.dishId||studyRound)return [];
+  const target=request.target,priceContext=profileShortlistPriceContext(entry,request,pair.dishId),rate=priceContext?.rate;
+  const numeric=parseLibraryStrengthQuery(target?.budget),spec=pairingShortlistTastingSpec(target,parseRegularDrinkPriceQuery(target?.budget));
+  const strength=pairingShortlistStrengthEvidence(entry,numeric),tasting=pairingShortlistTastingEvidence(entry,spec);
+  const ingredient=profileIngredientPhraseContext(entry,request),ingredientSource=safeUrl(entry.menu?.sourceUrl);
+  const rows=[];
+  if(rate)rows.push('Recorded regular price: '+rate.rate+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · '+namedPriceUnitScope(rate)+' Checked '+rate.checkedAt+' · Confirm current price, unit and service.','Price source: '+safeUrl(rate.sourceUrl));
+  if(ingredient?.pairingDish===pair.dishId&&ingredientSource&&ingredient.rows.length){
+    const phrase=ingredient.phrase;
+    rows.push(regularPriceSubjectNote(phrase),...(!phrase.ingredientPhrase?['Word matches may occur on separate recorded lines; not an exact contiguous phrase.']:[]),
+      ...ingredient.rows.map(line=>'Recorded catalog ingredient line: '+line),'Ingredient menu reference: '+ingredientSource+(entry.menu?.checkedAt?' · listing checked '+entry.menu.checkedAt:''));
+  }
+  if(numeric?.valid&&strength?.length)rows.push(pairingShortlistStrengthLabel(numeric),...strength);
+  if(spec&&tasting?.length)rows.push(pairingShortlistTastingLabel(spec),...((rate||numeric?.valid)?['Separate recorded '+(rate?'price':'strength')+' and tasting references, not necessarily from the same reviewed sample or venue bottle.']:[]),...tasting);
+  return rows.length?['Requested pairing evidence:',...rows]:[];
+}
+function directPairingCopyText(entry,pair){return formatPairingReferenceText(entry,pair,{requestedEvidence:requestedPairingCopyEvidence(entry,pair)});}
 async function copyPublicPairingReference(actionTarget){
   const group=actionTarget.closest('#profilePairings [data-pairing-dish]'),controls=pairingCopyControls(group),{button,fallback}=controls;
   const entry=state.entries.find(item=>item.id===state.selectedId),dishId=group?.dataset.pairingDish,pair=entry?.pairings?.restaurant?.find(item=>item.dishId===dishId);
   const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
   if(!entry||!pair?.reason||studyRound||!fallback||actionTarget!==button||!visible()||!elements.profileLayer.classList.contains('is-open'))return;
-  const seq=++serviceBriefCopySequence,text=formatPairingReferenceText(entry,pair);
+  const seq=++serviceBriefCopySequence,text=directPairingCopyText(entry,pair);
   activeProfileCopyKind='pairing';activePairingCopyDish=dishId;clearAllProfileCopyFallbacks();
-  const current=()=>seq===serviceBriefCopySequence&&visible()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
+  const current=()=>seq===serviceBriefCopySequence&&visible()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open')&&directPairingCopyText(entry,pair)===text;
   try{await navigator.clipboard.writeText(text);if(current())showToast('Pairing reference copied');}
   catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the pairing reference');}
 }
@@ -10426,9 +10455,9 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   // Only a material exact menu qualification moves this existing row.
   // Keep ordinary comparisons, tasting order and strength references intact.
   const menuQualifier=[left,right].map(getWhiskeyMenuAvailabilityQualifier).find(Boolean);
-  const menuRecheck=[left,right].map(getBeverageListingRecheck).find(Boolean),menuEvidence=menuQualifier||menuRecheck;
+  const menuRecheck=[left,right].map(e=>getBeverageListingRecheck(e)||getBeverageListingDiscrepancy(e)).find(Boolean),menuEvidence=menuQualifier||menuRecheck;
   const menuKind=menuQualifier?'menu availability source':'menu listing recheck source';
-  const menuSource=menuEvidence?`<a id="compareAvailabilitySource" class="training-source-link compare-availability-source" href="${escapeAttribute(menuEvidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${menuKind} checked ${escapeAttribute(menuEvidence.checkedAt)} (opens in a new tab)">Menu source ↗</a>`:'';
+  const menuSource=menuEvidence?`<a id="compareAvailabilitySource" class="training-source-link compare-availability-source" href="${escapeAttribute(menuEvidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${menuKind} checked ${escapeAttribute(menuEvidence.checkedAt)}${menuQualifier&&menuRecheck&&menuRecheck.checkedAt!==menuQualifier.checkedAt?'; '+(menuRecheck.scope==='Unresolved menu wording'?'menu wording checked ':'listing rechecked ')+escapeAttribute(menuRecheck.checkedAt):''} (opens in a new tab)">Menu source ↗</a>`:'';
   const serviceMarkup=comparisonRowMarkup(['Evidence and availability', entry=>[entry.research?.profileLevel,entry.research?.ambiguityStatus,comparisonMenuAvailability(entry)].filter(Boolean).join(' — '),'compareMenuEvidence','',menuSource],[left,right]);
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
   const priceMarkup=comparisonMenuPriceMarkup([left,right]);
@@ -11098,7 +11127,7 @@ function pairingsMarkup(entry) {
       ${pairingCheckNoteMarkup(entry)}
       ${profilePairingNavigationMarkup(entry,pairs)}
       <div class="pairing-grid">${pairs.map((pair) => `
-        <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}" data-pairing-dish="${escapeAttribute(pair.dishId)}" tabindex="-1">
+        <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}${request?.dish.id===pair.dishId?' pairing-group--requested-evidence':''}" data-pairing-dish="${escapeAttribute(pair.dishId)}" tabindex="-1">
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
           ${requestedIds.includes(pair.dishId)?'<span class="pairing-shortlist-request-label">Requested pairing</span>':''}
           <h3>${escapeHtml(pair.name)}</h3>
@@ -11698,17 +11727,17 @@ function syncServiceEvidenceJump(){
     if(back){const service=sources.dataset.strengthOrigin==='service';back.setAttribute('aria-controls',service?'profileServiceStrength':'profileOverview');back.textContent=service?'Back to service strength ↑':'Back to strength ↑';}
   }
 }
-function beverageListingRecheckLabel(entry){
+function beverageListingRecheckLabel(entry,{availabilityStated=false}={}){
   const ref=getBeverageListingRecheck(entry);
-  if(!ref)return '';
+  if(!ref){const gap=getBeverageListingDiscrepancy(entry);return gap?'Menu wording “'+gap.menuLabel+'” checked '+gap.checkedAt+' · spelling differs; identity and actual venue availability not confirmed.':'';}
   const whiskey=entry.family==='Whiskey',named=whiskey?' · listed as “'+ref.menuLabel+'”':'';
   const marker=ref.menuMarker==='limited-name-only'?'; this menu name marked limited; exact bottle identity unconfirmed':ref.menuMarker==='limited'?'; limited marker rechecked':ref.menuMarker==='supplies-last'?'; while supplies last rechecked':'';
   const bottle=entry.family==='Wine'?' Served bottle and vintage not confirmed.':entry.category==='Whiskey flight'?' Flight contents and amounts not confirmed.':whiskey||entry.family==='Spirit'?' Bottle and expression not confirmed.':'';
-  return 'Menu listing rechecked '+ref.checkedAt+' · '+ref.section+named+marker+' · listing only; actual venue availability not confirmed.'+bottle;
+  return 'Menu listing rechecked '+ref.checkedAt+' · '+ref.section+named+marker+' · listing only'+(availabilityStated?'.':'; actual venue availability not confirmed.')+bottle;
 }
 function comparisonMenuAvailability(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
-  const recheck=beverageListingRecheckLabel(entry);
+  const recheck=beverageListingRecheckLabel(entry,{availabilityStated:Boolean(qualifier)||entry.family==='Whiskey'});
   if(qualifier)return 'Menu lists '+(qualifier.kind==='limited'?'limited availability':'the Pappy’s Stash item while supplies last')+' · checked '+qualifier.checkedAt+'; actual venue availability not confirmed.'+(recheck?' '+recheck:'');
   const original=entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.';
   return recheck?(entry.family==='Whiskey'?original+' '+recheck:recheck):original;
@@ -11718,29 +11747,29 @@ function exactAvailabilityQuestionLabel(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   const label=qualifier?(qualifier.kind==='limited'?'Menu lists limited availability':'Menu lists Pappy’s Stash while supplies last'):entry.menu?.seasonal?'Seasonal menu listing':'Menu listed';
   const checked=qualifier?.checkedAt||entry.menu?.checkedAt;
-  if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),beverageListingRecheckLabel(entry),'actual stock or service not confirmed'].filter(Boolean).join(' · ');
-  return [label,entry.name,checked?'checked '+checked:'check date not recorded',beverageListingRecheckLabel(entry),'actual stock or service not confirmed'].filter(Boolean).join(' · ');
+  if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),beverageListingRecheckLabel(entry,{availabilityStated:true}),'actual stock or service not confirmed'].filter(Boolean).join(' · ');
+  return [label,entry.name,checked?'checked '+checked:'check date not recorded',beverageListingRecheckLabel(entry,{availabilityStated:true}),'actual stock or service not confirmed'].filter(Boolean).join(' · ');
 }
 function exactMenuQualifierLabel(qualifier){
   return qualifier?'Menu listed · '+(qualifier.kind==='limited'?'limited':'while supplies last'):'';
 }
-function availabilitySourceLink(source,date,kind){
+function availabilitySourceLink(source,date,kind,listingDate=''){
   const href=safeUrl(source);if(!href)return '';
-  const label='Read '+kind+(date?' checked '+date:' · check date not recorded')+' (opens in a new tab)';
+  const label='Read '+kind+(date?' checked '+date:' · check date not recorded')+(listingDate&&listingDate!==date?'; listing rechecked '+listingDate:'')+' (opens in a new tab)';
   return ` <a class="training-source-link" href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label)}">Menu source ↗</a>`;
 }
 function whiskeyAvailabilityMarkup(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   if(!qualifier)return '';
   const phrase=qualifier.kind==='limited'?'The menu lists this as limited availability; check stock before offering.':'Listed in Pappy’s Stash while supplies last; check stock before offering.';
-  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}.${beverageListingRecheckLabel(entry)?' '+escapeHtml(beverageListingRecheckLabel(entry)):''}${availabilitySourceLink(qualifier.sourceUrl,qualifier.checkedAt,'menu availability source')}</small>`;
+  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}.${beverageListingRecheckLabel(entry)?' '+escapeHtml(beverageListingRecheckLabel(entry,{availabilityStated:true})):''}${availabilitySourceLink(qualifier.sourceUrl,qualifier.checkedAt,'menu availability source',getBeverageListingRecheck(entry)?.checkedAt)}</small>`;
 }
 function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
-  const recheck=getBeverageListingRecheck(entry);
+  const recheck=getBeverageListingRecheck(entry)||getBeverageListingDiscrepancy(entry);
   if(recheck){
     const named=resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id,gap=named&&explicitLimitedAvailabilityQuestion(state.query);
-    const original=named||seasonal?(seasonal?'Seasonal menu listing':'Menu listed')+(entry.menu?.checkedAt?' · original catalog checked '+entry.menu.checkedAt:'')+'. ':'';
+    const original=named||seasonal||getBeverageListingDiscrepancy(entry)?(seasonal?'Seasonal menu listing':'Menu listed')+(entry.menu?.checkedAt?' · original catalog checked '+entry.menu.checkedAt:'')+'. ':'';
     return '<small id="profileMenuAvailability" tabindex="-1">'+(gap?'No exact limited-availability marker recorded for this profile. ':'')+escapeHtml(original+beverageListingRecheckLabel(entry))+(seasonal?' Confirm current availability.':'')+' Confirm current stock and service; not a stock guarantee.'+availabilitySourceLink(recheck.sourceUrl,recheck.checkedAt,'menu listing recheck')+'</small>';
   }
   if(resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
@@ -11757,7 +11786,8 @@ function serviceStrengthMarkup(entry){
   const info=productStrengthEvidenceInfo(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry);
   const named=returnOrigin?.kind==='study'&&studyRound?.mode==='strength-source'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===entry.id?namedStrengthStudyPair():null;
   const namedMarkup=named?`<section data-named-strength-study><p>Explicitly sourced ${escapeHtml(namedStrengthUnitLabel(named.unit))}: <strong>${escapeHtml(namedStrengthNumber(entry,named.unit))}</strong></p><small>Product reference, not verified venue strength.</small> ${explicitStrengthUnitEvidence(entry,named.unit).slice(0,2).map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} · checked ${escapeHtml(source.accessed)} ↗</a>`).join(' ')}</section>`:'';
-  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
+  const gap=requestedStrengthGapScope(entry);
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);

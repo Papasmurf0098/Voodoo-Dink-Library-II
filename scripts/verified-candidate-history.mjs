@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 const indexPath='audits/docs-archive-index.json';
 const segmentIndex='audits/checkpoint-segments.json';
 const segmentScope='exact-main-tree-and-ci-pages-ui; public-byte-comparison-unavailable';
+const selectedScope='exact-main-tree-and-ci-pages; selected-public-bytes-verified; browser-ui-unavailable';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const contains=(source,id)=>new RegExp('\\bCandidate '+id+'\\b').test(source);
 const linked=(source,path)=>source.includes(']('+path+')');
@@ -19,7 +20,8 @@ function retainedCheckpoint(active,id,root){
   if(row.manifest!==manifest||!/^[a-f0-9]{40}$/.test(row.sourceCommit)||!/^[a-f0-9]{40}$/.test(row.sourceTree))continue;
   try{
    const raw=readFileSync(new URL(manifest,root));if(hash(raw)!==row.manifestSha256)continue;
-   const m=JSON.parse(raw);if(m.revision!==row.revision||m.sourceCommit!==row.sourceCommit||m.sourceTree!==row.sourceTree||m.file!==file||m.verificationScope!==segmentScope)continue;
+   const m=JSON.parse(raw);if(m.revision!==row.revision||m.sourceCommit!==row.sourceCommit||m.sourceTree!==row.sourceTree||m.file!==file||![segmentScope,selectedScope].includes(m.verificationScope))continue;
+   if(m.verificationScope===selectedScope){const path='audits/public-release-'+row.revision+'-bytes.json';if(m.publicEvidence!==path)continue;const rawEvidence=readFileSync(new URL(path,root));if(hash(rawEvidence)!==m.publicEvidenceSha256)continue;const evidence=JSON.parse(rawEvidence);if(evidence.sourceCommit!==row.sourceCommit||evidence.sourceTree!==row.sourceTree||evidence.revision!==row.revision||!Array.isArray(evidence.results)||!evidence.results.length||!evidence.results.every(r=>r.ok===true&&/^[a-f0-9]{64}$/.test(r.expected)&&r.expected===r.actual)||new Set(evidence.results.map(r=>r.path)).size!==evidence.results.length||!evidence.results.some(r=>r.path==='sw.js'))continue;}
    const bytes=readFileSync(new URL(file,root));if(bytes.length!==m.bytes||hash(bytes)!==m.sha256)continue;
    if(contains(bytes.toString('utf8'),id))return true;
   }catch{continue;}
