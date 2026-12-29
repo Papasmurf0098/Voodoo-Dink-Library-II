@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1723;
+const APP_REVISION = 1724;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6048,11 +6048,23 @@ function dishMenuContextMarkup(dish) {
   const options=dishRegularOptionsMarkup(dish);
   const url=safeUrl(dish.sourceUrl);
   const current=dish.note?.trim()?`<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>`:'';
-  const prior=(dish.historicalMenuContext||[]).map(row=>{
-    const href=safeUrl(row.sourceUrl);if(!href)return '';
+  return current+dishHistoricalMenuContextMarkup(dish)+options;
+}
+function dishHistoricalMenuRows(dish){
+  return dish&&dish.status!=='not-found'?(dish.historicalMenuContext||[]).filter(row=>safeUrl(row.sourceUrl)):[];
+}
+function dishHistoricalMenuContextMarkup(dish){
+  return dishHistoricalMenuRows(dish).map(row=>{
+    const href=safeUrl(row.sourceUrl);
     return `<div class="dish-menu-context dish-historical-menu-context"><b>Prior menu evidence · not current</b><p>${escapeHtml(row.label)}. ${escapeHtml(row.detail)}</p><small>Source checked ${escapeHtml(row.checkedAt)}</small> <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Read historical menu evidence for ${escapeAttribute(dish.name)} (opens in a new tab)">Archived menu ↗</a></div>`;
   }).join('');
-  return current+prior+options;
+}
+function dishHistoricalMenuNotice(dish,words=''){
+  const term=normalizeText(words);
+  return dishHistoricalMenuRows(dish).some(row=>!term||exactComponentMention(row.detail,term))?'Prior menu evidence available separately · not current':'';
+}
+function dishHistoricalMenuCopyLines(dish){
+  return dishHistoricalMenuRows(dish).flatMap(row=>['Prior menu evidence · not current',row.label,row.detail,'Archived menu source: '+safeUrl(row.sourceUrl)+' · checked '+row.checkedAt]);
 }
 
 function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
@@ -13754,14 +13766,14 @@ function namedMealListingMarkup(dish,meal){
 function namedMealWordingAnswer(dish,meal,words){
   const listed=dishServiceMatches(dish,meal),description=listed?dish.components?.trim()||'':'';
   const outcome=listed?(words?exactDishComponentQuestionAnswer(dish,words).outcome:''):'No recorded ordinary '+meal+' listing · no wording answer for that meal';
-  const label=['Menu wording only · not allergen verification',dish.name,listed?meal+' regular':outcome,listed?outcome:'',description&&description.length<=160?description:listed?'read full description':'recorded service '+dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
+  const label=['Menu wording only · not allergen verification',dish.name,listed?meal+' regular':outcome,listed?outcome:'',description&&description.length<=160?description:listed?'read full description':'recorded service '+dish.service,dish.checkedAt?'checked '+dish.checkedAt:'',listed?dishHistoricalMenuNotice(dish,words):'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
   return {label,outcome,description,listed};
 }
 function namedMealWordingMarkup(dish,meal,words){
   const answer=namedMealWordingAnswer(dish,meal,words),source=safeUrl(dish.sourceUrl);
   return '<h3>Recorded menu wording · '+escapeHtml(dish.name)+'</h3><p><strong>'+escapeHtml(answer.listed?meal+' regular · '+(answer.outcome||'Recorded description'):answer.outcome)+'</strong></p>'+
     (answer.description?'<p>'+escapeHtml(answer.description)+'</p>':!answer.listed?'<p>Recorded service: '+escapeHtml(dish.service)+'. No other meal is substituted.</p>':'')+
-    '<p>'+(dish.checkedAt?'Checked '+escapeHtml(dish.checkedAt)+'. ':'')+(source?'<a href="'+escapeAttribute(source)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a>':'')+'</p><p>Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.</p>';
+    '<p>'+(dish.checkedAt?'Checked '+escapeHtml(dish.checkedAt)+'. ':'')+(source?'<a href="'+escapeAttribute(source)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a>':'')+'</p><p>Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.</p>'+(answer.listed?dishHistoricalMenuContextMarkup(dish):'');
 }
 function exactDishDetailQuestionLabel(dish){
   const prefix='Recorded '+dish.name+' menu detail (1 dish)';
@@ -13774,7 +13786,7 @@ function exactDishDetailQuestionLabel(dish){
 function exactDishComponentQuestionAnswer(dish,words){
   const description=dish.components?.trim()||'',mentioned=exactComponentMention(description,words);
   const finding=mentioned?'mentions “'+words+'” (wording only, may be an option)':'no exact mention of “'+words+'”; not evidence of absence';
-  return {outcome:finding,label:['Menu wording only · not allergen verification',dish.name,finding,description&&description.length<=160?description:'read full description',dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ')};
+  return {outcome:finding,label:['Menu wording only · not allergen verification',dish.name,finding,description&&description.length<=160?description:'read full description',dish.service,dish.checkedAt?'checked '+dish.checkedAt:'',dishHistoricalMenuNotice(dish,words),'confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ')};
 }
 function explicitMealStudyProspect(target){
   if(!target||!/^study /.test(normalizeText(state.query)))return null;
@@ -13938,7 +13950,7 @@ function exactFoodCopyProspect(target){
     if(target.kind==='dish-meal-listing')return result(['Recorded menu service listing',namedMealListingLabel(dish,target.service),'Menu source: '+source,'Published menu placement, not confirmation of current stock, availability or serving hours. Special menu wording is separate from ordinary meal listings.'],'Copy menu listing','menu listing');
     const answer=namedMealWordingAnswer(dish,target.service,'');
     if(!answer.listed||!answer.description)return null;
-    return result(['Recorded menu wording',dish.name+' · '+target.service+' regular · checked '+dish.checkedAt,answer.description,'Menu source: '+source,'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.'],'Copy menu wording','menu wording');
+    return result(['Recorded menu wording',dish.name+' · '+target.service+' regular · checked '+dish.checkedAt,answer.description,'Menu source: '+source,'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.',...dishHistoricalMenuCopyLines(dish)],'Copy menu wording','menu wording');
   }
   return null;
 }
