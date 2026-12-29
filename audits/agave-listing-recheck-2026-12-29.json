@@ -1,0 +1,296 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked official HTML lines 1771–1843. Normalized factual listing name crosswalk only. The menu spelling Epsolon, Forteleza, herrandura is normalized. Short references Espolòn, Casamigos (Mezcal), Los Vecinos, Ghost Tequila and Del Maguey Vida do not verify exact expression, infusion, variant or bottle; no stock, strength, ingredients, prices or tasting inference. No catalog changes.",
+  "mapped": [
+    {
+      "id": "tequila-avion-reserva-44",
+      "name": "Tequila Avión Reserva 44",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Avión 44"
+    },
+    {
+      "id": "casamigos-blanco",
+      "name": "Casamigos Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Casamigos Silver"
+    },
+    {
+      "id": "casamigos-reposado",
+      "name": "Casamigos Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Casamigos Reposado"
+    },
+    {
+      "id": "casamigos-anejo",
+      "name": "Casamigos Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Casamigos Añejo"
+    },
+    {
+      "id": "clase-azul-tequila-reposado",
+      "name": "Clase Azul Tequila Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Clase Azul Reposado"
+    },
+    {
+      "id": "clase-azul-tequila-plata",
+      "name": "Clase Azul Tequila Plata",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Clase Azul Plata"
+    },
+    {
+      "id": "corazon-tequila-blanco",
+      "name": "Corazón Tequila Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Corazon Silver"
+    },
+    {
+      "id": "don-fulano-blanco",
+      "name": "Don Fulano Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Fulano Blanco"
+    },
+    {
+      "id": "don-fulano-reposado",
+      "name": "Don Fulano Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Fulano Reposado"
+    },
+    {
+      "id": "don-fulano-anejo",
+      "name": "Don Fulano Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Fulano Añejo"
+    },
+    {
+      "id": "don-julio-blanco",
+      "name": "Don Julio Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Julio Blanco"
+    },
+    {
+      "id": "don-julio-reposado",
+      "name": "Don Julio Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Julio Reposado"
+    },
+    {
+      "id": "don-julio-70-cristalino",
+      "name": "Don Julio 70 Cristalino",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Julio 70 Cristalino"
+    },
+    {
+      "id": "don-julio-1942",
+      "name": "Don Julio 1942",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Don Julio 1942"
+    },
+    {
+      "id": "espolon-blanco",
+      "name": "Espolòn Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Espolòn"
+    },
+    {
+      "id": "fortaleza-blanco",
+      "name": "Fortaleza Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Fortaleza Silver"
+    },
+    {
+      "id": "fortaleza-reposado",
+      "name": "Fortaleza Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Fortaleza Reposado"
+    },
+    {
+      "id": "fortaleza-anejo",
+      "name": "Fortaleza Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Fortaleza Añejo"
+    },
+    {
+      "id": "ghost-blanco-tequila",
+      "name": "Ghost Tequila — expression unconfirmed",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Ghost Tequila"
+    },
+    {
+      "id": "herradura-blanco",
+      "name": "Herradura Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Herradura Blanco"
+    },
+    {
+      "id": "herradura-reposado",
+      "name": "Herradura Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Herradura Reposado"
+    },
+    {
+      "id": "herradura-anejo",
+      "name": "Herradura Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Herradura Añejo"
+    },
+    {
+      "id": "patron-silver",
+      "name": "PATRÓN Silver",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Patrón Silver"
+    },
+    {
+      "id": "patron-extra-anejo",
+      "name": "PATRÓN Extra Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Patrón Extra Añejo"
+    },
+    {
+      "id": "siete-leguas-blanco",
+      "name": "Siete Leguas Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Siete Leguas Silver"
+    },
+    {
+      "id": "siete-leguas-reposado",
+      "name": "Siete Leguas Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Siete Leguas Reposado"
+    },
+    {
+      "id": "siete-leguas-anejo",
+      "name": "Siete Leguas Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Siete Leguas Añejo"
+    },
+    {
+      "id": "tapatio-reposado",
+      "name": "Tapatio Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Tapatio Reposado"
+    },
+    {
+      "id": "teremana-blanco",
+      "name": "Teremana Blanco",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Teremana Blanco"
+    },
+    {
+      "id": "teremana-reposado",
+      "name": "Teremana Reposado",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "Teremana Reposado"
+    },
+    {
+      "id": "casa-san-matias-gran-reserva-extra-anejo",
+      "name": "Casa San Matías Gran Reserva Extra Añejo",
+      "family": "Spirit",
+      "category": "Tequila",
+      "section": "Spirits · Tequila",
+      "menuLabel": "San Matias Extra Añejo"
+    },
+    {
+      "id": "casamigos-mezcal-joven",
+      "name": "Casamigos Mezcal Joven",
+      "family": "Spirit",
+      "category": "Mezcal",
+      "section": "Spirits · Mezcal",
+      "menuLabel": "Casamigos"
+    },
+    {
+      "id": "del-maguey-chichicapa",
+      "name": "Del Maguey Chichicapa",
+      "family": "Spirit",
+      "category": "Mezcal",
+      "section": "Spirits · Mezcal",
+      "menuLabel": "Del Maguey Chichicapa"
+    },
+    {
+      "id": "del-maguey-tobala",
+      "name": "Del Maguey Tobalá",
+      "family": "Spirit",
+      "category": "Mezcal",
+      "section": "Spirits · Mezcal",
+      "menuLabel": "Del Maguey Tobala"
+    },
+    {
+      "id": "del-maguey-vida",
+      "name": "Del Maguey Vida",
+      "family": "Spirit",
+      "category": "Mezcal",
+      "section": "Spirits · Mezcal",
+      "menuLabel": "Del Maguey Vida"
+    },
+    {
+      "id": "los-vecinos-del-campo-espadin",
+      "name": "Los Vecinos del Campo Espadín",
+      "family": "Spirit",
+      "category": "Mezcal",
+      "section": "Spirits · Mezcal",
+      "menuLabel": "Los Vecinos"
+    }
+  ]
+}
