@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1777;
+const APP_REVISION = 1778;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11926,6 +11926,17 @@ function pairingQuestionIntent(query,allowServiceAlias=true){
   // Keep raw dollar amounts, comparison operators, proof/ABV and dish words
   // intact. No permissive fallback if the translated scoped request fails.
   if(allowServiceAlias){
+    // A service request can explicitly name one or two contiguous recorded
+    // ingredient phrases; preserve the exact source grammar and optional
+    // published price, never treat "without" or an allergy as a match.
+    const ingredientRequest=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) listing the exact (phrase|phrases) (.+?) for (.+)$/i.exec(raw)||
+      /^(?:what[’']?s|what is) (?:a |an )?good (.+?) listing the exact (phrase|phrases) (.+?) for (.+)$/i.exec(raw);
+    if(ingredientRequest){
+      const canonical='Which '+ingredientRequest[1]+' list the exact '+ingredientRequest[2]+' '+ingredientRequest[3]+' and pair with '+ingredientRequest[4];
+      const answer=pairingQuestionIntent(canonical,false),budget=answer?.budget||'';
+      const phrase=parseRegularDrinkPriceQuery(budget)||parseRecordedIngredientPhraseQuery(budget);
+      return answer&&phrase?.ingredientPhrase&&phrase.valid!==false?answer:null;
+    }
     // Explicit tasting-stage phrasing, e.g. "Recommend bourbons with
     // vanilla on the palate for Filet". An arbitrary "with" phrase is
     // not a tasting assertion, recipe ingredient or allergy clearance.
