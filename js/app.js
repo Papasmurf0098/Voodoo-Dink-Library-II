@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1912;
+const APP_REVISION = 1913;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3695,7 +3695,17 @@ function renderLibrary() {
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
+    // Keep the existing one copy home alive while replacing dish evidence.
+    // Place it after the summary/count and before long price/source sections.
+    const copyHome=document.querySelector('#dishSelectedReferenceCopyHome'),copyFocus=copyHome.contains(focused)?focused:null;
+    if(dishDetail.contains(copyHome))dishDetail.after(copyHome);
     renderedDishDetailMarkup=dishDetailMarkup;dishDetail.innerHTML=dishDetailMarkup;
+    const copyAnchor=dishDetail.querySelector('#dishItemSourceCount');
+    if(copyAnchor)copyAnchor.after(copyHome);
+    if(copyFocus?.isConnected){
+      if(dish&&!copyFocus.closest('[hidden],[inert]'))copyFocus.focus({preventScroll:true});
+      else document.querySelector('#dishSelect')?.focus({preventScroll:true});
+    }
   }
   const dishSourceCount=dishDetail.querySelector('#dishItemSourceCount');
   if(dishSourceCount){
