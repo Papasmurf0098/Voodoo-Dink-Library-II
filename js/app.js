@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1744;
+const APP_REVISION = 1745;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -14499,6 +14499,13 @@ function labelConflictSourceLines(entry,conflict){
   return [menu&&'Recorded menu listing source: '+menu.title+' · checked '+menu.accessed+' · '+safeUrl(menu.url),
     product&&'Recorded product strength source: '+product.title+' · checked '+product.accessed+' · '+safeUrl(product.url)].filter(Boolean);
 }
+function labelIdentityContextLines(entry){
+  if(!needsIdentityLabelCheck(entry))return [];
+  const rows=studyEvidence(entry).filter(source=>/^producer(?: press release)?$/i.test(source.type||'')&&safeUrl(source.url)&&source.accessed);
+  // These sources distinguish possible identities or reference programs.
+  // Do not copy sensory descriptions or infer which expression is served.
+  return rows.length?['Identity context sources · not confirmed venue bottle or exact expression',...rows.map(source=>[source.title,source.type,'checked '+source.accessed,safeUrl(source.url)].join(' · '))]:[];
+}
 function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
@@ -14516,7 +14523,7 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':alternate.kind==='version'?'Alternate offered version':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. '+[clean(alternate.scopeLabel),!Number.isFinite(alternate.proof)?'alternate proof not stated':'','Verify the served label.'].filter(Boolean).join(' · ')+'\nAlternate source: '+alternate.url:'';
     const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
     const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.url].filter(Boolean).join(' · '):'';
-    const conflictNotes=labelConflictSourceLines(e,conflict);
+    const conflictNotes=[...labelConflictSourceLines(e,conflict),...labelIdentityContextLines(e)];
     return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }

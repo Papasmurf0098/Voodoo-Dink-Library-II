@@ -1,0 +1,5 @@
+# Current candidate identity sources in exact identity-check templates · 1745
+
+All ten existing listed unresolved-identity profiles now include their currently retrieved producer or producer press-release reference titles, dates and links under a separate identity-context heading. Across these ten records there are 20 exact links; examples include Macallan Double Cask versus Sherry Oak, the Suntory Toki/Hibiki distinction, Four Roses recipe codes, and Bardstown’s distinct Cabernet-finished references. The checklist does not copy tasting descriptions, assign one expression, infer strength or suggest any candidate is the venue bottle. An inaccessible exact URL is omitted even when an older duplicate exists.
+
+Two initial tests failed on missing context; 16 related tests per zone passed after implementation, including full ten-profile coverage and unavailable-source negative case. No new external research, profile, source or pairing data changes. Guide contract script and 44 hashes passed; separate preflight regression discovered in PR386 is corrected in next checkpoint. Synthetic clipboard only.
