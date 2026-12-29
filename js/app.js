@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1635;
+const APP_REVISION = 1636;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -772,6 +772,7 @@ function renderShell() {
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
+            <p id="tableItemSourceCount" class="table-pairing-note" hidden></p>
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
               <button id="tableSeparateFirstPriceJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-first-price" aria-describedby="tableSeparateRegularPriceScope" hidden disabled>First recorded price ↓</button>
@@ -1149,6 +1150,7 @@ function currentLibraryControl(target,key) {
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
   const dishSourceCount=document.querySelector('#dishItemSourceCount');if(dishSourceCount)dishSourceCount.hidden=true;
+  const tableSourceCount=document.querySelector('#tableItemSourceCount');tableSourceCount.hidden=true;tableSourceCount.textContent='';
   renderPairingShortlistCopy(null);
   suspendPendingCandidateChecklist();
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
@@ -7341,6 +7343,7 @@ function renderLocalTablePairing(){
 }
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
+  const sourceCount=document.querySelector('#tableItemSourceCount');sourceCount.hidden=true;
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
   const recoverPrice=details.querySelector('[data-action="table-pairing-clear-price"]'),restorePrice=details.querySelector('[data-action="table-pairing-restore-price"]'),recoverStrength=details.querySelector('#tableStrengthLimitClear'),recoverStages=[...details.querySelectorAll('[data-action="change-table-strength-stage"]')],recoverIngredients=[...details.querySelectorAll('[data-action="choose-table-ingredient-single"]')];
   const focusedAction=[more,recover,recoverPrice,restorePrice,recoverStrength,...recoverStages,...recoverIngredients].includes(document.activeElement)?document.activeElement:null;
@@ -7464,6 +7467,10 @@ function renderTablePairing(results){
     select.replaceChildren(...nodes);select.dataset.tableGroups=groupKey;
   }
   const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
+  sourceCount.hidden=!matches.length||Boolean(searchTimer||searchComposing);
+  const sourceLabel=sourceCount.hidden?'':'Individual source notes for both dishes: '+matches.filter(row=>row.first.editorialReview&&row.second.editorialReview).length+' of '+matches.length+' shared suggestions.';
+  if(sourceCount.textContent!==sourceLabel)sourceCount.textContent=sourceLabel;
+
   const lunchContext=Boolean(lunchChoices.length||exactLunchTablePair(primary,second));
   const combo=(!second&&lunchChoices.length)||exactLunchTablePair(primary,second);
   renderProgramPriceScope("tablePairingPriceScope",combo?YOU_PICK_TWO_PRICE_REFERENCE:null,true);
@@ -7475,7 +7482,7 @@ function renderTablePairing(results){
   }
   const menuText=tableMenuContextText(primary,second,query);
   menuContext.hidden=!menuText;if(menuContext.textContent!==menuText)menuContext.textContent=menuText;
-  select.setAttribute('aria-describedby',['tablePairingCount',lunchContext?'tablePairingProgram':'',combo?'tablePairingPriceScope':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':''].filter(Boolean).join(' '));
+  select.setAttribute('aria-describedby',['tablePairingCount',lunchContext?'tablePairingProgram':'',combo?'tablePairingPriceScope':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':'',sourceCount.hidden?'':'tableItemSourceCount'].filter(Boolean).join(' '));
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
   renderTableSecondMenuContext(primary,second);
