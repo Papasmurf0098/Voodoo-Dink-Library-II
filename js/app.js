@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1859;
+const APP_REVISION = 1860;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -15438,6 +15438,22 @@ function recoverRequestedProfileReader(entry,active){
   return active;
 }
 
+// A manual clipboard fallback is a snapshot of exact evidence. If
+// recovered food context changes that evidence, never leave stale text
+// under the now-current copy action; return focus to the same action.
+function refreshProfilePairingCopyFreshness(entry,active){
+  for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]')){
+    const controls=pairingCopyControls(group),{button,fallback}=controls;
+    if(!button||!fallback||fallback.hidden)continue;
+    const pair=entry.pairings?.restaurant?.find(p=>p.dishId===group.dataset.pairingDish);
+    if(pair&&fallback.querySelector('textarea').value===directPairingCopyText(entry,pair))continue;
+    if(activeProfileCopyKind==='pairing'&&activePairingCopyDish===group.dataset.pairingDish){++serviceBriefCopySequence;activeProfileCopyKind='';activePairingCopyDish='';}
+    if(fallback.contains(active))active=button;
+    clearProfileCopyFallback(controls);
+  }
+  return active;
+}
+
 // Food can recover after the user has opened a profile or started a new search.
 // Only refresh the dish-dependent content, keeping the reading/personal state intact.
 function refreshProfileFoodContext(dishChanged) {
@@ -15483,6 +15499,7 @@ function refreshProfileFoodContext(dishChanged) {
   refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
+  active=refreshProfilePairingCopyFreshness(entry,active);
   refreshProfilePairingCopies(entry);
   refreshSeparatePairingReturn(entry);
   refreshSeparateBudgetReturn(entry);
