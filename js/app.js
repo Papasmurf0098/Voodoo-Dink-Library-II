@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1747;
+const APP_REVISION = 1748;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -14433,7 +14433,7 @@ function setGroupMarkup(node, markup) {
 // intentionally do not affect this checklist; no saved edits or network.
 function labelChecklistMode(){
   if(state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))return 'saved';
-  return isLabelCheckScope(state.strengthScope)?'candidates':'';
+  return (isLabelCheckScope(state.strengthScope)||state.strengthScope==='menu-strength-conflict')?'candidates':'';
 }
 function labelChecklistMembers(mode=labelChecklistMode(),results=null){
   if(mode==='candidates')return (results??getFiltered()).filter(entry=>!entry.duplicateOf&&needsLabelCheck(entry));
@@ -14472,10 +14472,11 @@ function renderLabelChecklistExport(results=null){
   const mode=labelChecklistMode(),candidates=mode==='candidates';
   const members=studyRound||state.selectedId||candidates&&(searchTimer||searchComposing)?[]:labelChecklistMembers(mode,results),key=mode+(candidates?':'+state.strengthScope:'')+'|'+members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
-  const label=(candidates?'Copy candidate checklist':'Copy label checklist')+(members.length?' ('+members.length+')':'');
+  const conflict=candidates&&state.strengthScope==='menu-strength-conflict';
+  const label=(conflict?'Copy conflict checklist':candidates?'Copy candidate checklist':'Copy label checklist')+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
   const scope=wrap.querySelector('.label-checklist-scope');
-  const scopeText=candidates?'All matching label candidates, including beyond this page. Not saved automatically.':'All available profiles in Label checks, not just matching search results.';
+  const scopeText=conflict?'All matching menu/product ABV conflicts. Not saved automatically.':candidates?'All matching label candidates, including beyond this page. Not saved automatically.':'All available profiles in Label checks, not just matching search results.';
   if(scope.textContent!==scopeText)scope.textContent=scopeText;
   if(key!==labelChecklistKey){labelChecklistKey=key;clearLabelChecklistFallback();}
   // Reuse the same text and clipboard controls, at their existing relevant
@@ -14509,7 +14510,7 @@ function labelIdentityContextLines(entry){
 function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
-  const intro='Voodoo · '+(mode==='profile'?'Profile label checklist':candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':'')+'Current selection only; not automatically saved. ':'')+(mode==='profile'?'One exact reference; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
+  const intro='Voodoo · '+(mode==='profile'?'Profile label checklist':candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':filterScope==='menu-strength-conflict'?'Menu/product ABV conflicts only. ':'')+'Current selection only; not automatically saved. ':'')+(mode==='profile'?'One exact reference; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
   return [intro,...members.map((e,i)=>{
     const conflict=recordedStrengthConflict(e);
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
@@ -14551,7 +14552,7 @@ async function copyLabelChecklist(actionTarget){
   const current=()=>attempt===labelChecklistAttempt&&key===labelChecklistKey&&labelChecklistMode()===mode&&!state.selectedId&&!studyRound&&!(mode==='candidates'&&(searchTimer||searchComposing));
   try{
     await navigator.clipboard.writeText(text);
-    if(current())showToast(mode==='candidates'?'Candidate checklist copied':'Label checklist copied');
+    if(current())showToast(mode==='candidates'?(state.strengthScope==='menu-strength-conflict'?'Conflict checklist copied':'Candidate checklist copied'):'Label checklist copied');
   }catch{
     if(!current())return;
     showLabelChecklistText(text,'copy-label-checklist');showToast('Select and copy the label checklist');

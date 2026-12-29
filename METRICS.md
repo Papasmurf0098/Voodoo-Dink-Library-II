@@ -3,8 +3,8 @@
 [Index](README.md).
 [916](METRICS_HISTORY_through-916.md)
 
-Catalog:359/360;265 spirits reviewed.
-Food:67/70;838 editorial pairs;65/67 NA.
+Catalog359/360;265 spirits reviewed.
+Food67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
 iPhone/VoiceOver/offline unverified.
 Live1738:3510/zone;320×568/200%,233/219px copy. [QA](audits/release-1738.md).
