@@ -1,0 +1,3 @@
+# 1803 · Reclaim narrow-screen width in the shortlist
+
+The live 1797 QA fixture at 320px and doubled text measured a 263px preview with 219.81px profile buttons because the old bullet indent consumed approximately 43px. Buttons already define the individual rows; remove the now-redundant bullet and indent to give each control the full available preview width. Retain explicit role=list and the existing scope label to preserve list semantics when list-style is none, including Safari's potential markerless-list behavior. Keep 44px minimum target, exact source/name/return controls, wrapping and no additional UI. Structural regression test verifies all five controls and CSS; actual saved vertical space must be measured after deployment, not inferred.
