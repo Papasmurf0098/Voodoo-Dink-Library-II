@@ -1504,6 +1504,26 @@ export function positiveReferenceGroups(request){
 const REGULAR_PRICE_SECTION_SUBJECTS=Object.freeze({'brunch cocktails':'brunch','spirit forward cocktails':'spirit-forward','frozen cocktails':'frozen','after dinner cocktails':'after-dinner','after dinner drinks':'after-dinner'});
 export function regularPriceSectionSubject(words){const key=normalizeText(words);return Object.hasOwn(REGULAR_PRICE_SECTION_SUBJECTS,key)?REGULAR_PRICE_SECTION_SUBJECTS[key]:'';}
 export function regularPriceSectionQuestionWords(section){return Object.keys(REGULAR_PRICE_SECTION_SUBJECTS).find(key=>REGULAR_PRICE_SECTION_SUBJECTS[key]===section)||'';}
+// Explicit phrase mode is stricter than the existing all-recorded-words
+// search. It never combines separate ingredient lines, reverses word order,
+// or infers a recipe/absence. The returned examples retain original qualifiers.
+export function parseRecordedIngredientPhraseQuery(query){
+  const raw=String(query||'');if(raw.length>160||raw.includes('$'))return null;
+  const match=/^(?:what|which) (?:(brunch|spirit forward|frozen|after dinner) )?cocktails? lists? the exact phrase (.+)$/.exec(normalizeText(raw));
+  if(!match)return null;
+  const terms=positiveReferenceGroups(match[2]);if(terms?.sets.length!==1)return null;
+  const menuSection=match[1]?regularPriceSectionSubject(match[1]+' cocktails'):'';
+  return {family:'Cocktail',ingredientWords:terms.words,ingredientPhrase:true,...(menuSection?{menuSection}:{})};
+}
+export function recordedIngredientPhraseLines(entry,phrase){
+  const words=positiveReferenceTerms(normalizeText(phrase||''));if(!words)return [];
+  const exact=' '+words.join(' ')+' ';
+  return (entry._ingredientRows||[]).filter(row=>(' '+row.tokens.join(' ')+' ').includes(exact)).map(row=>row.line);
+}
+function recordedIngredientPhraseMatches(entry,query){
+  return entry.family===query.family&&(!query.menuSection||getBeverageMenuSections(entry).includes(query.menuSection))&&recordedIngredientPhraseLines(entry,query.ingredientWords).length>0;
+}
+
 // Explicit superlatives are a price overview, never a menu-wide ranking
 // or an inferred budget. Restrict the entire subject to a known drink
 // corpus or exact regular-menu section.
@@ -2079,6 +2099,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseLibraryStrengthQuery(state.query):null;
   const crossStage=!state.trainingOnly&&!ingredients&&!tasting?parseCrossStageTastingQuery(state.query):null;
   const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
+  const exactPhrase=!state.trainingOnly&&!tasting?parseRecordedIngredientPhraseQuery(state.query):null;
   const exactAvailability=!state.trainingOnly&&!ingredients&&!tasting?parseMenuAvailabilityQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>exactWords?token===term:token.startsWith(term)));
   const sizes=exactWords?[]:bodySizeQuery(terms);
@@ -2100,8 +2121,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
-    const matchesTraining=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    const matchesAdditional=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactPhrase&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
+    const matchesTraining=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactPhrase&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
@@ -2145,7 +2166,9 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&menuMatches&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches&&
       !tasting&&!state.pendingDish)
       navigationCounts.supplementalEligible?.add(entry.id);
-    if (ingredients) {
+    if(exactPhrase){
+      if(!recordedIngredientPhraseMatches(entry,exactPhrase))return false;
+    } else if (ingredients) {
       if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>ingredientWordMatches(token,term)))) return false;
     } else if (tasting) {
       // Predict the alternatives while ignoring only this stage selection.
@@ -2234,6 +2257,7 @@ export function countTastingStageOptions(entries,state,{members=null,scan=filter
 
 // Display original lines unchanged, including alternatives and source qualifiers.
 export function ingredientMatchLines(entry,query) {
+  const phrase=parseRecordedIngredientPhraseQuery(query);if(phrase)return recordedIngredientPhraseLines(entry,phrase.ingredientWords);
   const terms=tokenize(query);
   const exact=isQuotedWordQuery(query);
   return (entry._ingredientRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>exact?token===term:token.startsWith(term)))).map(row=>row.line);
@@ -2433,6 +2457,7 @@ export function searchComparison(entries,originId,query,{priceSection=''}={}) {
   if(exactStrength)return entries.filter(entry=>entry.id!==originId&&referenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
   const priceQuery=parseRegularDrinkPriceQuery(query);
   if(priceQuery)return entries.filter(entry=>entry.id!==originId&&matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).length).sort((a,b)=>a.name.localeCompare(b.name));
+  const phraseQuery=parseRecordedIngredientPhraseQuery(query);if(phraseQuery)return entries.filter(entry=>entry.id!==originId&&recordedIngredientPhraseMatches(entry,phraseQuery)&&(!priceSection||getBeverageMenuSections(entry).includes(priceSection))).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
   return entries.filter(entry=>entry.id!==originId).map(entry=>{
