@@ -1,6 +1,6 @@
 # Backlog
 [Index](README.md)
-1. Service UX; strength:17 alt/22 conditional; no venue inference.
+1. Service UX; all 838 active pairings source-scoped in candidate 1702. Strength:17 alt/22 conditional; no venue inference.
 2. Reference labels (301).
 3. Menu: no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
