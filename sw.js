@@ -2,8 +2,8 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = '066df68d109006278b254ec4';
-const RELEASE_REVISION = 1783;
+const RELEASE_ID = 'c813eaa78e67df90872f8764';
+const RELEASE_REVISION = 1784;
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -34,10 +34,10 @@ const RELEASE_HASHES = {
   "assets/icons/voodoo-192.png": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
   "assets/icons/voodoo-512.png": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
   "assets/icons/voodoo.svg": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
-  "data/drinks.json": "decbb3ff8e40e26f27aae85db31c0f2c4ca46fd28e7c9758107ea2ef6a1afc44",
+  "data/drinks.json": "658237f7067c0becd81103b050d051bf9baa408f543d357a8302577d8384dd14",
   "data/food.json": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
   "index.html": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
-  "js/app.js": "2216fd010f89933cb650b65930343f27d4a17ef38cf395758631dc9c586dcc25",
+  "js/app.js": "567d01b3931935d3692bdf9d362a228e63123f83f69211497799b3952dfe2af9",
   "js/build-sheets.js": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
   "js/catalog.js": "fe8b7999e4872d87e7c6b37d451349007a91f792e2355b46de4205c28066e769",
   "js/data-schema.js": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",

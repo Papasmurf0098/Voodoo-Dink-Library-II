@@ -112,7 +112,7 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [939](NEXT_SESSION_HISTORY_through-939.md)
 [929](NEXT_SESSION_HISTORY_through-929.md)
 [916](NEXT_SESSION_HISTORY_through-916.md)
-Audit:359/360,265 spirits;67/70 dishes,848 pairs;65 NA,301 supplements.
+Audit:359/360,265 spirits;67/70 dishes,853 pairs;65 NA,301 supplements.
 - Preserve IDs/dates/originals/duplicates/local data/sources/offline. No bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
 [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
@@ -121,3 +121,4 @@ Audit:359/360,265 spirits;67/70 dishes,848 pairs;65 NA,301 supplements.
 Candidate 1781
 Candidate 1782
 Candidate 1783
+Candidate 1784

@@ -8,7 +8,9 @@ test('compact meal-to-pairing control separates necessary scope explanation from
 });
 test('separate options and evidence gaps remain explicitly labeled with the same filter preservation',async()=>{
  for(const [filter,expected]of [['','0 shared reviewed pairings · browse separate options'],['&flavor=Smoke','Show 0 shared reviewed pairings']]){
- const u=await mount('?family=Wine'+filter+'&q='+encodeURIComponent('Compare dinner prices for Filet and Cajun Ribeye'));
+ const u=await mount('?family=Wine'+filter+'&q='+encodeURIComponent('Compare dinner prices for Filet and Raw Oysters'));
  try{await until(()=>!u.$('#foodProgramQueryJump').hidden);u.click('#foodProgramQueryJump');assert.match(u.$(action).textContent,new RegExp(expected));assert.match(u.$(ctx).textContent,/keep drink filters.*food price is not a drink budget/i);if(filter){assert.match(u.$(ctx).textContent,/No shared match in this selection/i);assert.doesNotMatch(u.$(action).textContent,/browse separate options/);}}finally{u.close();}
  }
 });
+
+test('new Filet wine relationships produce five exact shared matches with Cajun Ribeye, not the historical zero',async()=>{const u=await mount('?family=Wine&q='+encodeURIComponent('Compare dinner prices for Filet and Cajun Ribeye'));try{await until(()=>!u.$('#foodProgramQueryJump').hidden);u.click('#foodProgramQueryJump');assert.equal(u.$(action).textContent,'Show 5 shared reviewed pairings');assert.match(u.$(ctx).textContent,/keep drink filters.*food price is not a drink budget/i);u.click(action);await until(()=>!u.$('#pairingQuestionReturn').hidden);assert.equal(u.$('#dishSelect').value,'filet');assert.equal(u.$('#tablePairingSelect').value,'ribeye');}finally{u.close();}});

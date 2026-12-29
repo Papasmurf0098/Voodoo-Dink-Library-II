@@ -34,7 +34,7 @@ test('five exact non-alcoholic matches are distinct editorial applications, not 
  const ledger=read('audits/pairing-expansion-2026-12-26-remaining-na.json');
  assert.equal(ledger.baselinePairings,833);assert.equal(ledger.activePairings,838);assert.equal(ledger.nonalcoholicDishCoverageAfter,65);
  for(const row of ledger.additions)assert.deepEqual(entries.find(e=>e.id===row.drinkId).pairings.restaurant.find(p=>p.dishId===row.pair.dishId),row.pair);
- assert.equal(read('data/flavor-audit.json').counts.pairings,848);
+ assert.equal(read('data/flavor-audit.json').counts.pairings,853);
 });
 test('specific new option uses the exact dish and beverage and does not replace the unresolved-dish fallback',async()=>{
  const ui=await mount('?dish=steak-eggs&family=Wine');

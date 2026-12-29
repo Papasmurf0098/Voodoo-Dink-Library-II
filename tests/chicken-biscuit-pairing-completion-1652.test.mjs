@@ -2,8 +2,8 @@ import test from 'node:test';import assert from 'node:assert/strict';import{read
 const {entries}=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url)));
 const ids=['planteray-stiggins-fancy-pineapple','depeache-mode','frozen-hurricane','funky-buddha-floridian','abita-purple-haze','bud-light','abita-andygator','iced-tea','southern-sweet-tea','bottled-coca-cola'];
 const pair=id=>entries.find(e=>e.id===id).pairings.restaurant.find(p=>p.dishId==='fried-chicken');
-test('all ten regular Chicken and Biscuit suggestions now cite exact sources, not the separate lunch combo or a cooling guarantee',()=>{
- const ps=entries.flatMap(e=>e.pairings.restaurant.filter(p=>p.dishId==='fried-chicken'));assert.equal(ps.length,10);assert.ok(ps.every(p=>p.editorialReview));
+test('all fifteen regular Chicken and Biscuit suggestions now cite exact sources, not the separate lunch combo or a cooling guarantee',()=>{
+ const ps=entries.flatMap(e=>e.pairings.restaurant.filter(p=>p.dishId==='fried-chicken'));assert.equal(ps.length,15);assert.ok(ps.every(p=>p.editorialReview));
  for(const id of ids){const p=pair(id),r=p.editorialReview;assert.equal(p.conditional,true);assert.ok(entries.find(e=>e.id===id).research.flavorCheck.evidenceUrls.includes(r.drinkSourceUrl));assert.match(r.dishFacts,/Claxton Farms.*4.Piece Fried Chicken.*Hot Honey.*Buttermilk Biscuit/i);assert.match(r.scope,/not a tested pairing.*dietary guarantee/i);assert.doesNotMatch(p.reason,/cools|neutralizes|cleanses/i);}
  assert.match(pair(ids[0]).editorialReview.scope,/2025.*not.*venue/i);assert.match(pair(ids[1]).editorialReview.scope,/historical.*not.*Bourbon Peach Tea/i);assert.match(pair(ids[2]).editorialReview.scope,/mix composition unknown/i);assert.match(pair(ids[3]).editorialReview.scope,/not.*venue keg/i);assert.match(pair(ids[4]).editorialReview.scope,/not.*aroma.*finish/i);assert.match(pair(ids[5]).editorialReview.scope,/2024.*strength.*not.*venue/i);assert.match(pair(ids[6]).editorialReview.scope,/not.*venue/i);assert.match(pair(ids[7]).editorialReview.scope,/unsweetened.*not confirmed/i);assert.match(pair(ids[9]).editorialReview.scope,/Original Taste.*not confirmed/i);
 });

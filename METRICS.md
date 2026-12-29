@@ -4,7 +4,7 @@
 [916](METRICS_HISTORY_through-916.md)
 
 359/360 profiles;265 spirits.
-Food67/70;848 editorial pairs;65/67 NA.
+Food67/70;853 editorial pairs;65/67 NA.
 25 sheets/237 lines;301 refs.
 iPhone/VoiceOver/offline unverified.
 [1780](audits/release-1780.md):3604/zone.
