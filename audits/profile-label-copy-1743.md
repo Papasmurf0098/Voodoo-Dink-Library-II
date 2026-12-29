@@ -1,0 +1,5 @@
+# Copy just the exact current profile's label-check template · 1743
+
+A listed product with an existing label-check reason can copy a single public checklist directly from its profile without first saving it to the private queue or searching all candidates. It uses the existing checklist formatter, with an explicit single-reference heading, exact identity/strength qualifier, existing source scope, clean profile link, and three blank observed label/proof/package fields. No private query, storage write, inferred bottle identity or actual served strength. No control for known unambiguous products or during active study.
+
+The shared profile clipboard sequence invalidates stale denied copies on profile close; fallback is readonly, selected and individually dismissible. New tests reproduce absent direct control and verify private group/favorites unchanged, exact numerics with conflict, safe close/focus, and no false control. Existing checklist and service copy tests remain unchanged. 18 related tests passed each in America/New_York and UTC; 44 hashes, nine guide contracts. No catalog/food changes, synthetic clipboard only.

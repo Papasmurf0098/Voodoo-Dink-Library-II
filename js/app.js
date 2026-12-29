@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1742;
+const APP_REVISION = 1743;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2814,10 +2814,10 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
-  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training','copy-comparison-reference'].includes(action)){
-    copyPublicProfileReference(actionTarget,action==='copy-comparison-reference'?'comparison':action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
-  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy','close-comparison-reference-copy'].includes(action)){
-    const kind=action==='close-comparison-reference-copy'?'comparison':action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
+  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training','copy-comparison-reference','copy-profile-label-checklist'].includes(action)){
+    copyPublicProfileReference(actionTarget,action==='copy-profile-label-checklist'?'label':action==='copy-comparison-reference'?'comparison':action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
+  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy','close-comparison-reference-copy','close-profile-label-checklist'].includes(action)){
+    const kind=action==='close-profile-label-checklist'?'label':action==='close-comparison-reference-copy'?'comparison':action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="'+action+'"]')||fallback.hidden||!button?.isConnected)return;
     ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if(action==='copy-pairing-reference'){
@@ -9249,8 +9249,8 @@ function formatOriginalTrainingText(entry,sheet){
     'Original source PDF: '+new URL(sheet.href,profile).href,'Profile reference: '+profile].join('\n');
 }
 function profileCopyControls(kind){
-  const ingredient=kind==='ingredients',training=kind==='training',comparison=kind==='comparison',prefix=comparison?'comparisonReference':training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
-  return {button:elements.profilePanel.querySelector('[data-action="'+(comparison?'copy-comparison-reference':training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:comparison?'Comparison references':training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training,comparison};
+  const ingredient=kind==='ingredients',training=kind==='training',comparison=kind==='comparison',labelCheck=kind==='label',prefix=labelCheck?'profileLabel':comparison?'comparisonReference':training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
+  return {button:elements.profilePanel.querySelector('[data-action="'+(labelCheck?'copy-profile-label-checklist':comparison?'copy-comparison-reference':training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:labelCheck?'Label checklist':comparison?'Comparison references':training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training,comparison,labelCheck};
 }
 function clearProfileCopyFallback({button,fallback}){
   if(fallback){fallback.hidden=true;fallback.querySelector('textarea').value='';}
@@ -9260,7 +9260,7 @@ function pairingCopyControls(group){
   return {button:group?.querySelector('[data-action="copy-pairing-reference"]'),fallback:group?.querySelector('.pairing-copy-fallback')};
 }
 function clearAllProfileCopyFallbacks(){
-  for(const copyKind of ['service','ingredients','training','comparison'])clearProfileCopyFallback(profileCopyControls(copyKind));
+  for(const copyKind of ['service','ingredients','training','comparison','label'])clearProfileCopyFallback(profileCopyControls(copyKind));
   clearProfileCopyFallback(comparisonPairingCopyControls());
   for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
 }
@@ -9328,12 +9328,12 @@ async function copyPublicPairingReference(actionTarget){
   catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the pairing reference');}
 }
 async function copyPublicProfileReference(actionTarget,kind){
-  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training,comparison}=controls,sheet=training&&entry?getBuildSheet(entry):null;
+  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training,comparison,labelCheck}=controls,sheet=training&&entry?getBuildSheet(entry):null;
   const output=comparison?elements.profilePanel.querySelector('#compareOutput'):null,right=comparison?state.entries.find(item=>item.id===output?.dataset.compareId):null;
   const validPair=()=>!comparison||Boolean(right&&right.id!==entry?.id&&output?.isConnected&&!output.hidden&&output.dataset.compareId===right.id);
   const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
-  if(!entry||studyRound||!validPair()||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
-  const attempt=++serviceBriefCopySequence,text=comparison?formatComparisonServiceText(entry,right):training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
+  if(!entry||studyRound||labelCheck&&!needsLabelCheck(entry)||!validPair()||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
+  const attempt=++serviceBriefCopySequence,text=labelCheck?formatLabelChecklist([entry],'profile'):comparison?formatComparisonServiceText(entry,right):training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
   activeProfileCopyKind=kind;
   const current=()=>attempt===serviceBriefCopySequence&&visible()&&validPair()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
   clearAllProfileCopyFallbacks();
@@ -11377,7 +11377,7 @@ function labelCheckMarkup(entry){
   if(!needsLabelCheck(entry))return '';
   const active=hasLabelCheck(entry.id);
   const count=labelCheckQueueCount();
-  return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${count&&!studyRound?'':' hidden'}>Review Label checks (${count}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle${recordedStrengthConflict(entry)?' or keg':''}.</small>`;
+  return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${count&&!studyRound?'':' hidden'}>Review Label checks (${count}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle${recordedStrengthConflict(entry)?' or keg':''}.</small>${!studyRound?`<div class="service-brief-copy"><button type="button" class="text-button service-label-check" data-action="copy-profile-label-checklist" aria-label="Copy label checklist for ${escapeAttribute(entry.name)}" aria-controls="profileLabelCopyFallback" aria-expanded="false">Copy label checklist</button><div id="profileLabelCopyFallback" class="pairing-copy-fallback" hidden><label for="profileLabelCopyText">Public label checklist · select to copy</label><textarea id="profileLabelCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-profile-label-checklist">Hide text</button></div></div>`:''}`;
 }
 function cardLabelCheckMarkup(entry){
   if(!isLabelCheckScope(state.strengthScope)||!needsLabelCheck(entry))return '';
@@ -14487,7 +14487,7 @@ function renderLabelChecklistExport(results=null){
 function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
-  const intro='Voodoo · '+(candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':'')+'Current selection only; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
+  const intro='Voodoo · '+(mode==='profile'?'Profile label checklist':candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':'')+'Current selection only; not automatically saved. ':'')+(mode==='profile'?'One exact reference; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
   return [intro,...members.map((e,i)=>{
     const conflict=recordedStrengthConflict(e);
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
