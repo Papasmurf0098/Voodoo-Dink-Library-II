@@ -7307,9 +7307,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference gentle smoke impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "Gentle smoke in the reference aroma and sweet smoke on the finish could echo hickory smoke; vanilla and chai spice on the palate provide a contrasting direction. Buffalo sauce and spirit warmth may combine; check heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ship.highwest.com/products/campfire",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer 92-proof Campfire blend reference describes gentle smoke, butterscotch and sandalwood nose; vanilla, salted caramel, toasted bread, red berry and chai spice palate; sweet smoke and spice finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current 92-proof named producer release, not verified venue bottling or a batch-wide claim. Smoke here is aroma/finish rather than standalone palate descriptor. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -8124,9 +8133,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "Smoke in the whiskey echoes the hickory-smoked chicken; the blue cheese adds a rich counterpoint.",
+            "reason": "Applewood smoke in the reviewed sample’s finish, more apparent with water, could echo hickory-smoked wings; toasted oak and caramel make a different palate direction. Consider Buffalo sauce heat and the assertive spirit.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://nycwhiskeyreview.com/iron-smoke-straight-bourbon-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "March 2026 independent review describes toasted oak, caramel, vanilla and apple on palate; the neat sample was assertive, and applewood smoke was more apparent with water. The producer separately describes applewood smoke on the finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Dated March 2026 80-proof straight bourbon sample; reviewer disclosed a complimentary sample; not Casket Strength or verified venue pour. Do not infer universal texture, heat or the same dilution behavior. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -12326,9 +12344,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference peat smoke, smoke impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The producer-described smoke and fruit palate may echo hickory smoke while the creamy texture contrasts the Buffalo sauce. This is a strong flavor direction; consider sauce heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.compassboxwhisky.com/products/the-peat-monster",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer reference assigns smoke, fruit and creaminess to palate, with sweet smoke and driftwood nose. Spiced apple and vanilla are broader aromatic character, not individually established palate notes.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named current producer release, not verified venue bottling or earlier blends. Spiced apple and vanilla are not separately assigned to palate; creaminess is sensory texture, not dairy content. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14087,9 +14114,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference bonfire, tar impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The 2023 sample’s smoked barley and earthy peat palate could echo the wings’ hickory smoke; orange offers another flavor direction. Consider sauce heat and a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://wordsofwhisky.com/lagavulin-16-years-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Specific 2023 review notes bonfire and tar aroma, smoked barley, orange and earthy peat palate with viscous texture, medium finish with salt, caramel and walnut notes.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific 2023 reviewer sample, not verified venue batch or universal Lagavulin profile. Walnut and salt are sensory wording, not ingredient, allergen or sodium data. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14279,9 +14315,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference peat smoke, peat impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The original 10-year reference’s peat and maritime impression may echo hickory smoke; lingering sweetness gives a contrasting direction. Intense smoke and Buffalo sauce heat could overwhelm, so use a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laphroaig.com/whiskies/10-year-old",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original producer expression describes peat smoke and seaweed aroma, peat, salinity and sweet impression in palate, full body, extended smoky maritime finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original 10-year expression, not cask-strength or sherry-finished variants or verified venue bottle. Sweetness and salinity are sensory descriptions, not sugar or salt measurements. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14843,9 +14888,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference light smoke impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The 2020 reference’s light smoke aroma and restrained smoky finish could echo hickory smoke; orchard fruit and malt palate contrast the Buffalo sauce. Check heat before recommending.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyunplugged.com/2020/04/12/tasting-notes-oban-14-years-old/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 independent tasting gives heather, citrus, honey, malt and light smoke aroma; orchard fruit, malt, salt and oak spice palate; orange zest fades as restrained smoke persists on finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named 2020 independent sample, not verified venue bottle or finish for other releases. Smoke is recorded on aroma/finish, not a separate palate flavor. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -17594,9 +17648,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference peat impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The cited pure malt’s peat palate and oak/peat finish can echo hickory smoke; banana, orange and malt provide another direction with the Buffalo sauce. Consider spirit and sauce heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.nikka.com/en/brands/taketsuru/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer describes apple, apricot, toast and vanilla aroma; banana, orange, malt and peat palate; light layered texture and dark chocolate, oak, and peat finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current Pure Malt producer reference, not older age-stated variants or verified venue pour. Dark chocolate and fruit are tasting descriptions, not ingredient or sugar claims. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -33882,8 +33945,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, black pepper and spice impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light vanilla and pepper on the producer-described palate could offer a spice contrast to crab cake and Creole mustard. Keep to a small sip so the spirit does not dominate.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.belvederevodka.com/en-us/collection/vodka/belvedere-vodka-organic",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes vanilla and cream nose, light vanilla and black pepper/spice palate, medium rounded velvety texture and almond, clotted cream and faint Brazil nut sensory finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard organic vodka producer reference, not verified venue pour; nut and dairy-like finish terms are sensory language, not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34067,9 +34140,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, earthy and creamy impressions offer a contrasting sensory accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
+            "reason": "The potato vodka reference’s earthy, creamy palate could accompany crab cake and add a texture contrast to the mustard sauce. Keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://chopinvodka.com/product/chopin-potato-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer identifies green apple and vanilla nose, earthy creamy palate, full body and long clean finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact potato expression, not Chopin rye or wheat vodka, or verified venue pour. Creamy denotes texture rather than dairy content. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34256,8 +34338,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, citrus and lemon zest impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus on the recorded palate and lemon-zest aroma offer a possible fresh contrast to mustard and crab cake; anise and pepper add spice direction. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.greygoose.com/stories/entertaining/how-to-taste-vodka.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer tasting guide gives lemon zest and baked bread nose; almond, apple, citrus, pepper and anise palate; full rounded body and rounded finish without independently specified finish flavor.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard Grey Goose reference, not verified venue pour, flavored variation or a lemon ingredient statement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34449,9 +34541,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "A clean, subtle spirit can contrast with crab and Creole mustard sauce; keep the sip small to avoid overpowering the dish. Editorial suggestion.",
+            "reason": "The legacy reference’s subtle sweetness and clean finish suggest a restrained contrast to crab cake and Creole mustard. Confirm the bottle and keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.stansfeldscott.com/media/brand_assets/SVEDKA_Sell_Sheet.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Legacy Swedish reference lists subtle sweetness, clean character, smooth rounded texture and clean crisp finish. Current corn product listing differs from the legacy wheat reference.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Legacy Swedish wheat and current American corn listings conflict; no transfer of the legacy sensory profile, grain source, sweetness measurement or formulation to an unknown venue bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34650,8 +34751,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, citrus impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded citrus palate and silky texture could contrast the crab cake and Creole mustard sauce. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.ketelone.com/en-ca/vodkas/ketel-one-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core vodka Canadian producer reference describes citrus and honey nose, citrus palate, silky body and long subtle citrus finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core expression producer reference, not Ketel One Citroen or verified venue pour; no ingredient, measured sugar or acidity inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34835,8 +34946,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, mineral and mild salinity impressions offer a contrasting sensory accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer-recorded mineral and mildly saline palate could echo the savory crab cake as a contrast to mustard sauce. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.skyyvodka.com/products/skyy-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Product-specific producer reference describes toasted grain and faint fruit aroma, mineral and mild saline palate; body and finish not separately established.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact product reference, not verified venue pour. Mild salinity is sensory wording, not measured salt, mineral content or added salt; no strength or finish inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -35032,9 +35153,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Mineral and soft vanilla impressions may contrast with crab and mustard sauce; keep the sip small so the spirit does not dominate. Editorial suggestion.",
+            "reason": "The 2026 reviewed sample’s mineral character and soft vanilla palate could contrast crab cake and Creole mustard; its velvety texture offers another direction. Keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/elit-Vodka-Latvia-03-01-2026.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "March 2026 independent Latvia sample lists minerals, banana custard pastry, vanilla and rainwater impression in aroma; minerals, pastry, vanilla and faint honey on palate; velvety medium fairly dry body, smooth medium-length finish with hint of honey.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific March 2026 independent review sample, not the 2025 review or verified venue bottle. Pastry, vanilla and honey are sensory language, not ingredients or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -35410,8 +35540,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, black pepper and white pepper impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed sample’s black pepper palate and creamy texture may offer a spice and texture counterpoint to crab cake and Creole mustard. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Dated independent reference describes white pepper and grilled corn nose, grain, black pepper, mineral and faint corn palate, creamy body and black pepper warmth with faint Brazil nut finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Independent sample only, not verified venue pour; corn and nut aroma/palate wording does not establish ingredient or allergen status; do not assign nose-only white pepper to palate. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -35597,8 +35737,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, subtle vanilla and grain impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer reference’s subtle vanilla palate and clean finish might contrast the savory crab cake and mustard while keeping a relatively delicate texture. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/wheatley/wheatley-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes grain aroma (quoted IWSC reference), subtle vanilla palate, delicate body and clean crisp finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard producer reference, not verified venue bottle; do not treat quoted grain aroma or vanilla wording as a formula or ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54994,8 +55144,18 @@
           {
             "dishId": "salmon",
             "name": "Creole Mustard Salmon",
-            "reason": "If the served bottle is the cited QbA, restrained sweetness and crisp acidity offer a contrast to salmon and tangy Creole mustard. Confirm the sweetness level first.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the served bottle is the QbA reference, moderate perceived sweetness and crisp acidity could contrast salmon and the Creole mustard sauce. Confirm the wine label and desired sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Mosel QbA Estate Bottled producer describes moderate perceived sweetness countered by crisp acidity, with poultry among its listed pairings. Venue exact QbA, Dry or Kabinett label not established; no sweetness transfer to other expressions.",
+              "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Mosel QbA Estate Bottled producer reference, not verified venue Dry or Kabinett bottle or vintage. No transfer of sweetness level to other expressions, measured sugar or acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "etouffee",
@@ -55217,9 +55377,18 @@
           {
             "dishId": "salmon",
             "name": "Creole Mustard Salmon",
-            "reason": "If the bottle is the 2024 Languedoc reference, strawberry and watermelon provide a fruity contrast to salmon and tangy Creole mustard; the stony mineral impression adds dimension.",
+            "reason": "Strawberry and watermelon in the 2024 reviewed palate may offer a fruit contrast to Creole mustard and salmon; the clean stony mineral-like character adds a different direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/fleurs-de-prairie-2024-rose-languedoc/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 Languedoc Wine Enthusiast blind-tasting reference describes bubblegum, peach and ripe melon aroma, watermelon and strawberry palate with stony mineral impression and clean precise character; separately rated finish not established.",
+              "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29 and reused without new retrieval. Exact 2024 Languedoc rosé independent tasting, not verified venue bottle or other vintages. Mineral is sensory wording, not measured mineral content or acidity; separate general brand flavor not assigned to vintage. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "pear",
@@ -55434,9 +55603,18 @@
           {
             "dishId": "salmon",
             "name": "Creole Mustard Salmon",
-            "reason": "The 2024 reference’s bright citrus aroma and dry, smooth structure contrast rich salmon and tangy mustard; strawberry offers a light fruit counterpoint.",
+            "reason": "Orange and grapefruit aroma in one 2024 review and strawberry palate can contrast salmon and Creole mustard; the cited medium-bodied, dry-leaning style gives a different direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.esclans.com/wp-content/uploads/2025/06/sheet-wa-2024-1.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 producer vintage sheet republishes named reviews: James Suckling strawberry/raspberry aroma, bright medium body and persistent finish; Decanter competition orange/grapefruit aroma and delicate strawberry with smoky lees palate. General producer style is bone dry.",
+              "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29 and reused without new retrieval. Exact 2024 producer sheet republishes named separate reviews, not a verified venue vintage or serving. General dry style is not a residual-sugar measurement or actual taste guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "pear",
@@ -55640,8 +55818,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "The reference wine’s broad, velvety texture offers an accompaniment to crab cake; citrus and acacia aromas add an aromatic contrast to Creole mustard.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference Chardonnay’s broad, velvety palate may accompany crab cake; citrus and acacia aroma offer a contrasting aromatic direction with Creole mustard.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://cave-lugny.com/boutique/produit/14/macon-lugny-les-charmes.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Mâcon-Lugny Les Charmes French-language winery reference describes hazelnut, honey, acacia and citrus nose; broad, rich and velvety, subtly spiced palate; no separate finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact named winery reference, not venue bottle or verified vintage. Citrus, acacia and hazelnut are nose descriptors, not separately confirmed palate fruit or ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "raw-oysters",
@@ -55837,8 +56025,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "In the historical 2016 reference, baked apple and pineapple offer fruit contrast to Creole sauce; vanilla and caramel suggest an aromatic link to cornbread stuffing. Exact venue vintage is unconfirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "In the historical 2016 reference, baked apple and pineapple impressions could contrast Sauce Creole; vanilla and caramel give a different direction alongside crawfish-cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bandoncrossings.com/images/Beverages/Proverb_Brand_Presentation_2018_Final.pdf#page=9",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The 2016 Chardonnay producer presentation describes baked apple and pineapple with vanilla and caramel, without separate stage labels or body description.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Historical 2016 California Chardonnay producer presentation, not confirmed venue bottle or current vintage. Source gives general impressions, not separate stage/body or measured sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -56057,8 +56255,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "If the bottle is the 2024 Sonoma Coast reference, Fuji apple, lemon curd and baking spice contrast with Creole sauce alongside cornbread stuffing. Exact bottling and body require confirmation.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Apple, lemon curd, honeydew and baking-spice impressions in the 2024 reference may contrast Creole sauce and complement the cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.chalkhill.com/wp-content/uploads/sites/8/2026/06/chardonnay-2024-sonoma-coast-fact-sheet.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The 2024 Sonoma Coast producer fact sheet groups apple, lemon curd, honeydew, toasty oak and baking spice under aromas and flavors, with minerality and nutmeg impressions.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. 2024 Sonoma Coast Chardonnay producer fact sheet, not Chalk Hill Estate Chardonnay or verified venue bottle. Source combines aromas/flavors; no specific stage or acidity measurement inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -56283,8 +56491,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the bottle is the Valdadige reference, honeydew and ripe apple provide fruit contrast to crab cake; bright acidity contrasts with the sauce’s richness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the bottle is the Valdadige Pinot Grigio, honeydew and apple palate may contrast crab cake and mustard sauce; the cited bright acidity is a different direction. Confirm the label.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.baronefiniwines.com/our-wines/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Valdadige describes flowers and lemon aroma, honeydew, ripe apple and mineral palate, and lingering crispness; the Alto Adige description differs.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Valdadige producer reference only, not Alto Adige or verified venue bottle/vintage. Do not assign its acidity, flavors or crispness to a different expression; no acid measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "raw-oysters",
@@ -56476,8 +56694,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Golden Delicious apple aroma and the reference’s bright, dry style offer an accompaniment to crab cake and Creole mustard.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer-described bright, dry palate may contrast crab cake and mustard sauce; Golden Delicious apple aroma adds a fruit direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes Golden Delicious apple in the aroma, clean bright well-balanced dry palate, but does not specify that apple as a distinct palate note or separate finish length.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core named producer reference, not verified venue vintage. Dry style or balanced acidity is sensory characterization, not measured sugar or acid. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "raw-oysters",
@@ -57313,8 +57541,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "The 2020 reference’s honeydew, nectarine and lemon zest offer contrast to Creole sauce, while its silky texture accompanies cornbread stuffing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Honeydew, nectarine and lemon zest impressions may contrast Sauce Creole; lively acidity and silky fruit could provide a contrast to the rich crawfish-cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://farniente.com/shop/wines/2020-far-niente-estate-bottled-chardonnay-napa-valley?id=001-CH0204W",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 Napa Valley Chardonnay producer describes honeydew, nectarine and lemon zest, silky fruit character with lively acidity and toasted oak finish.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25; prior exact source reused where applicable. Exact 2020 Napa Valley Estate Bottled Chardonnay reference, not a verified venue vintage. Perceived acidity is not measured acidity or proven fish pairing. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "carbonara",
@@ -57544,8 +57782,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "The 2022 reference’s peach, pear and lemon-pith notes contrast with Creole sauce, while the supple palate accompanies cornbread stuffing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "White peach, pear and lemon-pith palate notes may contrast Sauce Creole; supple texture and graham-cracker aroma offer a contrasting direction with cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2022-mannequin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer’s 2022 Mannequin California Chardonnay notes yellow peach, crème fraiche and graham-cracker aromas; white peach, pear, caramel apple, candied walnut and lemon pith palate; supple texture and round finish with a little toffee.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. 2022 Mannequin California Chardonnay only, not a verified venue bottle. Walnut and dessert-like sensory descriptors do not establish ingredients, sugar or dietary suitability. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -57803,8 +58051,18 @@
           {
             "dishId": "salmon",
             "name": "Creole Mustard Salmon",
-            "reason": "Reference cherry fruit and balanced acidity offer contrast to rich salmon and tangy mustard; fine tannins and silky texture suit an editorial red-wine pairing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Cherry, earth and spice on the palate with fine tannins and balanced acidity could contrast the salmon and mustard sauce, offering a lighter-structured red direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "French Vin de Pays The Seeker Pinot Noir producer describes cherry, earth and spice flavors; silky texture, fine ripe tannins and balanced acidity. No separate nose profile is established.",
+              "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named The Seeker Pinot Noir French producer reference, not verified venue vintage or other expression. Producer does not give a separate nose stage, and perceived acidity/tannins are not measured in the venue pour. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "carbonara",
@@ -61417,8 +61675,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Lemon freshness offsets the crab cake’s richness without strong tannin.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The historic build’s lemon, strawberry and honey suggest a tart-sweet contrast to crab cake and mustard sauce; basil offers an aromatic direction. Confirm current mix and sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/saint-vallencourt.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet p.9 lists strawberry puree, muddled basil, honey syrup and lemon; liquid measures sum to listed 4.25 oz batch. Current menu specifies orange blossom honey; sheet says honey syrup.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original training sheet recipe expectations, not direct tasting, measured dilution, finished serving or current build. 4.25 oz is the sum of documented liquid ingredients, not finished volume or measured ABV. Preserve the different honey wording. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -62150,8 +62418,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Lime could contrast with the cornbread stuffing while chile echoes Creole seasoning; choose it only if you enjoy combined heat.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed lime and agave suggest a citrus-sweet contrast to the stuffing; a named jalapeño/Ancho Reyes build could reinforce a spiced Creole sauce if both are hot. Consider combined warmth rather than cooling.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/snake-oil-saloon.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu names Corazon Silver, Ancho Reyes, lime, jalapeno elixir, agave and Tajin; original sheet separately gives Corazon Blanco, Ancho Reyes Verde, jalapeño syrup, lime and agave with pellet ice, mint, Fresno and Tajin garnish.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Menu Silver and original Blanco, elixir and syrup wording remain separate. Ingredient-based expectations only, no reconstruction, actual chile content or strength. Sauce Creole heat is not confirmed and actual combination varies. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -62371,8 +62649,18 @@
           {
             "dishId": "salmon",
             "name": "Creole Mustard Salmon",
-            "reason": "If this historical recipe is served: grapefruit freshness contrasts with rich salmon and connects with tangy mustard.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical Vol. 2 recipe is served, the grapefruit and lemon named in the build suggest a fruit-citrus contrast to salmon and Creole mustard sauce.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original Vol. 2 sheet lists Corazón Reposado, St-Germain, lemon and cinnamon-vanilla demerara in the ingredient list; its build separately names grapefruit juice and lemon. The retrieved menu lists a Blanche Patrick’s Edition with Corazón Reposado, amaretto, grapefruit, lime, orgeat and cinnamon.",
+              "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29 and reused without new retrieval. Historical Vol. 2 original sheet only, not the separate menu Patrick’s Edition (Vol. 3) or current listing confirmation. Ingredient-based expectation not measured cocktail taste or acidity; no volume reconciliation or ingredients transferred between editions. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -62619,8 +62907,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Lemon and bubbles offset the crab cake’s richness; floral lavender adds an aromatic contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The training recipe’s lemon, lavender syrup and Champagne suggest a tart, floral, effervescent contrast to crab cake and Creole mustard. Confirm current build and sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/lavender-love.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Training sheet p.12 and menu agree on gin, lavender syrup, lemon and Champagne; sheet records BTG Champagne and Love Powder without makeup.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact training build and ingredient-based expectations, not direct tasting or verified current preparation. No Champagne brand, gin expression, Love Powder composition, measured carbonation or finished strength inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -66046,14 +66344,34 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Documented grain and spice notes offer an editorial link to crawfish-cornbread stuffing, with fruit character contrasting with Creole sauce.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grain and spice on the palate could complement crawfish-cornbread stuffing; fruit impressions and a smooth dry finish add contrast to Sauce Creole.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.unibroue.com/en-ca/beers/classics/la-fin-du-monde",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference distinguishes flowers, fresh bread, honey and coriander aroma from grain, fruit, spice and mild hop bitterness on the palate, with smooth dry finish.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact source reused where applicable. Exact La Fin du Monde producer tripel profile, not verified venue keg or strength. No distinct body rating; honey-like aroma is not added ingredient or measured sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "The tripel’s fruit-and-spice profile can stand beside Creole mustard and crab cake.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s fruit and spice palate and dry finish could accompany crab cake and Creole mustard. Mild hop bitterness may be more noticeable if the mustard is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.unibroue.com/en-ca/beers/classics/la-fin-du-monde",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes flowers, fresh bread, honey, coriander and malt nose; grain, fruit, spice and mild hop bitterness palate; smooth dry finish; separate body not established.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named tripel producer reference, not verified venue bottle or heat, measured bitterness or exact serving. Honey and spice are recorded sensory language, not recipe claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66661,8 +66979,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Light malt and carbonation leave room for crab and mustard sauce.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The product reference’s light body, malt sweetness and crisp bitterness may contrast crab cake and Creole mustard without adding a heavier texture.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=4",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "April 2024 trade profile describes subtle citrus and trace malt sweetness aroma, malt sweetness, light fruit and crisp bitterness palate, light body and smooth crisp finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Michelob Ultra 2024 trade sheet reference, not verified venue pour or variants; no measured sugar, bitterness, calories or carbonation claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "frenchmen-fried-oysters",
@@ -67131,8 +67459,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Documented orange and spice notes offer an editorial contrast to Creole sauce alongside crawfish-cornbread stuffing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and spice palate impressions can contrast Sauce Creole; banana/clove aroma gives a fruit-spice direction alongside the cornbread stuffing. Consider the stronger style.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://victorybeer.com/beers/golden-monkey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Victory Golden Monkey producer description identifies banana and clove aroma, orange/spice and light earthy hops in the palate and dry finish. Producer and listed venue strength references differ.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact source reused where applicable. Exact Golden Monkey Tripel reference; producer and menu strength conflict, not independently verified venue ABV or stock. No measured body or spice intensity and no fruit ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "waffles",
@@ -67341,8 +67679,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "The producer’s slightly sweet, smooth lager is a suggested accompaniment to crawfish-cornbread stuffing; fruit and citrus notes are not documented.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s smooth, slightly sweet character may complement crawfish-cornbread stuffing, while the strong finish could contrast Sauce Creole. Consider warmth of the stronger reference style.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/andygator/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Abita Andygator producer reference describes a smooth, slightly sweet character and strong finish; older separate brewery tasting notes describe malty sweetness and a dry slightly fruity close.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Named Andygator Helles Doppelbock; prior brewery reference is not a confirmed venue keg, ABV or serving size. No specific fruit or citrus palate assumed from the current producer description. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -67782,8 +68130,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Lemon freshness balances the crab cake, while honey adds a sweet contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed strawberry, lemon and honey suggest a tart-sweet non-alcoholic contrast to crab cake and Creole mustard. Confirm the current drink and desired sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Venue menu corroborates strawberry, lemon and honey for the Vicki Vallencourt. Basil is only from a supplied prior recipe expectation; no direct tasting, exact formula, measures or finish verified.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu-labelled mocktail ingredient-based expectation, not actual tasting or measured sweetness/strength. Basil is from prior recipe context, not current menu confirmation; do not imply allergen clearance or a measured zero alcohol result. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "biscuits",
@@ -70788,8 +71146,18 @@
           {
             "dishId": "salmon",
             "name": "Creole Mustard Salmon",
-            "reason": "The 2025 Vin de France reference’s red fruit offers contrast to salmon and tangy mustard; body and tannin intensity are unconfirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Fresh raspberry and strawberry in the 2025 reference could contrast the salmon and mustard sauce while the light rounded style provides a less weighty red-wine direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sancerre-ericlouis.com/en/wp-content/uploads/sites/3/2020/12/Pinot-noir-anglais.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Exact 2025 producer Vin de France Pinot Noir technical sheet lists red fruit aroma, fresh raspberry and strawberry flavor and light rounded style without separate finish.",
+              "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2025 Vin de France Pinot Noir sheet only, not changed current English 2026 page or a verified venue vintage. No exact tannin, measured acidity, alcohol or distinct finish confirmed. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -73795,8 +74163,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Citrus provides a bright contrast to the Creole sauce and cornbread stuffing; cinnamon adds aromatic warmth.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed grapefruit and lime could offer citrus contrast to Sauce Creole and stuffing; amaretto, orgeat and smoked-cinnamon garnish suggest a nutty-spiced direction, not a cooling claim.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-3.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu identifies Patrick’s Edition Vol. 3, Corazón Reposado, Luxardo Amaretto, grapefruit, lime, orgeat and cinnamon, with a nut allergy notice. Original Vol. 3 sheet separately lists grapefruit/lime juice, orgeat, named bitters blend and smoked cinnamon glass.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Patrick’s Edition Vol. 3, not Vol. 2; menu nut allergy notice retained, no allergen clearance or exact orgeat recipe. Historical training separately lists bitters and smoked-cinnamon glass; no reconstruction of batch amounts or actual balance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",

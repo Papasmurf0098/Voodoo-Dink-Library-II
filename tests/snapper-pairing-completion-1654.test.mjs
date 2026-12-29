@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+const {entries}=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url)));
+const ids=['proverb','chalk-hill','far-niente','mannequin','snake-oil-saloon','la-fin-du-monde','victory-golden-monkey','abita-andygator','blanche-devereaux-vol-3'];
+const pair=id=>entries.find(e=>e.id===id).pairings.restaurant.find(p=>p.dishId==='voodoo-krewe-snapper');
+test('all ten Voodoo Krewe Snapper suggestions have individual source evidence, not unrelated Redfish or mustard sauce claims',()=>{
+ const ps=entries.flatMap(e=>e.pairings.restaurant.filter(p=>p.dishId==='voodoo-krewe-snapper'));assert.equal(ps.length,10);assert.ok(ps.every(p=>p.editorialReview));
+ for(const id of ids){const p=pair(id),r=p.editorialReview;assert.equal(p.conditional,true);assert.ok(entries.find(e=>e.id===id).research.flavorCheck.evidenceUrls.includes(r.drinkSourceUrl));assert.match(r.dishFacts,/Sauce Creole.*Braised Green Beans.*Crawfish.Cornbread Stuffing/i);assert.match(r.scope,/not a tested pairing.*dietary guarantee/i);assert.doesNotMatch(p.reason,/chili butter|charred lemon|mustard sauce|cools|neutralizes/i);}
+ assert.match(pair(ids[0]).editorialReview.scope,/2016.*not.*venue/i);assert.match(pair(ids[1]).editorialReview.scope,/Sonoma Coast.*not.*Estate/i);assert.doesNotMatch(pair(ids[2]).editorialReview.drinkFacts,/scalloped potato/i);assert.match(pair(ids[3]).editorialReview.scope,/2022.*not.*venue/i);assert.match(pair(ids[4]).editorialReview.scope,/elixir.*syrup.*separate/i);assert.match(pair(ids[5]).editorialReview.drinkFacts,/bread.*aroma.*grain.*palate/i);assert.match(pair(ids[6]).editorialReview.scope,/menu.*strength.*not.*venue/i);assert.match(pair(ids[8]).editorialReview.scope,/Vol. 3.*not.*Vol. 2.*nut allergy/i);
+});
