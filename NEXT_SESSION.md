@@ -135,3 +135,4 @@ Candidate 1684: all 56 Waffles sourced, 64/66 active dish collections complete; 
 Candidate 1685: 19 individually scoped Cornbread tequilas; 20/98 Cornbread pairs now sourced.
 Candidate 1686: all remaining Cornbread beer/cocktail source notes, 25/98 sourced.
 Candidate 1687: 18 Cornbread whiskies scope, 43/98 sourced.
+Candidate 1688: 18 more Cornbread whiskies scope, 61/98 sourced.
