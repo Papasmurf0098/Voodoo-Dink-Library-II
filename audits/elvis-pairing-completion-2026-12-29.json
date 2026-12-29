@@ -162,7 +162,7 @@
       "after": {
         "dishId": "elvis",
         "name": "The Elvis",
-        "reason": "The 2026 reviewed Rare Casks sample’s caramel and vanilla with milk-chocolate and candied grapefruit palate may echo caramel and Chantilly while offering a citrus contrast to banana.",
+        "reason": "The 2026 reviewed Rare Casks sample’s caramel, vanilla and milk-chocolate palate may echo the dessert’s vanilla cream (Chantilly) and peanut butter caramel, while candied grapefruit contrasts the banana.",
         "sourceUrl": "https://voodoobayou.com/menu/",
         "conditional": true,
         "editorialReview": {
@@ -174,6 +174,12 @@
           "dishFacts": "Regular The Elvis dessert in Lunch and Dinner lists warm banana bread pudding, peanut butter caramel, vanilla Chantilly and brûléed bananas. No extra garnish, portion, recipe formula, measured sugar or preparation assumption. Distinct from Brunch Banana French Toast Sticks and other desserts.",
           "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Rare Casks 2026 reviewed sample, not verified venue bottling. Producer aroma/finish and independent palate are distinct sources, not a blended sample report. Coconut, milk chocolate and nuts are sensory, not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
         }
+      },
+      "revisionCorrection": {
+        "revision": 1681,
+        "previousCandidateReason": "The 2026 reviewed Rare Casks sample’s caramel and vanilla with milk-chocolate and candied grapefruit palate may echo caramel and Chantilly while offering a citrus contrast to banana.",
+        "correctedReason": "The 2026 reviewed Rare Casks sample’s caramel, vanilla and milk-chocolate palate may echo the dessert’s vanilla cream (Chantilly) and peanut butter caramel, while candied grapefruit contrasts the banana.",
+        "why": "Retain accurate vanilla Chantilly cream wording and contextual coconut+cream retrieval without assigning cream to the rum or conflating sources."
       }
     },
     {

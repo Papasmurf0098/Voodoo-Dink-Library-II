@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "chocolate",
+  "reviewType": "existing source-scoped editorial pairing review, same-day regular menu and prior exact drink references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed."
+  },
+  "items": [
+    {
+      "drinkId": "amaro-di-angostura",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, chocolate impressions offer an aromatic link to chocolate, hazelnut or coffee ice cream in the dessert. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Cinnamon, toasted caramel and licorice on the reference palate could contrast dark mousse; the chocolate-and-herb finish offers a cocoa echo with bitterness. Check dessert sweetness and preference.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://angosturabitters.com/portfolio/amaro-di-angostura/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Correctly attributed Amaro di ANGOSTURA producer tasting section records caramel/cinnamon/licorice/citrus/chocolate aroma, cinnamon, toasted caramel, licorice and bitter herb palate and lingering chocolate/herbs.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact amaro tasting section, not Angostura aromatic bitters or unrelated page heading. No recipe, body or measured sweetness inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "amaro-montenegro",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, orange impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The initially sweet, citrus, cherry and clove palate may offer a fruit-and-spice counterpoint to chocolate and coffee ice cream. A mildly bitter finish contrasts sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1818/montenegro-amaro",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Difford independently tasted Montenegro: mandarin, coriander, cola candy and pepper aroma; sweet opening then orange, coriander, cherry, vanilla, clove and mild bitterness palate; mildly bitter citrus finish.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named tasted reference, not verified venue bottle; sweetness is perceived and not measured sugar or ingredient composition. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "amaro-nonino-quintessentia",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, orange zest and bitter orange marmalade impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The republished sweet-bitter, pepper and licorice reference and cocoa aftertaste could connect with dark mousse while offering a distinct herbal contrast. Check desired bitterness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.grappanonino.it/en/amaro-and-liqueurs/amaro-nonino-quintessentia/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer republishes November 2016 Falstaff review: orange zest/marmalade, thyme, menthol and mango aroma; sweet-bitter, pepper and licorice palate, cocoa aftertaste.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. November 2016 Quintessentia review republished by producer, not the 24-month Riserva or verified venue pour. Separate body not specified; descriptors not ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "aperol",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, bittersweet citrus and orange zest impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Orange and herbal bittersweet palate would offer a citrus-led contrast to brownie and dark mousse, rather than a sweetness match. Consider preference for bitter flavors.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.aperol.com/our-products/aperol/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Aperol reference describes orange zest, herbs and vanilla aroma, orange and herbal bittersweet palate, rounded texture and lasting herbal bittersweet finish.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard Aperol reference, not the Aperol Spritz cocktail or verified venue pour. Perceived sweetness and bitterness are sensory, not measured sugar or a proven dessert balance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "campari",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, bitter orange and orange impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The producer’s bitter-orange and herbal palate could provide a marked contrast to the chocolate bar and coffee ice cream. Check whether the guest prefers bitterness with dessert.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.campari.com/our-products/campari/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Campari reference establishes orange, floral and herbal aroma, bitter orange, herbs and wood palate, velvety aftertaste; no separate body.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Campari aperitif reference, not an assumed mixed cocktail or verified venue pour. No sweetness measurement, garnish or balance guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "green-chartreuse",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, citrus impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The reference’s mint, pine sap and citrus palate offers an intense herbal contrast to rich mousse; bittersweet tea finish gives another direction with the coffee ice cream.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.chartreuse.fr/en/produit/green-chartreuse/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Green Chartreuse producer describes herb and pepper aroma, mint/pine-sap/citrus palate and bittersweet tea finish. No separately established texture.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Green Chartreuse expression only, not Yellow or another cuvée. Botanical descriptors do not establish recipe or specific added ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "cointreau-lunique",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, nutmeg impressions offer an aromatic link to chocolate, hazelnut or coffee ice cream in the dessert. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The reviewed orange/lemon and warming spice palate may contrast dark chocolate; a bitter-orange-peel finish offers another direction. Consider spirit intensity and actual dessert sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/868/cointreau-lunique",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Difford’s tasting reference describes mandarin, orange oil, preserved lemon and spiced honey aroma; orange, lemon, nutmeg and cinnamon palate; dry impression with spice, bitter orange peel and whisky-marmalade character on finish.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact L’Unique independent sample, not verified venue pour; marmalade-like character is sensory, not a whisky ingredient. Dry impression is not a sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "cynar-70-proof",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The 70-proof reference’s bittersweet herbal profile and caramel-like finish may contrast with chocolate, hazelnut and coffee ice cream. Taste for balance; editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The 70 Proof reference’s bittersweet herbal palate and caramel/dried-fruit finish could contrast dark mousse and resonate with brownie richness. Check desired bitterness and intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.campariacademy.com/en-au/wp-content/uploads/sites/6/2023/01/FINAL-_-AMARI-CLUB-BOOKLET.pdf#page=65",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Campari Academy producer training booklet distinguishes 70 Proof from classic Cynar: spirited herbal aroma, rounded supple bittersweet herbal palate, warm spirit, lingering wood/dried fruit/caramel and mild bitterness.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Cynar 70 Proof producer training reference, not classic Cynar or verified venue reference. No recipe, sugar amount or actual strength inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "fernet-branca",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, citrus impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The reviewed bitter roots, mint tea and citrus palate could deliver a strongly bitter contrast to the sweet chocolate dessert. The mint and stewed-fruit finish offer a different direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/323/fernet-branca",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Difford tasting gives peppermint and licorice aroma, bitter roots, mint tea, chamomile and citrus palate, distinct bitter mint finish with hints of prune and stewed fruit.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact tasted Fernet-Branca reference, not Branca Menta or verified venue bottle. Fruit descriptors are sensory, not actual fruit ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "branca-menta",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, chocolate sauce impressions offer an aromatic link to chocolate, hazelnut or coffee ice cream in the dessert. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Mint and herbal bitterness on the dated reference palate could contrast chocolate mousse and coffee ice cream; chocolate-sauce-like aroma adds an aromatic link, not an ingredient claim.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/324/brancamenta",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Difford 2016 tasting gives spearmint/roots/chocolate sauce/berry aroma, mint tea and citrus with herbal bitterness on palate, lightly syrupy texture and mint-bitter finish.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Dated 2016 tasting in an article updated in 2026; not a new 2026 sample or verified venue pour. No measured sugar or recipe inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "grand-marnier-cordon-rouge",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Hazelnut-like notes may echo chocolate, hazelnut and coffee ice cream; the bitter orange adds contrast. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The producer’s bitter orange, hazelnut-like and toffee palate may echo the chocolate-hazelnut direction while offering citrus contrast. Check actual sweetness and confirm dietary requirements separately.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.grandmarnier.com/en-us/our-collection/cordon-rouge/?gclsrc=aw.ds",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Cordon Rouge reference records orange and candied citrus peel with cognac vanilla aroma; bitter orange, hazelnut, toffee and cognac sweetness palate; full generous character and long balanced finish.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Cordon Rouge producer reference, not higher cuvées or verified venue pour. Nut and toffee descriptors are sensory, not ingredient, allergen or measured sugar claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "pernod-absinthe-superieure",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Anise and herbal bitterness may contrast with chocolate, hazelnut and coffee ice cream. Use a small diluted taste to judge balance. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The water-added reference’s anise, coriander and bitter woody herbs offer an intentionally contrasting direction to rich chocolate mousse and coffee ice cream. Confirm preparation and bitterness preference.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1551/pernod-absinthe",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Published diluted tasting describes grass, violet, fennel, coriander and anise nose; anise, woody bitter wormwood and coriander palate with a long gently bitter herbal finish. Body not separately specified.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Water-added tasting of the modern absinthe reference, not ordinary Pernod anise liqueur or verified venue bottle. No claim about preparation ratio or finished strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "pimms-no-1-cup",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "If the pour matches this reference, caramelized orange impressions offer a citrus-aroma contrast to chocolate, brownie and coffee ice cream; this does not imply acidity in the spirit. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The 2017 straight cup sample’s caramelized orange, cinnamon, licorice and chocolate palate could contrast dark mousse with citrus/spice. Root-like finish adds bitterness; no mixer assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/363/pimms-no-1-cup",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2017 Difford sample: spiced cola, orange zest, coffee and herbs aroma; bittersweet caramelized orange, herbs/chamomile/cinnamon/anise/licorice/chocolate palate; root-like bitter herbal finish. Producer identifies straight No.1 fruit cup.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2017 straight fruit-cup tasting, not a prepared Pimm’s cocktail or confirmed venue pour. No added mixer, fruit garnish, measurements or sweetness level. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "turbo-lover-espresso-martini",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Espresso and cacao mirror the dessert’s chocolate and coffee ice cream.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The recorded espresso, cacao and chai directions could echo dark chocolate, brownie and coffee ice cream, with chai providing spice contrast. Confirm the current build and actual sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/turbo-lover-espresso-martini.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original p.13 build records Tempus F crème de cacao, Borghetti measure without label, espresso shot, Turbo bitters (chocolate and Ango) and Baby Beignet. Menu agrees on headline ingredients, not garnish bitters. Hard-shaken texture expected.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact training and current-menu recipe references; not a dairy-free claim or verified current recipe. Foam, measure identity, caffeine, finished strength and allergen status not established. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "frozen-bourbon-milk-punch",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Vanilla cream offsets the dessert’s chocolate and coffee bitterness.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The recorded milk, vanilla, sugar and bourbon suggest a creamy frozen contrast to brownie and dark mousse; nutmeg offers a separate spice direction. Confirm actual mix and sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/frozen-bourbon-milk-punch.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original p.16 names bourbon, Licor 43, milk, sugar, vanilla bean paste and powdered nutmeg; menu calls homemade vanilla milkshake. Expected frozen machine texture, no quantities given.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original build explicitly names milk, not an ice-cream recipe or measured fat/calorie/strength claim. Current serving formula and dietary clearance not established. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "the-big-lebowski",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Coffee liqueur could echo coffee ice cream and contrast with chocolate; a coconut link is conditional on the menu version, not the whipped-cream training build.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The shared coffee-liqueur and cream ingredients suggest an echo to coffee ice cream and a richer accompaniment to chocolate; coconut or nutmeg depends on which recipe is prepared.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/the-big-lebowski.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu and training share vodka and coffee liqueur core but differ in cream version: menu references coconut, training has nutmeg. No direct tasting or measured dilution.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Separate menu coconut and training nutmeg versions, not a composite recipe, current formula, measured strength or allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "grasshopper",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Mint and cocoa could contrast with the dessert's chocolate and coffee; layered cream is an aromatic and texture connection, not proven bitterness reduction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The documented cacao and mint liqueurs with whipped cream suggest a cocoa-and-mint direction with dark mousse and chocolate bar; actual sweetness and texture depend on the build.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/grasshopper.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original training sheet records Tempus Fugit cacao and mint liqueurs, cream layer and mint garnish; venue menu lists cacao, menthe and whipped cream. Mint/cocoa are recipe expectations, not measured stages.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original build and menu recipe expectation; whipped cream is recorded ingredient wording, not a finished serving or finished dairy/allergen assessment. No measured sweetness, texture or strength; liqueur names alone do not establish dairy. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "hooo-lawd",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Herbal and mint liqueurs and coffee may contrast with chocolate and echo coffee ice cream; balance not measured.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "The documented coffee liqueur and whipped cream may echo coffee ice cream while mint and herbal amaro provide contrasting bitterness. Confirm the current layers and sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/hooo-lawd.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original build and menu identify herbal and mint amari, coffee liqueur and whipped cream; sheet specifies coffee bean garnish and a stirred layered drink. Expected flavor and texture, not direct tasting.",
+          "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact training/menu recipe expectation, not a measured served drink or finished strength. Whipped cream listed; no complete ingredient or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
