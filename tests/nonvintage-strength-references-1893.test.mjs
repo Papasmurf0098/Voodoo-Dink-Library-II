@@ -8,7 +8,7 @@ const d=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'
 const expected={'laurent-perrier-brut-champagne':12,'perrier-jouet':12.5,taittinger:12.5,'veuve-clicquot-yellow-label':12.5,'veuve-clicquot-rose':12.5,'laurent-perrier-rose-brut':12,'moet-chandon':12};
 test('seven specific non-vintage review listings expose dated ABV evidence rather than assigning a vintage or venue number',()=>{
  assert.equal(typeof p.getNonVintageStrengthReference,'function');
- assert.deepEqual(new Set(d.filter(e=>p.getNonVintageStrengthReference(e)).map(e=>e.id)),new Set(Object.keys(expected)));
+ assert.deepEqual(new Set(d.filter(e=>p.getNonVintageStrengthReference(e)&&p.getNonVintageStrengthReference(e).kind!=='producer').map(e=>e.id)),new Set(Object.keys(expected)));
  for(const [id,abv] of Object.entries(expected)){
   const e=d.find(x=>x.id===id),ref=p.getNonVintageStrengthReference(e);
   assert.equal(ref.abv,abv);assert.equal(ref.vintage,undefined);assert.match(ref.scopeLabel,/NV.*(?:tasting|issue)/i);assert.match(ref.supports,/not.*venue/i);assert.match(ref.url,/^https:\/\//);
@@ -28,8 +28,8 @@ test('exact named NV strength answer, source and label checklist distinguish dat
   assert.match(copied,/Documented non-vintage review listing:.*12\.5% ABV.*not the current venue bottle/i);assert.match(copied,/Non-vintage source: https:\/\/www\.wineenthusiast\.com/);assert.doesNotMatch(copied,/Documented producer vintage:|25 proof|Recorded product reference:/);
  }finally{u.close();}
 });
-test('non-vintage proof and comparisons still do not produce numeric ranking; no source inferred for Opera Prima',async()=>{
- for(const [question,expected] of [['Proof of Perrier-Jouet Grand Brut Champagne NV',/No exact proof assigned/i],['Which has higher ABV Perrier-Jouet Grand Brut Champagne NV or Veuve Clicquot Rose Brut Champagne NV?',/no numeric ranking/i],['ABV of Opera Prima Brut Sparkling Wine',/Vintage \/ label needed/i]]){
+test('non-vintage proof and comparisons still do not produce numeric ranking; no source inferred for Caymus',async()=>{
+ for(const [question,expected] of [['Proof of Perrier-Jouet Grand Brut Champagne NV',/No exact proof assigned/i],['Which has higher ABV Perrier-Jouet Grand Brut Champagne NV or Veuve Clicquot Rose Brut Champagne NV?',/no numeric ranking/i],['ABV of Caymus Napa Valley Cabernet Sauvignon',/Vintage \/ label needed/i]]){
   const u=await mount('?q='+encodeURIComponent(question));try{assert.match(u.$('#drinkQuestionJump').textContent,expected);assert.doesNotMatch(u.$('#drinkQuestionJump').textContent,/\d+(?:\.\d+)?% ABV|\d+(?:\.\d+)? proof/);}finally{u.close();}
  }
 });
