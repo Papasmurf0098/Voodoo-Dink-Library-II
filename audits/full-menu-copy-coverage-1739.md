@@ -1,0 +1,5 @@
+# Exhaustive current selected-dish copy coverage · 1739
+
+A single synthetic browser fixture traverses every one of the 67 listed dishes using the actual ordinary dish selector and same existing copy control. It verifies all 64 ordinary dishes copy the public name, exact service/date, original description, source, applicable current note, dated regular amount and portion evidence, and separately scoped prior context only when actually present. The three special-only entries never get a substitute ordinary menu copy. All 116 price rows, 14 independently recorded serving rows, and both historical source dishes are checked; actual 64 clipboard writes of synthetic public content, no route/private query or unsafe links, one control throughout.
+
+Passed independently in New York (8.21s test) and UTC (11.29s test). These are JSDOM synthetic tests, not timing claims or actual-device clipboard checks. No production behavior or catalog/food evidence changes beyond revision marker. 44 hashes, 9 guide contracts and diff verified.

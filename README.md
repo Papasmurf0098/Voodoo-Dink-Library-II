@@ -38,7 +38,7 @@ CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simu
 
 ## Records
 
-[Pairing source coverage](audits/pairing-source-coverage-1703.md) · candidate audit; QA above.
+[Pairing source audit](audits/pairing-source-coverage-1703.md) · candidate; QA above.
 
 [Index](audits/docs-archive-index.json)·[Checkpoint segments](audits/checkpoint-segments.json)
 

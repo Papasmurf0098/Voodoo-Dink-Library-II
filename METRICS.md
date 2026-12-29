@@ -6,7 +6,7 @@
 Catalog:359/360;265 spirits reviewed.
 Food:67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
-Device:iPhone/VoiceOver/offline unverified.
+iPhone/VoiceOver/offline unverified.
 Live1730:3490/zone;320×568/200%,233px copy;838 pairs. [QA](audits/release-1730.md).
 
 [1018](METRICS_HISTORY_through-1018.md)[992](METRICS_HISTORY_through-992.md)[976](METRICS_HISTORY_through-976.md)
