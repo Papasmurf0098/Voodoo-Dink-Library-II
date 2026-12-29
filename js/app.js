@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1798;
+const APP_REVISION = 1799;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -935,6 +935,7 @@ function renderShell() {
           <button type="button" id="styleQuestionJump" class="text-button dish-kids-jump" data-action="open-style-question" hidden disabled></button>
           <div id="pairingWordAlternatives" class="search-scope-notice" hidden><span id="pairingWordAlternativeHint">No joint reviewed pairing. Choose one exact word group, not both. Same stage, source and dishes.</span><button type="button" class="text-button dish-kids-jump" data-action="open-pairing-word-alternative" data-index="0" aria-describedby="pairingWordAlternativeHint" hidden disabled></button><button type="button" class="text-button dish-kids-jump" data-action="open-pairing-word-alternative" data-index="1" aria-describedby="pairingWordAlternativeHint" hidden disabled></button></div>
           <button type="button" id="pairingQuestionJump" class="text-button dish-kids-jump" data-action="open-pairing-question" hidden disabled></button>
+          <p id="pairingShortlistCoverageNotice" class="search-scope-notice" hidden></p>
           <span id="pairingQuestionReturnHome" hidden aria-hidden="true"></span>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <div id="pairingShortlistCopy" class="pairing-shortlist-copy" hidden>
@@ -13541,8 +13542,24 @@ function pairingShortlistCopyText(target){
     ...(tasting?[pairingShortlistTastingLabel(tasting),...(priced?['Separate recorded price and tasting references, not necessarily from the same reviewed sample or venue bottle.']:numeric?['Separate recorded strength and tasting references, not necessarily from the same reviewed sample or venue bottle.']:[])]:[]),
     ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat(),...dishes.flatMap(dish=>{const prior=dishHistoricalMenuCopyLines(dish);return prior.length?['',dish.name,...prior]:[];})].join('\n');
 }
+function renderPairingShortlistCoverage(target,text){
+  const notice=document.querySelector('#pairingShortlistCoverageNotice'),jump=document.querySelector('#pairingQuestionJump');
+  const numeric=!text&&target&&!target.blocked&&target.count>0&&target.count<=5&&target.plainShortlist?.length===target.count?parseLibraryStrengthQuery(target.budget):null;
+  const sourced=numeric?.valid?target.plainShortlist.filter(row=>{
+    const entry=state.entries.find(item=>item.id===row.id);
+    return entry&&pairingShortlistStrengthEvidence(entry,numeric);
+  }).length:0;
+  // The ordinary count remains a catalog reference match, not proof of
+  // explicitly sourced numbers or the actual venue bottle. Never imply
+  // that the remaining records are unavailable.
+  const detail=numeric?.valid&&sourced<target.count?sourced+' of '+target.count+' matches have eligible explicit '+(numeric.unit==='proof'?'proof':'ABV')+' sources. Complete shortlist not copied; open reviewed matches to inspect individual references.':'';
+  if(notice.textContent!==detail)notice.textContent=detail;
+  notice.hidden=!detail;
+  if(detail)jump.setAttribute('aria-describedby',notice.id);else jump.removeAttribute('aria-describedby');
+}
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);
+  renderPairingShortlistCoverage(target,text);
   const preview=host.querySelector('#pairingShortlistNames'),list=preview.querySelector('ul'),names=text&&target?.plainShortlist?.length===target.count?target.plainShortlist:[];
   // Capture focus before replacement: removing a focused name moves focus
   // to the document body before any later test can recover its identity.
