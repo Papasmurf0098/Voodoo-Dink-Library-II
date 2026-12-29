@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1871;
+const APP_REVISION = 1872;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2840,8 +2840,8 @@ function handleClick(event) {
     copyPublicPairingReference(actionTarget);
   } else if(action==='copy-reviewed-related'){
     copyReviewedRelatedPairings(actionTarget);
-  } else if(action==='show-more-reviewed-related'){
-    expandReviewedRelated(actionTarget);
+  } else if(action==='show-more-reviewed-related'||action==='show-first-reviewed-related'){
+    changeReviewedRelated(actionTarget,action==='show-first-reviewed-related');
   } else if(action==='close-reviewed-related-copy'){
     const controls=relatedPairingCopyControls(),{button,fallback}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="close-reviewed-related-copy"]')||fallback.hidden||!button?.isConnected)return;
@@ -11303,14 +11303,14 @@ function displayedRelatedSelection(entry,dishes){
   const visible=scope?.dataset.relatedScope===key?Number(scope.dataset.relatedVisible):6;
   return relatedSelectionForProfile(entry,dishes,visible);
 }
-function expandReviewedRelated(button){
+function changeReviewedRelated(button,collapse=false){
   const entry=state.entries.find(e=>e.id===state.selectedId),section=elements.profilePanel.querySelector('#profileRelated'),dishes=relatedProfileDishScope(entry);
-  if(!entry||!section||button!==section.querySelector('[data-action="show-more-reviewed-related"]')||button.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return;
+  if(!entry||!section||button!==section.querySelector(collapse?'[data-action="show-first-reviewed-related"]':'[data-action="show-more-reviewed-related"]')||button.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return;
   const selection=displayedRelatedSelection(entry,dishes),shown=[...section.querySelectorAll('.related-card')].map(b=>b.dataset.drinkId);
-  if(!selection.scoped||selection.eligibleCount<=selection.entries.length||JSON.stringify(shown)!==JSON.stringify(selection.entries.map(e=>e.id)))return;
-  const next=relatedSelectionForProfile(entry,dishes,selection.entries.length+6),template=document.createElement('template');
+  if(!selection.scoped||(collapse?selection.entries.length<=6:selection.eligibleCount<=selection.entries.length)||JSON.stringify(shown)!==JSON.stringify(selection.entries.map(e=>e.id)))return;
+  const next=relatedSelectionForProfile(entry,dishes,collapse?6:selection.entries.length+6),template=document.createElement('template');
   template.innerHTML=relatedMarkup(entry,next.entries,next,dishes);
-  const replacement=template.content.querySelector('#profileRelated'),first=replacement?.querySelectorAll('.related-card')[shown.length];
+  const replacement=template.content.querySelector('#profileRelated'),first=replacement?.querySelectorAll('.related-card')[collapse?0:shown.length];
   if(!replacement||!first)return;
   if(activeProfileCopyKind==='related-pairing'){++serviceBriefCopySequence;activeProfileCopyKind='';}
   section.replaceWith(replacement);
@@ -11335,6 +11335,7 @@ function relatedMarkup(origin,related,selection,dishes) {
           ${relatedReasonMarkup(origin,entry)}
         </button>`).join('')}</div>
       ${scoped&&selection.eligibleCount>copyCount?'<button type="button" class="text-button service-pairing-jump" data-action="show-more-reviewed-related" aria-describedby="relatedDishScope" aria-controls="profileRelated">Show '+Math.min(6,selection.eligibleCount-copyCount)+' more reviewed choices · '+copyCount+' of '+selection.eligibleCount+'</button>':''}
+      ${scoped&&copyCount>6?'<button type="button" class="text-button service-pairing-jump" data-action="show-first-reviewed-related" aria-describedby="relatedDishScope" aria-controls="profileRelated">Show first 6 reviewed choices</button>':''}
     </section>`;
 }
 
