@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1828;
+const APP_REVISION = 1829;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11698,7 +11698,7 @@ function syncServiceEvidenceJump(){
 }
 function beverageListingRecheckLabel(entry){
   const ref=getBeverageListingRecheck(entry);
-  return ref?'Menu listing rechecked '+ref.checkedAt+' · '+ref.section+' · listing only; actual venue availability not confirmed.'+(entry.family==='Wine'?' Served bottle and vintage not confirmed.':''):'';
+  return ref?'Menu listing rechecked '+ref.checkedAt+' · '+ref.section+' · listing only; actual venue availability not confirmed.'+(entry.family==='Wine'?' Served bottle and vintage not confirmed.':entry.family==='Spirit'?' Bottle and expression not confirmed.':''):'';
 }
 function comparisonMenuAvailability(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);

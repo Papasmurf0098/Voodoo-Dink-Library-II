@@ -5902,9 +5902,29 @@ const BEVERAGE_LISTING_RECHECK=Object.freeze({
   "aperol-spritz":Object.freeze({"name":"Aperol Spritz","family":"Cocktail","section":"Brunch · Bubbles","menuLabel":"Aperol Spritz"}),
   "happy-hour-margarita":Object.freeze({"name":"Happy Hour Margarita","family":"Cocktail","section":"Happy Hour only · Cocktails","menuLabel":"Happy Hour Margarita"}),
   "house-old-fashioned":Object.freeze({"name":"Old Fashioned","family":"Cocktail","section":"Happy Hour only · Old Fashioneds","menuLabel":"Old Fashioned"}),
+  "belvedere-organic-vodka":Object.freeze({"name":"Belvedere Organic Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Belvedere"}),
+  "chopin-potato-vodka":Object.freeze({"name":"Chopin Potato Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Chopin"}),
+  "grey-goose-vodka":Object.freeze({"name":"Grey Goose Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Grey Goose"}),
+  "svedka-vodka":Object.freeze({"name":"SVEDKA Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Svedka"}),
+  "ketel-one-vodka":Object.freeze({"name":"Ketel One Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Ketel One"}),
+  "skyy-vodka":Object.freeze({"name":"SKYY Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Skyy"}),
+  "elit-vodka-by-stoli":Object.freeze({"name":"elit Vodka by Stoli","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Stoli Elite"}),
+  "stoli-vanil":Object.freeze({"name":"Stoli Vanil","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Stoli Vanilla"}),
+  "titos-handmade-vodka":Object.freeze({"name":"Tito's Handmade Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Tito's Handmade"}),
+  "wheatley-vodka":Object.freeze({"name":"Wheatley Vodka","family":"Spirit","category":"Vodka","section":"Spirits · Vodka","menuLabel":"Wheatley"}),
+  "aviation-american-gin":Object.freeze({"name":"Aviation American Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Aviation"}),
+  "beefeater-london-dry-gin":Object.freeze({"name":"Beefeater London Dry Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Beefeater"}),
+  "empress-1908-indigo-gin":Object.freeze({"name":"Empress 1908 Indigo Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Empress"}),
+  "gray-whale-gin":Object.freeze({"name":"Gray Whale Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Gray Whale Gin"}),
+  "hendricks-gin":Object.freeze({"name":"Hendrick's Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Hendrick's"}),
+  "monkey-47-schwarzwald-dry-gin":Object.freeze({"name":"Monkey 47 Schwarzwald Dry Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Monkey 47"}),
+  "sipsmith-london-dry-gin":Object.freeze({"name":"Sipsmith London Dry Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"Sipsmith"}),
+  "st-george-botanivore":Object.freeze({"name":"St. George Botanivore","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"St. George Botanivore"}),
+  "st-george-terroir-gin":Object.freeze({"name":"St. George Terroir Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"St. George Terroir"}),
+  "the-botanist-islay-dry-gin":Object.freeze({"name":"The Botanist Islay Dry Gin","family":"Spirit","category":"Gin","section":"Spirits · Gin","menuLabel":"The Botanist"}),
 });
 export function getBeverageListingRecheck(entry){
   const row=entry&&Object.hasOwn(BEVERAGE_LISTING_RECHECK,entry.id)?BEVERAGE_LISTING_RECHECK[entry.id]:null;
-  if(!row||entry.name!==row.name||entry.family!==row.family||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-29')return null;
+  if(!row||entry.name!==row.name||entry.family!==row.family||row.category&&entry.category!==row.category||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-29')return null;
   return {...row,scope:'Menu listing only',checkedAt:'2026-12-29',sourceUrl:'https://voodoobayou.com/menu/'};
 }
