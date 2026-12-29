@@ -7307,9 +7307,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference gentle smoke impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "Gentle smoke in the reference aroma and sweet smoke on the finish could echo hickory smoke; vanilla and chai spice on the palate provide a contrasting direction. Buffalo sauce and spirit warmth may combine; check heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ship.highwest.com/products/campfire",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer 92-proof Campfire blend reference describes gentle smoke, butterscotch and sandalwood nose; vanilla, salted caramel, toasted bread, red berry and chai spice palate; sweet smoke and spice finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current 92-proof named producer release, not verified venue bottling or a batch-wide claim. Smoke here is aroma/finish rather than standalone palate descriptor. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -8124,9 +8133,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "Smoke in the whiskey echoes the hickory-smoked chicken; the blue cheese adds a rich counterpoint.",
+            "reason": "Applewood smoke in the reviewed sample’s finish, more apparent with water, could echo hickory-smoked wings; toasted oak and caramel make a different palate direction. Consider Buffalo sauce heat and the assertive spirit.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://nycwhiskeyreview.com/iron-smoke-straight-bourbon-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "March 2026 independent review describes toasted oak, caramel, vanilla and apple on palate; the neat sample was assertive, and applewood smoke was more apparent with water. The producer separately describes applewood smoke on the finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Dated March 2026 80-proof straight bourbon sample; reviewer disclosed a complimentary sample; not Casket Strength or verified venue pour. Do not infer universal texture, heat or the same dilution behavior. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -12326,9 +12344,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference peat smoke, smoke impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The producer-described smoke and fruit palate may echo hickory smoke while the creamy texture contrasts the Buffalo sauce. This is a strong flavor direction; consider sauce heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.compassboxwhisky.com/products/the-peat-monster",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer reference assigns smoke, fruit and creaminess to palate, with sweet smoke and driftwood nose. Spiced apple and vanilla are broader aromatic character, not individually established palate notes.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named current producer release, not verified venue bottling or earlier blends. Spiced apple and vanilla are not separately assigned to palate; creaminess is sensory texture, not dairy content. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14087,9 +14114,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference bonfire, tar impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The 2023 sample’s smoked barley and earthy peat palate could echo the wings’ hickory smoke; orange offers another flavor direction. Consider sauce heat and a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://wordsofwhisky.com/lagavulin-16-years-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Specific 2023 review notes bonfire and tar aroma, smoked barley, orange and earthy peat palate with viscous texture, medium finish with salt, caramel and walnut notes.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific 2023 reviewer sample, not verified venue batch or universal Lagavulin profile. Walnut and salt are sensory wording, not ingredient, allergen or sodium data. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14279,9 +14315,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference peat smoke, peat impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The original 10-year reference’s peat and maritime impression may echo hickory smoke; lingering sweetness gives a contrasting direction. Intense smoke and Buffalo sauce heat could overwhelm, so use a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laphroaig.com/whiskies/10-year-old",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original producer expression describes peat smoke and seaweed aroma, peat, salinity and sweet impression in palate, full body, extended smoky maritime finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original 10-year expression, not cask-strength or sherry-finished variants or verified venue bottle. Sweetness and salinity are sensory descriptions, not sugar or salt measurements. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14843,9 +14888,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference light smoke impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The 2020 reference’s light smoke aroma and restrained smoky finish could echo hickory smoke; orchard fruit and malt palate contrast the Buffalo sauce. Check heat before recommending.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyunplugged.com/2020/04/12/tasting-notes-oban-14-years-old/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 independent tasting gives heather, citrus, honey, malt and light smoke aroma; orchard fruit, malt, salt and oak spice palate; orange zest fades as restrained smoke persists on finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named 2020 independent sample, not verified venue bottle or finish for other releases. Smoke is recorded on aroma/finish, not a separate palate flavor. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -17594,9 +17648,18 @@
           {
             "dishId": "wings",
             "name": "Hickory Smoked Chicken Wings",
-            "reason": "If the bottle matches this reference: The reference peat impressions echo the wings’ hickory smoke; blue cheese provides a rich savory counterpoint.",
+            "reason": "The cited pure malt’s peat palate and oak/peat finish can echo hickory smoke; banana, orange and malt provide another direction with the Buffalo sauce. Consider spirit and sauce heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.nikka.com/en/brands/taketsuru/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer describes apple, apricot, toast and vanilla aroma; banana, orange, malt and peat palate; light layered texture and dark chocolate, oak, and peat finish.",
+              "dishFacts": "Regular Hickory Smoked Chicken Wings (8) menu in Lunch and Dinner lists Blue Cheese, Buffalo Sauce and Celery. Separate Tuesday/bar minimum and four-wing lunch-combo listings are not the regular order. The menu does not establish sauce recipe, heat, blue cheese format or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current Pure Malt producer reference, not older age-stated variants or verified venue pour. Dark chocolate and fruit are tasting descriptions, not ingredient or sugar claims. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
