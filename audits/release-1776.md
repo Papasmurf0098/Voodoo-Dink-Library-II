@@ -1,0 +1,7 @@
+# Release 1776 verification · 2026-12-29 UTC
+
+- [PR394](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/394), main `a9dae59120e77c244783de78c1000ffe5df92591`, tree `040e9f050a6b0e4e07d39d9bc3dbd71dafcf8b45`, tested synthetic `309c487328e186e6289cccfe80773d80f47ab943`; fetched exact main tree and ordered parents match.
+- [CI52544953631](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52544953631): 834+925+937+898=3594 tests per zone NY/UTC; eight exact shard logs and both gates success, zero fail/cancel/skip/todo/TypeErrors, 44 release hashes and 9 guide contracts.
+- [Pages52546205963](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52546205963): all three jobs success. Own public Chrome normal update1771→1776 retained 19/19 core, menu and 25/25 optional PDF originals verified without resave. Not disconnected testing.
+- Public Chrome recommendation alias: Filet wine has zero reviewed matches, now exact scoped action shows zero (burger selection stays until clicked). Raw Oysters wine has three reviewed matches (Barone Fini, Cave de Lugny, Santa Margherita); partial oysters exact choice and original wording return. Example guide has 76 unique IDs; ID75 beer under $8 for Frenchmen Fried Oysters shows two reviewed $7 matches, scoped to draft Stella and bottled/canned Michelob ULTRA. Own tabs closed; user informed.
+- Full published byte comparison unavailable. Physical iPhone, VoiceOver, venue availability, disconnected upgrade and clipboard bytes not verified.

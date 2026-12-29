@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import{createHash}from'node:crypto';import{mount,until}from'./app-fixture.mjs';
-const cases=[['Recommend a wine for Filet',74,'filet',''],['Suggest beers under $8 for Frenchmen Fried Oysters',75,'frenchmen-fried-oysters','under $8']];
+const cases=[['Recommend a wine for Raw Oysters',74,'raw-oysters',''],['Suggest beers under $8 for Frenchmen Fried Oysters',75,'frenchmen-fried-oysters','under $8']];
 test('natural service recommendation examples are discoverable first in existing pairing guide, preserving every earlier runnable ID',async()=>{
  const u=await mount('?menu=listed');try{
   u.click('#searchQuestionHelp summary');const help=u.$('#searchQuestionHelp'),groups=[...help.querySelectorAll('.search-question-group')];
@@ -10,7 +10,7 @@ test('natural service recommendation examples are discoverable first in existing
   for(const [q,id,dish,budget] of cases){
    if(!help.open)u.click('#searchQuestionHelp summary');
    const b=groups[1].querySelector('[data-example="'+id+'"]');assert.equal(b.textContent,q);b.click();assert.equal(help.open,false);assert.equal(u.$('#searchInput').value,q);
-   const jump=u.$('#pairingQuestionJump');await until(()=>!jump.hidden);assert.equal(jump.dataset.dish,dish);assert.equal(jump.dataset.budget,budget);assert.equal(u.$('#dishSelect').value,'');
+   const jump=u.$('#pairingQuestionJump');await until(()=>!jump.hidden);assert.equal(jump.dataset.dish,dish);assert.equal(jump.dataset.budget,budget);assert.ok(Number(jump.dataset.count)>0,q);assert.equal(u.$('#dishSelect').value,'');
    const origin=u.win.location.href;u.click('#pairingQuestionJump');assert.equal(u.$('#dishSelect').value,dish);u.click('#pairingQuestionReturn');await until(()=>u.win.location.href===origin);assert.equal(u.$('#searchInput').value,q);
   }
  }finally{u.close();}

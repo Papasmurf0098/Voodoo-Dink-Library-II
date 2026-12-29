@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1776;
+const APP_REVISION = 1780;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -95,7 +95,7 @@ const STRENGTH_PAIRING_EXAMPLE='Which bourbons under 100 proof pair with Filet?'
 const NAMED_PRIMARY_STAGE_EXAMPLE='What is the finish of Monkey Shoulder?';
 const NAMED_INDEPENDENT_STAGE_EXAMPLE='What is the independent finish of Monkey Shoulder?';
 const MEAL_DIRECT_EXAMPLES=Object.freeze(['How many ounces is Filet at dinner?','How much is Raw Oysters at lunch?','Is Avocado Toast on the brunch menu?','Does Avocado Toast list bacon at brunch?','Compare prices of Filet at dinner and Avocado Toast at brunch']);
-const SERVICE_RECOMMENDATION_EXAMPLES=Object.freeze(['Recommend a wine for Filet','Suggest beers under $8 for Frenchmen Fried Oysters']);
+const SERVICE_RECOMMENDATION_EXAMPLES=Object.freeze(['Recommend a wine for Raw Oysters','Suggest beers under $8 for Frenchmen Fried Oysters']);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze([...SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions),NONALCOHOLIC_PAIRING_EXAMPLE,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE,SECTION_PRICE_COMPARISON_EXAMPLE,ALTERNATE_STRENGTH_EXAMPLE,EXTREMA_PRICE_EXAMPLE,STRENGTH_TASTING_EXAMPLE,STRENGTH_PAIRING_EXAMPLE,NAMED_PRIMARY_STAGE_EXAMPLE,NAMED_INDEPENDENT_STAGE_EXAMPLE,...MEAL_DIRECT_EXAMPLES,PRICED_TASTING_EXAMPLE,PRICED_TASTING_PAIRING_EXAMPLE,...SERVICE_RECOMMENDATION_EXAMPLES]);
 // Retain the existing three top-level topics and exact example indices.
 // The now-long Drink references group has contiguous named subtopics.
@@ -11888,7 +11888,12 @@ function pairingQuestionIntent(query,allowServiceAlias=true){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
   // budget question names one drink scope and one or two entire listed dishes.
-  const raw=String(query||'').trim().replace(/\?$/,'').trim().replace(/\b(?:would\s+)?(?:pairs?|go(?:es)?)\s+(?:well\s+)?with\b/i,'pair with');
+  const raw=String(query||'').trim().replace(/\?$/,'').trim()
+    // Explicit numeric dollars are the menu's printed USD unit; no word
+    // numbers, negative amounts, other currencies or rounding are inferred.
+    .replace(/\bbetween\s+(\d+(?:\.\d{1,2})?)\s+and\s+(\d+(?:\.\d{1,2})?)\s+(?:US\s+)?dollars?\b/gi,(_,a,b)=>'between $'+a+' and $'+b)
+    .replace(/(^|[\s(])(\d+(?:\.\d{1,2})?)\s+(?:US\s+)?dollars?\b/gi,(_,space,n)=>space+'$'+n)
+    .replace(/\b(?:would\s+)?(?:pairs?|go(?:es)?)\s+(?:well\s+)?with\b/i,'pair with');
   const compound=compoundCrossStagePairingIntent(raw)||compoundStrengthTastingPairingIntent(raw)||compoundPriceTastingPairingIntent(raw)||compoundIngredientPhrasePairingIntent(raw)||compoundWordTastingPairingIntent(raw);if(compound)return compound;
   const numeric=numericPairingQuestionIntent(raw);if(numeric)return numeric;
   const priced=/^(?:what|which)\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
@@ -11926,6 +11931,28 @@ function pairingQuestionIntent(query,allowServiceAlias=true){
   // Keep raw dollar amounts, comparison operators, proof/ABV and dish words
   // intact. No permissive fallback if the translated scoped request fails.
   if(allowServiceAlias){
+    // A service request can explicitly name one or two contiguous recorded
+    // ingredient phrases; preserve the exact source grammar and optional
+    // published price, never treat "without" or an allergy as a match.
+    const ingredientRequest=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) listing the exact (phrase|phrases) (.+?) for (.+)$/i.exec(raw)||
+      /^(?:what[’']?s|what is) (?:a |an )?good (.+?) listing the exact (phrase|phrases) (.+?) for (.+)$/i.exec(raw);
+    if(ingredientRequest){
+      const canonical='Which '+ingredientRequest[1]+' list the exact '+ingredientRequest[2]+' '+ingredientRequest[3]+' and pair with '+ingredientRequest[4];
+      const answer=pairingQuestionIntent(canonical,false),budget=answer?.budget||'';
+      const phrase=parseRegularDrinkPriceQuery(budget)||parseRecordedIngredientPhraseQuery(budget);
+      return answer&&phrase?.ingredientPhrase&&phrase.valid!==false?answer:null;
+    }
+    // Explicit tasting-stage phrasing, e.g. "Recommend bourbons with
+    // vanilla on the palate for Filet". An arbitrary "with" phrase is
+    // not a tasting assertion, recipe ingredient or allergy clearance.
+    const tastingRequest=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) with (.+?) for (.+)$/i.exec(raw)||
+      /^(?:what[’']?s|what is) (?:a |an )?good (.+?) with (.+?) for (.+)$/i.exec(raw);
+    if(tastingRequest){
+      const canonical='Which '+tastingRequest[1]+' have '+tastingRequest[2]+' and pair with '+tastingRequest[3];
+      const answer=pairingQuestionIntent(canonical,false);
+      const budget=answer?.budget||'';
+      return answer&&(answer.tastingStage||parseRegularDrinkPriceQuery(budget)?.tastingStage||parseLibraryStrengthQuery(budget)?.stage||parseCrossStageTastingQuery(budget))?answer:null;
+    }
     const request=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) (?:for|with) (.+)$/i.exec(raw)||
       /^(?:what[’']?s|what is) (?:a |an )?good (.+?) (?:for|with) (.+)$/i.exec(raw)||
       /^(.+?) pairings? (?:for|with) (.+)$/i.exec(raw);
