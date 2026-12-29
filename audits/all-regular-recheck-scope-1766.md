@@ -1,0 +1,3 @@
+# Exhaustive selected reference recheck isolation across 67 dishes · 1766
+
+Traversed every listed dish in the existing selected dish control using synthetic DOM data; verified the exactly four source-bound independent rechecks and no cue or copied recheck for the other 63 scopes, including special-only dishes. Each of the 67 selected public references copied its exact dish through the single existing control, with no private route or local save writes. Both America/New_York and UTC passed. No production change beyond revision marker; this guards stale evidence across repeated service navigation after recheck integration. No venue stock or actual clipboard/device claims.
