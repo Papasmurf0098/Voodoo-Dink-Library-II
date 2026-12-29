@@ -2615,6 +2615,23 @@ export function getRelated(entries, entry, limit = 6) {
   return scored.slice(0,limit).map(item=>item.candidate);
 }
 
+// A related profile remains a same-family documented connection. Within
+// an explicit one/two-dish scope, prioritize only current-listed references
+// with exact item-specific reviewed relationships for every scoped dish.
+// Ordinary getRelated ordering is untouched; no venue, taste, price or
+// dietary claims and no substitution of an unmatched dish.
+export function getRelatedForReviewedDishes(entries,origin,dishIds=[],limit=6){
+  const ordinary=()=>({entries:getRelated(entries,origin,limit),reviewedIds:new Set(),eligibleCount:0,scoped:false});
+  const ids=Array.isArray(dishIds)?dishIds:[];
+  const reviewed=(e,id)=>e?.pairings?.restaurant?.some(p=>p.dishId===id&&p.reason&&p.sourceUrl&&p.editorialReview?.checkedAt&&p.editorialReview?.drinkSourceUrl&&p.editorialReview?.foodSourceUrl);
+  if(!origin||origin.menu?.status!=='listed'||origin.duplicateOf||ids.length<1||ids.length>2||new Set(ids).size!==ids.length||!ids.every(id=>typeof id==='string'&&id&&reviewed(origin,id)))return ordinary();
+  const ranked=getRelated(entries,origin,entries.length);
+  const matches=ranked.filter(e=>e.menu?.status==='listed'&&!e.duplicateOf&&ids.every(id=>reviewed(e,id)));
+  const allReviewedIds=new Set(matches.map(e=>e.id));
+  const shown=[...matches,...ranked.filter(e=>!allReviewedIds.has(e.id))].slice(0,limit);
+  return {entries:shown,reviewedIds:new Set(shown.filter(e=>allReviewedIds.has(e.id)).map(e=>e.id)),eligibleCount:matches.length,scoped:true};
+}
+
 export function catalogStats(entries) {
   const families = new Set(entries.map((entry) => entry.family));
   const highConfidence = entries.filter((entry) => entry.research?.confidence === 'High').length;

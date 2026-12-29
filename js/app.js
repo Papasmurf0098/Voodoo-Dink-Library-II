@@ -37,7 +37,7 @@ import {
   findSupplementalProductMatches,
   filterCatalog, countTastingStageOptions,
   getCategories,
-  getRelated,
+  getRelated, getRelatedForReviewedDishes,
   relatedReasons,
   normalizeText, resolveExactListedDrink, resolveExactAvailabilityDrink, parseMenuAvailabilityQuery,
   sortCatalog,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1846;
+const APP_REVISION = 1847;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8198,7 +8198,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
   // still work normally and can change the eligible study collection.
   if (!fromHistory && !studyRound) { recordRecentHistory(id); updateStorageStatus(); }
   document.title = `${entry.name} · Voodoo`;
-  const related = getRelated(state.entries, entry, 6);
+  const relatedDishes=relatedProfileDishScope(entry),relatedSelection=getRelatedForReviewedDishes(state.entries,entry,relatedDishes.map(d=>d.id),6),related=relatedSelection.entries;
   const saved = state.favorites.has(entry.id);
   const strength = formatStrength(entry.strength);
   const sourceFields = researchFields(entry);
@@ -8241,6 +8241,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
         ${tasting ? '<button data-profile-section="profileTasting">Tasting profile</button>' : ''}
         <button data-profile-section="profilePairings">Food pairings</button>
+        ${relatedSelection.scoped&&related.length?'<button data-profile-section="profileRelated">Related dish references</button>':''}
         <button data-profile-section="profileCompare"${priceTasteComparisonShortcut(entry)?' data-current-price-taste>Compare current price and tasting matches':'>Compare'}</button>
         <button data-profile-section="profileSources">Accuracy & sources</button>
       </nav>
@@ -8283,7 +8284,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
           ${tasting}
           ${compareMarkup(entry, related)}
           ${pairingsMarkup(entry)}
-          ${relatedMarkup(entry,related)}
+          ${relatedMarkup(entry,related,relatedSelection,relatedDishes)}
         </div>
 
         <aside class="profile-aside">
@@ -11150,19 +11151,34 @@ function pairingsMarkup(entry) {
 }
 
 
-function relatedMarkup(origin,related) {
+function relatedProfileDishScope(entry){
+  if(studyRound||state.foodUnavailable||state.pendingDish||state.dishLegacy||entry.menu?.status!=='listed')return [];
+  const kind=returnOrigin?.kind;
+  let candidates=[];
+  if(kind==='pairing-shortlist'){const request=shortlistProfilePairing(entry);if(!request)return [];candidates=[request.dish,request.second].filter(Boolean);}
+  else if(kind==='table-separate'){const separate=tableSeparateProfileContext(entry);if(!separate)return [];candidates=[separate.dish];}
+  else if(kind==='table-pairing'||kind==='regular-price-member'){const shared=tableProfileSecondary(entry);if(shared)candidates=[shared.primary,shared.dish];}
+  if(!candidates.length){const primary=primaryServicePairing(entry);if(primary)candidates=[{id:primary.dishId}];}
+  const dishes=candidates.map(d=>state.food.find(current=>current.id===d.id&&current.status==='listed'));
+  return dishes.every(Boolean)?dishes:[];
+}
+function relatedMarkup(origin,related,selection,dishes) {
   if (!related.length) return '';
+  const scoped=selection?.scoped&&dishes.length,scopeName=dishes.map(d=>d.name).join(' and ');
+  const scopeLine=scoped?(selection.eligibleCount?'Shared reviewed dish references first for '+scopeName+'.':'No related reference has an exact reviewed pairing for '+scopeName+'. Other related references remain below.')+' Related references are not interchangeable or filtered to the original price, strength, tasting or ingredient conditions.':'';
   return `
-    <section class="content-section related-section">
+    <section class="content-section related-section" id="profileRelated" tabindex="-1">
       <div class="section-heading"><span>03</span><h2>Related references</h2></div>
       <p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>
+      ${scoped?'<p class="comparison-hint" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':''}
       <div class="related-rail">${related.map((entry) => `
-        <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}">
-          <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':''}</small>
+        <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}"${scoped?' data-related-pairing-match="'+selection.reviewedIds.has(entry.id)+'"':''}>
+          <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))?' · '+escapeHtml(exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))):''}</small>
           <strong>${escapeHtml(entry.name)}</strong>
           <span>${flavorPreviewMarkup(entry)}</span>
           ${entry._previewScope?previewReferenceMarkup(entry):''}
           ${relatedReasonMarkup(origin,entry)}
+          ${scoped&&selection.reviewedIds.has(entry.id)?'<small class="related-pairing-match">'+(dishes.length===2?'Both reviewed dish pairings':'Reviewed dish pairing')+'</small>':''}
         </button>`).join('')}</div>
     </section>`;
 }

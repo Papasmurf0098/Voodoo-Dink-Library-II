@@ -1,0 +1,48 @@
+{
+  "contexts": 846,
+  "withEligible": 686,
+  "noShared": 160,
+  "priorNone": 74,
+  "afterNone": 0,
+  "increase": 472,
+  "decrease": 0,
+  "priorCount": 2156,
+  "afterCount": 3354,
+  "examples": [
+    {
+      "entry": "Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels",
+      "dish": "Midnight Fortune",
+      "before": 0,
+      "after": 6,
+      "first": "Old Forester 1910 Old Fine Whisky"
+    },
+    {
+      "entry": "Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels",
+      "dish": "Cajun Ribeye",
+      "before": 0,
+      "after": 6,
+      "first": "Iron Smoke Straight Bourbon Whiskey"
+    },
+    {
+      "entry": "Blanton's Gold Edition",
+      "dish": "Famous Cornbread",
+      "before": 0,
+      "after": 6,
+      "first": "Old Charter Oak Chinkapin Oak"
+    },
+    {
+      "entry": "Eagle Rare 10 Year",
+      "dish": "Midnight Fortune",
+      "before": 0,
+      "after": 6,
+      "first": "Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels"
+    },
+    {
+      "entry": "Eagle Rare 10 Year",
+      "dish": "Cajun Ribeye",
+      "before": 0,
+      "after": 6,
+      "first": "Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels"
+    }
+  ]
+}
