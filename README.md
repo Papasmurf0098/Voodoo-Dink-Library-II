@@ -2,7 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1780: [PR395](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/395),3604/zone; [QA](audits/release-1780.md).
+Verified1785: [PR396](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/396),3616/zone; [QA](audits/release-1785.md).
 
 ## Quick guide
 
