@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1625;
+const APP_REVISION = 1631;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7547,7 +7547,13 @@ function renderDishExamples(results) {
   const hadFocus = details.contains(focused);
   const activeId = focused?.dataset?.drinkId;
   // A small result list is already a shortlist. Preserve the entire deck.
-  const picks = state.dish && results.length>=8 ? pairingExamples(results,state.dish) : [];
+  // Prefer exact pairing-specific references only in ordinary browsing.
+  // A focused source, search, stage or strength task keeps its existing examples.
+  const preferItemEvidence=!state.query.trim()&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!state.strengthScope;
+  const picks = state.dish && results.length>=8 ? pairingExamples(results,state.dish,5,{preferItemEvidence}) : [];
+  const exampleNote=details.querySelector('.dish-examples-note');
+  const note=preferItemEvidence?'A few different styles from your current matching drinks; item-specific evidence is preferred within each style, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.':'A few different styles from your current matching drinks, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.';
+  if(exampleNote.textContent!==note)exampleNote.textContent=note;
   const available = picks.length>=3;
   details.dataset.hasExamples = String(available);
   details.hidden = !available || Boolean(studyRound);
