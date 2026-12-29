@@ -1,0 +1,3 @@
+# Exact ordinary price answers carry price-only recheck scope · 1763
+
+A named Lunch price now shows the separately verified unchanged printed amount date without importing Dinner, wording, special price or portion claims. An unqualified exact two-meal price or same-dish Lunch/Dinner comparison retains both original printed rows and price check dates, with one combined independent recheck line rather than repeating it. Exact copied price references preserve matching meal scope, existing comparison caveats and no private query. Three initial cases failed on missing recheck; 25 related tests per America/New_York and UTC passed including original meal-specific, mixed-pair and exact price comparison contracts. No data or original price dates changed; synthetic DOM only.

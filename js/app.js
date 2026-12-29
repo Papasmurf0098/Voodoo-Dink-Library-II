@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1762;
+const APP_REVISION = 1763;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13810,7 +13810,7 @@ function dishMealPriceReferenceMarkup(dish){
   const {lunch,dinner,comparisons}=compareDishMealPrices(dish);
   const rates=[['Lunch',lunch],['Dinner',dinner]].map(([meal,rate])=>rate?`<p><strong>${meal} regular ${escapeHtml(rate.rate)}</strong>${rate.portion?' · '+escapeHtml(rate.portion):''}${rate.listedServing?' · '+escapeHtml(regularDishServingText(rate)):''} · Checked ${escapeHtml(rate.checkedAt)}. <a href="${escapeAttribute(rate.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></p>`:`<p>No recorded ${meal} price${regularDishPriceNeedsRecheck(dish,meal)?' · price needs recheck':''}.</p>`).join('');
   const difference=comparisons.length?'<ul>'+comparisons.map(row=>'<li>'+escapeHtml(dishMealDifferenceLabel(row))+'</li>').join('')+'</ul>':'<p>No exact price difference established.</p>';
-  return '<h3>Recorded Lunch / Dinner rates · '+escapeHtml(dish.name)+'</h3>'+rates+difference+'<p>Comparison of printed amounts only; not confirmation of equal serving size or preparation. Specials, combinations and add-on charges are separate. Confirm current price and portion.</p>';
+  return '<h3>Recorded Lunch / Dinner rates · '+escapeHtml(dish.name)+'</h3>'+rates+(lunch&&dinner?regularDishRecheckMarkup(dish,{field:'price'}):'')+difference+'<p>Comparison of printed amounts only; not confirmation of equal serving size or preparation. Specials, combinations and add-on charges are separate. Confirm current price and portion.</p>';
 }
 function exactDishPriceQuestionLabel(dish,service=''){
   const rates=getPublishedRegularDishRates(dish).filter(rate=>!service||rate.service===service),prefix=(rates.length?'Recorded regular prices':'No recorded regular price')+' · '+dish.name;
@@ -13968,14 +13968,20 @@ function exactFoodPriceCopyText(target){
     comparison=comparisons.length?comparisons.map(dishMealDifferenceLabel):['No exact price difference established.'];
   }
   if(!items.length||items.some(item=>!item.rate||!safeUrl(item.rate.sourceUrl)))return '';
+  // For exactly two records of one dish, one joint recheck is enough;
+  // different dishes or a single meal keep independent source scope.
+  const sameDishMeals=items.length===2&&items[0].dish.id===items[1].dish.id&&items.some(item=>item.meal==='Lunch')&&items.some(item=>item.meal==='Dinner');
+  const combinedRecheck=sameDishMeals?regularDishRecheckText(items[0].dish,{field:'price'}):'';
+  const recheckLine=(dish,meal)=>{const text=regularDishRecheckText(dish,{field:'price',meal});return !combinedRecheck&&text?[text]:[];};
   return ['Recorded regular menu price reference'+(items.length===1?'':'s'),
     'Separate printed prices, not current quotes, actual servings, serving equivalence or value.',
     ...items.flatMap(({dish,meal,rate})=>['',dish.name+' · '+meal+' regular',
       rate.rate+' · price checked '+rate.checkedAt,
       ...(rate.portion?[rate.portion]:[]),
       ...(rate.listedServing?[regularDishServingText(rate)]:[]),
-      'Price source: '+safeUrl(rate.sourceUrl),
+      'Price source: '+safeUrl(rate.sourceUrl),...recheckLine(dish,meal),
       ...(safeUrl(rate.listedServing?.sourceUrl)?['Portion source: '+safeUrl(rate.listedServing.sourceUrl)]:[])]),
+    ...(combinedRecheck?['',combinedRecheck]:[]),
     ...(comparison.length?['','Recorded printed amount comparison:',...comparison]:[]),
     'Specials, combinations and add-on charges remain separate. Confirm current price and portion.'].join('\n');
 }
@@ -14212,7 +14218,7 @@ function renderNamedDishPriceReference(target=foodProgramQueryProspect()){
   panel.classList.toggle('serving-comparison-reference',comparisonVisible);
   panel.closest('.pairing-finder')?.classList.toggle('has-scoped-comparison',comparisonVisible);
   panel.setAttribute('aria-label',target?.kind==='dish-meal-wording'?'Recorded meal menu wording':target?.kind==='dish-meal-listing'?'Recorded menu service listing':target?.kind==='dish-scoped-price-pair'?'Recorded meal price references':target?.kind==='dish-serving-pair'?(servingPair?.overlap?'Recorded portion reference':'Recorded portion comparison'):target?.kind==='dish-serving'?(target.service.startsWith('program:')?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
-  const markup=scopedPricePair?dishScopedPricePairMarkup(scopedPricePair):servingPair?dishPairServingMarkup(servingPair):pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-meal-wording'?namedMealWordingMarkup(dish,target.service,target.componentWords):target.kind==='dish-meal-listing'?namedMealListingMarkup(dish,target.service):target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit,target.service):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true,service:target.service})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'';
+  const markup=(scopedPricePair?dishScopedPricePairMarkup(scopedPricePair):servingPair?dishPairServingMarkup(servingPair):pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-meal-wording'?namedMealWordingMarkup(dish,target.service,target.componentWords):target.kind==='dish-meal-listing'?namedMealListingMarkup(dish,target.service):target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit,target.service):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true,service:target.service})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'')+(dish&&target.kind==='dish-price'?regularDishRecheckMarkup(dish,{field:'price',meal:target.service}):'');
   if(panel.innerHTML!==markup){if(panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});panel.innerHTML=markup;}
   placeNamedMealPracticeActions(target);
 }
