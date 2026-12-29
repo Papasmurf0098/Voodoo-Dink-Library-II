@@ -614,7 +614,7 @@ test('pairing resume never reuses an answer for a different dish and completed p
     ui.click('[data-action="study-end"]');
     dish.value='jambalaya';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     start.click();
-    for(let i=0;i<3;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
+    for(let i=0;i<7;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
     assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
     ui.click('[data-action="study-exit"]');assert.doesNotMatch(start.textContent,/Resume/);
   }finally{ui.close();}
@@ -881,7 +881,7 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     assert.equal(ui.$('#dishLookupEmpty').hidden,false);
     assert.equal(ui.win.location.href,url);
     setQuery('');
-    assert.match(ui.$('#dishLookupCount').textContent,/34 dishes/); // prior 31 plus reviewed wine matches for Filet, Chicken and Biscuit, Wood-Fired Oysters
+    assert.match(ui.$('#dishLookupCount').textContent,/35 dishes/); // prior 31 plus reviewed Wine matches for Filet, Chicken and Biscuit, Wood-Fired Oysters, Jambalaya
     assert.equal(ui.$('#dishLookupResults').children.length,8);
     setQuery('two-piece fried chicken');
     assert.match(ui.$('[data-action="choose-dish"][data-dish="fried-chicken-lunch-special"]').textContent,/3 in your selection.*6 reviewed drink suggestions overall/s);

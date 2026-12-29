@@ -1534,7 +1534,7 @@ test('malformed menu is recoverable and never shown as a successful empty menu',
     ui.click('[data-action="retry-food"]');
     await until(()=>ui.$('#foodStatus').hidden);
     assert.equal(ui.$('#dishSelect').value,'jambalaya');
-    assert.equal(ui.$('#resultCount').textContent,'3 profiles');
+    assert.equal(ui.$('#resultCount').textContent,'8 profiles');
   }finally{ui.close();}
 });
 
