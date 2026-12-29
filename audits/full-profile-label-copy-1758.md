@@ -1,0 +1,5 @@
+# Fresh exhaustive public-only label-check coverage · 1758
+
+Executed the checked-in `scripts/verify-profile-label-copy.mjs` at exact unchanged candidate1757 `ab6013949b29ff20a22d22b07ef9efce2e5ad3c8` in America/New_York and UTC, verifying the exact HEAD before/after and clean worktree. Both completed successfully: 133 eligible profiles, 8 representative exclusions, 10 exact identity contexts, 4 menu/product conflicts and 17 alternate numeric contexts. All eligible profile copy controls matched their exact names; source-scoped public text and empty observation fields contained no private query or saved membership, and local favorite/group storage was unchanged. The latest CI verified 1754's product changes before merge; actual browser checks verified four narrowly rendered 205×97px direct controls and exact special detail flow. No claim of actual clipboard bytes, venue verification or real physical phone behavior.
+
+Exact verified 1754 handoff: 7496 bytes, SHA256 `6c9dab7f2d2061285de8c0abbc25446b13aa2e2de3f818fdb753172df6e0c894`; 235 archive/guide tests per zone passed; no public byte comparison claim.

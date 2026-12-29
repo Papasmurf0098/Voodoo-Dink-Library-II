@@ -1,0 +1,3 @@
+# All listed dish scopes preserve exact beer ABV conflict checks · 1759
+
+Exhaustive synthetic UI traversal of the exact four recorded menu/product ABV conflict references across all 67 listed dish choices. Expected membership derives independently from current exact pairing IDs and recorded conflict evidence; asserts every rendered card and checklist count, both separately recorded values, no stale previous dish card, no visible copy for zero matches and no local save writes. Both time zones passed: 52 empty dish scopes, 15 nonempty (15 exact conflict-to-dish relationships). No new feature or catalog changes; prevents a regression introduced by the newly integrated direct conflict workflow. Not real restaurant stock or physical-device verification.

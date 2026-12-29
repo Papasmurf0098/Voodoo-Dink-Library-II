@@ -1349,6 +1349,26 @@ export function getPublishedRegularDishRates(dish){
   return ['Lunch','Dinner','Brunch'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
 }
 
+// Independent, unchanged ordinary menu rechecks. Keep the original primary
+// and price evidence dates intact; this does not certify actual ingredients,
+// available stock or service. A changed identity, wording, scope or amount
+// must never inherit a prior recheck merely because its stable ID matches.
+const REGULAR_DISH_RECHECKS=new Map([
+  ['garden-district-ceviche',['Garden District Ceviche','2026-09-07','Fresh catch with citrus tomato water, small heirloom tomatoes, corn, red onion, jalapeños and crisp shallots','$16.99','$17.99']],
+  ['corn-ribs',['Corn Ribs','2026-10-03','Cane vinegar aioli, Parmesan and blackening','$8.99','$9.99']],
+  ['roasted-peach-salad',['Roasted Peach Salad','2026-09-07','Roasted peach, arugula, whipped ricotta, cornbread crumble, pink peppercorn, candied pecans and lemon-thyme vinaigrette','$14.99','$16.99']],
+  ['voodoo-krewe-snapper',['Voodoo Krewe Snapper','2026-09-07','Snapper with Creole sauce, braised green beans and crawfish-cornbread stuffing','$34.99','$34.99']],
+]);
+export function getRegularDishRecheck(dish){
+  const row=REGULAR_DISH_RECHECKS.get(dish?.id),sourceUrl='https://voodoobayou.com/menu/';
+  if(!row||dish.status!=='listed'||dish.service!=='Lunch / Dinner'||dish.sourceUrl!==sourceUrl||
+    dish.name!==row[0]||dish.checkedAt!==row[1]||dish.components!==row[2])return null;
+  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner');
+  if(lunch?.rate!==row[3]||dinner?.rate!==row[4]||lunch.sourceUrl!==sourceUrl||dinner.sourceUrl!==sourceUrl)return null;
+  return {checkedAt:'2026-12-29',sourceUrl,scope:'Lunch / Dinner'};
+}
+
+
 // Compare only the recorded amount for the same literal printed portion
 // within the two ordinary meal menus. No per-person or serving-size inference.
 function comparePrintedDishRates(firstRate,secondRate){
