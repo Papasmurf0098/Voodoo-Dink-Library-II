@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1802;
+const APP_REVISION = 1807;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -936,12 +936,13 @@ function renderShell() {
           <div id="pairingWordAlternatives" class="search-scope-notice" hidden><span id="pairingWordAlternativeHint">No joint reviewed pairing. Choose one exact word group, not both. Same stage, source and dishes.</span><button type="button" class="text-button dish-kids-jump" data-action="open-pairing-word-alternative" data-index="0" aria-describedby="pairingWordAlternativeHint" hidden disabled></button><button type="button" class="text-button dish-kids-jump" data-action="open-pairing-word-alternative" data-index="1" aria-describedby="pairingWordAlternativeHint" hidden disabled></button></div>
           <button type="button" id="pairingQuestionJump" class="text-button dish-kids-jump" data-action="open-pairing-question" hidden disabled></button>
           <p id="pairingShortlistCoverageNotice" class="search-scope-notice" hidden></p>
+          <details id="pairingShortlistGapReview" class="search-scope-notice pairing-shortlist-gap" hidden><summary></summary><small>Recorded product references only; not verified venue strength. No profiles are saved automatically.</small><ul id="pairingShortlistGapRows"></ul></details>
           <span id="pairingQuestionReturnHome" hidden aria-hidden="true"></span>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <div id="pairingShortlistCopy" class="pairing-shortlist-copy" hidden>
             <button type="button" class="text-button" data-action="copy-pairing-shortlist" aria-controls="pairingShortlistCopyFallback" aria-expanded="false">Copy reviewed shortlist</button>
             <div id="pairingShortlistCopyFallback" hidden><label for="pairingShortlistCopyText">Reviewed shortlist · select to copy</label><textarea id="pairingShortlistCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-shortlist-copy">Hide text</button></div>
-            <div id="pairingShortlistNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistNameScope">All matching reviewed menu-listed references · not ranked; confirm current availability and price.</p><ul aria-labelledby="pairingShortlistNameScope"></ul></div>
+            <div id="pairingShortlistNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistNameScope">All matching reviewed menu-listed references · not ranked; confirm current availability and price.</p><ul role="list" aria-labelledby="pairingShortlistNameScope"></ul></div>
           </div>
           <p id="collectionPriceRecoveryNotice" class="search-scope-notice" role="note" hidden>Price limit removed. Matches may exceed it or have an unverified price.</p>
           <button type="button" id="collectionPriceRecoveryReturn" class="text-button dish-kids-jump" data-action="return-collection-price" aria-describedby="collectionPriceRecoveryNotice" hidden disabled>Restore price search ↑</button>
@@ -13547,20 +13548,38 @@ function pairingShortlistCopyText(target){
     ...(tasting?[pairingShortlistTastingLabel(tasting),...(priced?['Separate recorded price and tasting references, not necessarily from the same reviewed sample or venue bottle.']:numeric?['Separate recorded strength and tasting references, not necessarily from the same reviewed sample or venue bottle.']:[])]:[]),
     ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat(),...dishes.flatMap(dish=>{const prior=dishHistoricalMenuCopyLines(dish);return prior.length?['',dish.name,...prior]:[];})].join('\n');
 }
-function renderPairingShortlistCoverage(target,text){
-  const notice=document.querySelector('#pairingShortlistCoverageNotice'),jump=document.querySelector('#pairingQuestionJump');
+function pairingShortlistGapRows(target,text){
   const numeric=!text&&target&&!target.blocked&&target.count>0&&target.count<=5&&target.plainShortlist?.length===target.count?parseLibraryStrengthQuery(target.budget):null;
-  const sourced=numeric?.valid?target.plainShortlist.filter(row=>{
-    const entry=state.entries.find(item=>item.id===row.id);
-    return entry&&pairingShortlistStrengthEvidence(entry,numeric);
-  }).length:0;
+  if(!numeric?.valid)return null;
+  const rows=target.plainShortlist.map(row=>state.entries.find(entry=>entry.id===row.id));
+  if(rows.some(entry=>!entry))return null;
+  const missing=rows.filter(entry=>!pairingShortlistStrengthEvidence(entry,numeric));
+  return missing.length?{numeric,missing,sourced:rows.length-missing.length}:null;
+}
+function shortlistGapReason(entry,numeric){
+  const conflict=recordedStrengthConflict(entry),info=productStrengthEvidenceInfo(entry),unit=numeric.unit==='proof'?'proof':'ABV';
+  if(conflict)return 'Recorded menu '+conflict.menuAbv+'% ABV and product '+conflict.referenceAbv+'% ABV differ · check served package or keg.';
+  const label=info?.status==='matched'?'Matching product number available; '+unit+' not eligible for explicit-source copy.':info?.label||'No eligible explicit '+unit+' source.';
+  const ambiguity=needsLabelCheck(entry)&&typeof entry.research?.ambiguityStatus==='string'?entry.research.ambiguityStatus:'';
+  return [label,ambiguity].filter(Boolean).join(' · ');
+}
+function renderPairingShortlistCoverage(target,text){
+  const notice=document.querySelector('#pairingShortlistCoverageNotice'),jump=document.querySelector('#pairingQuestionJump'),review=document.querySelector('#pairingShortlistGapReview'),list=review.querySelector('ul'),summary=review.querySelector('summary'),gap=pairingShortlistGapRows(target,text);
   // The ordinary count remains a catalog reference match, not proof of
   // explicitly sourced numbers or the actual venue bottle. Never imply
   // that the remaining records are unavailable.
-  const detail=numeric?.valid&&sourced<target.count?sourced+' of '+target.count+' matches have eligible explicit '+(numeric.unit==='proof'?'proof':'ABV')+' sources. Complete shortlist not copied; open reviewed matches to inspect individual references.':'';
+  const detail=gap?gap.sourced+' of '+target.count+' matches have eligible explicit '+(gap.numeric.unit==='proof'?'proof':'ABV')+' sources. Complete shortlist not copied; open reviewed matches to inspect individual references.':'';
   if(notice.textContent!==detail)notice.textContent=detail;
   notice.hidden=!detail;
   if(detail)jump.setAttribute('aria-describedby',notice.id);else jump.removeAttribute('aria-describedby');
+  const title=gap?'Inspect '+gap.missing.length+' strength-copy gap'+(gap.missing.length===1?'':'s'):'';
+  if(summary.textContent!==title)summary.textContent=title;
+  const markup=gap?gap.missing.map(entry=>'<li data-gap-id="'+escapeAttribute(entry.id)+'"><strong>'+escapeHtml(entry.name)+'</strong><small>'+escapeHtml(shortlistGapReason(entry,gap.numeric))+'</small></li>').join(''):'';
+  const key=gap?JSON.stringify([routeUrl(location.pathname,state),gap.numeric.unit,markup]):'';
+  const focused=review.contains(document.activeElement);
+  if(review.dataset.key!==key){review.dataset.key=key;review.open=false;if(focused)(gap?summary:elements.resultCount).focus({preventScroll:true});}
+  if(list.innerHTML!==markup)list.innerHTML=markup;
+  review.hidden=!gap;
 }
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);

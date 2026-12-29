@@ -1,0 +1,2697 @@
+{
+  "scope": "synthetic menu-listed single-dish numeric reference candidates; no actual venue bottle, service, availability or user behavior",
+  "dishCount": 67,
+  "scenarios": 469,
+  "summaries": [
+    {
+      "scope": "Bourbon",
+      "field": "category",
+      "bound": "under 100 proof",
+      "totals": {
+        "zero": 55,
+        "large": 5,
+        "pairing-source-gap": 0,
+        "complete": 2,
+        "numeric-source-gap": 5
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 18,
+          "kind": "large"
+        },
+        {
+          "dish": "biscuits",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "makers-mark-46"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "gator",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wings",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "iron-smoke-straight-bourbon-whiskey"
+          ]
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gumbo",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 5,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "tx-straight-bourbon",
+            "michters-us1-small-batch-bourbon"
+          ],
+          "missing": [
+            "rough-rider-bourbon",
+            "buffalo-trace-bourbon",
+            "four-roses-bourbon-formerly-yellow-label"
+          ]
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "waffles",
+          "count": 16,
+          "kind": "large"
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "mushroom",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 35,
+          "kind": "large"
+        },
+        {
+          "dish": "redfish",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "filet",
+          "count": 5,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "tx-straight-bourbon",
+            "michters-us1-small-batch-bourbon"
+          ],
+          "missing": [
+            "rough-rider-bourbon",
+            "buffalo-trace-bourbon",
+            "four-roses-bourbon-formerly-yellow-label"
+          ]
+        },
+        {
+          "dish": "ribeye",
+          "count": 7,
+          "kind": "large"
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "beignets",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "chocolate",
+          "count": 6,
+          "kind": "large"
+        },
+        {
+          "dish": "date-cake",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "elvis",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "woodford-reserve-kentucky-straight-bourbon-whiskey"
+          ]
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "woodford-reserve-kentucky-straight-bourbon-whiskey"
+          ]
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "makers-mark"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        }
+      ]
+    },
+    {
+      "scope": "Bourbon",
+      "field": "category",
+      "bound": "under 90 proof",
+      "totals": {
+        "zero": 59,
+        "large": 2,
+        "pairing-source-gap": 0,
+        "complete": 1,
+        "numeric-source-gap": 5
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 2,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "breckenridge-bourbon-whiskey"
+          ],
+          "missing": [
+            "duke-kentucky-straight-bourbon"
+          ]
+        },
+        {
+          "dish": "biscuits",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gator",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wings",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "iron-smoke-straight-bourbon-whiskey"
+          ]
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gumbo",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "four-roses-bourbon-formerly-yellow-label"
+          ]
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "waffles",
+          "count": 6,
+          "kind": "large"
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "mushroom",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 8,
+          "kind": "large"
+        },
+        {
+          "dish": "redfish",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "filet",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "four-roses-bourbon-formerly-yellow-label"
+          ]
+        },
+        {
+          "dish": "ribeye",
+          "count": 2,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels"
+          ],
+          "missing": [
+            "iron-smoke-straight-bourbon-whiskey"
+          ]
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "beignets",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "chocolate",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "date-cake",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "elvis",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        }
+      ]
+    },
+    {
+      "scope": "Rye whiskey",
+      "field": "category",
+      "bound": "under 100 proof",
+      "totals": {
+        "zero": 60,
+        "large": 2,
+        "pairing-source-gap": 0,
+        "complete": 4,
+        "numeric-source-gap": 1
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 11,
+          "kind": "large"
+        },
+        {
+          "dish": "biscuits",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gator",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wings",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gumbo",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "van-winkle-family-reserve-rye-13-year"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "waffles",
+          "count": 3,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "redemption-rye"
+          ],
+          "missing": [
+            "sagamore-spirit-rye-whiskey",
+            "sazerac-18-year-rye"
+          ]
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "mushroom",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 14,
+          "kind": "large"
+        },
+        {
+          "dish": "redfish",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "filet",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "van-winkle-family-reserve-rye-13-year"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "ribeye",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "whistlepig-piggyback-6-year-rye"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "beignets",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "chocolate",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "whistlepig-piggyback-6-year-rye"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "date-cake",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "elvis",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        }
+      ]
+    },
+    {
+      "scope": "Gin",
+      "field": "category",
+      "bound": "under 100 proof",
+      "totals": {
+        "zero": 63,
+        "large": 2,
+        "pairing-source-gap": 0,
+        "complete": 0,
+        "numeric-source-gap": 2
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "biscuits",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gator",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wings",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gumbo",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "waffles",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "mushroom",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "st-george-terroir-gin"
+          ]
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "st-george-terroir-gin"
+          ]
+        },
+        {
+          "dish": "redfish",
+          "count": 7,
+          "kind": "large"
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "filet",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "ribeye",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "beignets",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "chocolate",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "date-cake",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "elvis",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 7,
+          "kind": "large"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        }
+      ]
+    },
+    {
+      "scope": "Beer",
+      "field": "family",
+      "bound": "under 8% ABV",
+      "totals": {
+        "zero": 37,
+        "large": 0,
+        "pairing-source-gap": 0,
+        "complete": 16,
+        "numeric-source-gap": 14
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "funky-buddha-floridian"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "biscuits",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gator",
+          "count": 3,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "singin-in-havana",
+            "voodoo-ranger"
+          ],
+          "missing": [
+            "corona-light"
+          ]
+        },
+        {
+          "dish": "wings",
+          "count": 2,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "funky-buddha-floridian"
+          ],
+          "missing": [
+            "corona-light"
+          ]
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "stella"
+          ]
+        },
+        {
+          "dish": "gumbo",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "bud-light"
+          ]
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "abita-purple-haze"
+          ]
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 3,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "funky-buddha-floridian"
+          ],
+          "missing": [
+            "abita-purple-haze",
+            "bud-light"
+          ]
+        },
+        {
+          "dish": "waffles",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "mushroom",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "redfish",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "corona-light"
+          ]
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "michelob-ultra"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "filet",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "ribeye",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 2,
+          "kind": "complete",
+          "sourced": [
+            "funky-buddha-hop-gun",
+            "voodoo-ranger"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "beignets",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "chocolate",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "date-cake",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "elvis",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "funky-buddha-hop-gun"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "corona-light"
+          ]
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "singin-in-havana"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 2,
+          "kind": "numeric-source-gap",
+          "sourced": [
+            "michelob-ultra"
+          ],
+          "missing": [
+            "stella"
+          ]
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "funky-buddha-floridian"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "stella"
+          ]
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "stella"
+          ]
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "funky-buddha-floridian"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "spearfish-amber"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "stella"
+          ]
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "stella"
+          ]
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 1,
+          "kind": "numeric-source-gap",
+          "sourced": [],
+          "missing": [
+            "corona-light"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "Spirit",
+      "field": "family",
+      "bound": "under 40% ABV",
+      "totals": {
+        "zero": 61,
+        "large": 2,
+        "pairing-source-gap": 0,
+        "complete": 4,
+        "numeric-source-gap": 0
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "biscuits",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gator",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wings",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gumbo",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "stgermain-elderflower-liqueur"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "waffles",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "mushroom",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 1,
+          "kind": "complete",
+          "sourced": [
+            "captain-morgan-original-spiced-rum"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "redfish",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "filet",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "ribeye",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "beignets",
+          "count": 2,
+          "kind": "complete",
+          "sourced": [
+            "aperol",
+            "stgermain-elderflower-liqueur"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "chocolate",
+          "count": 7,
+          "kind": "large"
+        },
+        {
+          "dish": "date-cake",
+          "count": 8,
+          "kind": "large"
+        },
+        {
+          "dish": "elvis",
+          "count": 3,
+          "kind": "complete",
+          "sourced": [
+            "licor-43-original",
+            "luxardo-maraschino-originale",
+            "captain-morgan-original-spiced-rum"
+          ],
+          "missing": []
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        }
+      ]
+    },
+    {
+      "scope": "Wine",
+      "field": "family",
+      "bound": "under 14% ABV",
+      "totals": {
+        "zero": 67,
+        "large": 0,
+        "pairing-source-gap": 0,
+        "complete": 0,
+        "numeric-source-gap": 0
+      },
+      "rows": [
+        {
+          "dish": "cornbread",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "biscuits",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gator",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wings",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tomato",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bbq-shrimp",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gumbo",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "caesar",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "pear",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "watermelon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "waffles",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "etouffee",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "jambalaya",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "mushroom",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "carbonara",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roast-chicken",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "redfish",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "filet",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "ribeye",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "raw-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "wood-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "beignets",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "chocolate",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "date-cake",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "elvis",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "steak-eggs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "gravy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crab-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "garden-district-ceviche",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "corn-ribs",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-crab-hushpuppies",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "salmon-tartare",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "roasted-peach-salad",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "frenchmen-fried-oysters",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-krewe-snapper",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "holy-sunday",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "oysters-rockefeller",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "hanger-steak",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-tomahawk",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "prime-rib-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "blackened-chicken-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "shrimp-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-oyster-po-boy",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-sandwich",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bayou-breakfast-slam",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "avocado-toast",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "eggs-sardou",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "voodoo-brunch-burger",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "banana-french-toast-sticks",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "bacon-benedict",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "tasso-ham-mac-cheese",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "crawfish-cornbread-stuffing",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "smokey-collards",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "scalloped-potatoes",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "braised-green-beans",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-waffle-fries",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "red-beans-rice",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "charred-broccolini-cauliflower",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "thursday-prime-rib",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "cajun-fries-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        },
+        {
+          "dish": "fried-chicken-lunch-special",
+          "count": 0,
+          "kind": "zero"
+        }
+      ]
+    }
+  ]
+}
