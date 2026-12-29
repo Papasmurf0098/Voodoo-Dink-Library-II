@@ -53137,9 +53137,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The delicate fruit and persistent fine mousse refresh alongside creamy egg; caviar’s savory intensity provides contrast. Editorial suggestion.",
+            "reason": "The La Cuvée reference’s fine persistent mousse and white-fruit palate offer a fresh contrast to egg; vine peach adds a fruit direction against the savory caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer La Cuvée describes citrus and white blossoms in aroma, vine peach and white fruits in palate, fine persistent mousse and fruit-forward close.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact La Cuvée producer reference, not Laurent-Perrier rosé or verified venue bottle. No sugar, acidity or actual serving measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "salmon-tartare",
@@ -53519,9 +53528,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The fresh bubbles contrast with the creamy egg while caviar adds a savory accent.",
+            "reason": "If the listed bottle is the cited Brut, its fresh bubbles and light sweetness may contrast the egg; lychee gives a fruit counterpoint to caviar. Confirm the label.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Branded Brut sheet names pear and citrus aroma, bubbly fresh palate, light perceived sweetness and lychee flavor; no separate finish stated. The sheet identifies Macabeo/Airén and recommends fish, salad, cheeses and appetizers generally.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Sheet directly rechecked 2026-12-29: exact Opera Prima Brut, not other sparkling expressions or verified venue wine. Source pairing suggestions are general, not an endorsement of this dish; perceived sweetness does not establish the actual served wine. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken-lunch-special",
@@ -53833,9 +53851,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The reference's soft yet structured feel and rich finish sit beside the creamy egg; crisp entry offers contrast with the caviar's savory accent. Editorial suggestion.",
+            "reason": "Grand Brut’s crisp entry and supple structured texture could contrast egg and accompany the savory caviar; brioche and vanilla aroma add a contrasting aromatic direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.perrier-jouet.com/en-us/champagnes/grand-brut",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Grand Brut reference describes floral, fresh fruit, buttery brioche and vanilla nose; crisp entry, supple dense structured texture; rich lingering finish. Separate palate fruits are not specified.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Grand Brut producer reference, not another Perrier-Jouët expression or verified venue bottle. Brioche and vanilla aroma are not asserted ingredients or distinct palate flavors. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken-lunch-special",
@@ -54068,9 +54095,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Producer explicitly suggests deviled eggs; the bubbles and lively entry offer a contrast to creaminess, while brioche and honey notes add a richer counterpoint to caviar.",
+            "reason": "The Brut Réserve producer itself suggests deviled eggs generally. Fine mousse and lively entry could contrast this egg dish; brioche, honey and vanilla palate offer a richer direction against caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brut Réserve producer sheet p.4 describes persistent fine bubbles, lively entry, balanced middle palate, brioche/honey/vanilla flavors, and full-bodied long supple finish with light toasted almond; explicitly lists deviled eggs generally.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer PDF directly rechecked 2026-12-29; the recommendation is for deviled eggs generally, not this venue recipe, bottle or caviar pairing. Full body refers to the finish. Nut and honey wording is sensory, not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "caesar",
@@ -54320,9 +54356,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Persistent bubbles and the structured silky profile contrast the creamy egg; pear and pastry are aromatic counterpoints to the caviar. Editorial suggestion.",
+            "reason": "Yellow Label’s structured, fresh silky texture and persistent bubbles could contrast the egg; pear, peach and pastry palate add a fruit-and-bakery counterpoint to caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-yellow-label-brut-champagne-11003681.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Yellow Label describes pear, apple, peach, citrus and brioche aroma; pear, peach, pastry and dried fruit palate; persistent effervescence and silky structure, no separate finish duration.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Yellow Label Brut producer reference, not Rosé or verified venue vintage. Flavor words are sensory, not recipe or ingredient evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54545,9 +54590,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Freshness and Pinot Noir structure complement creamy egg; red berries and pastry impressions contrast the caviar's savory intensity. Editorial suggestion.",
+            "reason": "The Rosé reference’s fresh, rounded structure may accompany egg; red fruit and pastry on the palate provide a different direction against savory caviar and Dijon.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-rose-champagne-1100471.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Rosé describes cherry, strawberry and raspberry with broader spice and pastry aroma; red fruit, biscuit and pastry palate; fresh rounded Pinot Noir structure and long elegant close.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Rosé reference, not Yellow Label or verified venue bottle. Do not assign every aroma described to the separate palate; spice vocabulary is not an ingredient statement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54762,9 +54816,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The red-fruit character contrasts caviar and the fresh entry refreshes against creamy egg, with the rounded texture supplying a softer counterpoint. Editorial suggestion.",
+            "reason": "The Cuvée Rosé reference’s fresh entry and supple rounded texture could contrast egg; freshly picked red-berry palate offers a fruit direction against caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Cuvée Rosé describes raspberry, redcurrant, strawberry and black cherry aroma; red-berry palate, fresh entry and supple rounded texture; no separately specified finish length.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Cuvée Rosé producer reference, not La Cuvée Brut or verified venue bottle. No distinct finish duration or measured acidity inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54983,9 +55046,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Citrus and gooseberry freshness plus fine mousse contrast creamy egg; white-fruit notes counter the savory caviar. Editorial suggestion.",
+            "reason": "The Imperial reference’s fine mousse and fresh citrus and gooseberry palate could contrast egg, while pear and peach give a fruit direction against savory caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Moët Impérial describes green apple, citrus, white flowers, mineral impression, brioche and fresh nuts nose; pear, peach, apple, citrus and gooseberry palate, fine mousse and gentle citrus freshness.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Moët Impérial producer reference, not another cuvée, the Boujie Mimosa or verified venue bottle. Nut and mineral wording is sensory, not ingredient, allergy or composition evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "carbonara",
@@ -61983,8 +62055,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the supplied yuzu/green-apple recipe is used, its citrus and herbal notes could contrast with creamy egg and complement Dijon and chive.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical green-apple and yuzu build is available, its expected citrus and herbal direction may contrast egg and Dijon, with chive as a complementary food direction. Confirm current availability and recipe first.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/pimp-chalice.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet p.27 lists green apple, yuzu, gin, Chartreuse, honey, egg white and bitters; dry/wet shake suggests froth rather than measured texture. Not found on retrieved current menu.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact historical training recipe, not current availability or verified build/tasting. Gin brand spelling discrepancy, Chartreuse color and bitters identity unresolved; no legacy bergamot wording transferred. Do not infer egg preparation safety or allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -72527,8 +72609,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Bubbles and citrus refresh after creamy egg; the exact Champagne cuvée is unspecified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed fresh orange juice and sparkling wine suggest a citrus-and-bubbles contrast to egg and Dijon, with fruit sweetness a different direction against caviar. Confirm sweetness and serving mix.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Venue menu names Moët & Chandon and freshly squeezed orange juice. No ratio, exact cuvée, measured finished strength or direct tasting established.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu names Moët & Chandon, not a specific cuvée or measured finished recipe. Expected flavor from recorded ingredients only; do not import Moët Impérial tasting stages or finished ABV. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
