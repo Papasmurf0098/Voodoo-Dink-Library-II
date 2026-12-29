@@ -59251,9 +59251,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The reference’s red berries and toasted spice can accompany marbled beef and bourbon jus; chile butter may intensify perceived heat.",
+            "reason": "The 2022 blind-tasting reference’s concentrated red berries and toasted wood palate could contrast the savory Ribeye; earthy spice and coffee impressions offer another direction with bourbon au jus. Check chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2022 Vintner’s Collection Merlot California blind tasting, not the distinct 2021 profile or a confirmed venue vintage. No precise body rating or measured tannin level. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -59457,9 +59466,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The reference’s rounded fruit and fresh acidity offer contrast to beef and bourbon jus.",
+            "reason": "The 2012 Altos del Plata reference’s fresh-fruit palate, bright acidity and rounded texture offer a fruit-led contrast to rich Ribeye and chili butter. Confirm the exact line and vintage.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2012 exact Altos del Plata Malbec reference, not the different 2014 sheet or Reserva expression, nor a confirmed venue vintage. No weight or separately documented finish. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -59666,9 +59684,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Concentrated dark fruit and peppery spice can stand alongside marbled beef and bourbon jus; take chile heat into account.",
+            "reason": "The 2021 reference’s blackberry, blueberry and pepper palate and full body may stand beside rich Ribeye; vanilla and warm spice offer a direction with bourbon au jus. Confirm style and heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://castelnau.co.uk/wine/download/570/boneshaker-zinfandel",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Branded 2021 technical sheet lists cocoa and blackberry aromas, blueberry, blackberry, black pepper, vanilla and warm spice palate; full-bodied dense fruit and silky finish.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2021 Boneshaker Old Vine Zinfandel branded sheet, not a confirmed venue vintage; no precise age of vines, finish flavor or length inferred. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -59870,8 +59897,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2024 reference’s blackberry, plum-like fruit and soft framing tannins offer an accompaniment to marbled beef and bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2024 reference’s blackberry, pluot and fennel palate may contrast the savory Ribeye; supple texture and soft tannins offer another direction alongside richness. Consider chili-butter heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2024-8-years-in-the-desert/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 producer notes distinguish dark plum and berry pastry aroma from wild blackberry, pluot, fennel and slate-like mineral palate; taut yet supple texture with soft framing tannins; milk chocolate and raspberry finish.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. 2024 Orin Swift 8 Years in the Desert only, not a confirmed venue vintage. Slate-like impression is not mineral content; chocolate impression is not ingredient or allergy evidence. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -60076,8 +60113,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2023 reference’s concentrated berries and silky tannins offer an accompaniment to marbled beef and bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2023 Abstract reference’s concentrated berries and blackberry compote palate could contrast savory beef; broad texture and silky tannin finish can accompany the bourbon au jus. Check recipe and vintage.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/wp-content/uploads/2024/11/2023-Abstract-Fact-Sheet-DSP-Approved-1.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 producer fact sheet names blue and black berries, blackberry compote and dried lavender on the palate, with broad rich concentration, silky tannins and a lifted close; aroma is distinct.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. 2023 Orin Swift Abstract reference, not a verified venue vintage or other Orin Swift expression. Lavender is an impression, not an ingredient. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -60281,9 +60328,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The reference’s dark fruits, earthy character and toasted oak complement the beef and bourbon jus; chile butter can increase perceived heat.",
+            "reason": "The 2020 reference’s cherry and blackcurrant palate contrast beef while charred oak, earth and pepper offer a more savory direction with the bourbon au jus. Consider chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://vinumlector.com/wp-content/uploads/2023/01/Three-Finger-Jack-East-Side-Ridge-Cabernet-Sauvignon-2020.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 distributor technical sheet identifies cherry, blackcurrant, earth, charred oak and black pepper palate, bold mouthfeel, noticeable acidity and long-lasting close; separate nose not established.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2020 Three Finger Jack East Side Ridge Cabernet, not the separate 2016 launch reference or confirmed venue vintage. No specific aroma or precise tannin firmness. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -60495,8 +60551,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Reference blackberry, toasted oak and cinnamon offer an aromatic accompaniment to beef and bourbon jus; the producer’s round, juicy style does not establish firm tannin.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The core Cabernet’s overall blackberry, toasted oak and cinnamon direction and round juicy texture may contrast Ribeye and bourbon au jus. No separate palate or aroma claims; confirm exact bottle.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. Core Josh Cellars Cabernet Sauvignon, not Reserve or Hearth, not confirmed venue vintage. Overall descriptors lack distinct aroma assignment; toasted hazelnut is not allergen or ingredient clearance, and tannin firmness and finish remain unspecified. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -60697,8 +60763,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2023 reference’s fine chalky tannins offer an accompaniment to marbled beef, while black-cherry and dried-herb aromas add contrast to bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The cited 2023 reference’s fine chalky tannins and rich texture offer a structured direction beside Ribeye; black-cherry aroma provides a contrasting fruit direction. Confirm wine vintage and serving format.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.martinraywinery.com/wp-content/uploads/2025/05/MR_23_Napa-Valley_Cab-Sauv_Wine-on-Tap_Sell-Sheet.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 Napa Valley wine-on-tap sheet: rich texture, fine chalky tannins and black-cherry aroma. The serving format at the venue is not established.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2023 Napa Valley Cabernet wine-on-tap producer sheet; its serving format is not established for the venue and the vintage or bottle is not confirmed. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -60925,8 +61001,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2023 reference’s dark fruit and refined tannins offer an accompaniment to marbled beef; cocoa and blackcurrant aroma sit beside bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2023 Mise en Place reference’s dark fruit and cocoa with refined tannin structure could contrast the rich Ribeye and bourbon au jus. Confirm vintage and heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://textbookvineyards.com/wines/oakville-napa-valley-mise-en-place-cabernet-sauvignon-2023/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 Oakville reference has dark fruit and cocoa, with refined tannin structure.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2023 Oakville Mise en Place reference only; not a verified venue bottle or inference about other Textbook cuvées. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -61179,8 +61265,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2019 reference’s berry fruit, blackcurrant and warm spice offer an aromatic accompaniment to beef and bourbon jus; fresh acidity adds contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2019 Alexander Valley reference’s berry, vanilla and clove character and fresh acidity may provide a fruit-and-spice direction against the savory Ribeye and rich sauces. Confirm vintage.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2019 Alexander Valley Cabernet only, not Napa Valley or a verified venue vintage. Fresh acidity is producer sensory description, not measured acidity or proof of tannin firmness. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -61446,8 +61542,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Reference concentrated dark fruit and underlying structure offer an accompaniment to marbled beef and bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2022 anniversary sheet’s rich rounded texture, non-bitter textural tannins, restrained oak and balancing acidity offer a structured accompaniment to the rich Ribeye and its sauces. Confirm vintage.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.caymus.com/wp-content/uploads/2024/06/2022-Caymus-Cab-50th-tasting-notes.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 50th-anniversary Napa Valley winery sheet, page 2: rich, round texture, non-bitter textural tannins, restrained French oak and balancing acidity.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2022 50th-anniversary Napa Valley winery sheet, page 2, not a confirmed venue vintage. No inferred particular fruit descriptor from that sheet, exact tannin amount or strength. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -61678,8 +61784,18 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2022 reference’s dark fruit and firm polished tannins offer an accompaniment to marbled beef; smoked thyme and cocoa add aromatic contrast to bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2022 Signature reference’s dark fruit and cocoa palate could contrast savory beef, while its smoked-thyme impression and polished firm tannins offer another direction with bourbon au jus. Check chili-butter heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
+              "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2022 Signature Cabernet reference only; not a verified served vintage, actual smoked herb ingredient, or quantified acidity/tannin. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
