@@ -1,0 +1,7 @@
+# Release 1681 verification · 2026-12-29 UTC
+
+- [PR378](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/378), main `b1aa103b1b58ccb00b90f97bb1b22c8ea8420b16`, tree `60aedff07394c3f8146d027876b5bd2889b05900`, tested synthetic `b657ec2f38c93e159840ddfaee4a38fc35f49382`. Actual fetched exact main tree and expected parents.
+- [CI52486631708](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52486631708): 888+834+845+856=3423 tests each NY and UTC, all eight exact logs and both gates passed, zero fail/cancel/skip/todo, 44 hashes/nine guide contracts. [Pages52488078699](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52488078699): build/deploy/status succeeded. Prior two candidate CI failures corrected actual contextual copy, not tests.
+- Actual Chrome public fixture 1669→1681: check for update, close owned QA tab/reopen; CSS320×568/200% simulated. Filet23/23, Ribeye33/33, Date Night Spell16/16, Elvis20/20, Midnight Fortune30/30, Chicken and Waffles15/56. Separate Wine table Raw Oysters3/3 and Cajun Ribeye12/12; prior Ribeye was 0/12. Search coconut cream yielded two matches, Big Lebowski direct ingredient and Appleton contextual; maple69.
+- 121 original relationships individually clarified since 1669; 63 of 66 dishes with active pairs fully sourced, 552 individual notes, 838 active editorial relationships unchanged.
+- Full published byte comparison unavailable; desktop browser simulation, not physical iPhone, native touch, VoiceOver or offline upgrade verification.

@@ -1151,8 +1151,11 @@ test('comparison dish selector groups exact shared and individual suggestions wi
     select.focus();select.value='waffles';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     const row=ui.$('#comparePairingRow');
     assert.match(row.textContent,/Selected dish · Chicken and Waffles/);
-    assert.match(row.querySelectorAll('p')[0].textContent,/reference vanilla and fruit impressions/);
-    assert.match(row.querySelectorAll('p')[1].textContent,/No reviewed suggestion for this dish/);
+    const [left,right]=row.querySelector('.compare-columns').children;
+    assert.match(left.textContent,/reference vanilla and fruit impressions/);
+    assert.ok(left.querySelector('details[data-pairing-evidence-dish="waffles"]'));
+    assert.match(right.textContent,/No reviewed suggestion for this dish/);
+    assert.equal(right.querySelector('details[data-pairing-evidence-dish]'),null);
     assert.equal(ui.$('#compareOutput'),output);
     assert.equal(ui.$('#compareDishSelect'),select);
     assert.equal(ui.win.document.activeElement,select);

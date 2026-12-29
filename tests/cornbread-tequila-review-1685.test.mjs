@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+const{entries}=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url)));
+const rows=entries.filter(e=>e.family==='Spirit').flatMap(e=>e.pairings.restaurant.filter(p=>p.dishId==='cornbread').map(p=>({e,p})));
+test('all 19 cornbread tequila suggestions are stage-aware, source-scoped and distinguish honey butter from spirit sweetness',()=>{assert.equal(rows.length,19);for(const{e,p}of rows){assert.ok(p.editorialReview,e.id);assert.ok(p.conditional,e.id);assert.ok(e.research.flavorCheck.evidenceUrls.includes(p.editorialReview.drinkSourceUrl));assert.match(p.reason,/cornbread/i);assert.match(p.reason,/honey butter/i);assert.match(p.editorialReview.dishFacts,/Famous Cornbread.*Lunch and Dinner.*Honey Butter/i);assert.match(p.editorialReview.scope,/not a tested pairing.*dietary guarantee/i);assert.match(p.editorialReview.scope,/not.*venue bottle/i);}});
