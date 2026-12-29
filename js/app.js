@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1900;
+const APP_REVISION = 1901;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -12062,7 +12062,9 @@ function profileMenuAvailabilityMarkup(entry,seasonal){
   return `<small>${seasonal?'Seasonal listing checked '+escapeHtml(entry.menu.checkedAt||'unknown date')+'. Confirm current availability.':entry.menu?.status==='listed'?'Menu listing is not a stock guarantee.':'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`;
 }
 function serviceStrengthMarkup(entry){
-  if(!entry.strength?.note)return '';
+  if(!entry.strength)return '';
+  // An exact menu/label designation is still a valid focus destination when no explanatory note was authored.
+  const scopeText=entry.strength.note||strengthScopeLabel(entry.strength);
   const scope=strengthScope(entry.strength),proof=scope==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proof+' proof':'';
   const info=productStrengthEvidenceInfo(entry),vintage=getVintageStrengthReference(entry),nonVintage=getNonVintageStrengthReference(entry),alternateNV=getAlternateNonVintageStrengthReference(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry)||vintage||nonVintage;
   const named=returnOrigin?.kind==='study'&&studyRound?.mode==='strength-source'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===entry.id?namedStrengthStudyPair():null;
@@ -12072,7 +12074,7 @@ function serviceStrengthMarkup(entry){
   const requestedNonVintage=nonVintage&&!studyRound&&requested&&requested.unit!=='proof'&&exactListedDrinkName(requested.words)?.id===entry.id;
   const nonVintageAnswer=requestedNonVintage?'<small class="service-scope" data-requested-nonvintage-strength>'+escapeHtml(nonVintage.scopeLabel+' · '+nonVintage.abv+'% ABV. '+(nonVintage.kind==='producer'?'Producer specification only':'Non-vintage review listing only')+(alternateNV?'; '+alternateNV.scopeLabel+' · '+alternateNV.abv+'% ABV':'')+'; not the current venue bottle.')+'</small>':'';
   const vintageAnswer=requestedVintage?'<small class="service-scope" data-requested-vintage-strength>'+escapeHtml(vintage.scopeLabel+' · '+vintage.abv+'% ABV. Documented '+(vintage.authority||'producer')+' vintage only; not the current venue bottle.')+'</small>':'';
-  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${vintageAnswer}${nonVintageAnswer}${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(vintage?'Read vintage source':nonVintage?'Read NV source':'Read strength source')+' ↓</button>':''}</div>`;
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(scopeText)}</small>${vintageAnswer}${nonVintageAnswer}${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(vintage?'Read vintage source':nonVintage?'Read NV source':'Read strength source')+' ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);

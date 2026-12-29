@@ -16,7 +16,7 @@ test('exact wine ABV comparison stays unranked but detailed reader shows each da
  }finally{u.close();}
 });
 test('NV source discrepancies remain per-cell, unsupported wine no new number, exact proof questions no derived number',async()=>{
- const u=await mount('?drink=perrier-jouet&compare=caymus');
+ const u=await mount('?drink=perrier-jouet&compare=eric-louis-pinot-noir');
  try{
   await until(()=>u.$(row));const cells=[...u.$(row).querySelectorAll('[data-wine-scoped-strength]')];assert.equal(cells.length,1);assert.match(cells[0].textContent,/October 1, 2024 issue.*12\.5% ABV.*US 750 mL product listing.*12% ABV/s);assert.equal(cells[0].querySelectorAll('a').length,2);assert.doesNotMatch(u.$(row).textContent,/24 proof|25 proof|ABV percentage points/);
  }finally{u.close();}

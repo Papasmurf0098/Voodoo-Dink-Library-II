@@ -2,6 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·[Index](README.md)
 
+- [1898](audits/release-1898.md):3850/zone,61 paths;33 wine refs.
 - [1892](audits/release-1892.md):3835/zone,60 paths;16 vintage refs.
 - [1886](audits/release-1886.md):3824/zone,60 paths;6 vintage refs.
 - [1881](audits/release-1881.md):3813/zone,58 paths; compact −60%.
