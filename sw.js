@@ -2,8 +2,8 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = '6527f5037c88ec172356619a';
-const RELEASE_REVISION = 1625;
+const RELEASE_ID = '63fc03cec2bafe9d489974a1';
+const RELEASE_REVISION = 1631;
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -34,15 +34,15 @@ const RELEASE_HASHES = {
   "assets/icons/voodoo-192.png": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
   "assets/icons/voodoo-512.png": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
   "assets/icons/voodoo.svg": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
-  "data/drinks.json": "5b7c749be7c0707445456c24a413eaaacae56604b6321d9e063f7cd027e1647c",
+  "data/drinks.json": "24e79a6ed4582ccf4784bf4a9b7dc62f5d1e61c0d5e1e8b6af1f98423b45b6c2",
   "data/food.json": "40e576d18b2a4402d0555b44f4a24b69214800ba4aa450ea852c17433a478f63",
   "index.html": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
-  "js/app.js": "7c8329e55078d3e6094c00c0129d1093c98ca958e37829dce328455e1ff97972",
+  "js/app.js": "1e88f241e9a524250a227364f418dda5c503cf86a4d512875105407c344da24b",
   "js/build-sheets.js": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
   "js/catalog.js": "945a3d7a896c3d72edc6947c0113b898a2cf36af13756ac51e29e7ee9c71f0be",
   "js/data-schema.js": "9c5f8a57d0270921ef6e014e25a8a5dd67f165f8a986721c80fdc4eae1ccc0c8",
   "js/data.js": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
-  "js/pairing-guidance.js": "458aec33ddc40976eb2436dc62b9f2e111972228dd26634bfe39dd3aca7aee1d",
+  "js/pairing-guidance.js": "8c246f33c086bf6eec54b5c2cf7fd3762807c32fd1ae321942bb12812711970f",
   "js/provenance.js": "c89d8b7f491d1f3d1a0acdf4af748b8c82db821c9573f850832830ab3c8941de",
   "js/route.js": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
   "js/storage.js": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",

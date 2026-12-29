@@ -1287,7 +1287,9 @@ test('dish cards consolidate generic reference caution but keep full guidance in
     const card=plain.$('[data-card-id="1792-small-batch"] .catalog-card__pairing--selected');
     assert.match(card.querySelector('small').textContent,/Editorial suggestion.*Reference-dependent.*confirm bottle or recipe/i);
     assert.equal(card.querySelector('.catalog-card__pairing-caution'),null);
-    assert.match(card.querySelector('.catalog-card__pairing-reason').textContent,/Bourbon jus bridges/);
+    const current=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries.find(e=>e.id==='1792-small-batch').pairings.restaurant.find(p=>p.dishId==='roast-chicken');
+    assert.ok(current.editorialReview && current.conditional);
+    assert.equal(card.querySelector('.catalog-card__pairing-reason').textContent,current.reason);
     plain.click('[data-card-id="1792-small-batch"] .card-open');
     assert.match(plain.$('.pairing-group--selected').textContent,/Confirm the bottle or recipe first; this match uses the reference profile/);
   }finally{plain.close();}

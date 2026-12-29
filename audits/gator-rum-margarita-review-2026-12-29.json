@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "gator",
+  "reviewType": "existing source-scoped editorial pairing review",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity."
+  },
+  "principles": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+      "scope": "General mechanistic ethanol/capsaicin interaction, not a tested dish/drink or quantified combined heat claim."
+    }
+  ],
+  "items": [
+    {
+      "drinkId": "bacardi-superior-rum",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "If the pour matches this reference, lime impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "The light, creamy palate and dry fresh finish could contrast the fried coating; general lime impressions echo charred lemon. Consider chipotle and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.bacardi.com/us/en/our-rums/superior-rum/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "US producer lists almonds and fruit under nose; smooth creamy palate and dry fresh finish. The general description also names lime and vanilla but does not assign those to a stage.",
+          "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Superior reference only, not an exact served venue bottle or other Bacardí expression. Lime is a general flavor impression, not a specifically assigned aroma stage or measured acidity. Almond-like impression is not allergen clearance. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle or recipe and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "rhum-clement-canne-bleue",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "If the pour matches this reference, lime zest and orange peel impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "Lime zest and orange peel on the palate could connect to charred lemon; the grassy, vegetal character contrasts the onions and fried coating. Consider chipotle and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://thefatrumpirate.com/rhum-clement-canne-bleue",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "The Fat Rum Pirate review describes grassy, cane, citrus and vegetal aroma, lime zest/orange peel, grassy and bitter marmalade palate, ginger and white pepper warmth, and a slightly dry spicy finish.",
+          "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reviewed 50% Canne Bleue sample, not a verified venue bottle/annual edition or other Clément release. Chilli oil and pepper impressions are descriptors, not proof of an added ingredient or actual combined heat. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle or recipe and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "planteray-3-stars",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "If the pour matches this reference, clove impressions offer a spiced aromatic link or contrast to chipotle aioli alongside fried gator, onion and charred lemon; start small because combined heat can be assertive. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "Clove in the aroma can echo savory seasoning, while biscuit and darker chocolate impressions on the palate bring contrast to the fried coating. Consider chipotle and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_3stars_product_sheet_750ml_US_tbv-1.pdf#page=2",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "The US 3 Stars product sheet gives honey/coffee/cocoa and baking-spice aromas including clove, then a biscuit-like bittersweet light palate moving to root beer, dark chocolate and toasted marshmallow.",
+          "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Three Stars product-sheet blend, not Old Fashioned Traditional Dark (O.F.T.D.) or a verified venue bottle. The source does not establish added spices, chocolate, measured sugar or actual spice intensity. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle or recipe and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "wray-nephew-white-overproof-rum",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "If the pour matches this reference, ripe banana and pineapple impressions provide a fruity aromatic contrast to fried gator, with chipotle aioli adding heat and charred lemon providing citrus. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "Pineapple and ripe banana aroma could contrast the fried coating; the reviewed dry, grassy palate opens into sweeter fruit and molasses impressions. Consider the potentially intense spirit and chipotle heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.liquor.com/wray-and-nephew-white-overproof-rum-review-5219198",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Liquor.com’s firsthand White Overproof review distinguishes tropical fruit and vegetal notes on the nose, drier grassy first taste, later vanilla/banana/coconut/molasses sensations and a lingering bitter-to-fruit finish.",
+          "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 126 proof reviewed White Overproof reference, not a measured venue pour or required strength. No inference about exact ingredient quantities, sugar, current availability or actual heat; avoid describing this as a mild cooling choice. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle or recipe and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "happy-hour-margarita",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "menu name verified; recipe remains unresolved and suggestion conditional",
+      "before": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "If prepared with tequila and citrus, citrus could contrast with fried coating and charred lemon; actual build and balance unknown.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "gator",
+        "name": "Shakey’s Gator Tail",
+        "reason": "If the house Margarita is made with tequila and citrus, citrus could echo charred lemon and contrast the fried coating; consider chipotle and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Retrieved Happy Hour Cocktails menu lists Happy Hour Margarita by name but supplies no recipe, quantities, garnish or ingredients for this item.",
+          "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Recipe is not confirmed: tequila and citrus are a conditional conventional Margarita hypothesis, not evidence of venue preparation. Do not infer orange liqueur, lime species, sweetener, salt rim or actual strength from another listed Margarita. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle or recipe and dish."
+        }
+      }
+    }
+  ]
+}
