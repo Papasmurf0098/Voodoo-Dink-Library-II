@@ -56587,8 +56587,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "Reference grapefruit and vibrant acidity offer a link to charred lemon and a contrast to chili butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grapefruit and lively acidity in the producer reference offer citrus continuity with the charred lemon and contrast to the chili butter; tropical fruit gives a brighter direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference has tropical fruit, grapefruit and lively acidity; suggests seafood, including oysters.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact reference checked 2026-12-25 and reused without new retrieval. Core Kim Crawford Sauvignon Blanc producer reference; venue vintage is not confirmed. Its general seafood pairing suggestion is not a test of this Redfish; perceived acidity is not measured acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish.",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/"
+            }
           },
           {
             "dishId": "caesar",
@@ -56842,8 +56853,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "Reference juicy citrus and mouthwatering acidity offer a link to charred lemon and a contrast to chili butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Juicy citrus fruit and mouthwatering acidity could echo charred lemon and contrast chili butter. Guava and green-vegetable aroma may provide an additional link to the beans.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://witherhills.co.nz/products/wairau-valley-sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer’s general Wairau Valley Sauvignon Blanc description distinguishes guava and green vegetables on the nose from juicy citrus fruit and a textural, mouthwatering acidity. It does not specify finish length or a vintage in that description.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact reference checked 2026-12-29 and reused without new retrieval. Wairau Valley Sauvignon Blanc producer profile, vintage not stated and venue label unconfirmed. Guava/green vegetables are aroma, not palate or ingredient claims. Perceived acidity is not measured acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish.",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing"
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -66546,8 +66568,18 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "Light malt and a crisp finish suit charred lemon and fish.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light crisp taste with malt and hop character could contrast rich chili butter; the fruit and malt aroma provide a gentler flavor direction beside fish and charred lemon.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coronausa.com/pages/corona-light",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Corona Light US producer describes fruit/honey/malt aroma and light crisp clean taste with hop and malt notes. Retrieved menu lists Corona Light, but the producer and menu strengths differ.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact reference checked 2026-12-29 and reused without new retrieval. Corona Light US product reference; producer and listed menu strengths differ and are not independently verified venue ABV or current bottle size. Crispness is not a promise of cooling or measured acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "gator",
