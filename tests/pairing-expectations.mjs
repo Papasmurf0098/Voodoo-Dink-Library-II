@@ -1,5 +1,5 @@
 // Explicit independently reviewed expectations. Update only after verifying
 // the precise new pairing identities and conditional guidance in a ledger.
-export const EXPECTED_PAIRING_COUNT=853;
-export const EXPECTED_EDITORIAL_PAIRING_COUNT=855;
+export const EXPECTED_PAIRING_COUNT=858;
+export const EXPECTED_EDITORIAL_PAIRING_COUNT=860;
 export const EXPECTED_GENERIC_ONLY_COUNT=516;

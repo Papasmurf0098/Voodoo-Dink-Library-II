@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 853,
+    "pairings": 858,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 14,
-      "pairingCautionCount": 16,
+      "pairingCount": 15,
+      "pairingCautionCount": 18,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3846,8 +3846,8 @@
       "corrections": [
         "Producer distinguishes QbA restrained sweetness and crisp acidity, Dry fruit-led clean finish, and Kabinett pleasant sweetness. Exact label remains unresolved. Existing conditional pairings remain appropriate only for QbA."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 9,
+      "pairingCount": 6,
+      "pairingCautionCount": 11,
       "openQuestions": [
         "Exact QbA, Dry, Kabinett or other Private Collection label required. The cited QbA reference cannot determine venue residual sugar or strength."
       ]
@@ -3860,8 +3860,8 @@
       "corrections": [
         "Wine Enthusiast’s 2024 Languedoc blind tasting supports a specific, useful nose/palate reference. Deutsch brand page supports bright acidity but its general herb note is not conflated with vintage-specific tasting."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue appellation and vintage unknown; Côtes de Provence branded version also exists. 2024 Languedoc sensory reference only."
       ]
@@ -3944,8 +3944,8 @@
       "corrections": [
         "Producer confirms clean intense aroma with Golden Delicious apple, bright well-balanced dry palate. Does not assign specific palate fruit or finish length."
       ],
-      "pairingCount": 13,
-      "pairingCautionCount": 15,
+      "pairingCount": 14,
+      "pairingCautionCount": 17,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3958,8 +3958,8 @@
       "corrections": [
         "Verified distinct nose and palate, acidity and long finish; 2024 award does not identify vintage of sensory notes."
       ],
-      "pairingCount": 7,
-      "pairingCautionCount": 9,
+      "pairingCount": 8,
+      "pairingCautionCount": 11,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
