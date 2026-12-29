@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1815;
+const APP_REVISION = 1816;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11021,13 +11021,25 @@ function refreshPairingCheckNote(entry){
   const template=document.createElement('template');template.innerHTML=markup;
   section.querySelector('.pairing-note')?.after(template.content);
 }
-function profileShortlistPriceMarkup(entry,request,dishId){
-  if(!request||request.dish.id!==dishId||studyRound)return '';
+function profileShortlistPriceContext(entry,request,dishId){
+  if(!request||request.dish.id!==dishId||studyRound)return null;
   const target=resolveNamedPairingQuestion(state.query),price=parseRegularDrinkPriceQuery(target?.budget),section=target?.menuSection||state.menuSection;
-  if(!price)return '';
+  if(!price)return null;
   const all=getPublishedRegularDrinkPriceRates(entry,section),matches=matchingRegularDrinkPriceRates(entry,price,section),rate=matches[0];
-  if(all.length!==1||matches.length!==1||!comparableRegularRate(rate)||!rate.checkedAt||!safeUrl(rate.sourceUrl))return '';
-  return '<aside id="profileShortlistPriceLookup" class="profile-price-lookup" tabindex="-1" aria-label="Recorded regular price for requested pairing"><h2>Recorded regular price</h2><p><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''))+'</p><small>'+escapeHtml(namedPriceUnitScope(rate))+' Checked '+escapeHtml(rate.checkedAt)+' · Confirm current price, unit and service.</small> <a class="text-button" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a></aside>';
+  if(all.length!==1||matches.length!==1||!comparableRegularRate(rate)||!rate.checkedAt||!safeUrl(rate.sourceUrl))return null;
+  return {price,rate};
+}
+function profileShortlistPriceIngredients(entry,price){
+  if(!price?.ingredientWords||!safeUrl(entry.menu?.sourceUrl))return [];
+  const terms=price.ingredientPhrase?(price.ingredientPhraseGroups||[price.ingredientWords]):price.ingredientWords.split(' '),groups=terms.map(term=>recordedIngredientPhraseLines(entry,term));
+  if(groups.some(rows=>!rows.length))return [];
+  const matched=new Set(groups.flat());return (entry.ingredients||[]).filter(line=>matched.has(line));
+}
+function profileShortlistPriceMarkup(entry,request,dishId){
+  const found=profileShortlistPriceContext(entry,request,dishId);if(!found)return '';
+  const {price,rate}=found,rows=profileShortlistPriceIngredients(entry,price);
+  const ingredients=rows.length?'<div class="card-training-match card-ingredient-match"><strong>'+escapeHtml(price.ingredientPhrase?(price.ingredientPhraseGroups?'Both exact recorded ingredient phrases':'Exact recorded ingredient phrase'):'Recorded ingredient words')+'</strong><small>Recorded wording only; not allergen verification or a confirmed current recipe.</small><ul>'+rows.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ul></div>'+ingredientPhraseSourceJumpMarkup():'';
+  return '<aside id="profileShortlistPriceLookup" class="profile-price-lookup" tabindex="-1" aria-label="Recorded regular price for requested pairing"><h2>Recorded regular price</h2><p><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''))+'</p><small>'+escapeHtml(namedPriceUnitScope(rate))+' Checked '+escapeHtml(rate.checkedAt)+' · Confirm current price, unit and service.</small> <a class="text-button" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>'+ingredients+'</aside>';
 }
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
@@ -11570,6 +11582,8 @@ function selectedPriceMemberRate(entry){
 function profileIngredientPhraseContext(entry){
   if(studyRound)return null;
   const requested=shortlistProfilePairing(entry),target=requested&&resolveNamedPairingQuestion(state.query);
+  const pricedRequest=requested&&profileShortlistPriceContext(entry,requested,requested.dish.id),pricedRows=pricedRequest?profileShortlistPriceIngredients(entry,pricedRequest.price):[];
+  if(pricedRows.length)return {phrase:pricedRequest.price,rows:pricedRows,anchor:'profileShortlistPriceLookup',pairingDish:requested.dish.id};
   const shortlistPhrase=target&&(parseRecordedIngredientPhraseQuery(target.budget)||parseRecordedIngredientWordQuery(target.budget));
   const price=activeRegularDrinkPriceQuery(),phrase=shortlistPhrase||(price?.ingredientPhrase?price:activeRecordedIngredientPhraseQuery()||activeRecordedIngredientWordQuery());
   if(!phrase||entry.family!==phrase.family||phrase.menuSection&&!getBeverageMenuSections(entry).includes(phrase.menuSection)||price?.ingredientPhrase&&!matchingRegularDrinkPriceRates(entry,price,state.menuSection).length)return null;
