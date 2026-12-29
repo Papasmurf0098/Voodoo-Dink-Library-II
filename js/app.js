@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1921;
+const APP_REVISION = 1923;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10162,7 +10162,7 @@ function comparisonPairingCell(entry,get,dishId){
 function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
   const pairing=id==='comparePairingRow';
   const service=pairing&&dishId?pairingMenuServiceText(dishId):'';
-  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing?(dishId?comparisonPairingCell(entry,get,dishId):comparisonPairingListMarkup(entry,index===0?'left':'right',get)):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${pairing&&dishId?dishHistoricalMenuContextMarkup(state.food.find(dish=>dish.id===dishId))+comparisonPairingCopyMarkup(entries,[dishId]):''}${tail||''}</div>`;
+  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}${pairing&&dishId?comparisonPairingCopyMarkup(entries,[dishId]):''}<div class="compare-columns">${entries.map((entry,index)=>pairing?(dishId?comparisonPairingCell(entry,get,dishId):comparisonPairingListMarkup(entry,index===0?'left':'right',get)):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${pairing&&dishId?dishHistoricalMenuContextMarkup(state.food.find(dish=>dish.id===dishId)):''}${tail||''}</div>`;
 }
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
@@ -10194,7 +10194,7 @@ function comparisonPairingMarkup(choice,entries){
     const [,get]=comparisonPairingRow(dish.id),service=pairingMenuServiceText(dish.id);
     return `<section class="compare-table-dish" data-compare-table-dish="${escapeAttribute(dish.id)}"><h5>${escapeHtml(dish.name)}</h5>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}<div class="compare-columns">${entries.map(entry=>comparisonPairingCell(entry,get,dish.id)).join('')}</div>${dishHistoricalMenuContextMarkup(dish)}</section>`;
   }).join('');
-  return `<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">${shared.related?'Both reviewed related dishes':'Both selected dishes'}</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>${groups}${comparisonPairingCopyMarkup(entries,[shared.primary.id,shared.second.id])}</div>`;
+  return `<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">${shared.related?'Both reviewed related dishes':'Both selected dishes'}</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>${comparisonPairingCopyMarkup(entries,[shared.primary.id,shared.second.id])}${groups}</div>`;
 }
 function comparisonPairingOpen(output){
   return ['left','right'].map(side=>Boolean(output?.querySelector('[data-compare-pair-list="'+side+'"]')?.open));
