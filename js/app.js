@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1792;
+const APP_REVISION = 1793;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11869,8 +11869,8 @@ function compoundIngredientPhrasePairingIntent(raw){
   const match=/^((?:which|what)\s+.+?)\s+(?:and\s+)?(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
   if(!match)return null;
   const budget=match[1].trim()+'?',parsed=parseRegularDrinkPriceQuery(budget)||parseRecordedIngredientPhraseQuery(budget);
-  if(!parsed?.ingredientPhrase||parsed.valid===false)return null;
-  return {words:normalizeText(match[2]),family:parsed.family,category:'',budget,menuSection:parsed.menuSection||''};
+  if(!parsed?.ingredientWords||parsed.valid===false)return null;
+  return {words:normalizeText(match[2]),family:parsed.family,category:'',budget:parsed.ingredientPhrase?budget:match[1].trim(),menuSection:parsed.menuSection||''};
 }
 function compoundWordTastingPairingIntent(raw){
   if(raw.length>200)return null;
@@ -11946,6 +11946,14 @@ function pairingQuestionIntent(query,allowServiceAlias=true){
       const answer=pairingQuestionIntent(canonical,false),budget=answer?.budget||'';
       const phrase=parseRegularDrinkPriceQuery(budget)||parseRecordedIngredientPhraseQuery(budget);
       return answer&&phrase?.ingredientPhrase&&phrase.valid!==false?answer:null;
+    }
+    // Ordinary recorded words are only a service alias when the complete
+    // subject includes a valid published regular-price constraint. They
+    // can span separate lines and are never upgraded to an exact phrase.
+    const listedWordRequest=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) listing (.+?) for (.+)$/i.exec(raw);
+    if(listedWordRequest){
+      const canonical='Which '+listedWordRequest[1]+' list '+listedWordRequest[2]+' and pair with '+listedWordRequest[3],answer=pairingQuestionIntent(canonical,false),recorded=answer&&parseRegularDrinkPriceQuery(answer.budget);
+      return answer&&recorded?.ingredientWords&&!recorded.ingredientPhrase&&recorded.valid!==false?answer:null;
     }
     // Explicit tasting-stage phrasing, e.g. "Recommend bourbons with
     // vanilla on the palate for Filet". An arbitrary "with" phrase is
@@ -13466,7 +13474,7 @@ function pairingShortlistCopyText(target){
   if(!target||target.blocked||target.count<1||!programReferenceChooserAllowed()||state.foodUnavailable)return '';
   const priced=target.count<=2&&target.shortlist.length===target.count,plain=!priced&&target.count<=5&&target.plainShortlist?.length===target.count;
   if(!priced&&!plain)return '';
-  const priceQuery=priced?parseRegularDrinkPriceQuery(target.budget):null,phrase=plain?parseRecordedIngredientPhraseQuery(target.budget):priceQuery?.ingredientPhrase?priceQuery:null,tasting=pairingShortlistTastingSpec(target,priceQuery);
+  const priceQuery=priced?parseRegularDrinkPriceQuery(target.budget):null,phrase=plain?parseRecordedIngredientPhraseQuery(target.budget):priceQuery?.ingredientPhrase?priceQuery:null,recordedWords=priced&&priceQuery?.ingredientWords&&!priceQuery.ingredientPhrase?priceQuery:null,ingredientScope=phrase||recordedWords,tasting=pairingShortlistTastingSpec(target,priceQuery);
   if((priceQuery?.tastingStage||target.tastingStage)&&!tasting)return '';
   const dishes=[target.dish,target.second].filter(Boolean);
   const blocks=[];
@@ -13475,12 +13483,12 @@ function pairingShortlistCopyText(target){
     if(!entry||(plain?entry.menu?.status!=='listed':(!priceSource||!rate?.checkedAt)))return '';
     const pairs=dishes.map(dish=>({dish,pair:entry.pairings?.restaurant?.find(p=>p.dishId===dish.id)}));
     if(pairs.some(({pair})=>!pair?.reason||!safeUrl(pair.sourceUrl)))return '';
-    const ingredientLines=phrase?(phrase.ingredientPhraseGroups||[phrase.ingredientWords]).map(words=>recordedIngredientPhraseLines(entry,words)):[],ingredientSource=phrase?safeUrl(entry.menu?.sourceUrl):'';
-    if(phrase&&(!ingredientSource||ingredientLines.some(lines=>!lines.length)))return '';
+    const ingredientTerms=phrase?(phrase.ingredientPhraseGroups||[phrase.ingredientWords]):recordedWords?recordedWords.ingredientWords.split(' '):[],ingredientLines=ingredientTerms.map(words=>recordedIngredientPhraseLines(entry,words)),ingredientSource=ingredientScope?safeUrl(entry.menu?.sourceUrl):'';
+    if(ingredientScope&&(!ingredientSource||!ingredientLines.length||ingredientLines.some(lines=>!lines.length)))return '';
     const tastingEvidence=pairingShortlistTastingEvidence(entry,tasting);if(tasting&&!tastingEvidence)return '';
     blocks.push(['',entry.name,...(plain?['Menu-listed reference; confirm current availability and price.']:[
       'Recorded regular price: '+rate.rate+(quote.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,
-      'Price source: '+priceSource]),...(phrase?[...[...new Set(ingredientLines.flat())].map(line=>'Recorded catalog ingredient line: '+line),'Ingredient menu reference: '+ingredientSource+(entry.menu?.checkedAt?' · listing checked '+entry.menu.checkedAt:'')]:[]),...(tastingEvidence||[])]);
+      'Price source: '+priceSource]),...(ingredientScope?[...[...new Set(ingredientLines.flat())].map(line=>'Recorded catalog ingredient line: '+line),'Ingredient menu reference: '+ingredientSource+(entry.menu?.checkedAt?' · listing checked '+entry.menu.checkedAt:'')]:[]),...(tastingEvidence||[])]);
     for(const {dish,pair} of pairs){
       const review=pair.editorialReview,links=new Map();
       for(const [role,raw] of [['Pairing source',pair.sourceUrl],['Menu components source',review?.foodSourceUrl],['Drink reference source',review?.drinkSourceUrl],['General pairing guidance source',review?.principleSourceUrl]]){
@@ -13495,7 +13503,7 @@ function pairingShortlistCopyText(target){
     'Recorded editorial suggestions, not tested pairings, venue endorsement, current stock, current price or dietary guarantees.',
     'Exact displayed choices only; not an overall ranking. Confirm actual bottle or recipe, service, current price and unit.',
     ...(plain?['No price filter applied; no drink prices included in this shortlist.']:priceQuery?['Recorded regular price constraint: '+target.budget.replace(/\?$/,'')]:[]),
-    ...(phrase?[regularPriceSubjectNote(phrase),'Recorded catalog lines only, not an original training sheet or inferred ingredient absence.']:[]),
+    ...(ingredientScope?[regularPriceSubjectNote(ingredientScope),...(recordedWords?['Word matches may occur on separate recorded lines; not an exact contiguous phrase.']:[]),'Recorded catalog lines only, not an original training sheet or inferred ingredient absence.']:[]),
     ...(tasting?[pairingShortlistTastingLabel(tasting),...(priced?['Separate recorded price and tasting references, not necessarily from the same reviewed sample or venue bottle.']:[])]:[]),
     ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat(),...dishes.flatMap(dish=>{const prior=dishHistoricalMenuCopyLines(dish);return prior.length?['',dish.name,...prior]:[];})].join('\n');
 }
