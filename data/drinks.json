@@ -55231,8 +55231,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "The 2016 reference’s baked apple, vanilla and caramel offer an aromatic accompaniment to roasted chicken and bourbon jus; body and oak-spice intensity are not documented.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2016 reference’s baked apple and pineapple could contrast the savory roast, with vanilla and caramel echoing the bourbon jus. Body and oak-spice intensity are not documented.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bandoncrossings.com/images/Beverages/Proverb_Brand_Presentation_2018_Final.pdf#page=9",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "The 2016 Chardonnay producer presentation describes baked apple and pineapple with vanilla and caramel, without separate stage labels or body description.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical 2016 California Chardonnay, not a verified current vintage or venue bottle. Source does not establish body or oak spice, and the fruit/vanilla/caramel impressions are not ingredient or sugar measurements. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           }
         ]
       },
@@ -55440,8 +55451,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle is the 2024 Sonoma Coast reference, toasty oak and baking-spice notes offer an aromatic link to roast chicken; lemon-curd flavor contrasts with the rich jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "For the 2024 Sonoma Coast reference, lemon curd and melon offer fruit contrast while toasty oak and baking spice echo the savory roast and bourbon jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.chalkhill.com/wp-content/uploads/sites/8/2026/06/chardonnay-2024-sonoma-coast-fact-sheet.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "The 2024 Sonoma Coast producer fact sheet groups apple, lemon curd, honeydew, toasty oak and baking spice under aromas and flavors, with minerality and nutmeg impressions.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2024 Sonoma Coast Chardonnay, not the separate Chalk Hill Estate Chardonnay or verified venue bottle. Source combines aromas and flavors; do not assign these descriptors to a specific stage or infer measured acidity. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           }
         ]
       },
@@ -56894,8 +56916,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "The 2022 reference’s caramel-apple and toffee notes suggest an aromatic accompaniment to roasted chicken and bourbon jus; oak spice is not separately asserted.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "In the 2022 reference, caramel apple and lemon pith on the palate contrast the roast, while the supple texture and late toffee impression echo the bourbon jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2022-mannequin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer’s 2022 Mannequin California Chardonnay notes yellow peach, crème fraiche and graham-cracker aromas; white peach, pear, caramel apple, candied walnut and lemon pith palate; supple texture and round finish with a little toffee.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Mannequin Chardonnay only, not a confirmed venue bottle or another vintage. Walnut-like taste is not an allergen declaration; dessert-like descriptors are not added ingredients or a sugar measurement. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "charred-broccolini-cauliflower",
@@ -57417,8 +57450,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "The historical 2017 reference’s berry fruit and toasty mocha offer an aromatic accompaniment to roasted chicken and bourbon jus; the source describes supple tannins.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2017 reference’s berry palate with toasty mocha and supple tannins could complement the browned chicken and bourbon jus without expecting a highly drying contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://products.bottlecollective.com/assets/images/products/media/Meiomi-2017-Pinot-Noir-Tasting-Notes.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer’s 2017 Pinot Noir sheet separates strawberry/jammy fruit, mocha, vanilla and toasted oak aromas from boysenberry, blackberry, dark cherry, strawberry and toasty mocha on the palate; describes a silky texture, supple tannins and balanced acidity.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical 2017 release only, not the current vintage or verified venue bottle. Texture, tannin and acidity descriptors are the producer’s impressions; no measured tannin or acidity inferred. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "red-beans-rice",
@@ -57631,9 +57675,19 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Rich fruit and baking-spice aromas can complement the roast chicken and bourbon jus.",
+            "reason": "In the 2018 Clark & Telephone reference, clove and cedar aroma connect with the roast, while ripe cherry and cranberry on the palate and a structured finish offer fruit contrast to the bourbon jus.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://belleglos.com/wp-content/uploads/sites/6/2019/12/2018-Belle-Glos-Clark-Telephone-Pinot-Noir-Tech-Sheet.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer 2018 Clark & Telephone Pinot Noir sheet describes cranberry/raspberry jam, clove, cedar and baking spice aromas; ripe cherry, cranberry and blueberry-pie palate; rich texture and warm structured finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2018 Santa Maria Valley Clark & Telephone, not other vineyard bottlings or a verified venue bottle. Structured finish does not establish a tannin measurement, and baked-fruit descriptors are not ingredient or sugar claims. WSET describes general effects of acidity, salt and fat on perceived wine flavor; individual preference and the actual preparation matter. Confirm the served bottle and dish."
+            }
           }
         ]
       },
