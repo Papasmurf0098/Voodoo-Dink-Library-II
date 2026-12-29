@@ -7,7 +7,7 @@ Catalog:359/360;265 spirits reviewed.
 Food:67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
 Device:iPhone/VoiceOver/offline unverified.
-Live1669:3413/zone;320×568/200%,15 complete dish counters;58/66 collections sourced. [QA](audits/release-1669.md).
+Live1681:3423/zone;320×568/200%,63/66 collections sourced;552 notes. [QA](audits/release-1681.md).
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)

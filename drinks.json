@@ -9145,9 +9145,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Sweet corn and caramel palate may echo cornbread and honey butter, while rye spice and wood provide contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redemptionwhiskey.com/whiskeys/high-rye-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 92-proof standard high-rye bourbon: vanilla/red berries/toasted oak aroma, sweet corn/wood/baking spice/caramel palate, velvety body and long caramel/rye-spice finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact standard expression, not a proof claim for venue bottle. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -9563,9 +9572,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The reference caramel and vanilla aromas may echo honey butter and cornbread sweetness. Editorial suggestion.",
+            "reason": "Caramel and vanilla on the reference palate may echo honey butter and cornbread; rounded warmth is a richer direction, depending on actual cask intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.lispirits.com/spirits/rough-rider-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference describes floral aroma, caramel/vanilla/sweet impression palate, rounded texture and warming finish with no exact length.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 114-proof reference only, not a fixed batch or venue strength. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -11170,9 +11188,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Honeyed notes may echo cornbread and honey butter while the dry oak character contrasts. Editorial suggestion.",
+            "reason": "Honey palate may echo honey butter with cornbread, while oak, tobacco and dry finish offer contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/van-winkle/van-winkle-special-reserve-12-year/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer mango/cocoa/spiced peach aroma, honey/oak/tobacco palate, balanced dry lingering tingle; no separate body established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact named 12-year Special Reserve, not another Van Winkle expression or verified release. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -12244,9 +12271,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference vanilla impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Vanilla and hazelnut palate may echo honey butter and toasted cornbread, with tangerine, lime and gingery finish giving contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.auchentoshan.com/core-range/12-year-old-double-cask",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer pastry/citrus/nuts/green leaf aroma, vanilla/hazelnut/tangerine/lime palate, ginger and lightly dry nutty finish, no separate body.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 12-year double-cask reference, not Three Wood or 18-year. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -12433,9 +12469,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference caramelized sugar impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Caramelized sugar aroma and barley palate offer a grain echo to cornbread and honey butter; tangy citrus supplies contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.auchentoshan.com/core-range/18-year-old",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer tobacco leaf/caramelized sugar/green tea/almond aroma, sweet barley/tangy citrus palate, long balanced finish; body unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 18-year producer reference; dry finish not established. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -13853,9 +13898,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The cornbread and honey butter offer a mellow contrast to the reference orchard fruit, toasted wood impressions.",
+            "reason": "Green apple and clove palate may contrast honey butter, while toasted oak and barley finish complement cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sites.salsify.com/c1f255a9-992a-490a-af17-0a225b7fbc83/c05cce1a-ed46-4743-a214-750a539b4a1f/product/48808001/Green-Spot-Single-Pot-Still-Irish-Whiskey-750-ml-Bottle-80-Proof/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Supplier product listing aromatic oils/orchard fruit/barley/toasted wood aroma, green apple/clove/toasted oak palate, full body and lasting barley/spice.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact single pot still Green Spot supplier reference, not other Spot releases. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -14045,9 +14099,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference caramel, vanilla impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Caramel and vanilla aroma may echo honey butter; toasted oak, espresso and milk chocolate palate complement cornbread with a contrasting mildly bitter close.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskeywash.com/irish-whiskey/irish-whiskey-review-jameson-black-barrel/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand review nutmeg/caramel/black pepper/vanilla aroma, toasted oak spice/vanilla/espresso/milk chocolate palate, dark chocolate/nutmeg/ginger mildly bitter finish; body unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact reviewed Black Barrel, not original Jameson or verified venue sample. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -17117,9 +17180,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The cornbread and honey butter offer a mellow contrast to the reference basil, pine needle impressions.",
+            "reason": "Pear, mint and kiwi palate contrast cornbread and honey butter, while the green-tea and restrained smoke finish offers a fresh direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://house.suntory.com/hakushu-whisky/hakushu-12-years-old",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer basil/pine needle/green apple aroma, pear/mint/kiwi palate and green tea/restrained smoke finish; body not established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 12-year, not other Hakushu releases; smoke is a sensory impression. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -17311,9 +17383,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference toffee, butterscotch impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Toffee and honey aroma and caramel/vanilla palate may echo honey butter with cornbread, while oak bitterness and cinnamon contrast the grain.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyanalysis.com/index.php/2015/07/15/hibiki-17-year-old/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2015 review raisin/plum/toffee/butterscotch/honey aroma, dried grape/tropical fruit/caramel/vanilla/oak palate and long butterscotch/oak bitterness/cinnamon finish; no body established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 17-year blend sample, not Harmony or 21. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -17712,9 +17793,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference vanilla, caramel impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Vanilla, caramel and hazelnut palate could echo honey butter beside cornbread, with ginger and pepper giving contrast to grain.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyanalysis.com/index.php/2019/10/28/ichiros-malt-grain-world-blended-whisky/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 review peach/banana/apple/pear/vanilla aroma, vanilla/tropical fruit/caramel/hazelnut/ginger/pepper palate and medium-long honey/cinnamon/ginger/banana becoming astringent; body unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. White-label world blend reference; not exclusively Japanese distillate, proof/formats vary. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -18759,9 +18849,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference honey impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "A honey-like aroma may echo honey butter, while grapefruit, green grape, mint and thyme palate give a brighter herbal contrast to cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://house.suntory.com/toki-whisky/suntory-whisky-toki",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer basil/green apple/honey aroma, grapefruit/green grape/peppermint/thyme palate, vanilla oak/white pepper/ginger finish; body not established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact Toki reference, not Hakushu or Hibiki. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -19124,9 +19223,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference caramel, maple sugar impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Caramel candy, maple and vanilla aroma could echo honey butter with cornbread, while oak and rum-sweetness palate offer a richer option.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.angelsenvy.com/us/en/whiskeys/signature-series/rum-cask-finished-rye/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer rum-cask finished rye citrus/caramel candy/maple/vanilla/oak/hazelnut/spice/sherry wood aroma, rum sweetness/sherry wood/soft oak palate, rounded lingering warm mildly sweet finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Sherry wood is a sensory term, not proof of a sherry cask; rum-cask finished rye, not bourbon. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -19327,9 +19435,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference caramel impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Caramel and dried fruit palate may echo honey butter, while oak and rye spice contrast the cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.suntoryglobalspirits.com/news/basil-haydens-unveils-first-ever-permanent-extension-basil-haydensr-dark-rye",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer release oak/dark berry/molasses aroma, caramel/dried fruit/oak/rye spice palate, rounded body and lingering dried fruit/soft sweetness/spice finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Port is added directly to the Kentucky and Canadian rye blend, not a barrel finish. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -19686,9 +19803,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference, cornbread and honey butter offer a mellow contrast to rye spice. Editorial suggestion.",
+            "reason": "If the bottle is the producer's referenced Kosher Straight Rye, citrus, clove and rye spice impressions may contrast cornbread and honey butter; confirm identity before recommending.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/buffalo-trace/kosher-whiskey-straight-rye/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Kosher Straight Rye reference has general rye spice/citrus/clove notes, not individual sensory stages; aroma, body and finish are unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Conditional Kosher Straight Rye comparator, not confirmed venue identity or dietary certification of served drink. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -19878,9 +20004,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Caramel-like and honey impressions may echo honey butter and cornbread; sweetness of the food can alter the balance. Editorial suggestion.",
+            "reason": "Vanilla, honey, maple and oak palate may echo honey butter and cornbread, with rye spice and woody toffee finish adding contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bulleit.com/whiskeys/bulleit-rye-whiskey",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer and trade sheet give oak/maple aroma, vanilla/honey/spice/maple/oak palate and clean lingering rye spice/woody toffee/dried-fruit finish; no separate body.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Named Bulleit Rye, not bourbon or another rye release. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -20079,9 +20214,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference honey impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Honey and baking spice palate may echo honey butter and cornbread, with oak and dark-chocolate aroma offering contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://elijahcraig.com/straight-rye",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer dark chocolate/spice/hint of smoke aroma, baking spice/honey/oak palate, long finish; buttery texture specifically from quoted reviewer.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Named Straight Rye, not bourbon; reviewer texture attributed separately. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -20275,9 +20419,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference honey impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Honey on the palate may echo honey butter, while rye spice, menthol, lemon and ginger contrast cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ship.highwest.com/products/double-rye",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer mint/clove/allspice/licorice/dark chocolate aroma, rye spice/menthol/eucalyptus/lemon/ginger/honey palate, cinnamon candy/spice sweetness/faint anise finish; no separate body.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 92-proof producer reference, not venue strength or Rendezvous. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -20474,9 +20627,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference vanilla impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "Vanilla and cinnamon palate may echo honey butter with cornbread; ginger and toasted oak give contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ship.highwest.com/products/rendezvous-rye",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer orange peel/dried apricot/mint/clove/pine/caramelized sugar aroma, ginger/cinnamon/molasses/vanilla/macaroon/toasted oak palate, rye spice fading to caramel/orange zest/tobacco; no body established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Current reference, not older release or Double Rye. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -30675,7 +30837,7 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The original reference’s vanilla, oak and fruit palate could echo bourbon maple syrup and contrast cheddar and chicken; velvety texture offers another direction.",
+            "reason": "The reference vanilla and fruit impressions on the palate could echo bourbon maple syrup; oak adds savory contrast to cheddar and chicken.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true,
             "editorialReview": {
