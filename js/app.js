@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1779;
+const APP_REVISION = 1780;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -95,7 +95,7 @@ const STRENGTH_PAIRING_EXAMPLE='Which bourbons under 100 proof pair with Filet?'
 const NAMED_PRIMARY_STAGE_EXAMPLE='What is the finish of Monkey Shoulder?';
 const NAMED_INDEPENDENT_STAGE_EXAMPLE='What is the independent finish of Monkey Shoulder?';
 const MEAL_DIRECT_EXAMPLES=Object.freeze(['How many ounces is Filet at dinner?','How much is Raw Oysters at lunch?','Is Avocado Toast on the brunch menu?','Does Avocado Toast list bacon at brunch?','Compare prices of Filet at dinner and Avocado Toast at brunch']);
-const SERVICE_RECOMMENDATION_EXAMPLES=Object.freeze(['Recommend a wine for Filet','Suggest beers under $8 for Frenchmen Fried Oysters']);
+const SERVICE_RECOMMENDATION_EXAMPLES=Object.freeze(['Recommend a wine for Raw Oysters','Suggest beers under $8 for Frenchmen Fried Oysters']);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze([...SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions),NONALCOHOLIC_PAIRING_EXAMPLE,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE,SECTION_PRICE_COMPARISON_EXAMPLE,ALTERNATE_STRENGTH_EXAMPLE,EXTREMA_PRICE_EXAMPLE,STRENGTH_TASTING_EXAMPLE,STRENGTH_PAIRING_EXAMPLE,NAMED_PRIMARY_STAGE_EXAMPLE,NAMED_INDEPENDENT_STAGE_EXAMPLE,...MEAL_DIRECT_EXAMPLES,PRICED_TASTING_EXAMPLE,PRICED_TASTING_PAIRING_EXAMPLE,...SERVICE_RECOMMENDATION_EXAMPLES]);
 // Retain the existing three top-level topics and exact example indices.
 // The now-long Drink references group has contiguous named subtopics.
