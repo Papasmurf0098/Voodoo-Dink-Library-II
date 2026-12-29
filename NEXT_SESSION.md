@@ -118,8 +118,8 @@ Audit:359/360,265 spirits;67/70 dishes,858 pairs;65 NA,301 supplements.
 [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
 
-Candidate 1882
-Candidate 1883
-Candidate 1884
-Candidate 1885
-Candidate 1886
+Candidate 1887
+Candidate 1888
+Candidate 1889
+Candidate 1890
+Candidate 1891
