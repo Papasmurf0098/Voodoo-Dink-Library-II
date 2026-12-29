@@ -1462,3 +1462,10 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 
 /* Reclaim reading width at the smallest supported viewport; card size still scales with all text. */
 @media (max-width: 360px) { .related-card { padding-inline: 10px; } }
+
+/* Optional names-only reader mode retains title, category, recorded menu
+   qualifier and exact reviewed-match badge; full profiles remain one tap. */
+.related-compact-toggle { min-height: 44px; margin: 8px 0 10px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.related-compact-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.related-section[data-related-compact="true"] .related-card > :is(span,.related-reason,.preview-reference) { display: none; }
+.related-section[data-related-compact="true"] .related-card { padding-block: 10px; }
