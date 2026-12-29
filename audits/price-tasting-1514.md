@@ -147,3 +147,6 @@ Add existing table-local counted alternatives for zero joint ingredient phrase r
 
 ### 1565 — guided two-phrase selection and table recovery focus
 When a named shared pairing opens with zero intersection and no separate exact option, focus the first counted ingredient alternative rather than requiring another search. Reload retains exact private table and reciprocal return, rejects forged second dish and invalidates when the second changes. Existing guide describes both exact phrases, one-phrase-only detour, original price and both dishes; all74 examples preserved. Red2, green10/zone with earlier partial scope and one-phrase recovery tests;44 hashes.
+
+### 1566 — restore exact performance instrumentation
+PR351 CI Node24 shard1 revealed fail-closed synthetic benchmark matcher omitted the new explicit ingredient phrase filter guard in getFiltered's return. No performance assertion weakened or removed. Updated exact matcher to recognize the additional optional guard while preserving historic source matches and validating both instrumented boundaries. Tested fixed 1561 candidate in both timezones (1/zone), pushed minimal fast-forward to PR351 separately, rerun complete CI before merge. Same fix carried forward here and performance test green in both timezones. 44 hashes.
