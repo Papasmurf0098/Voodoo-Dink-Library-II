@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, changePriceTastingStageQuery, createRegularPriceQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, priceTastingRows, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishServing, getPublishedDessertDishRate, getPublishedRegularDishRates, compareDishMealPrices, compareDishRegularPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, changePriceTastingStageQuery, createRegularPriceQueryReader, createExactQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, priceTastingRows, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishServing, getPublishedDessertDishRate, getPublishedRegularDishRates, compareDishMealPrices, compareDishRegularPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,exactFoodWordingQuery,parseFoodWordingLookupQuery,recordedFoodWordingMatches,foodDescriptionWordsMatch,exactFoodMealPriceRosterQuery,parseFoodMealPriceRosterLookup,foodMealPriceRosterMatches,prepareDishMealPriceRoster,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1578;
+const APP_REVISION = 1583;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1619,10 +1619,20 @@ function handleClick(event) {
   }
 
   if (densityTarget) {
+    if(!['comfortable','compact'].includes(densityTarget.dataset.density))return;
     state.density = densityTarget.dataset.density;
-    persistPreferences('density');
+    const persisted=persistPreferences('density');
     updateStorageStatus();
-    renderLibrary();
+    // Density is a presentation preference. An ordinary settled Library
+    // already has the exact catalog, source scopes and study rosters.
+    // A pending search or table reasons disclosure still needs the old full
+    // render so Compact/Comfort structural changes and focus remain correct.
+    if(searchTimer||searchComposing||state.selectedId||studyRound||tablePairing?.open){
+      renderLibrary();
+    }else if(!persisted){
+      document.body.dataset.density=state.density;
+      renderDensityControl();
+    }
     return;
   }
 
@@ -3182,6 +3192,7 @@ function persistPreferences(key) {
     renderDensityControl();
     updateShortcutUI();
   }
+  return Boolean(saved);
 }
 function updateShortcutUI() {
   elements.shortcutToggle.checked = state.shortcuts;
@@ -3922,14 +3933,18 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
   if(button.textContent!==label)button.textContent=label;
   button.dataset.menuStatus=alt;
 }
+const readMenuAvailabilityQuery=createExactQueryReader(parseMenuAvailabilityQuery);
+const readCrossStageTastingQuery=createExactQueryReader(parseCrossStageTastingQuery);
+const readLibraryStrengthQuery=createExactQueryReader(parseLibraryStrengthQuery);
+const readRecordedIngredientPhraseQuery=createExactQueryReader(parseRecordedIngredientPhraseQuery);
 function activeMenuAvailabilityQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseMenuAvailabilityQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readMenuAvailabilityQuery(state.query):null;
 }
 function activeCrossStageTastingQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseCrossStageTastingQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readCrossStageTastingQuery(state.query):null;
 }
 function activeExactStrengthQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseLibraryStrengthQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readLibraryStrengthQuery(state.query):null;
 }
 function regularPriceRangeNote(query){
   if(query?.kind!=='range')return '';
@@ -3945,7 +3960,7 @@ const readRegularPriceQuery=createRegularPriceQueryReader();
 function activeRegularDrinkPriceQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readRegularPriceQuery(state.query):null;
 }
-function activeRecordedIngredientPhraseQuery(){return !state.trainingOnly&&!state.tastingOnly?parseRecordedIngredientPhraseQuery(state.query):null;}
+function activeRecordedIngredientPhraseQuery(){return !state.trainingOnly&&!state.tastingOnly?readRecordedIngredientPhraseQuery(state.query):null;}
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
 // State only the exact parsed currency condition; the complete original
@@ -4970,20 +4985,32 @@ function renderPausedMealPairPractice(){
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="open-paused-meal-pair" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
   if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
+// Study controls live in the Library shell and may be moved beside an
+// exact answer. Reuse the same attached node; a replaced shell must be looked
+// up again rather than updating a detached or stale button.
+const studyLabelButtonCache=new Map();
+function studyLabelButton(action){
+  const cached=studyLabelButtonCache.get(action);
+  if(cached?.isConnected&&cached.ownerDocument===document&&cached.dataset.action===action)return cached;
+  const button=document.querySelector(`[data-action="${action}"]`);
+  if(button)studyLabelButtonCache.set(action,button);else studyLabelButtonCache.delete(action);
+  return button;
+}
 function refreshStudyLabels(onlyMode=null) {
+  const referenceSelected=!onlyMode||onlyMode==='tasting'||onlyMode==='reference'?referencePracticeSelected():false;
   for (const [mode,[action,start,resume]] of Object.entries(STUDY_CONTROLS)) {
     if(onlyMode&&mode!==onlyMode)continue;
-    if((mode==='tasting'&&referencePracticeSelected())||(mode==='reference'&&!referencePracticeSelected()))continue;
+    if((mode==='tasting'&&referenceSelected)||(mode==='reference'&&!referenceSelected))continue;
     const available=availableStudySelections[mode];
     // Empty recorded-ingredient cohorts have no visible or enabled control.
     // Avoid a lookup and label recomputation on every broad Library render.
     if(!available||mode==='recorded-ingredients'&&!available.count)continue;
-    const button=document.querySelector(`[data-action="${action}"]`);
+    const button=studyLabelButton(action);if(!button)continue;
     const paused=pausedStudyRounds.get(currentStudyCheckpointSlot(mode,available.key));
     const matching=paused?.key===available.key && available.count>0;
     const position=matching && paused.index<paused.cards.length ? `${paused.index+1} of ${paused.cards.length}` : 'next round';
     const primaryStage=mode==='tasting'?primaryStudyStage():'';
-    const practiceStage=referencePracticeStage(),referenceStage=mode==='reference'&&practiceStage!==ADDITIONAL_TASTING_SCOPE?practiceStage.toLowerCase():'';
+    const practiceStage=mode==='reference'?referencePracticeStage():'',referenceStage=mode==='reference'&&practiceStage!==ADDITIONAL_TASTING_SCOPE?practiceStage.toLowerCase():'';
     const buildField=mode==='build-field'?selectedBuildStudyField():'';
     const focusStage=buildField?TRAINING_FIELDS[buildField].toLowerCase():primaryStage?primaryStage.toLowerCase():referenceStage;
     const special=mode==='price'&&specialPriceStudyScope(),programPrice=mode==='price'&&priceStudyScopeKey().startsWith('program:');
@@ -4999,7 +5026,7 @@ function refreshStudyLabels(onlyMode=null) {
     const namedPrice=mode==='price'&&available.count===2?namedPriceStudyPair():null;
     const namedStrength=mode==='strength-source'&&available.count===2?namedStrengthStudyPair():null;
     const namedReferenceSuffix=namedReference&&namedReference.stage!==ADDITIONAL_TASTING_SCOPE?' · '+namedReference.stage.slice('Additional '.length).toLowerCase():'';
-    const cross=crossStageStudyQuery(mode);
+    const cross=mode==='tasting'||mode==='reference'?crossStageStudyQuery(mode):null;
     const label=cross?(matching?`Resume ${crossStageStudyLabel(cross)} (${position})`:`Study ${crossStageStudyLabel(cross)} (${available.count})`):namedStrength?(matching?`Resume named ${namedStrengthUnitLabel(namedStrength.unit)} (${position})`:`Study named ${namedStrengthUnitLabel(namedStrength.unit)} (${available.count})`):namedPrice?(matching?`Resume named prices (${position})`:`Study named prices (${available.count})`):namedPairing?(matching?`Resume named pairings (${position})`:`Study named pairings (${available.count})`):namedReference?(matching?`Resume named independent pair${namedReferenceSuffix} (${position})`:`Study named independent pair${namedReferenceSuffix} (${available.count})`):namedBuild?(matching?`Resume named builds · ${focusStage} (${position})`:`Study named builds · ${focusStage} (${available.count})`):named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):namedMealPrice?(matching?`Resume named meal prices (${position})`:`Study named meal prices (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
     if(button.hasAttribute('data-named-study-adjacent')){
@@ -7365,7 +7392,7 @@ function trainingCardMarkup(entry) {
 }
 
 function ingredientCardMarkup(entry,query=state.query) {
-  const rows=ingredientMatchLines(entry,query),phrase=parseRecordedIngredientPhraseQuery(query);
+  const rows=ingredientMatchLines(entry,query),phrase=readRecordedIngredientPhraseQuery(query);
   const visible=rows.slice(0,4);
   return `<div class="card-training-match card-ingredient-match"><strong>${phrase?(phrase.ingredientPhraseGroups?'Both exact recorded ingredient phrases':'Exact recorded ingredient phrase'):normalizeText(query)?'Matching ingredient references':'Recorded ingredient references'}</strong>
     ${phrase?'<small>Recorded wording only; not allergen verification or a confirmed current recipe.</small>':''}<ul>${visible.map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul>
@@ -7560,9 +7587,10 @@ function cardMarkup(entry, index) {
 }
 
 function renderDensityControl() {
-  document.querySelectorAll('[data-density]').forEach((button) => {
-    button.classList.toggle('is-active', button.dataset.density === state.density);
-    button.setAttribute('aria-pressed', String(button.dataset.density === state.density));
+  document.querySelectorAll('.segmented-control [data-density]').forEach((button) => {
+    const active=button.dataset.density === state.density;
+    button.classList.toggle('is-active',active);
+    if(button.getAttribute('aria-pressed')!==String(active))button.setAttribute('aria-pressed',String(active));
   });
 }
 
@@ -7754,7 +7782,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
         <div class="profile-hero__copy">
           <p>${escapeHtml(entry.family)} <span>·</span> ${escapeHtml(entry.category)}</p>
           <h1 id="profileTitle">${escapeHtml(entry.name)}</h1>
-          <button type="button" class="text-button profile-service-jump" data-profile-section="profileService" aria-controls="profileService">Flavor &amp; service ↓</button>
+          ${tastingSummary(entry,4).notes.length?'<button type="button" class="text-button profile-service-jump" data-profile-section="profileServiceTaste" aria-controls="profileServiceTaste">Flavor &amp; service ↓</button>':'<button type="button" class="text-button profile-service-jump" data-profile-section="profileService" aria-controls="profileService">Service notes ↓</button>'}
           ${buildSheetMarkup(entry)}
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
@@ -11014,9 +11042,9 @@ function quickReadMarkup(entry) {
         <h2 id="serviceBriefTitle">Service brief</h2>
         <span class="service-menu-status">${escapeHtml(menuLabel)}</span>
       </div>
-      <p class="service-scope">${recipe ? 'Ingredient-based expectation · ' : ''}${escapeHtml(scope)}</p>
+      ${!summary.notes.length?`<p class="service-scope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</p>`:''}
       <div class="service-brief-grid">
-        ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
+        ${summary.notes.length ? `<div class="service-taste" id="profileServiceTaste" tabindex="-1" role="group" aria-labelledby="profileServiceTasteTitle" aria-describedby="profileServiceTasteScope"><h3 id="profileServiceTasteTitle">${escapeHtml(summary.label)}</h3><small class="service-scope" id="profileServiceTasteScope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</small><p data-service-taste-notes>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         ${profileMenuAvailabilityMarkup(entry,seasonal)}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
@@ -13908,6 +13936,11 @@ function syncDeviceStorage(event) {
   if (!event.key || event.key === STORAGE_KEYS.preferences) {
     const current=readPreferenceSnapshot();
     if(current)applyDisplayPreferences(current);
+  }
+  // The ordinary All library roster is independent of favorites; update the
+  // controls in place, but retain the full path for a dependent selection.
+  if(event.key===STORAGE_KEYS.favorites&&state.scope==='all'&&!state.strengthScope&&!state.selectedId&&!studyRound&&!searchTimer&&!searchComposing&&!tablePairing?.open&&!state.pendingDish){
+    updateFavoriteUI();updateStorageStatus();return;
   }
   renderLibrary(); updateStorageStatus();
 }
