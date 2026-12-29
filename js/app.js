@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1588;
+const APP_REVISION = 1589;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2707,6 +2707,12 @@ function handleClick(event) {
     const kind=action==='close-comparison-reference-copy'?'comparison':action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="'+action+'"]')||fallback.hidden||!button?.isConnected)return;
     ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
+  } else if(action==='copy-pairing-reference'){
+    copyPublicPairingReference(actionTarget);
+  } else if(action==='close-pairing-reference-copy'){
+    const group=actionTarget.closest('#profilePairings [data-pairing-dish]'),controls=pairingCopyControls(group);
+    if(actionTarget!==controls.fallback?.querySelector('[data-action="close-pairing-reference-copy"]')||controls.fallback.hidden||!controls.button?.isConnected||controls.button.hidden)return;
+    ++serviceBriefCopySequence;clearProfileCopyFallback(controls);controls.button.focus({preventScroll:true});
   } else if (action === 'share-profile') {
     shareCurrentProfile();
   } else if (action === 'share-comparison') {
@@ -8013,7 +8019,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
     if(elements.profilePanel.contains(document.activeElement)&&document.activeElement.closest?.('#profileAdditionalExplore'))return;
-    if(['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText','comparisonReferenceCopyText'].includes(document.activeElement?.id)&&!document.activeElement.closest('[hidden]'))return;
+    if((['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText','comparisonReferenceCopyText'].includes(document.activeElement?.id)||document.activeElement?.matches('.pairing-copy-fallback textarea'))&&!document.activeElement.closest('[hidden]'))return;
     // A fast explicit comparison action can happen before the first
     // animation frame. Never let the older landing target steal its focus
     // (or silently replace its freshly checkpointed reading position).
@@ -8798,7 +8804,7 @@ function notifyUnavailableComparison(){
 
 // Copy only the public profile reference, never the current query, saved
 // group, private table choice, or study answer. No automatic sharing.
-let serviceBriefCopySequence=0,activeProfileCopyKind='';
+let serviceBriefCopySequence=0,activeProfileCopyKind='',activePairingCopyDish='';
 function formatServicePriceLines(entry){
   const {rows,brunchConflict}=comparisonMenuPriceRows(entry);
   const result=rows.length?['Recorded published prices, not current quotes:',...rows.map(row=>
@@ -8852,6 +8858,38 @@ function clearProfileCopyFallback({button,fallback}){
   if(fallback){fallback.hidden=true;fallback.querySelector('textarea').value='';}
   if(button)button.setAttribute('aria-expanded','false');
 }
+function pairingCopyControls(group){
+  return {button:group?.querySelector('[data-action="copy-pairing-reference"]'),fallback:group?.querySelector('.pairing-copy-fallback')};
+}
+function clearAllProfileCopyFallbacks(){
+  for(const copyKind of ['service','ingredients','training','comparison'])clearProfileCopyFallback(profileCopyControls(copyKind));
+  for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
+}
+function formatPairingReferenceText(entry,pair){
+  const dish=state.food.find(item=>item.id===pair.dishId),review=pair.editorialReview,programs=dish?.status==='listed'?(dish.serviceEvidence||[]):[];
+  const target=new URL(profileUrl(location.href,entry.id));target.searchParams.set('dish',pair.dishId);
+  const links=new Map();
+  for(const [role,raw] of [['Pairing reference',pair.sourceUrl],['Menu service',dish?.sourceUrl],['Menu components',review?.foodSourceUrl],['Drink reference',review?.drinkSourceUrl],['General pairing guidance',review?.principleSourceUrl],...programs.map(note=>[note.label,note.sourceUrl])]){
+    const url=safeUrl(raw);if(!url)continue;const roles=links.get(url)||[];roles.push(role);links.set(url,roles);
+  }
+  return [entry.name+' with '+pair.name,'Recorded editorial suggestion, not a tested pairing, venue endorsement, current service or dietary guarantee.',
+    'Reason: '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
+    ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
+    ...programs.map(note=>'Separate menu program: '+note.label+' · '+note.detail+(note.checkedAt?' · checked '+note.checkedAt:'')),
+    ...(review?['Evidence checked '+review.checkedAt,review.scope,'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts]:[]),
+    ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url),'Pairing reference: '+target.href].join('\n');
+}
+async function copyPublicPairingReference(actionTarget){
+  const group=actionTarget.closest('#profilePairings [data-pairing-dish]'),controls=pairingCopyControls(group),{button,fallback}=controls;
+  const entry=state.entries.find(item=>item.id===state.selectedId),dishId=group?.dataset.pairingDish,pair=entry?.pairings?.restaurant?.find(item=>item.dishId===dishId);
+  const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
+  if(!entry||!pair?.reason||studyRound||!fallback||actionTarget!==button||!visible()||!elements.profileLayer.classList.contains('is-open'))return;
+  const seq=++serviceBriefCopySequence,text=formatPairingReferenceText(entry,pair);
+  activeProfileCopyKind='pairing';activePairingCopyDish=dishId;clearAllProfileCopyFallbacks();
+  const current=()=>seq===serviceBriefCopySequence&&visible()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
+  try{await navigator.clipboard.writeText(text);if(current())showToast('Pairing reference copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the pairing reference');}
+}
 async function copyPublicProfileReference(actionTarget,kind){
   const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training,comparison}=controls,sheet=training&&entry?getBuildSheet(entry):null;
   const output=comparison?elements.profilePanel.querySelector('#compareOutput'):null,right=comparison?state.entries.find(item=>item.id===output?.dataset.compareId):null;
@@ -8861,7 +8899,7 @@ async function copyPublicProfileReference(actionTarget,kind){
   const attempt=++serviceBriefCopySequence,text=comparison?formatComparisonServiceText(entry,right):training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
   activeProfileCopyKind=kind;
   const current=()=>attempt===serviceBriefCopySequence&&visible()&&validPair()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
-  for(const copyKind of ['service','ingredients','training','comparison'])clearProfileCopyFallback(profileCopyControls(copyKind));
+  clearAllProfileCopyFallbacks();
   try{
     await navigator.clipboard.writeText(text);
     if(current())showToast(label+' copied');
@@ -10366,12 +10404,31 @@ function profilePairingNavControls(){
   const target=id=>typeof id==='string'&&id&&[...select.options].some(option=>option.value===id)?groups.find(node=>node.dataset.pairingDish===id)||null:null;
   return {section,nav,select,jump,target,groups};
 }
+function setPairingCopyVisibility(group,show){
+  const copy=pairingCopyControls(group);
+  if(!copy.button)return;
+  copy.button.hidden=!show;copy.button.closest('.service-brief-copy').hidden=!show;
+  if(!show){if(activeProfileCopyKind==='pairing'&&activePairingCopyDish===group.dataset.pairingDish){++serviceBriefCopySequence;activeProfileCopyKind='';activePairingCopyDish='';}clearProfileCopyFallback(copy);}
+}
+function refreshProfilePairingCopies(entry){
+  const controls=profilePairingNavControls();if(!controls)return;
+  const primary=selectedPairing(entry),separate=tableSeparateProfileContext(entry)?.pair;
+  const active=controls.nav.dataset.activeDish;
+  for(const group of controls.groups){
+    const copy=pairingCopyControls(group);if(!copy.button)continue;
+    const own=group.dataset.pairingDish;
+    copy.button.dataset.primary=String(own===primary?.dishId||own===separate?.dishId);
+    setPairingCopyVisibility(group,own===active||copy.button.dataset.primary==='true');
+  }
+}
 function setProfilePairingNavActive(controls,id){
   const group=controls.target(id);
   controls.nav.dataset.activeDish=group?.dataset.pairingDish||'';
   for(const node of controls.groups){
     const button=node.querySelector('[data-action="profile-return-pairing-picker"]');
     if(button)button.hidden=node!==group;
+    const copy=pairingCopyControls(node);
+    if(copy.button)setPairingCopyVisibility(node,node===group||copy.button.dataset.primary==='true');
   }
   return group;
 }
@@ -10441,6 +10498,7 @@ function pairingsMarkup(entry) {
           ${pairingGuidance(entry, pair).map((note) => `<p class="pairing-caution"><strong>Consider:</strong> ${escapeHtml(note)}</p>`).join('')}
           ${pair===separate?separatePairingReturnMarkup(pair.dishId):pair===primary?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-return" data-profile-section="profileService" data-profile-primary-return="${escapeAttribute(pair.dishId)}" aria-controls="profileService" aria-label="Back to ${escapeAttribute(pair.name)} service summary">Back to service summary ↑</button>`: ''}
           ${pairs.length>=PROFILE_PAIRING_NAV_MIN?`<button type="button" class="text-button service-pairing-jump" data-action="profile-return-pairing-picker" data-dish="${escapeAttribute(pair.dishId)}" aria-controls="profilePairingNavigation" hidden>Back to dish picker ↑</button>`:''}
+          ${!studyRound&&pair.reason?`<div class="service-brief-copy"${pairs.length>=PROFILE_PAIRING_NAV_MIN&&pair!==match&&pair!==separate?' hidden':''}><button type="button" class="text-button" data-action="copy-pairing-reference" data-primary="${pair===match||pair===separate}" aria-label="Copy ${escapeAttribute(pair.name)} pairing note" aria-controls="pairingCopyFallback-${escapeAttribute(pair.dishId)}" aria-expanded="false"${pairs.length>=PROFILE_PAIRING_NAV_MIN&&pair!==match&&pair!==separate?' hidden':''}>Copy pairing note</button><div class="pairing-copy-fallback" id="pairingCopyFallback-${escapeAttribute(pair.dishId)}" hidden><label for="pairingCopyText-${escapeAttribute(pair.dishId)}">Pairing reference · select to copy</label><textarea id="pairingCopyText-${escapeAttribute(pair.dishId)}" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-reference-copy">Hide text</button></div></div>`:''}
           <button class="pairing-explore" ${state.foodUnavailable ? 'disabled' : ''} data-action="pair-dish" data-dish="${escapeAttribute(pair.dishId)}">Other drinks for this dish</button>
         </div>`).join('')}</div>
       <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Food menu ↗</a>
@@ -14080,6 +14138,7 @@ function refreshProfileFoodContext(dishChanged) {
   refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
+  refreshProfilePairingCopies(entry);
   refreshSeparatePairingReturn(entry);
   refreshSeparateBudgetReturn(entry);
   refreshReferenceExploreFoodContext(entry);
