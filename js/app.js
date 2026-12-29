@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1568;
+const APP_REVISION = 1569;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2683,6 +2683,22 @@ function handleClick(event) {
       showComparison(target.id,{trainingOpen:true});
       compare.querySelector('#compareTraining > summary')?.focus();
       checkpointComparisonPosition();
+    }
+  } else if(action==='compare-current-ingredient-matches'||action==='compare-return-ingredient-answer'){
+    const entry=state.entries.find(item=>item.id===state.selectedId),found=entry&&profileIngredientPhraseContext(entry),anchor=found&&elements.profilePanel.querySelector('#'+found.anchor);
+    const compare=elements.profilePanel.querySelector('#profileCompare'),results=compare?.querySelector('#compareResults'),field=compare?.querySelector('#compareSearch'),status=compare?.querySelector('#compareStatus'),start=anchor?.querySelector('[data-action="compare-current-ingredient-matches"]'),back=compare?.querySelector('[data-action="compare-return-ingredient-answer"]');
+    if(!found||!start||start.hidden||!compare||!results||!field||compareComposing.has(field)||!actionTarget.isConnected||actionTarget.hidden)return;
+    const context=comparisonDishCandidateContext(entry),count=comparisonLibraryCandidates(entry,context,comparisonReferenceStage(),null,true).length;
+    if(!count||start.dataset.count!==String(count))return;
+    if(action==='compare-current-ingredient-matches'){
+      if(actionTarget!==start||start.closest('[hidden],[inert],[aria-hidden="true"],:disabled'))return;
+      field.value='';results.dataset.libraryScope='1';results.dataset.dishScope='';results.dataset.referenceScope='';results.dataset.sourceScope='';
+      comparePriceStageReturns.delete(results);compare.open=true;renderCompareResults(field.value);
+      focusProfileReadingTarget(status);checkpointComparisonPosition();
+    }else{
+      const compact=compare.querySelector('#comparePriceTastingContext [data-action="compare-return-ingredient-answer"]'),compactMatch=actionTarget===compact&&currentCompareIngredientPhraseMatch(compare.querySelector('#compareOutput'),results,field);
+      if((actionTarget!==back&&!compactMatch)||!usableComparisonFocus(actionTarget,compare)||results.dataset.libraryScope!=='1'||field.value!=='')return;
+      focusProfileReadingTarget(anchor);checkpointComparisonPosition();
     }
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
@@ -8771,7 +8787,9 @@ function syncComparePriceTastingContext(){
   // Put the two requested facts together before lengthy link/date details.
   // The short caution and evidence type stay next to the answer.
   const markup='<h4 id="comparePriceTastingTitle" tabindex="-1">Candidate · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">'+(ingredient?'Recorded ingredient wording only; not allergen verification or a confirmed current recipe.':'Separate recorded references; not verified venue taste.')+'</p><div class="compare-price-taste-matches">'+(rates.length?'<ul>'+priceRows+'</ul>':'')+extremaNote+'<p class="service-scope">'+escapeHtml(context.label)+'</p><ul>'+tastingRows+'</ul></div>'+(context.scope?'<p class="service-scope">'+escapeHtml(context.scope)+'</p>':'')+(rates.length?'<ul class="compare-price-taste-sources">'+priceSources+'</ul>':'')+'<p class="comparison-hint">Origin not evaluated by this candidate lookup. '+(ingredient?(rates.length?'Confirm current price, unit and recipe.':'Confirm current recipe.'):'Confirm current price and bottle or recipe.')+'</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price-tasting-candidates" aria-controls="compareResults">Back to candidate matches ↑</button>';
-  if(section.innerHTML!==markup)section.innerHTML=markup;
+  const directReturn=ingredient&&results.dataset.libraryScope==='1'&&field.value===''&&elements.profilePanel.querySelector('[data-action="compare-current-ingredient-matches"]:not([hidden])')?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-ingredient-answer">Back to exact ingredient answer ↑</button>':'';
+  const fullMarkup=markup+directReturn;
+  if(section.innerHTML!==fullMarkup)section.innerHTML=fullMarkup;
   section.classList.add('compare-row');section.hidden=false;
 }
 // Candidate-only like-for-like ranks use the full candidate set, including
@@ -8893,6 +8911,13 @@ function syncCompareLibraryScopeControl(results,origin,context,selection){
   const jump=elements.profilePanel.querySelector('#profileSections [data-profile-section="profileCompare"]');
   if(jump){const shortcut=Boolean(entries.length&&activeRegularDrinkPriceQuery()?.tastingStage);jump.toggleAttribute('data-current-price-taste',shortcut);
     const label=shortcut?'Compare current price and tasting matches':'Compare';if(jump.textContent!==label)jump.textContent=label;}
+  const ingredientAnswer=elements.profilePanel.querySelector('[data-action="compare-current-ingredient-matches"]'),ingredientBack=elements.profilePanel.querySelector('[data-action="compare-return-ingredient-answer"]');
+  if(ingredientAnswer){
+    const count=comparisonLibraryCandidates(origin,context,comparisonReferenceStage(),selection,true).length;
+    ingredientAnswer.hidden=!count;ingredientAnswer.dataset.count=String(count);
+    ingredientAnswer.textContent='Compare '+count+' other exact '+(count===1?'match':'matches')+' ↓';
+  }
+  if(ingredientBack)ingredientBack.hidden=!ingredientAnswer||ingredientAnswer.hidden||!active||Boolean(elements.profilePanel.querySelector('#compareSearch')?.value);
   results.dataset.libraryKey=comparisonLibraryKey(entries);
 
   const button=elements.profilePanel.querySelector('[data-action="compare-library-scope"]');
@@ -9037,6 +9062,7 @@ function compareMarkup(entry, related) {
     <button type="button" class="text-button compare-library-scope" data-action="compare-library-scope" aria-pressed="false" aria-controls="compareResults"${libraryCandidates.length?'':' hidden'}>${libraryComparisonScopeLabel()} (${libraryCandidates.length})</button>
     <button type="button" class="text-button compare-same-strength" data-action="compare-same-strength" aria-controls="compareResults"${sameCount?'':' hidden'}>${sameStrength?escapeHtml(comparisonSameStrengthLabel(sameStrength,sameCount)):'Same reference strength'}</button>
     <button type="button" class="text-button compare-source-scope" data-action="compare-source-scope" aria-pressed="false" aria-controls="compareResults" hidden>Matching numeric source</button>
+    <button type="button" class="text-button" data-action="compare-return-ingredient-answer" hidden>Back to exact ingredient answer ↑</button>
     <p id="compareStatus" role="status" aria-live="polite" tabindex="-1" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
     <a id="comparePriceSource" class="text-button compare-price-source" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)" hidden>Menu source ↗</a>
     <div id="comparePriceStageAlternatives" class="search-question-examples" hidden></div>
@@ -10758,10 +10784,18 @@ function profileIngredientPhraseContext(entry){
 function ingredientPhraseSourceJumpMarkup(){
   return '<button type="button" class="text-button training-field-return" data-ingredient-phrase-open data-profile-section="profileIngredients" aria-controls="profileIngredients">Read full recorded ingredient list ↓</button>';
 }
+function profileIngredientCompareCount(entry){
+  if(!profileIngredientPhraseContext(entry))return 0;
+  return comparisonLibraryCandidates(entry,comparisonDishCandidateContext(entry,'before-comparison'),comparisonReferenceStage(),null,true).length;
+}
+function ingredientPhraseCompareJumpMarkup(entry){
+  const count=profileIngredientCompareCount(entry);
+  return count?'<button type="button" class="text-button training-field-return" data-action="compare-current-ingredient-matches" data-count="'+count+'" aria-controls="profileCompare">Compare '+count+' other exact '+(count===1?'match':'matches')+' ↓</button>':'';
+}
 function profileIngredientPhraseAnswerMarkup(entry){
   const found=profileIngredientPhraseContext(entry);
   if(found?.anchor!=='profileIngredientPhraseAnswer')return '';
-  return '<aside id="profileIngredientPhraseAnswer" tabindex="-1" class="profile-price-lookup" aria-label="Exact recorded ingredient phrase">'+ingredientCardMarkup(entry,ingredientEvidenceQuery(found.phrase))+ingredientPhraseSourceJumpMarkup()+'</aside>';
+  return '<aside id="profileIngredientPhraseAnswer" tabindex="-1" class="profile-price-lookup" aria-label="Exact recorded ingredient phrase">'+ingredientCardMarkup(entry,ingredientEvidenceQuery(found.phrase))+ingredientPhraseSourceJumpMarkup()+ingredientPhraseCompareJumpMarkup(entry)+'</aside>';
 }
 function profilePriceLookupMarkup(entry){
   const query=activeRegularDrinkPriceQuery(),memberRate=selectedPriceMemberRate(entry);
@@ -10785,7 +10819,7 @@ function profilePriceLookupMarkup(entry){
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
     ${!named&&!namedStudy&&query&&regularPriceSubjectNote(query)?'<p class="dish-lookup-note">'+escapeHtml(regularPriceSubjectNote(query))+'</p>':''}
     ${!named&&!namedStudy&&query?.ingredientWords?ingredientCardMarkup(entry,ingredientEvidenceQuery(query)):''}
-    ${!named&&!namedStudy&&query?.ingredientPhrase&&profileIngredientPhraseContext(entry)?ingredientPhraseSourceJumpMarkup():''}
+    ${!named&&!namedStudy&&query?.ingredientPhrase&&profileIngredientPhraseContext(entry)?ingredientPhraseSourceJumpMarkup()+ingredientPhraseCompareJumpMarkup(entry):''}
     ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileBrunchDailyRate" aria-controls="profileBrunchDailyRate">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;
 }

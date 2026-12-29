@@ -4,11 +4,11 @@
 
 ## Current release
 
-Verified1554: [PR350](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/350),3219 tests/zone,726 paths. Price/tasting recovery; iPhone unverified.
+Verified1554: [PR350](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/350),3219 tests/zone,726 paths. Price/taste recall; iPhone unverified.
 
 ## Quick guide
 
-- **Search/refine:** names, exact tasting stages, price, proof, training, family, dish and source. Compare recorded amounts by placement: same dated placement/unit.
+- **Search/refine:** names, exact tasting stages, price, proof, training, family, dish and source. Compare same dated placement/unit.
 - **Profiles/compare:** sourced tasting, strength, recipe and pairing. Confirm bottle and venue.
 - **Food:** menu portions/prices and specials; distinct scopes, no allergen clearance. Separate options retain budget/search; jump between dishes. Compact: reasons on demand. Separate price scan (not a budget); Show prices, First recorded price/Back to price. Menu-designated NA, not tested ABV.
 - **Study:** Study action beside references; Reveal, inspect, pause/resume, reload; no streaks.
