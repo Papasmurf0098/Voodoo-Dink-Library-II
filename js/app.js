@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1730;
+const APP_REVISION = 1735;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -729,9 +729,11 @@ function renderShell() {
             <button type="button" id="dishWordingPriceReturn" class="text-button dish-kids-jump" data-action="restore-dish-wording-price" hidden disabled>Restore price search</button>
             <section id="dishNamedPriceReference" class="dish-kids-reference" tabindex="-1" aria-label="Recorded regular dish prices" hidden></section>
             <div id="dishNamedPracticeActions" class="named-meal-practice-actions" role="group" aria-label="Practice this exact meal reference" hidden></div>
+            <div id="dishNamedReferenceCopyHome">
             <div id="dishNamedPriceCopy" class="food-price-reference-copy" hidden>
               <button type="button" class="text-button" id="dishNamedReferenceCopyButton" data-action="copy-exact-food-price" aria-controls="dishNamedPriceCopyFallback" aria-expanded="false">Copy menu price reference</button>
               <div id="dishNamedPriceCopyFallback" hidden><label for="dishNamedPriceCopyText">Recorded regular price reference · select to copy</label><textarea id="dishNamedPriceCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-exact-food-price-copy">Hide text</button></div>
+            </div>
             </div>
             <p id="dishLookupCount" role="status"></p>
             <button type="button" id="foodProgramNoteReturn" class="text-button dish-kids-jump" data-action="return-selected-dish-program-note" hidden disabled></button>
@@ -759,6 +761,7 @@ function renderShell() {
             <button class="text-button" type="button" data-action="dish-lookup-more" hidden>Show more dishes</button>
           </details>
           <div id="selectedDish" class="selected-dish" hidden></div>
+          <div id="dishSelectedReferenceCopyHome" hidden></div>
           <div id="dishSmallCopyHome" hidden></div>
           <details id="tablePairing" class="table-pairing" hidden>
             <summary>Find one drink for two dishes</summary>
@@ -805,6 +808,7 @@ function renderShell() {
             <div id="tableSecondHistoricalContext" hidden></div>
             <div id="tableSecondRegularPrices" hidden></div>
             <div id="tableSecondRegularOptions" hidden></div>
+            <div id="tableMenuReferenceCopyHome" hidden></div>
             <div id="tablePairingResultsNavigation" class="table-pairing-results-navigation" hidden>
               <h3 id="tablePairingResultsTitle" tabindex="-1" aria-describedby="tablePairingCount">Shared drinks</h3>
               <p id="tableReferenceScopeNote" class="table-pairing-note" hidden></p>
@@ -6459,7 +6463,7 @@ function renderDishLookup({syncStudy=true}={}) {
       const value=ref.rate.split(' / ').map(part=>ref.matchedParts.includes(part)?'<strong>'+escapeHtml(part)+'</strong>':escapeHtml(part)).join(' / ');
       return `<small class="dish-price-match${regularRate?' dish-regular-rate':''}"${regularRate?' data-service="'+escapeAttribute(ref.service)+'"':''}>${escapeHtml(ref.service)} regular · ${value}${ref.portion&&!/ small| half dozen/i.test(ref.rate)?' · '+escapeHtml(ref.portion):''}${ref.listedServing?' · '+escapeHtml(regularDishServingText(ref)):''}</small>`;
     }).join('');
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':wordingQuery?' aria-describedby="dishWordingLookupScope"':mealRoster?' aria-describedby="dishMealPriceRosterScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}${regularRate.listedServing?' · '+escapeHtml(regularDishServingText(regularRate)):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${commonServing?`<small class="dish-regular-serving">Listed regular Lunch / Dinner · ${escapeHtml(commonServing.text)} · checked ${escapeHtml(commonServing.checkedAt)}</small>`:brunchServing?`<small class="dish-regular-serving">Listed regular Brunch · ${escapeHtml(brunchServing.text)} · checked ${escapeHtml(brunchServing.checkedAt)}</small>`:mealServing?`<small class="dish-regular-serving">${escapeHtml(regularDishServingText({listedServing:mealServing}))} · ${escapeHtml(service.value)} regular</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':wordingQuery?' aria-describedby="dishWordingLookupScope"':mealRoster?' aria-describedby="dishMealPriceRosterScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}${regularRate.listedServing?' · '+escapeHtml(regularDishServingText(regularRate)):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${commonServing?`<small class="dish-regular-serving">Listed regular Lunch / Dinner · ${escapeHtml(commonServing.text)} · checked ${escapeHtml(commonServing.checkedAt)}</small>`:brunchServing?`<small class="dish-regular-serving">Listed regular Brunch · ${escapeHtml(brunchServing.text)} · checked ${escapeHtml(brunchServing.checkedAt)}</small>`:mealServing?`<small class="dish-regular-serving">${escapeHtml(regularDishServingText({listedServing:mealServing}))} · ${escapeHtml(service.value)} regular</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dishHistoricalMenuRows(dish).length?`<small class="dish-menu-context-marker">${dish.note?.trim()?'Menu context · ':''}Prior evidence available · not current</small>`:dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -7431,6 +7435,7 @@ function availableTablePriceRecoveryReturn(){
 function renderLocalTablePairing(){
   const results=getFiltered();
   renderTablePairing(results);
+  renderExactFoodPriceCopy(foodProgramQueryProspect(),true);
   positionFoodPairingReturn();
   const price=activeRegularDrinkPriceQuery();
   if(price?.kind==='overview'&&!state.selectedId&&!studyRound){
@@ -13993,27 +13998,82 @@ function exactFoodCopyProspect(target){
   }
   return null;
 }
-function renderExactFoodPriceCopy(target){
-  const {host,button,fallback}=exactFoodPriceCopyControls(),ref=exactFoodCopyProspect(target),signature=ref?JSON.stringify(ref):'';
+// A selected ordinary dish has its own public source, even when no
+// reviewed beverage matches. Reuse the named lookup copy host; a precise
+// named answer always takes precedence over a general selected dish.
+function selectedFoodCopyPriceLines(dish){
+  const rates=getPublishedRegularDishRates(dish).filter(row=>safeUrl(row.sourceUrl));
+  const servings=namedDishServingRows(dish).filter(row=>safeUrl(row.sourceUrl));
+  const both=rates.length===2&&rates[0].service==='Lunch'&&rates[1].service==='Dinner'&&
+    ['rate','portion','sourceUrl','checkedAt'].every(key=>rates[0][key]===rates[1][key]);
+  const groups=both?[{...rates[0],service:'Lunch / Dinner'}]:rates;
+  return [
+    ...(groups.length?['Published regular menu prices',...groups.flatMap(row=>[
+      row.service+' regular · '+row.rate+' · price checked '+row.checkedAt,
+      ...(row.portion&&!servings.some(serving=>serving.text===row.portion&&
+        (serving.service===row.service||serving.service==='Lunch / Dinner'))?[row.portion]:[]),
+      'Price source: '+safeUrl(row.sourceUrl)])]:regularDishPriceNeedsRecheck(dish)?['Regular menu price needs recheck; no older price copied.']:[]),
+    ...servings.flatMap(row=>[row.service+' regular · listed portion: '+row.text+' · checked '+row.checkedAt,'Portion source: '+safeUrl(row.sourceUrl)]),
+    ...(groups.length||servings.length||regularDishPriceNeedsRecheck(dish)?['Confirm current price and portion. Special and combination charges remain separate.']:[])
+  ];
+}
+function ordinaryFoodCopyDish(id){
+  return state.food.find(dish=>dish.id===id&&dish.status==='listed'&&
+    ['Lunch / Dinner','Dinner','Brunch','Dessert (Lunch / Dinner)'].includes(dish.service)&&
+    safeUrl(dish.sourceUrl)&&dish.checkedAt&&dish.components?.trim())||null;
+}
+function selectedFoodCopyLines(dish){
+  return [dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
+    dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
+    ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
+    ...selectedFoodCopyPriceLines(dish),
+    'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients, preparation and availability.',
+    ...dishHistoricalMenuCopyLines(dish)];
+}
+function selectedFoodCopyProspect(){
+  if(!programReferenceChooserAllowed()||state.foodUnavailable||state.query.trim()||
+     document.querySelector('#selectedDish').hidden||!document.querySelector('#dishNamedPriceReference').hidden)return null;
+  const dish=ordinaryFoodCopyDish(state.dish);
+  if(!dish)return null;
+  const details=document.querySelector('#tablePairing');
+  const second=tablePairing?.open&&tablePairing.primary===dish.id&&tablePairing.second!==dish.id&&details.open&&!details.hidden?ordinaryFoodCopyDish(tablePairing.second):null;
+  // A combination is not two ordinary portions or a total of regular prices.
+  if(second&&!exactLunchTablePair(dish,second)){
+    const text=['Recorded menu references','Separate regular menu references; no combined total or special price inferred.','',
+      ...selectedFoodCopyLines(dish),'',...selectedFoodCopyLines(second)].join('\n');
+    return {text,action:'copy-exact-food-reference',label:'Copy both menu references',name:'menu references',selected:dish.id,tableSecond:second.id,accessibleLabel:'Copy menu references for '+dish.name+' and '+second.name};
+  }
+  const text=['Recorded menu reference',...selectedFoodCopyLines(dish)].join('\n');
+  return {text,action:'copy-exact-food-reference',label:'Copy menu reference',name:'menu reference',selected:dish.id,accessibleLabel:'Copy menu reference for '+dish.name};
+}
+function currentFoodCopyProspect(target,allowSelected){
+  return exactFoodCopyProspect(target)||(allowSelected?selectedFoodCopyProspect():null);
+}
+function renderExactFoodPriceCopy(target,allowSelected=false){
+  const {host,button,fallback}=exactFoodPriceCopyControls(),ref=currentFoodCopyProspect(target,allowSelected),signature=ref?JSON.stringify(ref):'';
+  const namedHome=document.querySelector('#dishNamedReferenceCopyHome'),selectedHome=document.querySelector('#dishSelectedReferenceCopyHome'),tableHome=document.querySelector('#tableMenuReferenceCopyHome'),destination=ref?.tableSecond?tableHome:ref?.selected?selectedHome:namedHome;
+  const hadFocus=host.contains(document.activeElement),wasSelected=host.parentElement!==namedHome;
+  if(host.parentElement!==destination)destination.append(host);
+  selectedHome.hidden=destination!==selectedHome;tableHome.hidden=destination!==tableHome;
   if(signature===foodPriceCopySignature){host.hidden=!ref;return;}
-  const hadFocus=host.contains(document.activeElement);
   foodPriceCopySignature=signature;++foodPriceCopySequence;
   clearProfileCopyFallback({button,fallback});host.hidden=!ref;
   if(ref){button.dataset.action=ref.action;button.textContent=ref.label;fallback.querySelector('label').textContent='Recorded '+ref.name+' · select to copy';}
-  if(hadFocus)(ref?button:document.querySelector('#dishLookupInput')).focus({preventScroll:true});
+  if(ref?.accessibleLabel)button.setAttribute('aria-label',ref.accessibleLabel);else button.removeAttribute('aria-label');
+  if(hadFocus)(ref?button:document.querySelector(wasSelected?'#dishSelect':'#dishLookupInput')).focus({preventScroll:true});
 }
 async function copyExactFoodReference(actionTarget){
-  const {button,fallback}=exactFoodPriceCopyControls(),ref=exactFoodCopyProspect(foodProgramQueryProspect());
+  const {host,button,fallback}=exactFoodPriceCopyControls(),allowSelected=()=>['dishSelectedReferenceCopyHome','tableMenuReferenceCopyHome'].includes(host.parentElement?.id),prospect=()=>currentFoodCopyProspect(foodProgramQueryProspect(),allowSelected()),ref=prospect();
   const visible=()=>button.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
   if(actionTarget!==button||!ref||button.dataset.action!==ref.action||JSON.stringify(ref)!==foodPriceCopySignature||!visible())return;
   const seq=++foodPriceCopySequence;clearProfileCopyFallback({button,fallback});
-  const current=()=>seq===foodPriceCopySequence&&visible()&&JSON.stringify(exactFoodCopyProspect(foodProgramQueryProspect()))===foodPriceCopySignature;
+  const current=()=>seq===foodPriceCopySequence&&visible()&&JSON.stringify(prospect())===foodPriceCopySignature;
   try{await navigator.clipboard.writeText(ref.text);if(current())showToast(ref.name[0].toUpperCase()+ref.name.slice(1)+' copied');}
   catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=ref.text;field.focus();field.select();showToast('Select and copy the recorded '+ref.name);}
 }
 const namedMealPracticeHomes=new Map();
 function placeNamedMealPracticeActions(target){
-  renderExactFoodPriceCopy(target);
+  renderExactFoodPriceCopy(target,true);
   const panel=document.querySelector('#dishNamedPriceReference'),host=document.querySelector('#dishNamedPracticeActions');
   const price=document.querySelector('#dishPriceStudyStart'),details=document.querySelector('#dishDetailsStudyStart'),buttons=[price,details];
   if(!panel||!host||buttons.some(button=>!button))return;

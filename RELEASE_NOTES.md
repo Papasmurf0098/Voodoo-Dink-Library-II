@@ -1,7 +1,8 @@
 # Verified releases
 
-[Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·[Archive index](README.md)
+[Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·[Index](README.md)
 
+- [1730](audits/release-1730.md):3490/zone, UI; bytes incomplete.
 - [1725](audits/release-1725.md):3480/zone, UI; bytes incomplete.
 - [1718](audits/release-1718.md):3467/zone, UI; bytes incomplete.
 - [1710](audits/release-1710.md):3455/zone, UI; bytes incomplete.

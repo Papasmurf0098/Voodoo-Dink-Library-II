@@ -1,0 +1,5 @@
+# One two-dish service reference without duplicate copy controls · 1734
+
+When the explicit open table has two ordinary listed dishes, the existing menu copy moves beside the table's second-dish source regions and labels both names. It copies separate dish/service descriptions, independently dated regular prices and portions, and respective historical context exactly once, even if no drink matches both. It never sums regular amounts or infers special/combined prices. Selecting a special-only second dish or closing the table reverts to the single ordinary primary reference; existing named food references still take precedence.
+
+Both regression cases initially failed on missing dual selection copy. After implementation, the closing assertion awaited both native details toggle and host restoration. Added no-shared/special-only regression. 21 table, source, named-copy, selected-copy and focus tests per America/New_York and UTC passed; 44 release hashes and nine guide contracts verified. No data changes or external sending. Synthetic DOM/clipboard verification only.

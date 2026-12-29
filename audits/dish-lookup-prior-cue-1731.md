@@ -1,0 +1,3 @@
+# Recognize prior context before selecting a dish · 1731
+
+Ordinary menu lookup previously labeled the two dishes simply “Menu context available.” Now one compact existing marker distinguishes current context plus prior evidence (not current), without surfacing historical ingredient words as current components or changing lookup results. Exact dish selection still opens the separated full evidence. Unrelated dishes retain their existing labels. The new test failed on the original marker; eight historical context/detail tests passed per New York and UTC. No catalog, menu, pairing, or source records changed.
