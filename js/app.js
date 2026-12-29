@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1767;
+const APP_REVISION = 1768;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6068,7 +6068,9 @@ function regularDishRecheckMarkup(dish,scope){
   // menu already labels the regular published price and original date.
   // Its combined visual cue should remain compact even with enlarged text.
   const label=(!scope?.field||scope.field==='both')&&!scope?.meal
-    ?`Lunch/Dinner menu rechecked ${getRegularDishRecheck(dish).checkedAt} · wording + prices unchanged`:text;
+    ?`Lunch/Dinner menu rechecked ${getRegularDishRecheck(dish).checkedAt} · wording + prices unchanged`
+    :scope?.compactMealPrice&&scope.field==='price'&&scope.meal
+    ?`${scope.meal} price unchanged · rechecked ${getRegularDishRecheck(dish).checkedAt}`:text;
   return `<small class="dish-regular-recheck">${escapeHtml(label)}</small>`;
 }
 function dishMenuContextMarkup(dish) {
@@ -13763,7 +13765,7 @@ function scopedDishPriceCard(item,{omitRecheck=false}={}){
   if(serving&&(!rate||serving.sourceUrl!==rate.sourceUrl))links.push(servingComparisonSource(serving.sourceUrl,sourceItem,'Portion source'));
   return '<section class="serving-comparison-card meal-price-comparison-card"><h4>'+escapeHtml(scopedPriceIdentity(item))+'</h4>'+
     '<p class="serving-comparison-result meal-price-amount">'+amount+'</p>'+
-    (rate&&!omitRecheck?regularDishRecheckMarkup(dish,{field:'price',meal}):'')+
+    (rate&&!omitRecheck?regularDishRecheckMarkup(dish,{field:'price',meal,compactMealPrice:true}):'')+
     (serving?'<p class="meal-price-serving">'+escapeHtml(regularDishServingText({listedServing:serving}))+'</p>':'')+
     (rate?.portion?'<p class="meal-price-printed-context">'+escapeHtml(rate.portion)+'</p>':'')+
     (links.length?'<div class="serving-comparison-sources">'+links.join('')+'</div>':'')+'</section>';
@@ -13771,7 +13773,7 @@ function scopedDishPriceCard(item,{omitRecheck=false}={}){
 function dishScopedPricePairMarkup(pair){
   const items=[pair.first,pair.second],sameDishMeals=items[0].dish.id===items[1].dish.id&&items.some(item=>item.meal==='Lunch')&&items.some(item=>item.meal==='Dinner');
   const joint=sameDishMeals?regularDishRecheckMarkup(items[0].dish,{field:'price'}):'';
-  return '<h3>Recorded meal price references</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded meal prices">'+items.map(item=>scopedDishPriceCard(item,{omitRecheck:Boolean(joint)})).join('')+'</div>'+joint+'<p class="serving-comparison-scope">Separate printed prices; not actual servings, serving equivalence or value. Specials and combinations excluded. Confirm current price and portion.</p>';
+  return '<h3>Recorded meal price references</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded meal prices">'+items.map(item=>scopedDishPriceCard(item,{omitRecheck:Boolean(joint)})).join('')+'</div>'+joint+'<p class="serving-comparison-scope">Separate printed prices, not actual or equal servings or value. No specials/combinations. Confirm current price and portion.</p>';
 }
 function dishPairPriceDifferenceLabel(pair,row){
   return row.label+': '+(row.differenceCents===0?'equal recorded amount':(row.differenceCents>0?pair.first.name:pair.second.name)+' $'+(Math.abs(row.differenceCents)/100).toFixed(2)+' lower');
