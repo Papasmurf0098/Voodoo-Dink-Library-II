@@ -20,7 +20,7 @@ Offline repair;25 evictable PDFs(14MB); reopen on update. iPhone unverified.
 
 ## Dev
 
-HTTP: `python -m http.server 4173`. Node22.22.2+,24.15.0+ or26+:
+`python -m http.server 4173`. Node22.22.2+,24.15.0+ or26+:
 
 ```sh
 npm ci --ignore-scripts
