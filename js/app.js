@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1748;
+const APP_REVISION = 1749;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -14074,13 +14074,33 @@ function selectedSpecialFoodCopyProspect(){
     'Confirm current service, price, portion, ingredients and preparation. Not a complete recipe or allergen verification; no regular or separate item price inferred.'].join('\n');
   return {text,action:'copy-exact-food-reference',label:'Copy special menu reference',name:'special menu reference',selected:dish.id,accessibleLabel:'Copy special menu reference for '+dish.name};
 }
+function selectedCombinationCopyProspect(primary,secondary){
+  if(!exactLunchTablePair(primary,secondary))return null;
+  const dishes=[primary,secondary],choices=dishes.map(exactLunchChoiceEvidence);
+  if(choices.some(choice=>!choice?.group||!safeUrl(choice.sourceUrl)))return null;
+  const rates=dishes.map(dish=>getPublishedLunchComboScope(dish,'','program:you-pick-2'));
+  const rate=rates[0]&&rates.every(row=>row===rates[0])&&safeUrl(rates[0].sourceUrl)?rates[0]:null;
+  const text=['Recorded You Pick 2 combination choices','Separate recorded group choices, not two ordinary dishes or standalone item prices.','',
+    ...dishes.flatMap((dish,index)=>{
+      const choice=choices[index];
+      return [dish.name+' · '+lunchChoiceLabel(choice.group),
+        ...(choice.specialComponents?[choice.specialComponents]:[]),choice.detail,
+        'Choice source: '+safeUrl(choice.sourceUrl)+' · checked '+choice.checkedAt,''];
+    }),
+    ...(rate?['Standard combination price: '+rate.rate+' · '+rate.scope+' · checked '+rate.checkedAt,rate.detail,'Combination price source: '+safeUrl(rate.sourceUrl)]:['Standard combination price needs recheck; no individual or combined amount inferred.']),
+    'Confirm current service, choice, price, portion and preparation. No ordinary recipe or allergen clearance inferred.'].join('\n');
+  return {text,action:'copy-exact-food-reference',label:'Copy combination reference',name:'combination reference',selected:primary.id,tableSecond:secondary.id,accessibleLabel:'Copy You Pick 2 references for '+primary.name+' and '+secondary.name};
+}
 function selectedFoodCopyProspect(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable||!selectedFoodCopyQueryAllowed()||
      document.querySelector('#selectedDish').hidden||!document.querySelector('#dishNamedPriceReference').hidden)return null;
+  const primary=state.food.find(row=>row.id===state.dish&&row.status==='listed'),details=document.querySelector('#tablePairing');
+  const candidateSecond=primary&&tablePairing?.open&&tablePairing.primary===primary.id&&tablePairing.second!==primary.id&&details.open&&!details.hidden?state.food.find(row=>row.id===tablePairing.second&&row.status==='listed'):null;
+  const combo=primary&&candidateSecond?selectedCombinationCopyProspect(primary,candidateSecond):null;
+  if(combo)return combo;
   const dish=ordinaryFoodCopyDish(state.dish);
   if(!dish)return selectedSpecialFoodCopyProspect();
-  const details=document.querySelector('#tablePairing');
-  const second=tablePairing?.open&&tablePairing.primary===dish.id&&tablePairing.second!==dish.id&&details.open&&!details.hidden?ordinaryFoodCopyDish(tablePairing.second):null;
+  const second=candidateSecond?ordinaryFoodCopyDish(candidateSecond.id):null;
   // A combination is not two ordinary portions or a total of regular prices.
   if(second&&!exactLunchTablePair(dish,second)){
     const text=['Recorded menu references','Separate regular menu references; no combined total or special price inferred.','',
