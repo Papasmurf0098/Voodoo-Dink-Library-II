@@ -93,3 +93,6 @@ Previously a verified primary Aroma result could say Reference palate above actu
 
 ### 1547 — make same-placement recovery wording explicit
 Collection, local comparison and two-dish stage recovery now distinguish keeping a comparable price criterion from retaining a numeric price limit, and explain the exact natural query in the existing Prices guide (74 example identities retained). Two-dish Citrus Body→Palate retains both dishes and shows one shared candidate with no comparable shared placement, no budget; reciprocal exact restores work. Red3; broader21/zone initially20 pass, corrected fixture to inspect separate Price details for explicit no-budget note; final3/zone pass. 44 release hashes verified. No new product claims.
+
+### 1548 — distinguish comparison candidate ordering from lowest/highest pricing
+Local and inherited Library price-overview candidate searches now explain that candidate names are alphabetical, not a price rank; Library groups lowest/highest recorded amounts within comparable printed placements, no budget set. Numeric-budget lookup remains unchanged. Red2; broad regressions initially one fixture ID mismatch (canonical `voodoo-ranger`, not display-name slug), corrected; final2/zone pass. Actual candidate order unchanged and no source content changed.
