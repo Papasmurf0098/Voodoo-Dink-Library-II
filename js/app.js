@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1800;
+const APP_REVISION = 1801;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8149,7 +8149,7 @@ function shortlistProfilePairing(entry){
   const target=resolveNamedPairingQuestion(state.query),dish=target?.dish;
   if(!dish||dish.id!==returnOrigin.dish||target.second&&!hasExactTablePairing(entry,dish.id,target.second.id))return null;
   const pair=entry.pairings?.restaurant?.find(row=>row.dishId===dish.id);
-  return pair?{entry,dish,pair}:null;
+  return pair?{entry,dish,pair,second:target.second}:null;
 }
 function profileReturnCaption(entry,results=null){
   if(studyRound)return {label:'Back to practice',aria:'Back to practice'};
@@ -10933,11 +10933,11 @@ function setPairingCopyVisibility(group,show){
 function refreshProfilePairingCopies(entry){
   const controls=profilePairingNavControls();if(!controls)return;
   const primary=selectedPairing(entry),separate=tableSeparateProfileContext(entry)?.pair;
-  const active=controls.nav.dataset.activeDish;
+  const active=controls.nav.dataset.activeDish,requested=shortlistProfilePairing(entry);
   for(const group of controls.groups){
     const copy=pairingCopyControls(group);if(!copy.button)continue;
     const own=group.dataset.pairingDish;
-    copy.button.dataset.primary=String(own===primary?.dishId||own===separate?.dishId);
+    copy.button.dataset.primary=String(own===primary?.dishId||own===separate?.dishId||own===requested?.dish.id||own===requested?.second?.id);
     setPairingCopyVisibility(group,own===active||copy.button.dataset.primary==='true');
   }
 }
@@ -10998,8 +10998,12 @@ function refreshPairingCheckNote(entry){
 }
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
-  const allPairs = entry.pairings?.restaurant || [];
-  const pairs = match ? [match, ...allPairs.filter(pair => pair !== match)] : allPairs;
+  const allPairs = entry.pairings?.restaurant || [],request=shortlistProfilePairing(entry);
+  const requestedIds=[request?.dish.id,request?.second?.id].filter(Boolean);
+  const requested=requestedIds.map(id=>allPairs.find(pair=>pair.dishId===id)).filter(Boolean);
+  // Requested first and second stay adjacent in the temporary profile
+  // detour. Preserve every other pairing and the existing selected dish.
+  const pairs=[...new Set([...requested,...(match?[match]:[]),...allPairs])];
   const primary=primaryServicePairing(entry);
   const separate=tableSeparateProfileContext(entry)?.pair;
   return `
@@ -11011,6 +11015,7 @@ function pairingsMarkup(entry) {
       <div class="pairing-grid">${pairs.map((pair) => `
         <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}" data-pairing-dish="${escapeAttribute(pair.dishId)}" tabindex="-1">
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
+          ${requestedIds.includes(pair.dishId)?'<span class="pairing-shortlist-request-label">Requested pairing</span>':''}
           <h3>${escapeHtml(pair.name)}</h3>
           ${pairingMenuServiceMarkup(pair.dishId)}
           <p>${escapeHtml(pair.reason)}</p>
@@ -11018,7 +11023,7 @@ function pairingsMarkup(entry) {
           ${pairingGuidance(entry, pair).map((note) => `<p class="pairing-caution"><strong>Consider:</strong> ${escapeHtml(note)}</p>`).join('')}
           ${pair===separate?separatePairingReturnMarkup(pair.dishId):pair===primary?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-return" data-profile-section="profileService" data-profile-primary-return="${escapeAttribute(pair.dishId)}" aria-controls="profileService" aria-label="Back to ${escapeAttribute(pair.name)} service summary">Back to service summary ↑</button>`: ''}
           ${pairs.length>=PROFILE_PAIRING_NAV_MIN?`<button type="button" class="text-button service-pairing-jump" data-action="profile-return-pairing-picker" data-dish="${escapeAttribute(pair.dishId)}" aria-controls="profilePairingNavigation" hidden>Back to dish picker ↑</button>`:''}
-          ${!studyRound&&pair.reason?`<div class="service-brief-copy"${pairs.length>=PROFILE_PAIRING_NAV_MIN&&pair!==match&&pair!==separate?' hidden':''}><button type="button" class="text-button" data-action="copy-pairing-reference" data-primary="${pair===match||pair===separate}" aria-label="Copy ${escapeAttribute(pair.name)} pairing note" aria-controls="pairingCopyFallback-${escapeAttribute(pair.dishId)}" aria-expanded="false"${pairs.length>=PROFILE_PAIRING_NAV_MIN&&pair!==match&&pair!==separate?' hidden':''}>Copy pairing note</button><div class="pairing-copy-fallback" id="pairingCopyFallback-${escapeAttribute(pair.dishId)}" hidden><label for="pairingCopyText-${escapeAttribute(pair.dishId)}">Pairing reference · select to copy</label><textarea id="pairingCopyText-${escapeAttribute(pair.dishId)}" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-reference-copy">Hide text</button></div></div>`:''}
+          ${!studyRound&&pair.reason?`<div class="service-brief-copy"${pairs.length>=PROFILE_PAIRING_NAV_MIN&&pair!==match&&pair!==separate&&!requestedIds.includes(pair.dishId)?' hidden':''}><button type="button" class="text-button" data-action="copy-pairing-reference" data-primary="${pair===match||pair===separate||requestedIds.includes(pair.dishId)}" aria-label="Copy ${escapeAttribute(pair.name)} pairing note" aria-controls="pairingCopyFallback-${escapeAttribute(pair.dishId)}" aria-expanded="false"${pairs.length>=PROFILE_PAIRING_NAV_MIN&&pair!==match&&pair!==separate&&!requestedIds.includes(pair.dishId)?' hidden':''}>Copy pairing note</button><div class="pairing-copy-fallback" id="pairingCopyFallback-${escapeAttribute(pair.dishId)}" hidden><label for="pairingCopyText-${escapeAttribute(pair.dishId)}">Pairing reference · select to copy</label><textarea id="pairingCopyText-${escapeAttribute(pair.dishId)}" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-reference-copy">Hide text</button></div></div>`:''}
           <button class="pairing-explore" ${state.foodUnavailable ? 'disabled' : ''} data-action="pair-dish" data-dish="${escapeAttribute(pair.dishId)}">Other drinks for this dish</button>
         </div>`).join('')}</div>
       <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Food menu ↗</a>

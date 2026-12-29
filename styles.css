@@ -717,7 +717,7 @@ body { background-color: var(--obsidian); }
 .catalog-card__pairing-caution ul { color: var(--muted); padding-inline-start: 1.15rem; margin: 4px 0 0; }
 .catalog-card__pairing-caution li + li { margin-top: 4px; }
 .pairing-group--selected { border-color: var(--gold); }
-.pairing-selected-label { display: block; font-size: .75rem; color: var(--gold); margin-bottom: 6px; }
+.pairing-selected-label, .pairing-shortlist-request-label { display: block; font-size: .75rem; color: var(--gold); margin-bottom: 6px; }
 
 .command-search kbd[hidden] { display: none; }
 .filter-group--keyboard .switch-row { white-space: normal; min-height: 44px; }
