@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "pear",
+  "reviewType": "existing source-scoped editorial relationships; prior exact profile sources reused, menu independently checked",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified."
+  },
+  "items": [
+    {
+      "drinkId": "the-sexton",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the bottle matches this reference: The reference apple, raisin impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Apple and raisin aroma may connect to Asian pear, while cherry and toffee on the palate could echo black cherry and candied pecan. Velvety texture contrasts tangy dressing.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://whiskyforeveryone.com/review-the-sexton-single-malt/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Firsthand independent tasting identifies guava, apple, prune, raisin and walnut aroma; toffee, butterscotch, cherry, orange and chocolate-coated raisin palate; velvety texture with fading fruit and warming wood spice/malt finish.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named Sexton Single Malt review only; walnut and chocolate-like impressions are not ingredient or allergy evidence, and not a verified venue bottle. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "tullamore-dew-original",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the bottle matches this reference: The reference fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Pear on both the aroma and palate can connect to Asian pear; caramel and cinnamon offer a candied-pecan contrast beside goat cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/28/tullamore-dew",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Difford’s later sample staged tasting identifies cereal, pear, honey and faint cocoa aroma; barley malt, caramel, pear and cinnamon palate; creamy body and lingering grain, mild cinnamon and black pepper.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Later reviewed Original reference, not the pre-2012 sample or other Tullamore D.E.W. expressions. Honey and caramel are sensory impressions, not added sugar; no venue bottle verification. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "nikka-coffey-grain-whisky",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the bottle matches this reference: The reference tropical fruit, banana impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Tropical fruit and banana aroma can complement Asian pear and black cherry, while vanilla-wafer palate offers a contrasting sweet-grain direction with candied pecan.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://nikkawhiskyusa.com/products/nikka-coffey-grain-whisky",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Coffey Grain profile distinguishes tropical fruit, coconut and banana aroma from soft sweet grain and vanilla-wafer palate, finishing with delicate honeyed citrus.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Coffey Grain reference only, not Coffey Malt or a confirmed venue bottle. Coconut, wafer and honey-like taste are impressions, not actual ingredients or measured sugar. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "nikka-yoichi-single-malt",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the bottle matches this reference: The reference apple, pear impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Pear and apple aroma may connect to Asian pear, while baked apple and raisin palate can contrast black cherry and candied pecans. The reviewed smoke impression offers a contrasting savory direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://roadtodram.com/nikka-yoichi-single-malt-review/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Firsthand reviewed Yoichi Single Malt describes apple, pear and banana aroma with restrained sooty smoke and ginger; baked apple, raisin, brown sugar, nutmeg and malt palate; nearly oily body and medium grain/fruit finish.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named Yoichi Single Malt review, not a verified venue batch or another Nikka release. Smoke is a sensory description, not proof of a smoke ingredient or intensity of the served drink. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "whistlepig-12-year-private-barrel-old-world-style-rye-selection",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the bottle matches this reference: The reference red fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the venue selection resembles the standard comparator, red fruit and vanilla could connect to black cherry and candied pecan; cedar and spice may contrast goat cheese. Confirm the actual private barrel before suggesting.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.bourbonguy.com/blog/2022/7/7/whistlepig-old-world-rye-aged-12-years",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Independent 2022 purchased standard Old World 86-proof comparator: oak, vanilla and red fruit aroma; red fruit, vanilla and cedar palate; fruit, cinnamon, nutmeg and cedar finish. The private-barrel profile is not established.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 2022 standard 86-proof Old World comparator, not a private barrel tasting or proof of the Voodoo selection. Exact barrel, finish, serving proof and balance are unconfirmed. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "stgermain-elderflower-liqueur",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the pour matches this reference, pear impressions offer a fruit or floral aromatic link to Asian pear and black cherry, while goat cheese and balsamic provide a contrasting food profile. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "General pear, elderflower and peach impressions offer a fruit/floral connection beside the Asian pear; citrus character may contrast goat cheese and balsamic dressing.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.stgermainliqueur.com/us/en/faq/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer general FAQ profile names elderflower, peach, pear and citrus, with a honeysuckle hint; separate aroma, texture and finish not established.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named St-Germain elderflower reference; not a separate aroma or measured acidity, sugar, body or finish claim, and not a confirmed venue bottle. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "plymouth-sloe-gin",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "If the pour matches this reference, cherry and plum-like fruit aromas may complement Asian pear and black cherry with goat cheese and balsamic as savory contrasts. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Cherry aroma and plum-like sloe fruit palate relate to black cherry and Asian pear; the almond-like aroma may echo candied pecan without implying an ingredient.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.plymouthgin.com/en/product/plymouth-sloe-gin/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 26% Plymouth Sloe Gin identifies sloe berry, sweet cherry and almond aroma, plum-like sweet-tart fruit on the palate, full smooth body and long fresh fruit finish.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 26% Plymouth Sloe Gin producer expression, not the original Plymouth Gin or Navy Strength, and not verified venue strength. Almond-like aroma is not allergen or ingredient clearance. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "fleurs-de-prairie",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "The reference’s strawberry and melon impressions sit alongside pear and black cherry. Mineral character contrasts the goat-cheese richness; producer's general description identifies refreshing acidity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Watermelon and strawberry on the reviewed palate offer a fruit contrast to pear and black cherry; the clean mineral-like character gives another direction beside goat cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/fleurs-de-prairie-2024-rose-languedoc/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2024 Languedoc Wine Enthusiast blind-tasting reference describes bubblegum, peach and ripe melon aroma, watermelon and strawberry palate with stony mineral impression and clean precise character; separately rated finish not established.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Exact 2024 Languedoc rosé blind tasting, not other vintages or a confirmed venue bottle. Mineral-like flavor is not measured mineral content; separate general brand acidity is not assigned to the reviewed vintage. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "whispering-angel",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Strawberry aroma and taste add a fruit link to pear and black cherry; the dry medium-bodied style offers contrast to goat cheese and pecans.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Strawberry impressions in the named 2024 reviews can connect to black cherry and Asian pear; a dry-leaning medium body may contrast goat cheese and candied pecan.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.esclans.com/wp-content/uploads/2025/06/sheet-wa-2024-1.pdf#page=1",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2024 producer vintage sheet republishes named reviews: James Suckling strawberry/raspberry aroma, bright medium body and persistent finish; Decanter competition orange/grapefruit aroma and delicate strawberry with smoky lees palate. General producer style is bone dry.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 2024 vintage producer sheet with named separate reference reviews, not a venue bottle or tested salad pairing. General dry style is not measured residual sugar or a guarantee of actual served vintage. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "abita-purple-haze",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Earlier exact profile source review reused",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Raspberry fruit connects with black cherry and balances tangy goat cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "pear",
+        "name": "Pear & Pecan Salad",
+        "reason": "Raspberry character can connect with black cherry; the named fruit impression may contrast goat cheese and tangy balsamic dressing.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://abita.com/brew/purple-haze/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer reference identifies raspberry character in refreshed formulation; recipe ingredients do not establish separate aroma, body or finish. Venue menu names Raspberry Lager.",
+          "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Exact Purple Haze Raspberry Lager reference; raspberry flavor is producer wording, not a separate aroma or finish. No sweetness level, current keg or exact recipe/strength inferred. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
