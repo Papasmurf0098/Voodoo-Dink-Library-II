@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1848;
+const APP_REVISION = 1849;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2878,6 +2878,14 @@ function handleClick(event) {
       if((actionTarget!==back&&!compactMatch)||!usableComparisonFocus(actionTarget,compare)||results.dataset.libraryScope!=='1'||field.value!=='')return;
       focusProfileReadingTarget(anchor);checkpointComparisonPosition();
     }
+  } else if(action==='compare-previous-related'){
+    const entry=state.entries.find(e=>e.id===state.selectedId),context=relatedPairingCheckpoint(entry),compare=elements.profilePanel.querySelector('#profileCompare');
+    if(!context||!compare||actionTarget!==elements.profilePanel.querySelector('[data-action="compare-previous-related"]')||actionTarget.closest('[hidden],[inert],details:not([open])'))return;
+    const choice=context.dishes.length===2?sharedComparisonContext(entry)?.id:context.dishes[0].id;
+    if(!choice)return;
+    compare.open=true;showComparison(context.source.id,{dishChoice:choice});
+    const output=compare.querySelector('#compareOutput'),target=output?.querySelector('#comparePairingRow h4');
+    if(output?.dataset.compareId===context.source.id&&target){focusProfileReadingTarget(target);checkpointComparisonPosition();}
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
   } else if(action==='compare-return-price-tasting-candidates'){
@@ -9585,10 +9593,12 @@ function currentComparisonDishChoice(){
   const output=elements.profilePanel.querySelector('#compareOutput');
   return output&&!output.hidden?validCompareDish(output.dataset.compareDish):'before-comparison';
 }
-// The private ordered table identity is distinct from every ordinary dish ID.
-// Use the same origin guard as the shared service brief; a copied public route
-// or a nested profile cannot acquire the second dish.
+// The private ordered pair is distinct from every ordinary dish ID.
+// A nested related detour may acquire a second dish only from its separately
+// validated source/target history checkpoint, never from a copied public URL.
 function sharedComparisonContext(origin){
+  const related=relatedPairingCheckpoint(origin);
+  if(related?.dishes.length===2){const [primary,second]=related.dishes;return {id:'table:'+primary.id+'|'+second.id,name:primary.name+' + '+second.name,shared:true,related:true,primary,second};}
   if(history.length<2)return null;
   const table=tableProfileSecondary(origin);
   if(!table)return null;
@@ -10268,7 +10278,7 @@ function updateCompareDishControl(output,left,right) {
   const current=state.food.find(dish=>dish.id===choice);
   const shared=sharedComparisonContext(left),pending=pendingSharedComparisonKey(left);
   const markup=option('library',libraryDish?`Library: ${nameWithService(libraryDish)}`:'Library: all suggestions')+
-    (shared?option(shared.id,'Both selected dishes'):pending&&choice===pending?option(pending,'Both selected dishes · unavailable'):'')+
+    (shared?option(shared.id,shared.related?'Both reviewed related dishes':'Both selected dishes'):pending&&choice===pending?option(pending,'Both selected dishes · unavailable'):'')+
     (libraryDish||choice==='all'?option('all','All recorded suggestions'):'')+
     // Retain a chosen dish across a changed comparison, even if neither new
     // reference has a suggestion for it. Absence is not incompatibility.
@@ -11129,7 +11139,7 @@ function pairingsMarkup(entry) {
       <div class="section-heading"><span>02</span><h2 id="profilePairingsTitle">From the kitchen</h2></div>
       <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? (['Cocktail','Mocktail'].includes(entry.family)?' · conditional on the documented recipe':' · conditional on the reference bottle') : ''}${pairs.length && entry.menu?.seasonal?' · Seasonal listing: confirm current service.':''}</p>
       ${pairingCheckNoteMarkup(entry)}
-      ${relatedContext?'<p id="profileRelatedPairingScope" class="pairing-note">Related reference for '+escapeHtml(relatedContext.dishes.map(d=>d.name).join(' and '))+'. These reviewed dish pairings do not imply the original price, strength, tasting or ingredient conditions.</p>':''}
+      ${relatedContext?'<p id="profileRelatedPairingScope" class="pairing-note">Related reference for '+escapeHtml(relatedContext.dishes.map(d=>d.name).join(' and '))+'. These reviewed dish pairings do not imply the original price, strength, tasting or ingredient conditions.</p><button type="button" class="text-button service-pairing-jump" data-action="compare-previous-related" aria-controls="profileCompare">Compare with '+escapeHtml(relatedContext.source.name)+' ↓</button>':''}
       ${profilePairingNavigationMarkup(entry,pairs)}
       <div class="pairing-grid">${pairs.map((pair) => {
           const requestedEvidence=request?.dish.id===pair.dishId?profileIngredientPhraseAnswerMarkup(entry,pair.dishId,request)+profileShortlistPriceMarkup(entry,request,pair.dishId)+profileShortlistStrengthMarkup(entry,request,pair.dishId)+profileShortlistTastingMarkup(entry,request,pair.dishId):'';
@@ -11161,11 +11171,11 @@ function pairingsMarkup(entry) {
 function relatedPairingRoute(){return routeUrl(location.pathname,{...state,selectedId:'',sharedCompareId:''});}
 function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
   const row=snapshot?.relatedPairing;
-  if(!row||studyRound||state.foodUnavailable||state.pendingDish||snapshot.depth<2||snapshot.selectedId!==entry?.id||row.target!==entry.id||row.source!==snapshot.parentProfileId||row.route!==relatedPairingRoute()||!Array.isArray(row.dishIds)||row.dishIds.length<1||row.dishIds.length>2||new Set(row.dishIds).size!==row.dishIds.length)return null;
+  if(!row||studyRound||state.foodUnavailable||state.pendingDish||snapshot.depth<1||!snapshot.parentProfileId||snapshot.selectedId!==entry?.id||row.target!==entry.id||row.source!==snapshot.parentProfileId||row.route!==relatedPairingRoute()||!Array.isArray(row.dishIds)||row.dishIds.length<1||row.dishIds.length>2||new Set(row.dishIds).size!==row.dishIds.length)return null;
   const source=state.entries.find(e=>e.id===row.source),dishes=row.dishIds.map(id=>state.food.find(d=>d.id===id&&d.status==='listed'));
   if(!source||dishes.some(d=>!d))return null;
   const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,6);
-  return related.reviewedIds.has(entry.id)?{dishes,entry,dish:dishes[0],pair:entry.pairings.restaurant.find(p=>p.dishId===dishes[0].id)}:null;
+  return related.reviewedIds.has(entry.id)?{dishes,entry,source,dish:dishes[0],pair:entry.pairings.restaurant.find(p=>p.dishId===dishes[0].id)}:null;
 }
 function relatedPairingFromTrigger(id,trigger){
   if(!state.selectedId||!trigger?.matches?.('.related-card[data-related-pairing-match="true"]')||trigger.dataset.drinkId!==id||!elements.profilePanel.contains(trigger))return null;
