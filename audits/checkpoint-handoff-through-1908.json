@@ -1,0 +1,11 @@
+{
+  "revision": 1908,
+  "sourceCommit": "e3ee57163ba680558c4f4c752bb9d1d0a254f494",
+  "sourceTree": "3f759b5d8bce724e0a5b6047299727e3e74390e6",
+  "file": "CHECKPOINT_HANDOFF_through-1908.md",
+  "bytes": 7451,
+  "sha256": "85218166d4f0881cceb3b3ef44ca4c9460390dd7534bec9214026a89afb9a238",
+  "verificationScope": "exact-main-tree-and-ci-pages-ui; selected-public-bytes-verified",
+  "publicEvidence": "audits/public-release-1908-bytes.json",
+  "publicEvidenceSha256": "a1ac179e514611a4bcfe8ad0e503561c6a4dcaf1b28f1dc086ff220781d2a873"
+}
