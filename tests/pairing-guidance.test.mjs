@@ -156,10 +156,10 @@ test('added dish suggestions preserve the exact original audit relationships and
   // Original relationships are immutable except an explicitly reviewed,
   // independently checked before/after ledger. Verify BOTH exact objects
   // and reconstruct the full original baseline; no unledgered changes pass.
-  const fried=read('../audits/fried-oyster-pairing-review-2026-12-29.json'),raw=read('../audits/raw-oyster-pairing-review-2026-12-29.json'),wood=read('../audits/wood-oyster-pairing-review-2026-12-29.json'),filet=read('../audits/filet-bourbon-pairing-review-2026-12-29.json'),ribeye=read('../audits/ribeye-whiskey-pairing-review-2026-12-29.json');
-  assert.equal(fried.items.length,11);assert.equal(raw.items.length,5);assert.equal(wood.items.length,5);assert.equal(filet.items.length,6);assert.equal(ribeye.items.length,6);
-  const refinements=[...fried.items,...raw.items,...wood.items,...filet.items,...ribeye.items],refined=new Map(refinements.map(row=>[row.drinkId+'|'+row.after.dishId,row]));
-  assert.equal(refined.size,33);
+  const fried=read('../audits/fried-oyster-pairing-review-2026-12-29.json'),raw=read('../audits/raw-oyster-pairing-review-2026-12-29.json'),wood=read('../audits/wood-oyster-pairing-review-2026-12-29.json'),filet=read('../audits/filet-bourbon-pairing-review-2026-12-29.json'),ribeye=read('../audits/ribeye-whiskey-pairing-review-2026-12-29.json'),ceviche=read('../audits/ceviche-tequila-pairing-review-2026-12-29.json');
+  assert.equal(fried.items.length,11);assert.equal(raw.items.length,5);assert.equal(wood.items.length,5);assert.equal(filet.items.length,6);assert.equal(ribeye.items.length,6);assert.equal(ceviche.items.length,6);
+  const refinements=[...fried.items,...raw.items,...wood.items,...filet.items,...ribeye.items,...ceviche.items],refined=new Map(refinements.map(row=>[row.drinkId+'|'+row.after.dishId,row]));
+  assert.equal(refined.size,39);
   for(const row of refinements){
     const entry=get(row.drinkId),current=entry.pairings.restaurant.find(pair=>pair.dishId===row.after.dishId);
     assert.equal(row.before.dishId,row.after.dishId);assert.ok(!row.before.editorialReview);
