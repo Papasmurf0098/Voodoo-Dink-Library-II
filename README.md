@@ -2,13 +2,13 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1700: [PR380](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/380),3445/zone; [QA](audits/release-1700.md).
+Verified1710: [PR381](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/381),3455/zone; [QA](audits/release-1710.md).
 
 ## Quick guide
 
 - **Search:** names, tasting stages, price, proof, training, family, dish, source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste, strength, recipe, pairing; confirm bottle/venue.
-- **Food:** portions/prices/specials separate; no allergen clearance. No shared match? Separate options retain budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
+- **Food:** portions/prices/specials separate; no allergen clearance. From a dish, Browse sourced examples ↓ opens its shortlist; Back to selected dish ↑ returns without changing filters. No shared match? Separate options retain budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
 - **Study:** Study action beside references; Reveal/inspect/pause/resume/reload; no streaks.
 - **Training:** 25 originals; versions separate. [Guide](README_HISTORY_through-999.md).
 

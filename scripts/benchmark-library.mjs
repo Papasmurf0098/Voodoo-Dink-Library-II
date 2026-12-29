@@ -31,6 +31,17 @@ for(const name of ['parseMenuAvailabilityQuery','parseCrossStageTastingQuery','p
     }
   }else throw new Error('Benchmark could not instrument '+name+' active scope.');
 }
+// Optional inclusive timings: nested phases overlap and must not be summed.
+const profilePhases=process.argv.includes('--phases');
+if(profilePhases){
+ const names=['renderLibrary','getFiltered','renderResults','cardMarkup','replaceCatalogCards','renderSupplementalResults','renderRecordedQueryNotes','renderRegularPriceScan','syncStudySelection','renderTablePairing','renderDishExamples','renderCollectionTools','renderFamilyTabs','renderCategories','renderStyleGuide','refreshCompareLibrarySelection','renderDishLookup','updateDishOptionCounts','renderActiveFilters','renderStageHeader','renderRolodex','studyPool','referenceStudyPool','buildStudyPool','buildFieldStudyPool','recordedIngredientStudyPool','pairingStudyPool','tablePairingStudyPool','productPracticePool','publishedPriceStudyPool','referenceStrengthStudyPool','dishPriceStudyPool','dishDetailStudyPool','updateStudyCheckpointSelections','refreshStudyLabels','reconcileActiveStudySelection','showChangedStudySources','updateSourcedStrengthStudyButton','updateLocalDishStudyButton','placeNamedStudyAction','placeNamedMealPracticeActions'];
+ for(const name of names){
+  const token='function '+name+'(';
+  if(!source.includes(token))throw new Error('Phase instrumentation missing '+name);
+  source=source.replace(token,'function __bench_'+name+'(');
+  source+='\nfunction '+name+'(...args){const t=performance.now();try{return __bench_'+name+'(...args);}finally{const p=globalThis.bench.phases??={};const r=p["'+name+'"]??={n:0,ms:0};r.n++;r.ms+=performance.now()-t;}}';
+ }
+}
 const url='data:text/javascript;base64,'+Buffer.from(source).toString('base64');
 export async function createBench() {
 const dom=new JSDOM(html,{url:'https://example.com/library/',pretendToBeVisual:true});
@@ -70,11 +81,11 @@ function measure(action,count){
   for(let i=0;i<7;i++){
     observer.takeRecords();
     Object.assign(bench,{filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0,labelLookups:0,exactScopeParses:0});
-    const t=performance.now();action();
-    runs.push({totalMs:performance.now()-t,filterCalls:bench.filterCalls,filterMs:bench.filterMs,studyCalls:bench.studyCalls,studyPartitions:bench.studyPartitions,labelLookups:bench.labelLookups,exactScopeParses:bench.exactScopeParses,deckMutations:observer.takeRecords().length});
+    if(profilePhases)bench.phases={};const t=performance.now();action();
+    runs.push({totalMs:performance.now()-t,filterCalls:bench.filterCalls,filterMs:bench.filterMs,studyCalls:bench.studyCalls,studyPartitions:bench.studyPartitions,labelLookups:bench.labelLookups,exactScopeParses:bench.exactScopeParses,deckMutations:observer.takeRecords().length,...(profilePhases?{phases:bench.phases}:{})});
   }
   const median=key=>runs.map(r=>r[key]).sort((a,b)=>a-b)[3];
-  return {interactions:count,samples:runs.length,median:Object.fromEntries(Object.keys(runs[0]).map(key=>[key,Math.round(median(key)*100)/100])),samplesRaw:runs};
+  return {interactions:count,samples:runs.length,median:Object.fromEntries(Object.keys(runs[0]).filter(key=>key!=='phases').map(key=>[key,Math.round(median(key)*100)/100])),samplesRaw:runs};
 }
 console.log(JSON.stringify({revision:ref||'working tree',changedSelection:measure(run,13),stableSelection:measure(stableUpdates,10)},null,2));
 observer.disconnect();close();
