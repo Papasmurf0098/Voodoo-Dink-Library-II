@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1736;
+const APP_REVISION = 1737;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -747,6 +747,7 @@ function renderShell() {
             <button type="button" id="dishPriceStudyStart" class="text-button regular-price-scan-toggle" data-action="study-start-dish-price" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study published dish prices</button>
             <button type="button" id="dishDetailsStudyStart" class="text-button regular-price-scan-toggle" data-action="study-start-dish-details" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study recorded dish details</button>
             <div id="dishLookupResults" class="dish-lookup-results"></div>
+            <div id="dishDetailReferenceCopyHome" hidden></div>
             <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
               <p id="dishLookupEmptyMessage"></p>
               <div class="dish-lookup-recovery">
@@ -13972,7 +13973,20 @@ function exactServingCopyLines(item){
   return rows.flatMap(row=>[dish.name+' · '+row.service+' regular',row.text+' · checked '+row.checkedAt,'Menu source: '+safeUrl(row.sourceUrl)]);
 }
 function exactFoodCopyProspect(target){
-  if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable||document.querySelector('#dishNamedPriceReference').hidden)return null;
+  if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable)return null;
+  if(target.kind==='dish-detail'&&target.count===1){
+    const dish=ordinaryFoodCopyDish(target.exactId),rows=document.querySelectorAll('#dishLookupResults [data-action="choose-dish"]');
+    if(!dish||rows.length!==1||rows[0].dataset.dish!==dish.id||rows[0].hidden)return null;
+    const text=['Recorded menu detail',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
+      dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
+      ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
+      'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.',
+      ...dishHistoricalMenuCopyLines(dish)].join('\n');
+    // Only the public source, never the user's arbitrary component question
+    // or an inferred absence claim, belongs on the clipboard.
+    return {text,action:'copy-exact-food-reference',label:'Copy menu detail',name:'menu detail',detail:dish.id,accessibleLabel:'Copy menu detail for '+dish.name};
+  }
+  if(document.querySelector('#dishNamedPriceReference').hidden)return null;
   const price=exactFoodPriceCopyText(target);
   if(price)return {text:price,action:'copy-exact-food-price',label:'Copy menu price reference',name:'menu price reference'};
   const result=(lines,label,name)=>({text:lines.join('\n'),action:'copy-exact-food-reference',label,name});
@@ -14059,10 +14073,10 @@ function currentFoodCopyProspect(target,allowSelected){
 }
 function renderExactFoodPriceCopy(target,allowSelected=false){
   const {host,button,fallback}=exactFoodPriceCopyControls(),ref=currentFoodCopyProspect(target,allowSelected),signature=ref?JSON.stringify(ref):'';
-  const namedHome=document.querySelector('#dishNamedReferenceCopyHome'),selectedHome=document.querySelector('#dishSelectedReferenceCopyHome'),tableHome=document.querySelector('#tableMenuReferenceCopyHome'),destination=ref?.tableSecond?tableHome:ref?.selected?selectedHome:namedHome;
-  const hadFocus=host.contains(document.activeElement),wasSelected=host.parentElement!==namedHome;
+  const namedHome=document.querySelector('#dishNamedReferenceCopyHome'),selectedHome=document.querySelector('#dishSelectedReferenceCopyHome'),tableHome=document.querySelector('#tableMenuReferenceCopyHome'),detailHome=document.querySelector('#dishDetailReferenceCopyHome'),destination=ref?.tableSecond?tableHome:ref?.selected?selectedHome:ref?.detail?detailHome:namedHome;
+  const hadFocus=host.contains(document.activeElement),wasSelected=host.parentElement===selectedHome||host.parentElement===tableHome;
   if(host.parentElement!==destination)destination.append(host);
-  selectedHome.hidden=destination!==selectedHome;tableHome.hidden=destination!==tableHome;
+  selectedHome.hidden=destination!==selectedHome;tableHome.hidden=destination!==tableHome;detailHome.hidden=destination!==detailHome;
   if(signature===foodPriceCopySignature){host.hidden=!ref;return;}
   foodPriceCopySignature=signature;++foodPriceCopySequence;
   clearProfileCopyFallback({button,fallback});host.hidden=!ref;

@@ -8,7 +8,7 @@ Verified1730: [PR384](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 
 - **Search:** names, tasting stages, price, proof, training, family, dish, source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste, strength, recipe, pairing; confirm bottle/venue.
-- **Food:** portions/prices/specials separate; no allergen clearance. Browse sourced examples ↓ opens its shortlist; Back to selected dish ↑ returns without changing filters. Copy menu/price or match references retains sources. No shared match? Separate options retain budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
+- **Food:** portions/prices/specials separate; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ returns without changing filters. Copy menu/price/match refs with sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
 - **Study:** Study action beside references; Reveal/inspect/pause/resume/reload; no streaks.
 - **Training:** 25 originals; versions separate. [Guide](README_HISTORY_through-999.md).
 
