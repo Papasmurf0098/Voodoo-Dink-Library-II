@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "tomato",
+  "reviewType": "existing source-scoped editorial pairing review, same-day menu and prior exact drink references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion."
+  },
+  "items": [
+    {
+      "drinkId": "casamigos-mezcal-joven",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "If the pour matches this reference, smoke impressions offer an aromatic echo to smoked pork belly, while tomato jam and pimento cheese provide a different food flavor direction. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "The Joven producer reference’s smoke and black pepper palate may echo smoked pork belly; tamarind and pomegranate aroma offer a fruit direction alongside tomato jam. Check the actual balance with pimento cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/mezcal",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Casamigos Mezcal gives tamarind, pomegranate, mint, oregano and smoke in aroma, smoke and black pepper in palate, and extended silky finish. Separate body not established.",
+          "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Joven mezcal reference, not another Casamigos expression or verified venue bottle. Fruit and spice aroma does not prove ingredients or assign the fruit to palate. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "del-maguey-chichicapa",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "Roasted agave and chocolate-like palate can offer a savory contrast to smoked pork belly, tomato jam and pimento cheese. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "Roasted-agave aroma and baking-chocolate and warming-spice palate in the producer reference may contrast the tomato jam and smoked pork belly; mineral-like finish offers another direction with pimento cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://delmaguey.com/chichicapa/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Current named Chichicapa producer reference describes sweet earth, roasted agave and chipotle nose; baking chocolate and warming spice palate; long mint and mineral finish. No separate body.",
+          "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current Chichicapa 48% producer reference, not verified venue release or ABV. No added chocolate, chipotle or mint ingredient, or measured salinity inferred from sensory terms. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "del-maguey-tobala",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "If the pour matches this reference, cinnamon impressions offer a fruity, vegetal or spiced aromatic contrast to smoked pork belly and pimento cheese, with tomato jam providing the dish’s fruit component. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "The technical sheet’s moss, earth and cinnamon palate may contrast tomato jam and pimento cheese; creamy texture offers a different direction with the smoked pork belly.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://delmaguey.com/wp-content/uploads/2024/01/Tobala_NewBA_Sell_sheet_Del_Maguey.pdf#page=1",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Santa Maria Albarradas Tobalá sheet records sweet fruit aroma, moss, earth, cinnamon and floral palate, creamy texture and extended mineral finish; mango noted generally, not a distinct stage.",
+          "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Santa Maria Albarradas Tobalá technical sheet, not other Tobalá bottlings or verified venue expression. Creamy is a texture descriptor, not dairy content; no stage-specific mango. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "del-maguey-vida",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "Tropical fruit aromatics contrast with smoked pork belly and pimento cheese; sandalwood-like finish may echo smoke. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "If the bottle is the Clásico reference, tropical fruit and cinnamon palate could contrast tomato jam and smoked pork; the burnt-sandalwood-like finish offers a complementary aromatic direction. Confirm expression.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://delmaguey.com/vida-clasico/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "VIDA Clásico producer gives mango, tangerine, agave, ginger, honey and vanilla aroma; warming spice, cinnamon and tropical fruit palate; smooth round texture, long clean burnt-sandalwood finish.",
+          "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Clásico 42% producer reference, not Puebla or de Muertos variants or verified venue strength. Sandalwood is sensory wording, not measured smoke or an ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "los-vecinos-del-campo-espadin",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "If the pour matches this reference, roasted tropical fruit impressions offer a fruity, vegetal or spiced aromatic contrast to smoked pork belly and pimento cheese, with tomato jam providing the dish’s fruit component. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "The release reference’s roasted tropical fruit and ginger direction may contrast tomato jam and smoked pork belly, while green-pepper-like notes provide another direction with pimento cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://bevinfogroup.com/2018/12/14/sazerac-partners-with-casa-san-matias-on-new-mezcal-line/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2018 exact Espadín release report describes spice, roasted tropical fruit, young ginger and green bell pepper tasting progression. Separate nose/body not established by that report; distinct TAG competition sample had a medium finish.",
+          "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2018 Espadín release description, not Ensamble or Tobalá releases or verified venue bottle. Do not merge the separately reviewed TAG sample’s finish with an unidentified bottle, or infer ingredients from tasting language. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "voodoo-child",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "If this historical recipe is served: tart citrus and pomegranate contrast with rich pork belly and pimento cheese.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "tomato",
+        "name": "Fried Green Tomato",
+        "reason": "If the historical recipe is available, expected tart yuzu, pomegranate and blood orange could contrast rich pork belly and pimento cheese while cinnamon offers a spice direction. Confirm the current build first.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/voodoo-child.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original training sheet p.28 lists Bulleit, unspecified Macallan 12 with missing unit, pomegranate, yuzu, blood orange, cinnamon demerara, egg white and activated charcoal. Expected sour/foam from recipe, not tasted.",
+          "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact historical training sheet, not current menu availability, measured strength or a verified recipe. Macallan 12 variant and one unit unresolved; activated charcoal indicates color, not evidence of smoke flavor. No allergen or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
