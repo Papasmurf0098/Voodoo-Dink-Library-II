@@ -5808,3 +5808,37 @@ export function getWhiskeyMenuAvailabilityQualifier(entry){
   if(!row||entry.name!==row.name||entry.family!=='Whiskey'||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-27')return null;
   return {...row,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'};
 }
+
+// Dec 29 location-linked HTML listing recheck; not identity, recipe, bottle, price or stock confirmation.
+const BEVERAGE_LISTING_RECHECK=Object.freeze({
+  "stella":Object.freeze({"name":"Stella Artois","family":"Beer","section":"Drafts","menuLabel":"Stella"}),
+  "singin-in-havana":Object.freeze({"name":"Single in Havana","family":"Beer","section":"Drafts","menuLabel":"Single in Havana"}),
+  "funky-buddha-floridian":Object.freeze({"name":"Funky Buddha Floridian","family":"Beer","section":"Drafts","menuLabel":"Funky Buddha Floridian"}),
+  "abita-purple-haze":Object.freeze({"name":"Abita Purple Haze","family":"Beer","section":"Drafts","menuLabel":"Abita Purple Haze"}),
+  "funky-buddha-hop-gun":Object.freeze({"name":"Funky Buddha Hop Gun","family":"Beer","section":"Drafts","menuLabel":"Funky Buddha Hop Gun"}),
+  "spearfish-amber":Object.freeze({"name":"Spearfish Amber","family":"Beer","section":"Drafts","menuLabel":"Spearfish Amber"}),
+  "la-fin-du-monde":Object.freeze({"name":"La Fin du Monde","family":"Beer","section":"Drafts","menuLabel":"La Fin du Monde"}),
+  "voodoo-ranger":Object.freeze({"name":"Voodoo Ranger Juicy Haze IPA","family":"Beer","section":"Drafts","menuLabel":"Voodoo Ranger Juicy Haze IPA"}),
+  "bud-light":Object.freeze({"name":"Bud Light","family":"Beer","section":"Bottles & Cans","menuLabel":"Bud Light"}),
+  "michelob-ultra":Object.freeze({"name":"Michelob ULTRA","family":"Beer","section":"Bottles & Cans","menuLabel":"Michelob ULTRA"}),
+  "corona-light":Object.freeze({"name":"Corona Light","family":"Beer","section":"Bottles & Cans","menuLabel":"Corona Light"}),
+  "victory-golden-monkey":Object.freeze({"name":"Victory Golden Monkey","family":"Beer","section":"Bottles & Cans","menuLabel":"Victory Golden Monkey"}),
+  "abita-andygator":Object.freeze({"name":"Abita AndyGator","family":"Beer","section":"Bottles & Cans","menuLabel":"Abita AndyGator"}),
+  "high-noon-black-cherry":Object.freeze({"name":"High Noon Black Cherry Vodka Seltzer","family":"RTD","section":"Bottles & Cans","menuLabel":"High Noon Black Cherry"}),
+  "vicki-vallencourt":Object.freeze({"name":"Vicki Vallencourt","family":"Mocktail","section":"Mocktails","menuLabel":"Vicki Vallencourt"}),
+  "blackberry-lemonade":Object.freeze({"name":"Blackberry Lemonade","family":"Mocktail","section":"Mocktails","menuLabel":"Blackberry Lemonade"}),
+  "iced-tea":Object.freeze({"name":"Iced Tea","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Iced Tea / Southern Sweet Tea"}),
+  "southern-sweet-tea":Object.freeze({"name":"Southern Sweet Tea","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Iced Tea / Southern Sweet Tea"}),
+  "bottled-coca-cola":Object.freeze({"name":"Coca-Cola Original Taste (bottled service)","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Bottled Coca-Cola"}),
+  "abita-root-beer":Object.freeze({"name":"Abita Root Beer","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Abita Root Beer"}),
+  "aqua-panna":Object.freeze({"name":"Acqua Panna Natural Spring Water","family":"Water","section":"Non-Alcoholic","menuLabel":"Acqua Panna"}),
+  "san-pellegrino":Object.freeze({"name":"S.Pellegrino Sparkling Natural Mineral Water","family":"Water","section":"Non-Alcoholic","menuLabel":"San Pellegrino"}),
+  "red-bull":Object.freeze({"name":"Red Bull Energy Drink","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Red Bull"}),
+  "sugar-free-red-bull":Object.freeze({"name":"Red Bull Sugarfree","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Sugar-free Red Bull"}),
+  "red-bull-watermelon":Object.freeze({"name":"Red Bull Watermelon","family":"Soft Drink","section":"Non-Alcoholic","menuLabel":"Red Bull Watermelon"}),
+});
+export function getBeverageListingRecheck(entry){
+  const row=entry&&Object.hasOwn(BEVERAGE_LISTING_RECHECK,entry.id)?BEVERAGE_LISTING_RECHECK[entry.id]:null;
+  if(!row||entry.name!==row.name||entry.family!==row.family||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-29')return null;
+  return {...row,scope:'Menu listing only',checkedAt:'2026-12-29',sourceUrl:'https://voodoobayou.com/menu/'};
+}

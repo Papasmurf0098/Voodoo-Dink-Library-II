@@ -1,0 +1,183 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked HTML lines 1551–1673. Normalized menu labels, not verbatim recipes or tasting notes. Listing only, not venue inventory, actual served bottle, ABV, price, or ingredients. Repeated Floridian draft row mapped once; shared tea line maps two existing separate beverage selections. No new catalog entry and no base audit date rewritten.",
+  "mapped": [
+    {
+      "id": "stella",
+      "name": "Stella Artois",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Stella"
+    },
+    {
+      "id": "singin-in-havana",
+      "name": "Single in Havana",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Single in Havana"
+    },
+    {
+      "id": "funky-buddha-floridian",
+      "name": "Funky Buddha Floridian",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Funky Buddha Floridian"
+    },
+    {
+      "id": "abita-purple-haze",
+      "name": "Abita Purple Haze",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Abita Purple Haze"
+    },
+    {
+      "id": "funky-buddha-hop-gun",
+      "name": "Funky Buddha Hop Gun",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Funky Buddha Hop Gun"
+    },
+    {
+      "id": "spearfish-amber",
+      "name": "Spearfish Amber",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Spearfish Amber"
+    },
+    {
+      "id": "la-fin-du-monde",
+      "name": "La Fin du Monde",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "La Fin du Monde"
+    },
+    {
+      "id": "voodoo-ranger",
+      "name": "Voodoo Ranger Juicy Haze IPA",
+      "family": "Beer",
+      "section": "Drafts",
+      "menuLabel": "Voodoo Ranger Juicy Haze IPA"
+    },
+    {
+      "id": "bud-light",
+      "name": "Bud Light",
+      "family": "Beer",
+      "section": "Bottles & Cans",
+      "menuLabel": "Bud Light"
+    },
+    {
+      "id": "michelob-ultra",
+      "name": "Michelob ULTRA",
+      "family": "Beer",
+      "section": "Bottles & Cans",
+      "menuLabel": "Michelob ULTRA"
+    },
+    {
+      "id": "corona-light",
+      "name": "Corona Light",
+      "family": "Beer",
+      "section": "Bottles & Cans",
+      "menuLabel": "Corona Light"
+    },
+    {
+      "id": "victory-golden-monkey",
+      "name": "Victory Golden Monkey",
+      "family": "Beer",
+      "section": "Bottles & Cans",
+      "menuLabel": "Victory Golden Monkey"
+    },
+    {
+      "id": "abita-andygator",
+      "name": "Abita AndyGator",
+      "family": "Beer",
+      "section": "Bottles & Cans",
+      "menuLabel": "Abita AndyGator"
+    },
+    {
+      "id": "high-noon-black-cherry",
+      "name": "High Noon Black Cherry Vodka Seltzer",
+      "family": "RTD",
+      "section": "Bottles & Cans",
+      "menuLabel": "High Noon Black Cherry"
+    },
+    {
+      "id": "vicki-vallencourt",
+      "name": "Vicki Vallencourt",
+      "family": "Mocktail",
+      "section": "Mocktails",
+      "menuLabel": "Vicki Vallencourt"
+    },
+    {
+      "id": "blackberry-lemonade",
+      "name": "Blackberry Lemonade",
+      "family": "Mocktail",
+      "section": "Mocktails",
+      "menuLabel": "Blackberry Lemonade"
+    },
+    {
+      "id": "iced-tea",
+      "name": "Iced Tea",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Iced Tea / Southern Sweet Tea"
+    },
+    {
+      "id": "southern-sweet-tea",
+      "name": "Southern Sweet Tea",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Iced Tea / Southern Sweet Tea"
+    },
+    {
+      "id": "bottled-coca-cola",
+      "name": "Coca-Cola Original Taste (bottled service)",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Bottled Coca-Cola"
+    },
+    {
+      "id": "abita-root-beer",
+      "name": "Abita Root Beer",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Abita Root Beer"
+    },
+    {
+      "id": "aqua-panna",
+      "name": "Acqua Panna Natural Spring Water",
+      "family": "Water",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Acqua Panna"
+    },
+    {
+      "id": "san-pellegrino",
+      "name": "S.Pellegrino Sparkling Natural Mineral Water",
+      "family": "Water",
+      "section": "Non-Alcoholic",
+      "menuLabel": "San Pellegrino"
+    },
+    {
+      "id": "red-bull",
+      "name": "Red Bull Energy Drink",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Red Bull"
+    },
+    {
+      "id": "sugar-free-red-bull",
+      "name": "Red Bull Sugarfree",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Sugar-free Red Bull"
+    },
+    {
+      "id": "red-bull-watermelon",
+      "name": "Red Bull Watermelon",
+      "family": "Soft Drink",
+      "section": "Non-Alcoholic",
+      "menuLabel": "Red Bull Watermelon"
+    }
+  ]
+}
