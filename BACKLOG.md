@@ -4,7 +4,7 @@
 2. 301 references; labels.
 3. Menu:67/838;65 NA; no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
-5. History/QA/deploy.
+5. QA/deploy.
 [Handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 [499](BACKLOG_HISTORY_through-499.md);[635](BACKLOG_HISTORY_through-635.md);[710](BACKLOG_HISTORY_through-710.md);[813](BACKLOG_HISTORY_through-813.md);[899](BACKLOG_HISTORY_through-899.md)
 [916](BACKLOG_HISTORY_through-916.md)
