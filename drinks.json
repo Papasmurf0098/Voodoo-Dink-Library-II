@@ -61417,8 +61417,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Lime meets charred lemon, while chile seasoning echoes chipotle aioli; choose this only if you enjoy combined heat.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Recorded lime can echo the charred lemon, but jalapeño and the chipotle aioli may combine with alcohol heat. Consider whether the guest wants a spicy drink rather than a cooling contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/snake-oil-saloon.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Current menu names Corazon Silver, Ancho Reyes, lime, jalapeno elixir, agave and Tajin; original sheet separately gives Corazon Blanco, Ancho Reyes Verde, jalapeño syrup, lime and agave with pellet ice, mint, Fresno and Tajin garnish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured cocktail heat. Menu Silver and original Blanco expressions, elixir and syrup wording are separate. Do not reconcile batch proportions, chile identity or venue strength. No cooling guarantee. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           },
           {
             "dishId": "voodoo-krewe-snapper",
@@ -62550,8 +62561,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Lime and tropical fruit contrast with the fried coating; salted plum links to savory seasoning.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lime and passion-fruit character could brighten the fried coating; honey and fruit may contrast chipotle aioli, while the Li Hing Mui element adds a distinctly plum-like direction. Consider the actual spice and alcohol.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/the-mixtress.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Retrieved menu names Brugal 1888, hibiscus, Chinola, lime, honey and Li Hing Mui. Original The Mistress sheet separately names hibiscus-infused rum, Chinola, lime, honey and spells the final component Li Hing Mua, with pellet ice and mint garnish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured sweetness, salinity, flavor intensity or actual dilution. The menu and original sheet spell the named plum component differently; no formula or amount reconstructed from the batched build. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
@@ -62975,8 +62997,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Lemon contrasts with the fried coating and meets charred lemon; orgeat softens the drink’s edge.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon could contrast the fried coating and echo charred lemon; orgeat and bourbon may round the sour, with aromatic bitters adding a spiced contrast. Consider the chipotle aioli and alcohol warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/fortunate-son.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Menu lists Redemption Bourbon, lemon juice, orgeat and Angostura bitters; original sheet explicitly labels Almond Orgeat and separates Angostura float and large cube.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured sourness, sweetness, dilution or actual strength. The original Almond Orgeat line is not an allergen declaration or proof of current ingredients; confirm dietary needs and current recipe with the venue. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -63561,8 +63594,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Tropical fruit and citrus contrast with fried gator and connect with charred lemon.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Fruit and citrus could contrast the fried coating and echo charred lemon, while the frozen texture may offer a temperature contrast. Alcohol and chipotle heat can still interact; no cooling guarantee.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/frozen-hurricane.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Retrieved menu labels Papa’s Pilar Blonde Rum, citrus, tropical notes and grenadine. Original frozen recipe names Papa’s Pilar Blonde and Hurricane Mix, with machine pour and orange wheel garnish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured texture, sweetness or actual alcohol. Original mix composition unknown; menu notes are not a reconstruction of the mix or confirmation of serving temperature. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           },
           {
             "dishId": "fried-chicken",
@@ -64044,8 +64088,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Guava offers fruit contrast to fried gator; the dry beer is an editorial accompaniment to charred lemon and chipotle aioli.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Guava fruit offers contrast to the fried coating, and the brewery’s dry-leaning light beer description suggests a less heavy alternative. Consider chipotle heat and personal preference.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shop.barrelofmonks.com/products/single-in-havana-4pk",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Barrel of Monks describes Single in Havana as a light blonde ale with guava added during fermentation for fruit aroma/flavor without excessive sweetness. Retrieved menu names Single in Havana under drafts, guava-infused Belgian.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Single in Havana reference, not a confirmed venue keg or serving size. Dry-leaning description is not measured sweetness, sugar content or current alcohol. No guarantee of balancing chipotle heat. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           }
         ]
       },
@@ -65397,8 +65452,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Citrus-hop character connects with charred lemon; carbonation contrasts with the fried coating.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Tropical fruit aroma and citrus flavor can echo charred lemon, with the fried coating providing a richer contrast. Hop bitterness and alcohol may intensify chipotle heat rather than cool it.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.newbelgium.com/beer/voodoo-ranger-juicy-haze-ipa",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "New Belgium’s Juicy Haze IPA description assigns tropical fruit to aroma, citrus to flavor and a smooth finish; the retrieved menu names Juicy Haze IPA.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Juicy Haze reference only, not other Voodoo Ranger IPA expressions or confirmed venue keg, actual bitterness, strength or availability. The flavor description does not establish measured acidity, citrus ingredients or a cooling effect. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -65998,8 +66064,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "The producer’s crisp, clean lager is an editorial contrasting accompaniment to fried gator; hop bitterness intensity is not independently specified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Malt and hop notes with a light, crisp finish can offer a contrasting, less weighty direction to the fried coating and chipotle aioli. Alcohol may still intensify heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coronausa.com/pages/corona-light",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Corona Light US producer describes fruit/honey/malt aroma and light crisp clean taste with hop and malt notes. Retrieved menu lists Corona Light, but the producer and menu strengths differ.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Corona Light US product reference only, not independently verified venue ABV, bottle size or current stock. Crispness does not guarantee cooling or measured acidity or actual bitterness. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           },
           {
             "dishId": "cajun-crab-hushpuppies",
