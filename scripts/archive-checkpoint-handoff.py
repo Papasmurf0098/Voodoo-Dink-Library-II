@@ -15,6 +15,7 @@ import subprocess
 INDEX = Path('audits/checkpoint-segments.json')
 SCOPE = 'exact-main-tree-and-ci-pages-ui; public-byte-comparison-unavailable'
 SELECTED_SCOPE = 'exact-main-tree-and-ci-pages; selected-public-bytes-verified; browser-ui-unavailable'
+SELECTED_UI_SCOPE = 'exact-main-tree-and-ci-pages-ui; selected-public-bytes-verified'
 
 
 def digest(content):
@@ -30,10 +31,10 @@ def record(revision, path):
     meta = json.loads(raw)
     file = Path(f'CHECKPOINT_HANDOFF_through-{revision}.md')
     if (meta['revision'] != revision or meta['file'] != str(file)
-        or meta['verificationScope'] not in (SCOPE, SELECTED_SCOPE)
+        or meta['verificationScope'] not in (SCOPE, SELECTED_SCOPE, SELECTED_UI_SCOPE)
         or not all(re.fullmatch('[0-9a-f]{40}', meta[k]) for k in ('sourceCommit','sourceTree'))):
         raise ValueError('invalid checkpoint metadata')
-    if meta['verificationScope'] == SELECTED_SCOPE:
+    if meta['verificationScope'] in (SELECTED_SCOPE, SELECTED_UI_SCOPE):
         evidence = Path(f'audits/public-release-{revision}-bytes.json')
         if meta.get('publicEvidence') != str(evidence) or digest(evidence.read_bytes()) != meta.get('publicEvidenceSha256'):
             raise ValueError('selected public-byte evidence differs')
@@ -50,7 +51,9 @@ def main():
     parser.add_argument('source_commit')
     parser.add_argument('source_tree')
     parser.add_argument('--selected-public-evidence', action='store_true')
+    parser.add_argument('--browser-ui-verified', action='store_true')
     args=parser.parse_args()
+    if args.browser_ui_verified and not args.selected_public_evidence:parser.error('use --browser-ui-verified only with selected-public evidence')
     rev,commit,tree=args.source_revision,args.source_commit,args.source_tree
     if rev<=0 or not all(re.fullmatch('[0-9a-f]{40}', value) for value in (commit,tree)):
         parser.error('expected positive revision and exact Git SHA values')
@@ -60,8 +63,9 @@ def main():
     evidence_meta={}
     scope=SCOPE
     if args.selected_public_evidence:
-        if 'Browser UI unavailable' not in qa or 'selected paths exact byte equality' not in qa:
-            parser.error('QA must state actual selected bytes and browser unavailable')
+        ui_scope='Actual public Chrome' if args.browser_ui_verified else 'Browser UI unavailable'
+        if ui_scope not in qa or 'selected paths exact byte equality' not in qa:
+            parser.error('QA must state actual selected bytes and observed browser scope')
         evidence=Path(f'audits/public-release-{rev}-bytes.json')
         raw=evidence.read_bytes(); report=json.loads(raw)
         rows=report.get('results',[])
@@ -71,7 +75,7 @@ def main():
             if not row.get('ok') or row.get('expected')!=row.get('actual') or digest(git('show',commit+':'+row['path']))!=row['expected']:
                 parser.error('public-byte evidence does not match exact source tree')
         if not any(row['path']=='sw.js' for row in rows):parser.error('selected public-byte evidence omits service worker')
-        scope=SELECTED_SCOPE
+        scope=SELECTED_UI_SCOPE if args.browser_ui_verified else SELECTED_SCOPE
         evidence_meta=dict(publicEvidence=str(evidence),publicEvidenceSha256=digest(raw))
     if git('rev-parse',commit+'^{tree}').decode().strip()!=tree:
         parser.error('source tree differs')
