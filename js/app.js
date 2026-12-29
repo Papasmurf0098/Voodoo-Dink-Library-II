@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1764;
+const APP_REVISION = 1765;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7183,7 +7183,7 @@ function renderTableSecondMenuContext(primary,second){
   const title=labels.length?'Second dish · matched '+labels[0]+(labels.length>1?' + '+(labels.length-1)+' more':'')+' · full prices':servingOnly?'Second dish · listed regular portion · '+(regularDishPriceNeedsRecheck(second)?'price needs recheck':'price not verified'):'Second dish · regular menu prices';
   const primaryRegular=regular&&primary?regularDishPricesMarkup(primary,{table:true}):'';
   const primaryContext=regular?`<section id="tablePrimaryPriceContext" class="table-primary-price-context"><h4>Primary dish · ${escapeHtml(primary.name)}</h4>${primaryRegular||'<p class="table-pairing-note">Published regular price not verified; confirm current price separately.</p>'}</section>`:'';
-  const prices=regular?`<details class="table-second-regular-prices"><summary aria-label="${escapeAttribute(title+' · '+second.name)}">${escapeHtml(title)}</summary>${regular}${primaryContext}<p class="table-pairing-note">${servingOnly?'Published regular menu portions and any available rates only; second dish price not verified.':'Published regular menu rates only,'} not special or combination rates and not a calculated table total. Separate optional charges appear only if stated.</p></details>`:'';
+  const prices=regular?`<details class="table-second-regular-prices"><summary aria-label="${escapeAttribute(title+' · '+second.name)}">${escapeHtml(title)}</summary>${regular}${regularDishRecheckMarkup(second,{field:'price'})}${primaryContext}<p class="table-pairing-note">${servingOnly?'Published regular menu portions and any available rates only; second dish price not verified.':'Published regular menu rates only,'} not special or combination rates and not a calculated table total. Separate optional charges appear only if stated.</p></details>`:'';
   const options=primary&&second?dishRegularOptionsMarkup(second,{table:true}):'';
   renderTableSecondMenuRegion('tableSecondRegularPrices',prices,primary,second,'regularPricesOpen');
   renderTableSecondMenuRegion('tableSecondRegularOptions',options,primary,second,'regularOptionsOpen');
