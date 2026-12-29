@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "ribeye",
+  "reviewType": "existing source-scoped editorial pairing review, same-day regular menu and prior exact drink references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred."
+  },
+  "items": [
+    {
+      "drinkId": "westland-american-single-malt",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference chocolate custard, smoke impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle is the 2018 American Oak reviewed reference, roasted coffee and smoke on the palate may echo seared beef, while chocolate and marshmallow contrast bourbon au jus. Check chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.breakingbourbon.com/tnt/westland-american-single-malt-whiskey-american-oak",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2018 Breaking Bourbon American Oak sample: chocolate custard, coffee bean and raisin aroma; chocolate, marshmallow, dark coffee and smoke palate; light body and long marshmallow/smoky wood/spice finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Historical 2018 American Oak sample, not current Flagship or verified venue expression. No universal smoke intensity, ingredient or finished strength claim. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "pappy-van-winkle-family-reserve-20-year",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "Stone fruit and spice impressions may contrast with roasted beef and bourbon jus. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The 2025 Family Reserve 20-year producer reference’s stone fruit, citrus and vanilla palate may contrast savory Ribeye and bourbon au jus. Warming spice finish may combine with chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.buffalotracedistillery.com/content/dam/sazerac/corporate/news/press-releases/2025/FINAL_2025%20Van%20Winkle%20Collection%20Press%20Release.pdf#page=3",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2025 collection release names citrus peel, dried fruits, plum and cherry aroma; vanilla, citrus, stone fruit and sherry-like impressions on palate; smooth balanced character with plum/cherry and warm spice finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact producer 2025 20-year reference, not other annual releases, confirmed venue bottle or actual sherry-cask maturation. No body weight or measured sweetness inferred. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "pappy-van-winkle-family-reserve-23-year",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The woody finish contrasts with roasted beef and bourbon jus. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The 2025 23-year reference’s maple, vanilla and cherry palate may complement a bourbon-jus direction and contrast savory beef; its full warming character could reinforce chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.buffalotracedistillery.com/content/dam/sazerac/corporate/news/press-releases/2025/FINAL_2025%20Van%20Winkle%20Collection%20Press%20Release.pdf#page=3",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2025 release names caramel, cream, oak, leather and ripe cherry aroma; vanilla, honey, maple and cherry palate; full warming body and long fruity woody spice finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2025 23-year producer release, not other vintages or venue bottle. Maple, cream and honey descriptors are sensory, not ingredient, allergen or measured sugar evidence. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "compass-box-peat-monster",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference peat smoke, smoke impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The producer-described smoke and fruit palate may echo seared steak and contrast bourbon au jus; its creamy texture offers another direction. Consider intense smoke and chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.compassboxwhisky.com/products/the-peat-monster",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Current producer reference assigns smoke, fruit and creaminess to palate, with sweet smoke and driftwood nose. Spiced apple and vanilla are broader aromatic character, not individually established palate notes.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named current producer release, not verified venue bottling or earlier blends. Spiced apple and vanilla are not separately assigned to palate; creaminess is sensory texture, not dairy content. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "jameson-caskmates-stout-edition",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye and bourbon jus supply a roasted savory contrast to the reference honey, toffee impressions.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "Coffee, dark chocolate and toffee on the 2021 reviewed Stout Edition palate may echo roasted savory steak and contrast the bourbon au jus. Consider chili-butter heat and the tannic finish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://thewhiskeyramble.com/2021/09/23/jameson-caskmates-stout-edition-scoresheet-review/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2021 independent review documents honey, malt, lemon, coffee and cocoa aroma; malt, coffee, dark chocolate, toffee and praline palate with chewy body; chocolate/coffee finish with sweet-toned and tannic impressions.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2021 Stout Edition sample, not the IPA Edition, standard Jameson or verified venue bottle. Dessert-like descriptors are sensory and do not establish ingredients, sugar or tannin levels. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "lagavulin-16-year",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference bonfire, tar impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The 2023 sample’s smoked barley, earthy peat and orange palate could echo seared steak while offering a fruit contrast to bourbon au jus. Intensity and chili-butter heat may combine.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://wordsofwhisky.com/lagavulin-16-years-review/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Specific 2023 review notes bonfire and tar aroma, smoked barley, orange and earthy peat palate with viscous texture, medium finish with salt, caramel and walnut notes.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific 2023 reviewer sample, not verified venue batch or universal Lagavulin profile. Walnut and salt are sensory wording, not ingredient, allergen or sodium data. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "laphroaig-10-year",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference peat smoke, peat impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The original 10-year’s peat, maritime impression and lingering sweetness could contrast rich Ribeye and echo seared flavors. Intense smoke and chili-butter heat may combine.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laphroaig.com/whiskies/10-year-old",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original producer expression describes peat smoke and seaweed aroma, peat, salinity and sweet impression in palate, full body, extended smoky maritime finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original 10-year expression, not cask-strength or sherry-finished variants or verified venue bottle. Sweetness and salinity are sensory descriptions, not sugar or salt measurements. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "oban-14-year",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference light smoke impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The 2020 reviewed sample’s orchard fruit, malt and oak spice palate provides contrast to Ribeye, with light smoke aroma and restrained finish offering a seared-food direction. Consider chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://whiskyunplugged.com/2020/04/12/tasting-notes-oban-14-years-old/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2020 independent tasting gives heather, citrus, honey, malt and light smoke aroma; orchard fruit, malt, salt and oak spice palate; orange zest fades as restrained smoke persists on finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named 2020 independent sample, not verified venue bottle or finish for other releases. Smoke is recorded on aroma/finish, not a separate palate flavor. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "nikka-miyagikyo-single-malt",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye and bourbon jus supply a roasted savory contrast to the reference vanilla, barley sugar impressions.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The exact reviewed Miyagikyo’s tangerine, pear and barley-sugar palate could contrast beef; light charcoal aroma may provide a roasted direction beside bourbon au jus. Check chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://roadtodram.com/nikka-miyagikyo-single-malt-review/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Lot 6/14C361505 flagship review: white flowers, apple, pear, banana, vanilla and light charcoal aroma; barley sugar, tangerine, pear, banana, milk chocolate and ginger palate, light texture; short-medium banana, licorice, oak and lemon-oil finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact reviewed lot 6/14C361505, not evidence of peat, verified venue bottle or another Nikka expression. Barley sugar and milk-chocolate sensory terms are not added sugar or ingredients. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "nikka-taketsuru-pure-malt",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference peat impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The current Pure Malt reference’s malt and peat palate and dark-chocolate/oak finish can echo roasted steak; banana and orange offer a fruit contrast to bourbon au jus. Check chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.nikka.com/en/brands/taketsuru/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Current producer describes apple, apricot, toast and vanilla aroma; banana, orange, malt and peat palate; light layered texture and dark chocolate, oak, and peat finish.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current Pure Malt producer reference, not older age-stated variants or verified venue pour. Dark chocolate and fruit are tasting descriptions, not ingredient or sugar claims. Actual preparation, sauce heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "whistlepig-piggyback-6-year-rye",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference cinnamon, black pepper impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The rye reference’s cocoa, cardamom and leather palate may complement savory Ribeye and bourbon au jus, while strong spice could reinforce chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/piggyback-100-rye-750ml",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "PiggyBack 6-Year 100% Rye producer reference describes cinnamon, black pepper and citrus nose; cocoa, cardamom, leather and strong spice palate; extended baking spice, vanilla and citrus finish. Separate body unspecified.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact six-year 100% rye 96.56-proof producer reference, not an actual venue bottle or higher-proof variant. No finished serving proof, measured heat or cocoa ingredient inferred. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "voodoo-smoked-old-fashioned",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "Bourbon, smoke and bitters suit wood-fired beef and bourbon jus.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The documented bourbon, cinnamon-vanilla demerara and bitters suggest an aromatic accompaniment to bourbon au jus; the smoke presentation may echo seared steak. Confirm current build and chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/voodoo-smoked-old-fashioned.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original p.14 sheet lists Old Forester, cinnamon/vanilla demerara, Voodoo Bitters, orange-peel garnish and smoke skull; menu agrees. Named 4 oz batch differs from component measures; smoke fuel and bitters contents unknown.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original training build, not a directly tasted/current serving. 4 oz is the recorded batch and not a measured finished serving or ABV. No smoke wood or quantified recipe inferred. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "blantons-private-barrel-old-fashioned",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If prepared as a whiskey-and-bitters Old Fashioned, barrel notes fit beef and bourbon jus.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "The menu’s private-barrel Old Fashioned options suggest a spirit-and-bitters contrast to Ribeye and a bourbon-jus echo, but the selected whiskey controls the direction. Confirm which selection and chili-butter heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu records Blanton’s private barrel, Jefferson Ocean or Woodford Double Oak alternatives. No corresponding original training sheet, exact measures, garnish or final tasting established.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu alternatives are not a blend or verified venue barrel; no specific barrel flavor, selected whiskey, recipe quantities or garnish confirmed. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "house-old-fashioned",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If prepared with whiskey, sugar and bitters, oak and spice suit the beef and bourbon jus.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "ribeye",
+        "name": "Cajun Ribeye",
+        "reason": "If the listed house Old Fashioned is made with whiskey, sweetener and bitters, that style could accompany bourbon au jus and contrast Ribeye. Confirm recipe and chili-butter heat rather than assuming a particular whiskey.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Happy-hour menu lists an Old Fashioned by name only. Conventional whiskey/sweetener/bitters is a conditional style expectation, not a recorded ingredient list.",
+          "dishFacts": "Regular Cajun Ribeye in Lunch and Dinner is listed as 16 oz Bone-In, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Not regular Filet or Thursday Tomahawk; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu name-only source, not a verified house recipe, measured serving or specific spirit. Do not borrow smoked or private-barrel components, garnish or ratios. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
