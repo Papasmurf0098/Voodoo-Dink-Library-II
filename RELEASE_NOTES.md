@@ -4,6 +4,7 @@
 
 - [1834](audits/release-1834.md):3725/zone,57 paths; UI unavailable.
 UI checked; partial byte coverage.
+- [1863](audits/release-1863.md):3782/zone,62 paths.
 - [1852](audits/release-1852.md):3764/zone,55 paths.
 - [1846](audits/release-1846.md):3750/zone,53 paths.
 - [1841](audits/release-1841.md):3741/zone,55 paths.
