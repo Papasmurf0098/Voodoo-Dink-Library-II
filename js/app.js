@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1749;
+const APP_REVISION = 1750;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13975,8 +13975,10 @@ function exactServingCopyLines(item){
 function exactFoodCopyProspect(target){
   if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable)return null;
   if(target.kind==='dish-detail'&&target.count===1){
-    const dish=ordinaryFoodCopyDish(target.exactId),rows=document.querySelectorAll('#dishLookupResults [data-action="choose-dish"]');
-    if(!dish||rows.length!==1||rows[0].dataset.dish!==dish.id||rows[0].hidden)return null;
+    const rows=document.querySelectorAll('#dishLookupResults [data-action="choose-dish"]');
+    if(rows.length!==1||rows[0].dataset.dish!==target.exactId||rows[0].hidden)return null;
+    const dish=ordinaryFoodCopyDish(target.exactId);
+    if(!dish)return selectedSpecialFoodCopyProspect(target.exactId,true);
     const text=['Recorded menu detail',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
       dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
       ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
@@ -14052,27 +14054,27 @@ function selectedFoodCopyQueryAllowed(){
   const drink=exactListedDrinkName(query);
   return Boolean(drink&&!exactListedDishName(query)&&drink.pairings?.restaurant?.some(pair=>pair.dishId===state.dish));
 }
-function selectedSpecialFoodCopyProspect(){
-  const dish=state.food.find(row=>row.id===state.dish&&row.status==='listed');
+function selectedSpecialFoodCopyProspect(dishId=state.dish,detail=false){
+  const dish=state.food.find(row=>row.id===dishId&&row.status==='listed');
   if(!dish||!safeUrl(dish.sourceUrl)||!dish.checkedAt||!dish.components?.trim())return null;
   let evidence=[];
   if(['cajun-fries-lunch-special','fried-chicken-lunch-special'].includes(dish.id)&&dish.service==='Monday–Friday special (Open–3 PM)'){
     const choice=exactLunchChoiceEvidence(dish),combo=getPublishedLunchComboScope(dish,'','program:you-pick-2');
     if(!choice?.group||!choice.specialComponents||!safeUrl(choice.sourceUrl))return null;
     evidence=[lunchChoiceLabel(choice.group),choice.detail,'Choice source: '+safeUrl(choice.sourceUrl)+' · checked '+choice.checkedAt,
-      ...(combo&&safeUrl(combo.sourceUrl)?['Standard combination price: '+combo.rate+' · '+combo.scope+' · checked '+combo.checkedAt,combo.detail,'Combination price source: '+safeUrl(combo.sourceUrl)]:['Standard combination price needs recheck; no individual price inferred.'])];
+      ...(detail?[]:combo&&safeUrl(combo.sourceUrl)?['Standard combination price: '+combo.rate+' · '+combo.scope+' · checked '+combo.checkedAt,combo.detail,'Combination price source: '+safeUrl(combo.sourceUrl)]:['Standard combination price needs recheck; no individual price inferred.'])];
   }else if(dish.id==='thursday-prime-rib'&&dish.service==='Thursday special (Dine-in only)'){
     const note=(dish.serviceEvidence||[]).find(row=>row.label==='Thursday special · October 12, 2026 PDF'&&row.checkedAt===dish.checkedAt&&safeUrl(row.sourceUrl));
     if(!note)return null;
     const rates=getPublishedDishServiceRates(dish).filter(row=>row.programId==='program:prime-rib-thursday'&&!row.groupOnly&&safeUrl(row.sourceUrl));
     evidence=[note.label,note.detail,'Special note source: '+safeUrl(note.sourceUrl)+' · checked '+note.checkedAt,
-      ...rates.flatMap(row=>['Published special price: '+row.rate+' · '+row.scope+' · checked '+row.checkedAt,row.detail,'Special price source: '+safeUrl(row.sourceUrl)])];
-    if(!rates.length)evidence.push('Special price needs recheck; no regular price inferred.');
+      ...(detail?[]:rates.flatMap(row=>['Published special price: '+row.rate+' · '+row.scope+' · checked '+row.checkedAt,row.detail,'Special price source: '+safeUrl(row.sourceUrl)]))];
+    if(!detail&&!rates.length)evidence.push('Special price needs recheck; no regular price inferred.');
   }else return null;
-  const text=['Recorded special menu reference',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,dish.components,
+  const text=[detail?'Recorded special menu detail':'Recorded special menu reference',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,dish.components,
     'Menu source: '+safeUrl(dish.sourceUrl),...evidence,
     'Confirm current service, price, portion, ingredients and preparation. Not a complete recipe or allergen verification; no regular or separate item price inferred.'].join('\n');
-  return {text,action:'copy-exact-food-reference',label:'Copy special menu reference',name:'special menu reference',selected:dish.id,accessibleLabel:'Copy special menu reference for '+dish.name};
+  return {text,action:'copy-exact-food-reference',label:detail?'Copy special menu detail':'Copy special menu reference',name:detail?'special menu detail':'special menu reference',...(detail?{detail:dish.id}:{selected:dish.id}),accessibleLabel:(detail?'Copy special menu detail for ':'Copy special menu reference for ')+dish.name};
 }
 function selectedCombinationCopyProspect(primary,secondary){
   if(!exactLunchTablePair(primary,secondary))return null;
