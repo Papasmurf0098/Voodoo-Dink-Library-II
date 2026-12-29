@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1576;
+const APP_REVISION = 1577;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2690,6 +2690,12 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
+  } else if(action==='copy-service-brief'){
+    copyServiceBrief(actionTarget);
+  } else if(action==='close-service-brief-copy'){
+    const fallback=elements.profilePanel.querySelector('#serviceBriefCopyFallback'),button=elements.profilePanel.querySelector('[data-action="copy-service-brief"]');
+    if(actionTarget!==fallback?.querySelector('[data-action="close-service-brief-copy"]')||fallback.hidden||!button?.isConnected)return;
+    ++serviceBriefCopySequence;fallback.hidden=true;fallback.querySelector('textarea').value='';button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});
   } else if (action === 'share-profile') {
     shareCurrentProfile();
   } else if (action === 'share-comparison') {
@@ -7978,6 +7984,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
     if(elements.profilePanel.contains(document.activeElement)&&document.activeElement.closest?.('#profileAdditionalExplore'))return;
+    if(document.activeElement===elements.profilePanel.querySelector('#serviceBriefCopyText')&&!elements.profilePanel.querySelector('#serviceBriefCopyFallback')?.hidden)return;
     // A fast explicit comparison action can happen before the first
     // animation frame. Never let the older landing target steal its focus
     // (or silently replace its freshly checkpointed reading position).
@@ -8760,6 +8767,34 @@ function notifyUnavailableComparison(){
   if(state.selectedId)showToast('That comparison is unavailable. Showing the first profile.');
 }
 
+// Copy only the public profile reference, never the current query, saved
+// group, private table choice, or study answer. No automatic sharing.
+let serviceBriefCopySequence=0;
+function formatServiceBriefText(entry){
+  const summary=tastingSummary(entry,4),recipe=['Cocktail','Mocktail'].includes(entry.family),scope=entry.research?.profileLevel||'Reference profile';
+  const flavor=summary.label+': '+summary.text;
+  const qualifier=[recipe?'Ingredient-based expectation':'Reference only',scope,'Not verified venue taste or recipe.'].join(' · ');
+  const strength=[formatStrength(entry.strength)||'ABV not published',strengthScopeLabel(entry.strength),entry.strength?.note].filter(Boolean).join(' · ');
+  const menu=comparisonMenuAvailability(entry),checked=entry.menu?.checkedAt,ambiguity=entry.research?.ambiguityStatus;
+  return [entry.name,flavor,qualifier,'Strength: '+strength,'Menu scope: '+menu+(checked&&!menu.includes(checked)?' Menu checked '+checked+'.':''),
+    'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
+}
+async function copyServiceBrief(actionTarget){
+  const entry=state.entries.find(item=>item.id===state.selectedId),button=elements.profilePanel.querySelector('[data-action="copy-service-brief"]'),fallback=elements.profilePanel.querySelector('#serviceBriefCopyFallback');
+  if(!entry||studyRound||actionTarget!==button||!button?.isConnected||button.closest('[hidden],[inert]')||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
+  const attempt=++serviceBriefCopySequence,text=formatServiceBriefText(entry);
+  const current=()=>attempt===serviceBriefCopySequence&&button.isConnected&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
+  fallback.hidden=true;button.setAttribute('aria-expanded','false');fallback.querySelector('textarea').value='';
+  try{
+    await navigator.clipboard.writeText(text);
+    if(current())showToast('Service reference copied');
+  }catch{
+    if(!current())return;
+    fallback.hidden=false;button.setAttribute('aria-expanded','true');
+    const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();
+    showToast('Select and copy the service reference');
+  }
+}
 let shareSequence = 0;
 async function sharePublicLink({url,title,kind,valid}) {
   const panel=elements.profilePanel.querySelector('#shareLink');
@@ -10972,6 +11007,7 @@ function quickReadMarkup(entry) {
         ${profileMenuAvailabilityMarkup(entry,seasonal)}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
         ${serviceStrengthMarkup(entry)}
       </div>
+      ${!studyRound?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-service-brief" aria-controls="serviceBriefCopyFallback" aria-expanded="false">Copy service reference</button><div id="serviceBriefCopyFallback" hidden><label for="serviceBriefCopyText">Service reference · select to copy</label><textarea id="serviceBriefCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-service-brief-copy">Hide text</button></div></div>':''}
       <section class="profile-facts" id="profileFacts" tabindex="-1" aria-label="Recorded producer, origin, style and proof">
         ${factMarkup('Producer', entry.producer,'profileProducerFact')}
         ${factMarkup('Origin', entry.origin?.display,'profileOriginFact')}

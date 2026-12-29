@@ -1406,3 +1406,9 @@ body { background-color: var(--obsidian); }
 @media (max-width: 540px) { .service-brief > .profile-facts { grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr)); } }
 
 .profile-service-jump { min-height: 44px; max-width: 100%; text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
+
+.service-brief-copy { margin-top: 10px; min-width: 0; }
+.service-brief-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
+#serviceBriefCopyFallback { padding: 8px 0; }
+#serviceBriefCopyFallback label { display: block; color: var(--muted); }
+#serviceBriefCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
