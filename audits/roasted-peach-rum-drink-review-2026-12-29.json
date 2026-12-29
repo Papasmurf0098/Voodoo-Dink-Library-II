@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "roasted-peach-salad",
+  "reviewType": "existing source-scoped editorial pairing review; previously checked drinks paired with independently rechecked regular dish",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified."
+  },
+  "items": [
+    {
+      "drinkId": "bacardi-superior-rum",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "If the pour matches this reference, fruit impressions offer a fruit-aroma link to roasted peach, while whipped ricotta, arugula and lemon-thyme vinaigrette provide a contrasting savory context. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit aroma may echo roasted peach and the creamy palate may complement whipped ricotta; general lime impressions can echo lemon-thyme vinaigrette. Dry finish offers contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.bacardi.com/us/en/our-rums/superior-rum/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer lists almonds and fruit under nose; smooth creamy palate and dry fresh finish. The general description also names lime and vanilla but does not assign those to a stage.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Superior reference only, not an exact served venue bottle or other Bacardí expression. Lime is general sensory wording, not assigned aroma or measured acidity. Almond impression is not allergen clearance. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "rhum-clement-canne-bleue",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "If the pour matches this reference, lime zest and orange peel impressions connect aromatically with lemon-thyme vinaigrette, alongside roasted peach and whipped ricotta; citrus tasting notes do not establish drink acidity. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Lime zest and orange peel on the palate could echo lemon-thyme vinaigrette, while grass and vegetal impressions complement arugula. Consider the reviewed sample’s pronounced warmth.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://thefatrumpirate.com/rhum-clement-canne-bleue",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "The Fat Rum Pirate review describes grassy, cane, citrus and vegetal aroma, lime zest/orange peel, grassy and bitter marmalade palate, ginger and white pepper warmth, and a slightly dry spicy finish.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reviewed 50% Canne Bleue sample, not the current served bottle or annual edition. Citrus impressions do not establish measured acidity, pepper impressions do not establish ingredients or the actual warmth of the combination. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "planteray-3-stars",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "If the pour matches this reference, root beer impressions provide an herbal or spiced aromatic contrast to roasted peach and whipped ricotta, with pink peppercorn and lemon-thyme vinaigrette adding the dish’s seasoning. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Clove aroma and root beer / biscuit-like palate impressions could echo the cornbread crumble and pink peppercorn seasoning in a fruit-and-ricotta contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_3stars_product_sheet_750ml_US_tbv-1.pdf#page=2",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "The US 3 Stars product sheet gives honey/coffee/cocoa and baking-spice aromas including clove, then a biscuit-like bittersweet light palate moving to root beer, dark chocolate and toasted marshmallow.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Three Stars product-sheet blend, not O.F.T.D. or a verified venue bottle. Root beer is a palate impression, not a separately assigned aroma. The sheet does not establish added spices, actual chocolate, ingredient amounts or sweetness. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "wray-nephew-white-overproof-rum",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "If the pour matches this reference, banana and pineapple impressions may echo the roasted peach fruit, while whipped ricotta, arugula and lemon-thyme vinaigrette provide contrast. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Tropical fruit aroma may connect to roasted peach, and the drier grassy first taste can contrast whipped ricotta and arugula. Consider the reviewed sample’s strong character.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.liquor.com/wray-and-nephew-white-overproof-rum-review-5219198",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Liquor.com’s firsthand White Overproof review distinguishes tropical fruit and vegetal notes on the nose, drier grassy first taste, later vanilla/banana/coconut/molasses sensations and a lingering bitter-to-fruit finish.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reviewed 126 proof White Overproof sample, not verified venue strength, ingredients, serving volume or actual combined heat. No assertion that a high-proof pour is mild or suitable. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "happy-hour-margarita",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "If house build uses citrus, it may echo lemon-thyme vinaigrette; confirm sweetness and build first.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "If the house Margarita is made with tequila and citrus, citrus may echo the lemon-thyme vinaigrette; actual sweetness and build remain unknown.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved Happy Hour Cocktails menu lists Happy Hour Margarita by name but supplies no recipe, quantities, garnish or ingredients for this item.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Menu name only: recipe is not confirmed; tequila and citrus are a conditional conventional Margarita hypothesis. No specific sweetener, salt rim, citrus species, orange liqueur or strength inferred. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "the-mixtress",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Listed lime and passion-fruit liqueur suggest a citrus-fruit contrast to roasted peach and lemon-thyme vinaigrette; hibiscus and honey may complement the creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/the-mixtress.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu names Brugal 1888, hibiscus, Chinola, lime, honey and Li Hing Mui. Original The Mistress sheet separately names hibiscus-infused rum, Chinola, lime, honey and spells the final component Li Hing Mua, with pellet ice and mint garnish.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured sweetness, salinity or actual balance. The menu and original sheet spell the named plum component differently; no formula or quantity reconstructed from the batch. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "singin-in-havana",
+      "drinkSourceRechecked": "2026-12-29",
+      "drinkSourceBasis": "Earlier same-day exact drink source review for another dish, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Guava aroma and flavor could complement roasted peach; the light blonde ale offers contrast to whipped ricotta and cornbread crumble without assuming a very sweet beer.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://shop.barrelofmonks.com/products/single-in-havana-4pk",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Barrel of Monks describes Single in Havana as a light blonde ale with guava added during fermentation for fruit aroma/flavor without excessive sweetness. Retrieved menu names Single in Havana under drafts, guava-infused Belgian.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Single in Havana reference only, not verified current venue keg, volume or ABV. Producer fruit description is not measured sweetness or sugar content. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    }
+  ]
+}
