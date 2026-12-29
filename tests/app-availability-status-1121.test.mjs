@@ -5,8 +5,8 @@ test('service headings surface exact menu qualifiers without extra controls or c
  }
 });
 test('named generic and historical menu sources have distinct dated accessible names; wrapping styles protect small screens',async()=>{
- for(const [name,date] of [['Monkey Shoulder','2026-09-06'],['Plymouth Gin','2026-09-06']]){
-  const u=await mount('?q='+encodeURIComponent('Is '+name+' available?'));try{u.click('#drinkQuestionJump');const link=u.$('#profileMenuAvailability a');assert.ok(link);assert.match(link.getAttribute('aria-label'),new RegExp('menu (?:listing|reference).*'+date+'.*opens in a new tab','i'));}finally{u.close();}
+ for(const [name,date] of [['Monkey Shoulder','2026-12-29'],['Plymouth Gin','2026-09-06']]){
+  const u=await mount('?q='+encodeURIComponent('Is '+name+' available?'));try{u.click('#drinkQuestionJump');const link=u.$('#profileMenuAvailability a');assert.ok(link);if(name==='Monkey Shoulder')assert.match(u.$('#profileMenuAvailability').textContent,/original catalog checked 2026-09-06/);assert.match(link.getAttribute('aria-label'),new RegExp('menu (?:listing|reference).*'+date+'.*opens in a new tab','i'));}finally{u.close();}
  }
  const css=readFileSync(new URL('styles.css',root),'utf8');assert.match(css,/\.service-menu-status[^{}]*\{[^}]*min-width:\s*0[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/);assert.match(css,/\.profile-scroll \.training-source-link[^{}]*\{[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
 });

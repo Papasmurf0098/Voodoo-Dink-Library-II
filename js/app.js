@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1832;
+const APP_REVISION = 1833;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10426,7 +10426,9 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   // Only a material exact menu qualification moves this existing row.
   // Keep ordinary comparisons, tasting order and strength references intact.
   const menuQualifier=[left,right].map(getWhiskeyMenuAvailabilityQualifier).find(Boolean);
-  const menuSource=menuQualifier?`<a id="compareAvailabilitySource" class="training-source-link compare-availability-source" href="${escapeAttribute(menuQualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read menu availability source checked ${escapeAttribute(menuQualifier.checkedAt)} (opens in a new tab)">Menu availability source ↗</a>`:'';
+  const menuRecheck=[left,right].map(getBeverageListingRecheck).find(Boolean),menuEvidence=menuQualifier||menuRecheck;
+  const menuKind=menuQualifier?'menu availability source':'menu listing recheck source';
+  const menuSource=menuEvidence?`<a id="compareAvailabilitySource" class="training-source-link compare-availability-source" href="${escapeAttribute(menuEvidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${menuKind} checked ${escapeAttribute(menuEvidence.checkedAt)} (opens in a new tab)">Menu source ↗</a>`:'';
   const serviceMarkup=comparisonRowMarkup(['Evidence and availability', entry=>[entry.research?.profileLevel,entry.research?.ambiguityStatus,comparisonMenuAvailability(entry)].filter(Boolean).join(' — '),'compareMenuEvidence','',menuSource],[left,right]);
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
   const priceMarkup=comparisonMenuPriceMarkup([left,right]);
@@ -11698,19 +11700,25 @@ function syncServiceEvidenceJump(){
 }
 function beverageListingRecheckLabel(entry){
   const ref=getBeverageListingRecheck(entry);
-  return ref?'Menu listing rechecked '+ref.checkedAt+' · '+ref.section+' · listing only; actual venue availability not confirmed.'+(entry.family==='Wine'?' Served bottle and vintage not confirmed.':entry.family==='Spirit'?' Bottle and expression not confirmed.':''):'';
+  if(!ref)return '';
+  const whiskey=entry.family==='Whiskey',named=whiskey?' · listed as “'+ref.menuLabel+'”':'';
+  const marker=ref.menuMarker==='limited-name-only'?'; this menu name marked limited; exact bottle identity unconfirmed':ref.menuMarker==='limited'?'; limited marker rechecked':ref.menuMarker==='supplies-last'?'; while supplies last rechecked':'';
+  const bottle=entry.family==='Wine'?' Served bottle and vintage not confirmed.':entry.category==='Whiskey flight'?' Flight contents and amounts not confirmed.':whiskey||entry.family==='Spirit'?' Bottle and expression not confirmed.':'';
+  return 'Menu listing rechecked '+ref.checkedAt+' · '+ref.section+named+marker+' · listing only; actual venue availability not confirmed.'+bottle;
 }
 function comparisonMenuAvailability(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
-  if(qualifier)return 'Menu lists '+(qualifier.kind==='limited'?'limited availability':'the Pappy’s Stash item while supplies last')+' · checked '+qualifier.checkedAt+'; actual venue availability not confirmed.';
-  return beverageListingRecheckLabel(entry)|| (entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.');
+  const recheck=beverageListingRecheckLabel(entry);
+  if(qualifier)return 'Menu lists '+(qualifier.kind==='limited'?'limited availability':'the Pappy’s Stash item while supplies last')+' · checked '+qualifier.checkedAt+'; actual venue availability not confirmed.'+(recheck?' '+recheck:'');
+  const original=entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.';
+  return recheck?(entry.family==='Whiskey'?original+' '+recheck:recheck):original;
 }
 function exactAvailabilityQuestionLabel(entry){
   if(entry.menu?.status==='not-found')return ['Not found on retrieved menu',entry.name,entry.menu.checkedAt?'checked '+entry.menu.checkedAt:'check date not recorded','not confirmed discontinuation; actual stock or service not confirmed'].join(' · ');
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   const label=qualifier?(qualifier.kind==='limited'?'Menu lists limited availability':'Menu lists Pappy’s Stash while supplies last'):entry.menu?.seasonal?'Seasonal menu listing':'Menu listed';
   const checked=qualifier?.checkedAt||entry.menu?.checkedAt;
-  if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),'actual stock or service not confirmed'].join(' · ');
+  if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),beverageListingRecheckLabel(entry),'actual stock or service not confirmed'].filter(Boolean).join(' · ');
   return [label,entry.name,checked?'checked '+checked:'check date not recorded',beverageListingRecheckLabel(entry),'actual stock or service not confirmed'].filter(Boolean).join(' · ');
 }
 function exactMenuQualifierLabel(qualifier){
@@ -11725,15 +11733,15 @@ function whiskeyAvailabilityMarkup(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   if(!qualifier)return '';
   const phrase=qualifier.kind==='limited'?'The menu lists this as limited availability; check stock before offering.':'Listed in Pappy’s Stash while supplies last; check stock before offering.';
-  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}.${availabilitySourceLink(qualifier.sourceUrl,qualifier.checkedAt,'menu availability source')}</small>`;
+  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}.${beverageListingRecheckLabel(entry)?' '+escapeHtml(beverageListingRecheckLabel(entry)):''}${availabilitySourceLink(qualifier.sourceUrl,qualifier.checkedAt,'menu availability source')}</small>`;
 }
 function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
   const recheck=getBeverageListingRecheck(entry);
   if(recheck){
     const named=resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id,gap=named&&explicitLimitedAvailabilityQuestion(state.query);
-    const original=named?(seasonal?'Seasonal menu listing':'Menu listed')+(entry.menu?.checkedAt?' · original catalog checked '+entry.menu.checkedAt:'')+'. ':'';
-    return '<small id="profileMenuAvailability" tabindex="-1">'+(gap?'No exact limited-availability marker recorded for this profile. ':'')+escapeHtml(original+beverageListingRecheckLabel(entry))+' Confirm current stock and service; not a stock guarantee.'+availabilitySourceLink(recheck.sourceUrl,recheck.checkedAt,'menu listing recheck')+'</small>';
+    const original=named||seasonal?(seasonal?'Seasonal menu listing':'Menu listed')+(entry.menu?.checkedAt?' · original catalog checked '+entry.menu.checkedAt:'')+'. ':'';
+    return '<small id="profileMenuAvailability" tabindex="-1">'+(gap?'No exact limited-availability marker recorded for this profile. ':'')+escapeHtml(original+beverageListingRecheckLabel(entry))+(seasonal?' Confirm current availability.':'')+' Confirm current stock and service; not a stock guarantee.'+availabilitySourceLink(recheck.sourceUrl,recheck.checkedAt,'menu listing recheck')+'</small>';
   }
   if(resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
     const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
