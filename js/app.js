@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1899;
+const APP_REVISION = 1900;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9351,7 +9351,14 @@ function formatServicePriceLines(entry){
   if(beverageMenuPriceNeedsRecheck(entry))result.push('Recorded price needs recheck; confirm current menu amount and eligibility.');
   return result;
 }
-function formatServiceStrengthEvidenceLines(entry){
+function formatServiceStrengthEvidenceLines(entry,{includeScopedWine=true}={}){
+  const ref=includeScopedWine?(getVintageStrengthReference(entry)||getNonVintageStrengthReference(entry)):null;
+  if(ref){
+    const other=getAlternateNonVintageStrengthReference(entry),label=ref.vintage?'Documented '+(ref.authority||'producer')+' vintage reference':ref.kind==='producer'?'Producer cuvée specification':'Non-vintage review listing';
+    return [label+': '+ref.scopeLabel+' · '+ref.abv+'% ABV; not the current venue bottle.',
+      'Wine strength source: '+safeUrl(ref.url)+' · checked '+ref.accessed+' · '+ref.title,
+      ...(other?['Other wine strength listing: '+other.scopeLabel+' · '+other.abv+'% ABV; not the current venue bottle.','Other wine strength source: '+safeUrl(other.url)+' · checked '+other.accessed+' · '+other.title]:[])];
+  }
   const info=productStrengthEvidenceInfo(entry);
   if(!info)return [];
   const source=info.source,href=safeUrl(source?.url);
@@ -9369,18 +9376,20 @@ function requestedStrengthGapScope(entry){
   const unit=numeric.unit==='proof'?'proof':'ABV';
   return 'Requested '+unit+' source gap: no eligible explicit '+unit+' source for this match. '+shortlistGapReason(entry,numeric)+' Not verified venue strength or alcohol per serving.';
 }
-function formatServiceBriefText(entry){
+function formatServiceBriefText(entry,{includeScopedWine}={}){
+  if(includeScopedWine===undefined){const named=namedStrengthQuestionIntent(state.query);includeScopedWine=!(named?.unit==='proof'&&exactListedDrinkName(named.words)?.id===entry.id);}
   const summary=tastingSummary(entry,4),recipe=['Cocktail','Mocktail'].includes(entry.family),scope=entry.research?.profileLevel||'Reference profile';
   const flavor=summary.label+': '+summary.text;
   const qualifier=[recipe?'Ingredient-based expectation':'Reference only',scope,'Not verified venue taste or recipe.'].join(' · ');
   const proof=strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proofDisplay||entry.strength.proof+' proof':'';
   const strength=[formatStrength(entry.strength)||'ABV not published',proof,strengthScopeLabel(entry.strength),entry.strength?.note].filter(Boolean).join(' · ');
   const ambiguity=entry.research?.ambiguityStatus;
-  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,...[requestedStrengthGapScope(entry)].filter(Boolean),'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),...formatBeverageMenuScopeLines(entry),
+  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,...[requestedStrengthGapScope(entry)].filter(Boolean),'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry,{includeScopedWine}),...formatBeverageMenuScopeLines(entry),
     ...formatServicePriceLines(entry),'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
 function formatComparisonServiceText(left,right){
-  return [left.name+' vs '+right.name,'Separate recorded service references, not a verified venue comparison or ranking.','',formatServiceBriefText(left),'','---','',formatServiceBriefText(right),'','Comparison reference: '+comparisonUrl(location.href,left.id,right.id)].join('\n');
+  const q=exactNamedDrinkComparison(state.query),includeScopedWine=!(q?.unit==='proof-compare'&&exactComparisonPairMatches(q,left.id,right.id));
+  return [left.name+' vs '+right.name,'Separate recorded service references, not a verified venue comparison or ranking.','',formatServiceBriefText(left,{includeScopedWine}),'','---','',formatServiceBriefText(right,{includeScopedWine}),'','Comparison reference: '+comparisonUrl(location.href,left.id,right.id)].join('\n');
 }
 function menuNoticeReference(entry){
   const contrast=getRecipeContrast(entry);
