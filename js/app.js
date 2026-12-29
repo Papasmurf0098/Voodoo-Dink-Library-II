@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1919;
+const APP_REVISION = 1920;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3691,12 +3691,12 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button><button type="button" class="text-button dish-results-jump" data-action="dish-examples-jump" data-dish="${escapeAttribute(dish.id)}" aria-controls="dishExamples" hidden disabled></button>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small><small id="dishItemSourceCount" hidden></small>${regularDishPricesMarkup(dish)}${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
+  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button><button type="button" class="text-button dish-results-jump" data-action="dish-examples-jump" data-dish="${escapeAttribute(dish.id)}" aria-controls="dishExamples" hidden disabled></button><small id="dishItemSourceCount" hidden></small>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${regularDishPricesMarkup(dish)}${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
     // Keep the two existing scoped copy homes alive while replacing evidence.
-    // Match-copy sits by its results action; menu-copy follows its summary.
+    // Match-copy sits by its results action; menu-copy follows the scoped count before full detail.
     const copyHome=document.querySelector('#dishSelectedReferenceCopyHome'),smallHome=document.querySelector('#dishSmallCopyHome');
     const fromSmall=smallHome.contains(focused),copyFocus=fromSmall||copyHome.contains(focused)?focused:null;
     for(const home of [copyHome,smallHome])if(dishDetail.contains(home))dishDetail.after(home);
