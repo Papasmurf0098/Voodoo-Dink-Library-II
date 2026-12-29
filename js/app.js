@@ -37,7 +37,7 @@ import {
   findSupplementalProductMatches,
   filterCatalog, countTastingStageOptions,
   getCategories,
-  getRelated,
+  getRelated, getRelatedForReviewedDishes,
   relatedReasons,
   normalizeText, resolveExactListedDrink, resolveExactAvailabilityDrink, parseMenuAvailabilityQuery,
   sortCatalog,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1846;
+const APP_REVISION = 1852;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2838,6 +2838,12 @@ function handleClick(event) {
     ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if(action==='copy-pairing-reference'){
     copyPublicPairingReference(actionTarget);
+  } else if(action==='copy-reviewed-related'){
+    copyReviewedRelatedPairings(actionTarget);
+  } else if(action==='close-reviewed-related-copy'){
+    const controls=relatedPairingCopyControls(),{button,fallback}=controls;
+    if(actionTarget!==fallback?.querySelector('[data-action="close-reviewed-related-copy"]')||fallback.hidden||!button?.isConnected)return;
+    ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if(action==='copy-comparison-pairing'){
     copyPublicComparisonPairing(actionTarget);
   } else if(action==='close-comparison-pairing-copy'){
@@ -2878,6 +2884,14 @@ function handleClick(event) {
       if((actionTarget!==back&&!compactMatch)||!usableComparisonFocus(actionTarget,compare)||results.dataset.libraryScope!=='1'||field.value!=='')return;
       focusProfileReadingTarget(anchor);checkpointComparisonPosition();
     }
+  } else if(action==='compare-previous-related'){
+    const entry=state.entries.find(e=>e.id===state.selectedId),context=relatedPairingCheckpoint(entry),compare=elements.profilePanel.querySelector('#profileCompare');
+    if(!context||!compare||actionTarget!==elements.profilePanel.querySelector('[data-action="compare-previous-related"]')||actionTarget.closest('[hidden],[inert],details:not([open])'))return;
+    const choice=context.dishes.length===2?sharedComparisonContext(entry)?.id:context.dishes[0].id;
+    if(!choice)return;
+    compare.open=true;showComparison(context.source.id,{dishChoice:choice});
+    const output=compare.querySelector('#compareOutput'),target=output?.querySelector('#comparePairingRow h4');
+    if(output?.dataset.compareId===context.source.id&&target){focusProfileReadingTarget(target);checkpointComparisonPosition();}
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
   } else if(action==='compare-return-price-tasting-candidates'){
@@ -8112,12 +8126,14 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     rememberProfilePosition(trigger);
     flushProfilePosition();
   }
+  const relatedPairing=relatedPairingFromTrigger(id,trigger);
+  if(relatedPairing){drinkQuestion='related-pairing';drinkPairingDishId=relatedPairing.dishIds[0];}
   const currentDepth = history.state?.voodoo?.depth || 0;
   const parentProfileId = state.selectedId || '';
   const depth = parentProfileId ? currentDepth + 1 : 1;
   state.selectedId = id;
   if(drinkQuestion==='compare'&&drinkCompareId&&drinkCompareId!==id)state.sharedCompareId=drinkCompareId;
-  syncUrl({ push: true, depth, parentProfileId });
+  syncUrl({ push: true, depth, parentProfileId, relatedPairing });
   renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId,selectedPriceMemberOpen:trigger?.matches?.('.regular-price-member-open')});
 }
 
@@ -8198,7 +8214,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
   // still work normally and can change the eligible study collection.
   if (!fromHistory && !studyRound) { recordRecentHistory(id); updateStorageStatus(); }
   document.title = `${entry.name} · Voodoo`;
-  const related = getRelated(state.entries, entry, 6);
+  const relatedDishes=relatedProfileDishScope(entry),relatedSelection=getRelatedForReviewedDishes(state.entries,entry,relatedDishes.map(d=>d.id),6),related=relatedSelection.entries;
   const saved = state.favorites.has(entry.id);
   const strength = formatStrength(entry.strength);
   const sourceFields = researchFields(entry);
@@ -8241,6 +8257,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
         ${tasting ? '<button data-profile-section="profileTasting">Tasting profile</button>' : ''}
         <button data-profile-section="profilePairings">Food pairings</button>
+        ${relatedSelection.scoped&&related.length?'<button data-profile-section="profileRelated">Related dish references</button>':''}
         <button data-profile-section="profileCompare"${priceTasteComparisonShortcut(entry)?' data-current-price-taste>Compare current price and tasting matches':'>Compare'}</button>
         <button data-profile-section="profileSources">Accuracy & sources</button>
       </nav>
@@ -8283,7 +8300,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
           ${tasting}
           ${compareMarkup(entry, related)}
           ${pairingsMarkup(entry)}
-          ${relatedMarkup(entry,related)}
+          ${relatedMarkup(entry,related,relatedSelection,relatedDishes)}
         </div>
 
         <aside class="profile-aside">
@@ -8352,7 +8369,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     }
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
   }
-  const checkPairing=!fromHistory?(drinkQuestion==='pairing-check'?exactDrinkDishPairingCheck(state.query):drinkQuestion==='shortlist-pairing'?shortlistProfilePairing(entry):null):null;
+  const checkPairing=!fromHistory?(drinkQuestion==='pairing-check'?exactDrinkDishPairingCheck(state.query):drinkQuestion==='shortlist-pairing'?shortlistProfilePairing(entry):drinkQuestion==='related-pairing'?relatedPairingCheckpoint(entry):null):null;
   const checkedPairTarget=checkPairing?.entry.id===id&&checkPairing.dish.id===drinkPairingDishId?(checkPairing.pair?[...elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]')].find(node=>node.dataset.pairingDish===drinkPairingDishId):elements.profilePanel.querySelector('#profilePairingCheckNote')):null;
   if(checkedPairTarget&&checkPairing.pair){
     const controls=profilePairingNavControls();
@@ -9166,7 +9183,7 @@ function referenceExploreReturnMatches(origin,{allowPending=false}={}){
     REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
     Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage','dish'].includes(key)||state[key]===value));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, programReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn, programSearchReturn, sectionQueryReturn, pairingQuestionReturn, ingredientQuestionReturn, tastingQuestionReturn, tablePriceRecoveryReturn, collectionPriceRecoveryReturn, strengthTastingRecoveryReturn, drinkMultiRecoveryReturn, comparisonStudyReturn, nameChoiceReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, relatedPairing, pairingReturn, sectionReturn, programReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn, programSearchReturn, sectionQueryReturn, pairingQuestionReturn, ingredientQuestionReturn, tastingQuestionReturn, tablePriceRecoveryReturn, collectionPriceRecoveryReturn, strengthTastingRecoveryReturn, drinkMultiRecoveryReturn, comparisonStudyReturn, nameChoiceReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -9182,6 +9199,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     profileKey:state.selectedId ? (!push && previous?.selectedId===state.selectedId && previous.profileKey || profileSessionKey+'-'+(++profileSequence)) : '',
     depth: depth ?? (state.selectedId ? history.state?.voodoo?.depth || 0 : 0),
     visible: state.visible, scrollY: state.scrollY, returnId, returnOrigin, selectedId: state.selectedId,
+    relatedPairing:state.selectedId?(relatedPairing||(!push&&previous?.selectedId===state.selectedId?previous.relatedPairing:null)||null):null,
     collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
     dishLookup:!state.selectedId&&!push&&previous?.dishLookup?.route===url?previous.dishLookup:null,
     selectedDishPriceContext:selectedDishPriceCheckpoint(),
@@ -9355,17 +9373,17 @@ function pairingCopyControls(group){
 }
 function clearAllProfileCopyFallbacks(){
   for(const copyKind of ['service','ingredients','training','comparison','label'])clearProfileCopyFallback(profileCopyControls(copyKind));
-  clearProfileCopyFallback(comparisonPairingCopyControls());
+  clearProfileCopyFallback(comparisonPairingCopyControls());clearProfileCopyFallback(relatedPairingCopyControls());
   for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
 }
-function formatPairingReferenceText(entry,pair,{includeHistorical=true,requestedEvidence=[]}={}){
+function formatPairingReferenceText(entry,pair,{includeHistorical=true,requestedEvidence=[],includeMenuNotice=true}={}){
   const dish=state.food.find(item=>item.id===pair.dishId),review=pair.editorialReview,programs=dish?.status==='listed'?(dish.serviceEvidence||[]):[];
   const target=new URL(profileUrl(location.href,entry.id));target.searchParams.set('dish',pair.dishId);
   const links=new Map();
   for(const [role,raw] of [['Pairing reference',pair.sourceUrl],['Menu service',dish?.sourceUrl],['Menu components',review?.foodSourceUrl],['Drink reference',review?.drinkSourceUrl],['General pairing guidance',review?.principleSourceUrl],...programs.map(note=>[note.label,note.sourceUrl])]){
     const url=safeUrl(raw);if(!url)continue;const roles=links.get(url)||[];roles.push(role);links.set(url,roles);
   }
-  return [entry.name+' with '+pair.name,...formatMenuNoticeLines(entry),'Recorded editorial suggestion, not a tested pairing, venue endorsement, current service or dietary guarantee.',
+  return [entry.name+' with '+pair.name,...(includeMenuNotice?formatMenuNoticeLines(entry):[]),'Recorded editorial suggestion, not a tested pairing, venue endorsement, current service or dietary guarantee.',
     ...requestedEvidence,
     'Reason: '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
     ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
@@ -9373,6 +9391,31 @@ function formatPairingReferenceText(entry,pair,{includeHistorical=true,requested
     ...(review?['Pairing review date '+review.checkedAt,'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts,'Scope: '+review.scope]:[]),
     ...(includeHistorical?dishHistoricalMenuCopyLines(dish):[]),
     ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url),'Pairing reference: '+target.href].join('\n');
+}
+function relatedPairingCopyControls(){return {button:elements.profilePanel.querySelector('[data-action="copy-reviewed-related"]'),fallback:elements.profilePanel.querySelector('#relatedPairingCopyFallback')};}
+function relatedPairingCopyText(origin){
+  if(!origin||studyRound||state.foodUnavailable||state.pendingDish)return '';
+  const dishes=relatedProfileDishScope(origin),selection=getRelatedForReviewedDishes(state.entries,origin,dishes.map(d=>d.id),6);
+  if(!selection.scoped||!selection.reviewedIds.size)return '';
+  const matches=selection.entries.filter(e=>selection.reviewedIds.has(e.id));
+  const shown=[...elements.profilePanel.querySelectorAll('#profileRelated [data-related-pairing-match="true"]')].map(el=>el.dataset.drinkId);
+  if(JSON.stringify(shown)!==JSON.stringify(matches.map(e=>e.id)))return '';
+  const blocks=[];
+  for(const entry of matches){
+    const pairs=dishes.map(d=>entry.pairings?.restaurant?.find(p=>p.dishId===d.id));
+    if(pairs.some(p=>!p?.reason||!p.editorialReview||!safeUrl(p.sourceUrl)||!safeUrl(p.editorialReview.drinkSourceUrl)||!safeUrl(p.editorialReview.foodSourceUrl)))return '';
+    blocks.push([entry.name,...formatBeverageMenuScopeLines(entry),...pairs.map((pair,i)=>formatPairingReferenceText(entry,pair,{includeHistorical:false,includeMenuNotice:i===0}))].join('\n'));
+  }
+  return ['Reviewed related references · '+dishes.map(d=>d.name).join(' and '),'Same beverage family and recorded profile connections, not interchangeable drinks or confirmed current stock. Not filtered to the original price, strength, tasting or ingredient conditions. Exact displayed reviewed choices only; not an overall ranking or a dietary guarantee.',...blocks,...dishes.flatMap(d=>dishHistoricalMenuCopyLines(d))].join('\n\n');
+}
+async function copyReviewedRelatedPairings(actionTarget){
+  const origin=state.entries.find(e=>e.id===state.selectedId),controls=relatedPairingCopyControls(),{button,fallback}=controls,text=relatedPairingCopyText(origin);
+  const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
+  if(!text||!fallback||actionTarget!==button||!visible()||!elements.profileLayer.classList.contains('is-open'))return;
+  const seq=++serviceBriefCopySequence;activeProfileCopyKind='related-pairing';clearAllProfileCopyFallbacks();
+  const current=()=>seq===serviceBriefCopySequence&&visible()&&state.selectedId===origin.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open')&&relatedPairingCopyText(origin)===text;
+  try{await navigator.clipboard.writeText(text);if(current())showToast('Reviewed related references copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the related references');}
 }
 function comparisonPairingCopyControls(parent=elements.profilePanel){
   return {button:parent?.querySelector('[data-action="copy-comparison-pairing"]'),fallback:parent?.querySelector('#comparisonPairingCopyFallback')};
@@ -9581,10 +9624,12 @@ function currentComparisonDishChoice(){
   const output=elements.profilePanel.querySelector('#compareOutput');
   return output&&!output.hidden?validCompareDish(output.dataset.compareDish):'before-comparison';
 }
-// The private ordered table identity is distinct from every ordinary dish ID.
-// Use the same origin guard as the shared service brief; a copied public route
-// or a nested profile cannot acquire the second dish.
+// The private ordered pair is distinct from every ordinary dish ID.
+// A nested related detour may acquire a second dish only from its separately
+// validated source/target history checkpoint, never from a copied public URL.
 function sharedComparisonContext(origin){
+  const related=relatedPairingCheckpoint(origin);
+  if(related?.dishes.length===2){const [primary,second]=related.dishes;return {id:'table:'+primary.id+'|'+second.id,name:primary.name+' + '+second.name,shared:true,related:true,primary,second};}
   if(history.length<2)return null;
   const table=tableProfileSecondary(origin);
   if(!table)return null;
@@ -9605,6 +9650,7 @@ function pendingSharedPriceMemberMatches(entry){
   return regularPricePlacementGroups(candidates,'query',price).some(item=>item.key===origin.placement&&item.rows.some(row=>row.entry.id===entry.id));
 }
 function pendingSharedComparisonKey(origin){
+  const related=pendingRelatedComparisonKey(origin);if(related)return related;
   if(!origin||history.length<2||!state.foodUnavailable||!state.pendingDish||
      returnId!==origin.id||history.state?.voodoo?.depth!==1||
      tablePairing?.primary!==state.pendingDish||!tablePairing.open||
@@ -10032,6 +10078,7 @@ function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
 function comparisonPairingMarkup(choice,entries){
+  if(state.foodUnavailable&&choice===pendingRelatedComparisonKey(entries[0]))return '<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">Both reviewed related dishes · menu source unavailable</h4><p class="comparison-hint">The exact related dish scope is retained. Retry the food menu to restore these reasons and the pairing copy. No current dish or service confirmation.</p></div>';
   // For an already chosen named comparison, the drinks' exact saved
   // pairing references survive loss of the optional menu. Do not replace
   // the selected-dish answer with unrelated dish names or invent service.
@@ -10264,7 +10311,7 @@ function updateCompareDishControl(output,left,right) {
   const current=state.food.find(dish=>dish.id===choice);
   const shared=sharedComparisonContext(left),pending=pendingSharedComparisonKey(left);
   const markup=option('library',libraryDish?`Library: ${nameWithService(libraryDish)}`:'Library: all suggestions')+
-    (shared?option(shared.id,'Both selected dishes'):pending&&choice===pending?option(pending,'Both selected dishes · unavailable'):'')+
+    (shared?option(shared.id,shared.related?'Both reviewed related dishes':'Both selected dishes'):pending&&choice===pending?option(pending,'Both selected dishes · unavailable'):'')+
     (libraryDish||choice==='all'?option('all','All recorded suggestions'):'')+
     // Retain a chosen dish across a changed comparison, even if neither new
     // reference has a suggestion for it. Absence is not incompatibility.
@@ -11112,8 +11159,8 @@ function profileShortlistMenuNoticeMarkup(entry,request,dishId){
 }
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
-  const allPairs = entry.pairings?.restaurant || [],request=shortlistProfilePairing(entry);
-  const requestedIds=[request?.dish.id,request?.second?.id].filter(Boolean);
+  const allPairs = entry.pairings?.restaurant || [],request=shortlistProfilePairing(entry),relatedContext=relatedPairingCheckpoint(entry);
+  const requestedIds=request?[request.dish.id,request.second?.id].filter(Boolean):relatedContext?.dishes.map(d=>d.id)||[];
   const requested=requestedIds.map(id=>allPairs.find(pair=>pair.dishId===id)).filter(Boolean);
   // Requested first and second stay adjacent in the temporary profile
   // detour. Preserve every other pairing and the existing selected dish.
@@ -11125,6 +11172,7 @@ function pairingsMarkup(entry) {
       <div class="section-heading"><span>02</span><h2 id="profilePairingsTitle">From the kitchen</h2></div>
       <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? (['Cocktail','Mocktail'].includes(entry.family)?' · conditional on the documented recipe':' · conditional on the reference bottle') : ''}${pairs.length && entry.menu?.seasonal?' · Seasonal listing: confirm current service.':''}</p>
       ${pairingCheckNoteMarkup(entry)}
+      ${relatedContext?'<p id="profileRelatedPairingScope" class="pairing-note">Related reference for '+escapeHtml(relatedContext.dishes.map(d=>d.name).join(' and '))+'. These reviewed dish pairings do not imply the original price, strength, tasting or ingredient conditions.</p><button type="button" class="text-button service-pairing-jump" data-action="compare-previous-related" aria-controls="profileCompare">Compare with '+escapeHtml(relatedContext.source.name)+' ↓</button>':''}
       ${profilePairingNavigationMarkup(entry,pairs)}
       <div class="pairing-grid">${pairs.map((pair) => {
           const requestedEvidence=request?.dish.id===pair.dishId?profileIngredientPhraseAnswerMarkup(entry,pair.dishId,request)+profileShortlistPriceMarkup(entry,request,pair.dishId)+profileShortlistStrengthMarkup(entry,request,pair.dishId)+profileShortlistTastingMarkup(entry,request,pair.dishId):'';
@@ -11132,7 +11180,7 @@ function pairingsMarkup(entry) {
           return `
         <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}${requestedEvidence||notice?' pairing-group--requested-evidence':''}" data-pairing-dish="${escapeAttribute(pair.dishId)}" tabindex="-1">
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
-          ${requestedIds.includes(pair.dishId)?'<span class="pairing-shortlist-request-label">Requested pairing</span>':''}
+          ${requestedIds.includes(pair.dishId)?'<span class="pairing-shortlist-request-label">'+(relatedContext?'Related dish pairing':'Requested pairing')+'</span>':''}
           <h3>${escapeHtml(pair.name)}</h3>
           ${notice}
           ${pairingMenuServiceMarkup(pair.dishId)}
@@ -11150,19 +11198,67 @@ function pairingsMarkup(entry) {
 }
 
 
-function relatedMarkup(origin,related) {
+// Private, exact related-dish detour. The public profile URL and all
+// library filters stay unchanged; no original search criteria transfer.
+// Revalidate the source/target identities and both reviewed edges on reload.
+function relatedPairingRoute(){return routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish,selectedId:'',sharedCompareId:''});}
+function relatedPairingRecord(entry,snapshot=history.state?.voodoo,{allowPending=false}={}){
+  const row=snapshot?.relatedPairing;
+  if(!row||studyRound||(!allowPending&&(state.foodUnavailable||state.pendingDish))||snapshot.depth<1||!snapshot.parentProfileId||snapshot.selectedId!==entry?.id||row.target!==entry.id||row.source!==snapshot.parentProfileId||row.route!==relatedPairingRoute()||!Array.isArray(row.dishIds)||row.dishIds.length<1||row.dishIds.length>2||new Set(row.dishIds).size!==row.dishIds.length)return null;
+  const source=state.entries.find(e=>e.id===row.source);
+  if(!source)return null;
+  const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,6);
+  return related.reviewedIds.has(entry.id)?{source,row}:null;
+}
+function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
+  const record=relatedPairingRecord(entry,snapshot);
+  if(!record)return null;
+  const dishes=record.row.dishIds.map(id=>state.food.find(d=>d.id===id&&d.status==='listed'));
+  if(dishes.some(d=>!d))return null;
+  return {dishes,entry,source:record.source,dish:dishes[0],pair:entry.pairings.restaurant.find(p=>p.dishId===dishes[0].id)};
+}
+function pendingRelatedComparisonKey(entry){
+  const record=state.foodUnavailable?relatedPairingRecord(entry,history.state?.voodoo,{allowPending:true}):null;
+  return record?.row.dishIds.length===2?'table:'+record.row.dishIds.join('|'):'';
+}
+function relatedPairingFromTrigger(id,trigger){
+  if(!state.selectedId||!trigger?.matches?.('.related-card[data-related-pairing-match="true"]')||trigger.dataset.drinkId!==id||!elements.profilePanel.contains(trigger))return null;
+  const source=state.entries.find(e=>e.id===state.selectedId),dishes=relatedProfileDishScope(source),dishIds=dishes.map(d=>d.id);
+  if(!getRelatedForReviewedDishes(state.entries,source,dishIds,6).reviewedIds.has(id))return null;
+  return {source:source.id,target:id,dishIds,route:relatedPairingRoute()};
+}
+function relatedProfileDishScope(entry){
+  if(studyRound||state.foodUnavailable||state.pendingDish||state.dishLegacy||entry.menu?.status!=='listed')return [];
+  const related=relatedPairingCheckpoint(entry);
+  if(related)return related.dishes;
+  if(history.state?.voodoo?.relatedPairing)return [];
+  const kind=returnOrigin?.kind;
+  let candidates=[];
+  if(kind==='pairing-shortlist'){const request=shortlistProfilePairing(entry);if(!request)return [];candidates=[request.dish,request.second].filter(Boolean);}
+  else if(kind==='table-separate'){const separate=tableSeparateProfileContext(entry);if(!separate)return [];candidates=[separate.dish];}
+  else if(kind==='table-pairing'||kind==='regular-price-member'){const shared=tableProfileSecondary(entry);if(shared)candidates=[shared.primary,shared.dish];}
+  if(!candidates.length){const primary=primaryServicePairing(entry);if(primary)candidates=[{id:primary.dishId}];}
+  const dishes=candidates.map(d=>state.food.find(current=>current.id===d.id&&current.status==='listed'));
+  return dishes.every(Boolean)?dishes:[];
+}
+function relatedMarkup(origin,related,selection,dishes) {
   if (!related.length) return '';
+  const scoped=selection?.scoped&&dishes.length,scopeName=dishes.map(d=>d.name).join(' and '),copyCount=scoped?selection.reviewedIds.size:0;
+  const scopeLine=scoped?(selection.eligibleCount?'Shared reviewed dish references first for '+scopeName+'.':'No related reference has an exact reviewed pairing for '+scopeName+'. Other related references remain below.')+' Related references are not interchangeable or filtered to the original price, strength, tasting or ingredient conditions.':'';
   return `
-    <section class="content-section related-section">
+    <section class="content-section related-section" id="profileRelated" tabindex="-1">
       <div class="section-heading"><span>03</span><h2>Related references</h2></div>
       <p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>
+      ${scoped?'<p class="comparison-hint" id="relatedDishScope" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':''}
+      ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
       <div class="related-rail">${related.map((entry) => `
-        <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}">
-          <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':''}</small>
+        <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}"${scoped?' data-related-pairing-match="'+selection.reviewedIds.has(entry.id)+'"':''}>
+          <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))?' · '+escapeHtml(exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))):''}</small>
           <strong>${escapeHtml(entry.name)}</strong>
           <span>${flavorPreviewMarkup(entry)}</span>
           ${entry._previewScope?previewReferenceMarkup(entry):''}
           ${relatedReasonMarkup(origin,entry)}
+          ${scoped&&selection.reviewedIds.has(entry.id)?'<small class="related-pairing-match">'+(dishes.length===2?'Both reviewed dish pairings':'Reviewed dish pairing')+'</small>':''}
         </button>`).join('')}</div>
     </section>`;
 }
@@ -13652,6 +13748,15 @@ function pairingShortlistStrengthEvidence(entry,numeric){
   const amount=entry.strength[numeric.unit]+(numeric.unit==='proof'?' proof':'% ABV');
   return ['Explicitly sourced product reference: '+amount,...sources.flatMap(source=>['Product strength evidence: '+source.supports,'Product strength source: '+source.title+' · checked '+source.accessed+' · '+safeUrl(source.url)])];
 }
+// Serialize only parsed public lookup criteria, not fragments of a
+// person's search. Preserve the original comparison operator and stage.
+function pairingShortlistPriceConstraintLabel(price){
+  const money=cents=>'$'+(cents/100).toFixed(cents%100?2:0);
+  const amount=price.kind==='range'?'between '+money(price.minCents)+' and '+money(price.maxCents)+' inclusive':price.kind==='under'?'under '+money(price.cents):price.kind==='at-most'?'at most '+money(price.cents):price.kind==='exact'?'exactly '+money(price.cents):'';
+  const family=price.menuSection?BEVERAGE_MENU_SECTIONS[price.menuSection]:price.nonalcoholic?'Menu-designated non-alcoholic':price.family||'Drinks';
+  const stage=price.tastingStage&&price.tastingPhrase?price.tastingPhrase+' '+(price.tastingStage==='Palate'?'on':'in')+' the '+price.tastingStage.toLowerCase():'';
+  return [amount,family,stage].filter(Boolean).join(' · ');
+}
 function pairingShortlistCopyText(target){
   if(!target||target.blocked||target.count<1||!programReferenceChooserAllowed()||state.foodUnavailable)return '';
   const priced=target.count<=2&&target.shortlist.length===target.count,plain=!priced&&target.count<=5&&target.plainShortlist?.length===target.count;
@@ -13684,7 +13789,7 @@ function pairingShortlistCopyText(target){
   return ['Reviewed drink shortlist · '+dishes.map(dish=>dish.name).join(' and '),
     'Recorded editorial suggestions, not tested pairings, venue endorsement, current stock, current price or dietary guarantees.',
     'Exact displayed choices only; not an overall ranking. Confirm actual bottle or recipe, service, current price and unit.',
-    ...(plain?['No price filter applied; no drink prices included in this shortlist.']:priceQuery?['Recorded regular price constraint: '+target.budget.replace(/\?$/,'')]:[]),
+    ...(plain?['No price filter applied; no drink prices included in this shortlist.']:priceQuery?['Recorded regular price constraint: '+pairingShortlistPriceConstraintLabel(priceQuery)]:[]),
     ...(ingredientScope?[regularPriceSubjectNote(ingredientScope),...(recordedWords?['Word matches may occur on separate recorded lines; not an exact contiguous phrase.']:[]),'Recorded catalog lines only, not an original training sheet or inferred ingredient absence.']:[]),
     ...(numeric?[pairingShortlistStrengthLabel(numeric)]:[]),
     ...(tasting?[pairingShortlistTastingLabel(tasting),...(priced?['Separate recorded price and tasting references, not necessarily from the same reviewed sample or venue bottle.']:numeric?['Separate recorded strength and tasting references, not necessarily from the same reviewed sample or venue bottle.']:[])]:[]),
