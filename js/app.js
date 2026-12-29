@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1867;
+const APP_REVISION = 1868;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11284,12 +11284,11 @@ function relatedProfileDishScope(entry){
 function relatedMarkup(origin,related,selection,dishes) {
   if (!related.length) return '';
   const scoped=selection?.scoped&&dishes.length,scopeName=dishes.map(d=>d.name).join(' and '),copyCount=scoped?selection.reviewedIds.size:0;
-  const scopeLine=scoped?(selection.eligibleCount?'Shared reviewed dish references first for '+scopeName+'.':'No related reference has an exact reviewed pairing for '+scopeName+'. Other related references remain below.')+' Related references are not interchangeable or filtered to the original price, strength, tasting or ingredient conditions.':'';
+  const scopeLine=scoped?(selection.eligibleCount?'Shared reviewed dish references first for '+scopeName+'.':'No exact reviewed related pairing for '+scopeName+'. Other related references remain below.')+' Same family and recorded connections; not interchangeable or filtered to original price, strength, tasting or ingredient conditions.':'';
   return `
     <section class="content-section related-section" id="profileRelated" tabindex="-1">
       <div class="section-heading"><span>03</span><h2>Related references</h2></div>
-      <p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>
-      ${scoped?'<p class="comparison-hint" id="relatedDishScope" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':''}
+      ${scoped?'<p class="comparison-hint" id="relatedDishScope" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':'<p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>'}
       ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
       <div class="related-rail">${related.map((entry) => `
         <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}"${scoped?' data-related-pairing-match="'+selection.reviewedIds.has(entry.id)+'"':''}>
