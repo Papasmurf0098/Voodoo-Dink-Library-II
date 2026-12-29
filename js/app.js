@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1818;
+const APP_REVISION = 1819;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9309,8 +9309,11 @@ function formatComparisonServiceText(left,right){
   return [left.name+' vs '+right.name,'Separate recorded service references, not a verified venue comparison or ranking.','',formatServiceBriefText(left),'','---','',formatServiceBriefText(right),'','Comparison reference: '+comparisonUrl(location.href,left.id,right.id)].join('\n');
 }
 function formatRecordedIngredientText(entry){
-  const checked=entry.menu?.checkedAt;
-  return [entry.name,'Recorded ingredient list (menu / training reference):',...entry.ingredients.map(line=>'• '+line),
+  const checked=entry.menu?.checkedAt,contrast=getRecipeContrast(entry);
+  // The copied list stands alone: retain an exact, attributed menu warning
+  // only for the specific listed expression with that recorded evidence.
+  const warning=contrast?.kind==='menu-warning'&&contrast.checkedAt&&safeUrl(contrast.menuUrl)?['Menu notice (checked '+contrast.checkedAt+'): '+contrast.menu,'Menu notice source: '+safeUrl(contrast.menuUrl),'Confirm the allergy concern with the venue; the references are not an allergen or cross-contact assessment.']:[];
+  return [entry.name,...warning,'Recorded ingredient list (menu / training reference):',...entry.ingredients.map(line=>'• '+line),
     'Recorded references may be incomplete or describe different versions. Not allergen verification and not confirmation of a current recipe.',
     'Menu scope: '+comparisonMenuAvailability(entry)+(checked?' Menu checked '+checked+'.':''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
