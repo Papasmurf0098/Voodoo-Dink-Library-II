@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1776;
+const APP_REVISION = 1777;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11926,6 +11926,17 @@ function pairingQuestionIntent(query,allowServiceAlias=true){
   // Keep raw dollar amounts, comparison operators, proof/ABV and dish words
   // intact. No permissive fallback if the translated scoped request fails.
   if(allowServiceAlias){
+    // Explicit tasting-stage phrasing, e.g. "Recommend bourbons with
+    // vanilla on the palate for Filet". An arbitrary "with" phrase is
+    // not a tasting assertion, recipe ingredient or allergy clearance.
+    const tastingRequest=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) with (.+?) for (.+)$/i.exec(raw)||
+      /^(?:what[’']?s|what is) (?:a |an )?good (.+?) with (.+?) for (.+)$/i.exec(raw);
+    if(tastingRequest){
+      const canonical='Which '+tastingRequest[1]+' have '+tastingRequest[2]+' and pair with '+tastingRequest[3];
+      const answer=pairingQuestionIntent(canonical,false);
+      const budget=answer?.budget||'';
+      return answer&&(answer.tastingStage||parseRegularDrinkPriceQuery(budget)?.tastingStage||parseLibraryStrengthQuery(budget)?.stage||parseCrossStageTastingQuery(budget))?answer:null;
+    }
     const request=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) (?:for|with) (.+)$/i.exec(raw)||
       /^(?:what[’']?s|what is) (?:a |an )?good (.+?) (?:for|with) (.+)$/i.exec(raw)||
       /^(.+?) pairings? (?:for|with) (.+)$/i.exec(raw);
