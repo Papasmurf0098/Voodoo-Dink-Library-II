@@ -14,7 +14,7 @@ test('each library render computes exactly one filtered order and reuses static 
     const card = $('.catalog-card');
     bench.filterCalls=0;bench.studyPartitions=0;bench.labelLookups=0;bench.exactScopeParses=0;
     stableUpdates();
-    assert.equal(bench.filterCalls,10);
+    assert.equal(bench.filterCalls,5,'five density-only changes must not repeat the catalog traversal');
     assert.equal(bench.studyPartitions,0);
     assert.equal($('.catalog-card'),card);
     // Every stable render updates the full roster once, plus only the two-dish label.

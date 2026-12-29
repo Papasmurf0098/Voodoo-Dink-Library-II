@@ -5,7 +5,6 @@
 - 1573 PR353:3257/zone,732 paths. Flavor & ingredient practice.
 - [1568](RELEASE_NOTES_HISTORY_through-1568.md):3248/zone,732 paths.
 - [1541](RELEASE_NOTES_HISTORY_through-1541.md)
-
 - [1529](RELEASE_NOTES_HISTORY_through-1529.md).
 - [1519](RELEASE_NOTES_HISTORY_through-1519.md).
 - [1513](RELEASE_NOTES_HISTORY_through-1513.md).

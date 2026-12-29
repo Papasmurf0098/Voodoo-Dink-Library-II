@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1581;
+const APP_REVISION = 1582;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1619,10 +1619,20 @@ function handleClick(event) {
   }
 
   if (densityTarget) {
+    if(!['comfortable','compact'].includes(densityTarget.dataset.density))return;
     state.density = densityTarget.dataset.density;
-    persistPreferences('density');
+    const persisted=persistPreferences('density');
     updateStorageStatus();
-    renderLibrary();
+    // Density is a presentation preference. An ordinary settled Library
+    // already has the exact catalog, source scopes and study rosters.
+    // A pending search or table reasons disclosure still needs the old full
+    // render so Compact/Comfort structural changes and focus remain correct.
+    if(searchTimer||searchComposing||state.selectedId||studyRound||tablePairing?.open){
+      renderLibrary();
+    }else if(!persisted){
+      document.body.dataset.density=state.density;
+      renderDensityControl();
+    }
     return;
   }
 
@@ -3182,6 +3192,7 @@ function persistPreferences(key) {
     renderDensityControl();
     updateShortcutUI();
   }
+  return Boolean(saved);
 }
 function updateShortcutUI() {
   elements.shortcutToggle.checked = state.shortcuts;
@@ -7576,9 +7587,10 @@ function cardMarkup(entry, index) {
 }
 
 function renderDensityControl() {
-  document.querySelectorAll('[data-density]').forEach((button) => {
-    button.classList.toggle('is-active', button.dataset.density === state.density);
-    button.setAttribute('aria-pressed', String(button.dataset.density === state.density));
+  document.querySelectorAll('.segmented-control [data-density]').forEach((button) => {
+    const active=button.dataset.density === state.density;
+    button.classList.toggle('is-active',active);
+    if(button.getAttribute('aria-pressed')!==String(active))button.setAttribute('aria-pressed',String(active));
   });
 }
 

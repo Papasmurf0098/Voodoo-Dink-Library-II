@@ -110,7 +110,7 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [939](NEXT_SESSION_HISTORY_through-939.md)
 [929](NEXT_SESSION_HISTORY_through-929.md)
 [916 recovery](NEXT_SESSION_HISTORY_through-916.md)
-## Baseline
+Baseline:
 - Audit:359/360,265 spirits;67/70 dishes,838 pairs;65 NA,301 supplements.
 - Preserve IDs/dates/originals/duplicate sync/local data/provenance/offline; no bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
@@ -129,3 +129,4 @@ Candidate 1578.
 Candidate 1579.
 Candidate 1580.
 Candidate 1581.
+Candidate 1582.
