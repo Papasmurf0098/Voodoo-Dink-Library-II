@@ -1,0 +1,7 @@
+# Put full service-reference copy beside the first useful reading block · candidate 1921
+
+Real public Chrome1918, Long-name whiskey profile fixture at CSS320×568, root200% (32px), showed Copy service reference 2364px below the brief heading (button97px; service section3114px; grid2182px; 0 overflow/effective short targets). After palate, pairing, confirmation and strength, the full copy required more than four short viewports.
+
+Move the same full-reference copy directly after the existing flavor and tasting-detour controls, before pairing/long verification blocks. This retains primary flavor first and does not interrupt the existing tasting-detour actions. For profiles without a flavor statement, place it after the existing scope, before long confirmations. No extra button, source/payload changes, or study-mode action; existing read-only fallback, focus return, and stale async guard remain. Bellini and unresolved Bardstown red on previous placement; targeted tests validate exact public copy and unresolved manual fallback. New actual geometry pending.
+
+The privacy-safe QA probe now reports fixed relative heading distance, button height, gap from tasting text and DOM ordering relative to taste and confirmation; no content or IDs. Synthetic old/new/no-taste/hidden scenarios failed against the missing probe, then passed both timezones. 14 initial service-copy regressions passed New York; broader checks and exact full CI must pass before merge.
