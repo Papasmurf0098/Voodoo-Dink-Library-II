@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1869;
+const APP_REVISION = 1870;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11321,7 +11321,7 @@ function relatedMarkup(origin,related,selection,dishes) {
   const scoped=selection?.scoped&&dishes.length,scopeName=dishes.map(d=>d.name).join(' and '),copyCount=scoped?selection.reviewedIds.size:0;
   const scopeLine=scoped?(selection.eligibleCount?'Shared reviewed dish references first for '+scopeName+'.':'No exact reviewed related pairing for '+scopeName+'. Other related references remain below.')+' Same family and recorded connections; not interchangeable or filtered to original price, strength, tasting or ingredient conditions.':'';
   return `
-    <section class="content-section related-section" id="profileRelated" tabindex="-1"${scoped?' data-related-scope="'+escapeAttribute(dishes.map(d=>d.id).join('|'))+'" data-related-visible="'+Math.max(6,related.length)+'"':''}>
+    <section class="content-section related-section" id="profileRelated" tabindex="-1"${scoped?' data-related-scope="'+escapeAttribute(dishes.map(d=>d.id).join('|'))+'" data-related-visible="'+Math.max(6,related.length)+'" data-related-total="'+selection.eligibleCount+'"':''}>
       <div class="section-heading"><span>03</span><h2>Related references</h2></div>
       ${scoped?'<p class="comparison-hint" id="relatedDishScope" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':'<p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>'}
       ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
@@ -15492,16 +15492,26 @@ function recoverRequestedProfileReader(entry,active){
       button.dataset.profileSection=phrase.anchor;button.setAttribute('aria-controls',phrase.anchor);
     }
   }
-  const oldRail=panel.querySelector('#profileRelated');
-  if(oldRail){
-    const relatedDishes=ids.map(id=>state.food.find(d=>d.id===id)).filter(Boolean),related=relatedSelectionForProfile(entry,relatedDishes),markup=document.createElement('template');
-    markup.innerHTML=relatedMarkup(entry,related.entries,related,relatedDishes);
-    const next=markup.content.querySelector('#profileRelated');
-    if(next){
-      if(oldRail.contains(active)){const id=active.closest('[data-drink-id]')?.dataset.drinkId;active=[...next.querySelectorAll('[data-drink-id]')].find(b=>b.dataset.drinkId===id)||next;}
-      oldRail.replaceWith(next);
-    }
-  }
+
+  return active;
+}
+
+// Optional food succeeds while a profile is open. Rebuild only the
+// related rail if its exact validated scope/rows changed; preserve the
+// reader and semantic focus and never copy previously unscoped choices.
+function refreshProfileRelatedScope(entry,active){
+  const panel=elements.profilePanel,oldRail=panel.querySelector('#profileRelated');
+  if(!oldRail)return active;
+  const dishes=relatedProfileDishScope(entry),selection=relatedSelectionForProfile(entry,dishes),key=selection.scoped?dishes.map(d=>d.id).join('|'):'';
+  const oldIds=[...oldRail.querySelectorAll('.related-card')].map(c=>c.dataset.drinkId),ids=selection.entries.map(e=>e.id);
+  const oldMatches=[...oldRail.querySelectorAll('[data-related-pairing-match="true"]')].map(c=>c.dataset.drinkId),matches=ids.filter(id=>selection.reviewedIds.has(id));
+  if((oldRail.dataset.relatedScope||'')===key&&Number(oldRail.dataset.relatedTotal||0)===selection.eligibleCount&&JSON.stringify(oldIds)===JSON.stringify(ids)&&JSON.stringify(oldMatches)===JSON.stringify(matches))return active;
+  const markup=document.createElement('template');markup.innerHTML=relatedMarkup(entry,selection.entries,selection,dishes);
+  const next=markup.content.querySelector('#profileRelated');
+  if(!next)return active;
+  if(oldRail.contains(active)){const id=active.closest('[data-drink-id]')?.dataset.drinkId;active=[...next.querySelectorAll('[data-drink-id]')].find(b=>b.dataset.drinkId===id)||next;}
+  if(activeProfileCopyKind==='related-pairing'){++serviceBriefCopySequence;activeProfileCopyKind='';}
+  oldRail.replaceWith(next);
   return active;
 }
 
@@ -15563,6 +15573,7 @@ function refreshProfileFoodContext(dishChanged) {
     }
   }
   active=recoverRequestedProfileReader(entry,active);
+  active=refreshProfileRelatedScope(entry,active);
   refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
