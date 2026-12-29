@@ -1,0 +1,3 @@
+# Filtered and changed-dish copy scope · 1720
+
+At a real synthetic route for Famous Cornbread, Whiskey, and an entered padded uppercase CARAMEL query, the 40 result selection offers five examples. The copied profile URLs exactly match the displayed IDs and include only public drink and dish parameters (no query or family); the original route remains unchanged. A second test opens manual clipboard fallback for Cornbread then changes to Brick Oven Roasted Chicken: old text is cleared, and the explicitly reopened copy contains only the new dish. Both tests passed in America/New_York and UTC. No actual user-entered content was used and no clipboard text was sent externally.

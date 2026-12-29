@@ -69,6 +69,11 @@
       try{const url=new URL(row.sourceUrl);return url.protocol==='https:'&&Boolean(url.hostname);}catch{return false;}
     }));
   }
+  // A prior menu note is display-only, never current ingredients or
+  // special-program membership. Older menus may omit it.
+  function checkedHistoricalMenuContext(value) {
+    return checkedServiceEvidence(value) && (value==null||value.every(row=>/^\d{4}-\d{2}-\d{2}$/.test(row.checkedAt)));
+  }
   // Regular ordering choices never participate in special-program
   // membership, base ingredients or pairings. Older menus may omit them.
   function checkedRegularOptions(dish) {
@@ -88,7 +93,7 @@
     for (const dish of dishes) {
       if (!dish || !hasText(dish.id) || !hasText(dish.name) || ids.has(dish.id) ||
           !textFields(dish,['components','service','menuSection','sourceUrl','checkedAt','status','note','replacedBy','addedAt']) ||
-          !menuStatus(dish.status)||!strings(dish.aliases)||!checkedServiceEvidence(dish.serviceEvidence)||!checkedRegularOptions(dish)) throw new Error('The food menu contains invalid dishes.');
+          !menuStatus(dish.status)||!strings(dish.aliases)||!checkedServiceEvidence(dish.serviceEvidence)||!checkedHistoricalMenuContext(dish.historicalMenuContext)||!checkedRegularOptions(dish)) throw new Error('The food menu contains invalid dishes.');
       ids.add(dish.id);
     }
     const current=new Set(dishes.filter(dish=>dish.status!=='not-found').map(dish=>dish.id));

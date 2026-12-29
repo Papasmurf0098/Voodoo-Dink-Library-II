@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1718;
+const APP_REVISION = 1725;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1290,6 +1290,13 @@ function bindEvents() {
     focusSubmittedSearch();
   });
 
+  const examplePanel=document.getElementById('dishExamples');
+  examplePanel.addEventListener('toggle',()=>{
+    if(examplePanel.open)return;
+    const controls=dishExampleCopyControls(),focused=controls.fallback.contains(document.activeElement);
+    ++dishExampleCopySequence;clearProfileCopyFallback(controls);
+    if(focused&&!examplePanel.hidden)examplePanel.querySelector('summary').focus({preventScroll:true});
+  });
   const table=document.querySelector('#tablePairing');
   table.addEventListener('toggle',()=>{
     if(table.hidden||!tablePairing||tablePairing.primary!==state.dish||tablePairing.open===table.open)return;
@@ -6039,9 +6046,25 @@ function dishRegularOptionsMarkup(dish,{table=false}={}){
 function dishMenuContextMarkup(dish) {
   if(!dish||dish.status==='not-found')return '';
   const options=dishRegularOptionsMarkup(dish);
-  if(!dish.note?.trim())return options;
   const url=safeUrl(dish.sourceUrl);
-  return `<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>${options}`;
+  const current=dish.note?.trim()?`<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>`:'';
+  return current+dishHistoricalMenuContextMarkup(dish)+options;
+}
+function dishHistoricalMenuRows(dish){
+  return dish&&dish.status!=='not-found'?(dish.historicalMenuContext||[]).filter(row=>safeUrl(row.sourceUrl)):[];
+}
+function dishHistoricalMenuContextMarkup(dish){
+  return dishHistoricalMenuRows(dish).map(row=>{
+    const href=safeUrl(row.sourceUrl);
+    return `<div class="dish-menu-context dish-historical-menu-context"><b>Prior menu evidence · not current</b><p>${escapeHtml(row.label)}. ${escapeHtml(row.detail)}</p><small>Source checked ${escapeHtml(row.checkedAt)}</small> <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Read historical menu evidence for ${escapeAttribute(dish.name)} (opens in a new tab)">Archived menu ↗</a></div>`;
+  }).join('');
+}
+function dishHistoricalMenuNotice(dish,words=''){
+  const term=normalizeText(words);
+  return dishHistoricalMenuRows(dish).some(row=>!term||exactComponentMention(row.detail,term))?'Prior menu evidence available separately · not current':'';
+}
+function dishHistoricalMenuCopyLines(dish){
+  return dishHistoricalMenuRows(dish).flatMap(row=>['Prior menu evidence · not current',row.label,row.detail,'Archived menu source: '+safeUrl(row.sourceUrl)+' · checked '+row.checkedAt]);
 }
 
 function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
@@ -7621,10 +7644,15 @@ function dishExampleCopyText(picks){
   if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||picks.length<3||picks.length>5)return '';
   const dish=state.food.find(item=>item.id===state.dish&&item.status==='listed');
   if(!dish||picks.some(({pair})=>pair.dishId!==dish.id||!pair.reason||!pair.editorialReview||!safeUrl(pair.sourceUrl)||!safeUrl(pair.editorialReview.drinkSourceUrl)||!safeUrl(pair.editorialReview.foodSourceUrl)))return '';
-  return ['Reviewed examples · '+dish.name,'The exact displayed example shortlist, not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair))].join('\n\n');
+  return ['Reviewed examples · '+dish.name,'The exact displayed example shortlist, not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair,{includeHistorical:false})),...dishHistoricalMenuCopyLines(dish)].join('\n\n');
 }
 function renderDishExampleCopy(picks){
   const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks);
+  const label=text?'Copy '+picks.length+' reviewed examples':'Copy reviewed examples';
+  if(button.textContent!==label)button.textContent=label;
+  const dish=text?state.food.find(item=>item.id===state.dish):null,accessible=dish?label+' for '+dish.name:'';
+  if(accessible&&button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
+  else if(!accessible&&button.hasAttribute('aria-label'))button.removeAttribute('aria-label');
   if(text!==dishExampleCopySignature){
     const focused=host.contains(document.activeElement);
     dishExampleCopySignature=text;++dishExampleCopySequence;
@@ -9192,7 +9220,7 @@ function clearAllProfileCopyFallbacks(){
   clearProfileCopyFallback(comparisonPairingCopyControls());
   for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
 }
-function formatPairingReferenceText(entry,pair){
+function formatPairingReferenceText(entry,pair,{includeHistorical=true}={}){
   const dish=state.food.find(item=>item.id===pair.dishId),review=pair.editorialReview,programs=dish?.status==='listed'?(dish.serviceEvidence||[]):[];
   const target=new URL(profileUrl(location.href,entry.id));target.searchParams.set('dish',pair.dishId);
   const links=new Map();
@@ -9204,6 +9232,7 @@ function formatPairingReferenceText(entry,pair){
     ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
     ...programs.map(note=>'Separate menu program: '+note.label+' · '+note.detail+(note.checkedAt?' · checked '+note.checkedAt:'')),
     ...(review?['Pairing review date '+review.checkedAt,'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts,'Scope: '+review.scope]:[]),
+    ...(includeHistorical?dishHistoricalMenuCopyLines(dish):[]),
     ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url),'Pairing reference: '+target.href].join('\n');
 }
 function comparisonPairingCopyControls(parent=elements.profilePanel){
@@ -9230,7 +9259,7 @@ function currentComparisonPairingCopy(output){
   const ids=shared&&choice===shared.id?[shared.primary.id,shared.second.id]:[comparisonDishId(choice)].filter(Boolean);
   const selection=comparisonPairingCopySelection([left,right],ids);
   if(!selection)return null;
-  const text=[left.name+' vs '+right.name,'Separate recorded editorial pairing references, not a tested comparison, ranking or venue endorsement.',...selection.groups.flatMap(({dish,options})=>['',dish.name,...options.flatMap(({entry,pair})=>['',pair?formatPairingReferenceText(entry,pair):entry.name+' with '+dish.name+': No reviewed suggestion recorded. Missing evidence is not incompatibility.'])])].join('\n');
+  const text=[left.name+' vs '+right.name,'Separate recorded editorial pairing references, not a tested comparison, ranking or venue endorsement.',...selection.groups.flatMap(({dish,options})=>['',dish.name,...options.flatMap(({entry,pair})=>['',pair?formatPairingReferenceText(entry,pair,{includeHistorical:false}):entry.name+' with '+dish.name+': No reviewed suggestion recorded. Missing evidence is not incompatibility.']),...dishHistoricalMenuCopyLines(dish)])].join('\n');
   return {...selection,text};
 }
 async function copyPublicComparisonPairing(actionTarget){
@@ -13307,7 +13336,7 @@ function pairingShortlistCopyText(target){
   return ['Reviewed drink shortlist · '+dishes.map(dish=>dish.name).join(' and '),
     'Recorded editorial suggestions, not tested pairings, venue endorsement, current stock, current price or dietary guarantees.',
     'Exact displayed choices only; not an overall ranking. Confirm actual bottle or recipe, service, current price and unit.',
-    ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat()].join('\n');
+    ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat(),...dishes.flatMap(dish=>{const prior=dishHistoricalMenuCopyLines(dish);return prior.length?['',dish.name,...prior]:[];})].join('\n');
 }
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);
@@ -13738,14 +13767,14 @@ function namedMealListingMarkup(dish,meal){
 function namedMealWordingAnswer(dish,meal,words){
   const listed=dishServiceMatches(dish,meal),description=listed?dish.components?.trim()||'':'';
   const outcome=listed?(words?exactDishComponentQuestionAnswer(dish,words).outcome:''):'No recorded ordinary '+meal+' listing · no wording answer for that meal';
-  const label=['Menu wording only · not allergen verification',dish.name,listed?meal+' regular':outcome,listed?outcome:'',description&&description.length<=160?description:listed?'read full description':'recorded service '+dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
+  const label=['Menu wording only · not allergen verification',dish.name,listed?meal+' regular':outcome,listed?outcome:'',description&&description.length<=160?description:listed?'read full description':'recorded service '+dish.service,dish.checkedAt?'checked '+dish.checkedAt:'',listed?dishHistoricalMenuNotice(dish,words):'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
   return {label,outcome,description,listed};
 }
 function namedMealWordingMarkup(dish,meal,words){
   const answer=namedMealWordingAnswer(dish,meal,words),source=safeUrl(dish.sourceUrl);
   return '<h3>Recorded menu wording · '+escapeHtml(dish.name)+'</h3><p><strong>'+escapeHtml(answer.listed?meal+' regular · '+(answer.outcome||'Recorded description'):answer.outcome)+'</strong></p>'+
     (answer.description?'<p>'+escapeHtml(answer.description)+'</p>':!answer.listed?'<p>Recorded service: '+escapeHtml(dish.service)+'. No other meal is substituted.</p>':'')+
-    '<p>'+(dish.checkedAt?'Checked '+escapeHtml(dish.checkedAt)+'. ':'')+(source?'<a href="'+escapeAttribute(source)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a>':'')+'</p><p>Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.</p>';
+    '<p>'+(dish.checkedAt?'Checked '+escapeHtml(dish.checkedAt)+'. ':'')+(source?'<a href="'+escapeAttribute(source)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a>':'')+'</p><p>Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.</p>'+(answer.listed?dishHistoricalMenuContextMarkup(dish):'');
 }
 function exactDishDetailQuestionLabel(dish){
   const prefix='Recorded '+dish.name+' menu detail (1 dish)';
@@ -13758,7 +13787,7 @@ function exactDishDetailQuestionLabel(dish){
 function exactDishComponentQuestionAnswer(dish,words){
   const description=dish.components?.trim()||'',mentioned=exactComponentMention(description,words);
   const finding=mentioned?'mentions “'+words+'” (wording only, may be an option)':'no exact mention of “'+words+'”; not evidence of absence';
-  return {outcome:finding,label:['Menu wording only · not allergen verification',dish.name,finding,description&&description.length<=160?description:'read full description',dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ')};
+  return {outcome:finding,label:['Menu wording only · not allergen verification',dish.name,finding,description&&description.length<=160?description:'read full description',dish.service,dish.checkedAt?'checked '+dish.checkedAt:'',dishHistoricalMenuNotice(dish,words),'confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ')};
 }
 function explicitMealStudyProspect(target){
   if(!target||!/^study /.test(normalizeText(state.query)))return null;
@@ -13922,7 +13951,7 @@ function exactFoodCopyProspect(target){
     if(target.kind==='dish-meal-listing')return result(['Recorded menu service listing',namedMealListingLabel(dish,target.service),'Menu source: '+source,'Published menu placement, not confirmation of current stock, availability or serving hours. Special menu wording is separate from ordinary meal listings.'],'Copy menu listing','menu listing');
     const answer=namedMealWordingAnswer(dish,target.service,'');
     if(!answer.listed||!answer.description)return null;
-    return result(['Recorded menu wording',dish.name+' · '+target.service+' regular · checked '+dish.checkedAt,answer.description,'Menu source: '+source,'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.'],'Copy menu wording','menu wording');
+    return result(['Recorded menu wording',dish.name+' · '+target.service+' regular · checked '+dish.checkedAt,answer.description,'Menu source: '+source,'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.',...dishHistoricalMenuCopyLines(dish)],'Copy menu wording','menu wording');
   }
   return null;
 }
