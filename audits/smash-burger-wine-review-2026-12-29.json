@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "burger",
+  "reviewType": "existing source-scoped editorial pairing review; previously dated wine references applied to a freshly rechecked dish",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger."
+  },
+  "items": [
+    {
+      "drinkId": "martin-ray",
+      "drinkSourceRechecked": "2026-12-25",
+      "drinkSourceBasis": "Prior exact dated wine pairing review, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2023 reference’s rich texture and fine tannins sit beside beef and cheddar; the black-cherry aroma offers fruit contrast and pickles add tang.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2023 reference’s rich texture and fine chalky tannins could complement double beef and cheddar; black-cherry aroma offers a fruit contrast to pickles.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.martinraywinery.com/wp-content/uploads/2025/05/MR_23_Napa-Valley_Cab-Sauv_Wine-on-Tap_Sell-Sheet.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2023 Napa Valley wine-on-tap sheet: rich texture, fine chalky tannins and black-cherry aroma. The serving format at the venue is not established.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2023 Napa Valley Cabernet wine-on-tap producer sheet; its serving format is not established for the venue and the vintage or bottle is not confirmed. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "mise-en-place",
+      "drinkSourceRechecked": "2026-12-25",
+      "drinkSourceBasis": "Prior exact dated wine pairing review, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2023 reference’s dark fruit and refined structure offer an accompaniment to beef and cheddar; pickles add contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Dark fruit and cocoa in the 2023 Oakville reference could contrast savory beef and cheddar, with its refined tannin structure alongside the double patty.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://textbookvineyards.com/wines/oakville-napa-valley-mise-en-place-cabernet-sauvignon-2023/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2023 Oakville reference has dark fruit and cocoa, with refined tannin structure.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2023 Oakville Mise en Place reference only; not a verified venue bottle or inference about other Textbook cuvées. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "silver-oak",
+      "drinkSourceRechecked": "2026-12-25",
+      "drinkSourceBasis": "Prior exact dated wine pairing review, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2019 reference’s fruit and fresh acidity offer contrast to beef and cheddar; no exact tannin firmness is assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Fresh acidity and red/dark berry notes in the 2019 Alexander Valley reference can offer contrast to cheddar, pickles and savory beef; clove provides a spiced direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2019 Alexander Valley Cabernet only, not Napa Valley or a verified venue vintage. Fresh acidity is producer sensory description, not measured acidity or proof of tannin firmness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "caymus",
+      "drinkSourceRechecked": "2026-12-25",
+      "drinkSourceBasis": "Prior exact dated wine pairing review, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Reference ripe dark fruit and softness sit beside beef and cheddar; pickles add contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Rich round texture and the reference’s balancing acidity could complement double beef and cheddar, while pickles offer a separate tangy contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.caymus.com/wp-content/uploads/2024/06/2022-Caymus-Cab-50th-tasting-notes.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2022 50th-anniversary Napa Valley winery sheet, page 2: rich, round texture, non-bitter textural tannins, restrained French oak and balancing acidity.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2022 50th-anniversary Napa Valley winery sheet, page 2, not a confirmed venue vintage. No inferred particular fruit descriptor from that sheet, exact tannin amount or strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "darioush",
+      "drinkSourceRechecked": "2026-12-25",
+      "drinkSourceBasis": "Prior exact dated wine pairing review, reused verbatim",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2022 reference’s expansive texture and dark fruit sit beside beef and cheddar, while pickles add contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Dark fruit, cocoa and firm polished tannins in the 2022 Signature reference may complement the browned double beef patty and cheddar; smoked-thyme impression gives a savory direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2022 Signature Cabernet reference only; not a verified served vintage, actual smoked herb ingredient, or quantified acidity/tannin. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
