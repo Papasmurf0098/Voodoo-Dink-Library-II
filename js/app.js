@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1817;
+const APP_REVISION = 1818;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11041,6 +11041,14 @@ function profileShortlistPriceMarkup(entry,request,dishId){
   const ingredients=rows.length?'<div class="card-training-match card-ingredient-match"><strong>'+escapeHtml(price.ingredientPhrase?(price.ingredientPhraseGroups?'Both exact recorded ingredient phrases':'Exact recorded ingredient phrase'):'Recorded ingredient words')+'</strong><small>Recorded wording only; not allergen verification or a confirmed current recipe.</small><ul>'+rows.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ul></div>'+ingredientPhraseSourceJumpMarkup():'';
   return '<aside id="profileShortlistPriceLookup" class="profile-price-lookup" tabindex="-1" aria-label="Recorded regular price for requested pairing"><h2>Recorded regular price</h2><p><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''))+'</p><small>'+escapeHtml(namedPriceUnitScope(rate))+' Checked '+escapeHtml(rate.checkedAt)+' · Confirm current price, unit and service.</small> <a class="text-button" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>'+ingredients+'</aside>';
 }
+function profileShortlistStrengthMarkup(entry,request,dishId){
+  if(!request||request.dish.id!==dishId||studyRound)return '';
+  const target=resolveNamedPairingQuestion(state.query),numeric=parseLibraryStrengthQuery(target?.budget);
+  if(!numeric?.valid)return '';
+  const sources=pairingShortlistStrengthSources(entry,numeric);if(!sources.length)return '';
+  const amount=entry.strength[numeric.unit]+(numeric.unit==='proof'?' proof':'% ABV');
+  return '<aside id="profileShortlistStrengthLookup" class="profile-price-lookup" tabindex="-1" aria-label="Requested strength reference"><h2>Requested strength reference</h2><p><strong>'+escapeHtml(amount)+'</strong> · explicitly sourced product reference</p><small>'+escapeHtml(pairingShortlistStrengthLabel(numeric))+'</small>'+sources.map(source=>'<p>'+escapeHtml(source.supports)+' <a class="text-button" href="'+escapeAttribute(safeUrl(source.url))+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.title)+' · checked '+escapeHtml(source.accessed)+' ↗</a></p>').join('')+'</aside>';
+}
 function profileShortlistTastingMarkup(entry,request,dishId){
   if(!request||request.dish.id!==dishId||studyRound)return '';
   const target=resolveNamedPairingQuestion(state.query),price=parseRegularDrinkPriceQuery(target?.budget),numeric=parseLibraryStrengthQuery(target?.budget),spec=pairingShortlistTastingSpec(target,price);
@@ -11076,7 +11084,7 @@ function pairingsMarkup(entry) {
           ${pairingMenuServiceMarkup(pair.dishId)}
           <p>${escapeHtml(pair.reason)}</p>
           ${editorialPairingEvidence(pair)}
-          ${requestedIds.includes(pair.dishId)?profileIngredientPhraseAnswerMarkup(entry,pair.dishId)+profileShortlistPriceMarkup(entry,request,pair.dishId)+profileShortlistTastingMarkup(entry,request,pair.dishId):''}
+          ${requestedIds.includes(pair.dishId)?profileIngredientPhraseAnswerMarkup(entry,pair.dishId)+profileShortlistPriceMarkup(entry,request,pair.dishId)+profileShortlistStrengthMarkup(entry,request,pair.dishId)+profileShortlistTastingMarkup(entry,request,pair.dishId):''}
           ${pairingGuidance(entry, pair).map((note) => `<p class="pairing-caution"><strong>Consider:</strong> ${escapeHtml(note)}</p>`).join('')}
           ${pair===separate?separatePairingReturnMarkup(pair.dishId):pair===primary?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-return" data-profile-section="profileService" data-profile-primary-return="${escapeAttribute(pair.dishId)}" aria-controls="profileService" aria-label="Back to ${escapeAttribute(pair.name)} service summary">Back to service summary ↑</button>`: ''}
           ${pairs.length>=PROFILE_PAIRING_NAV_MIN?`<button type="button" class="text-button service-pairing-jump" data-action="profile-return-pairing-picker" data-dish="${escapeAttribute(pair.dishId)}" aria-controls="profilePairingNavigation" hidden>Back to dish picker ↑</button>`:''}
@@ -13561,11 +13569,14 @@ function pairingShortlistTastingEvidence(entry,spec){
 function pairingShortlistStrengthLabel(numeric){
   return numeric?.valid?'Recorded product reference constraint: '+formatReferenceStrengthQuery(numeric)+'. Not verified venue strength or alcohol per serving.':'';
 }
+function pairingShortlistStrengthSources(entry,numeric){
+  return numeric?.valid?explicitStrengthUnitEvidence(entry,numeric.unit).filter(source=>safeUrl(source.url)&&source.accessed&&source.supports):[];
+}
 function pairingShortlistStrengthEvidence(entry,numeric){
   if(!numeric?.valid)return [];
   // Do not convert ABV into proof or substitute an alternate market
   // reference. A complete shortlist requires explicit same-unit evidence.
-  const sources=explicitStrengthUnitEvidence(entry,numeric.unit).filter(source=>safeUrl(source.url)&&source.accessed&&source.supports);
+  const sources=pairingShortlistStrengthSources(entry,numeric);
   if(!sources.length)return null;
   const amount=entry.strength[numeric.unit]+(numeric.unit==='proof'?' proof':'% ABV');
   return ['Explicitly sourced product reference: '+amount,...sources.flatMap(source=>['Product strength evidence: '+source.supports,'Product strength source: '+source.title+' · checked '+source.accessed+' · '+safeUrl(source.url)])];
