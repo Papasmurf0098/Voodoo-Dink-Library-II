@@ -617,6 +617,7 @@ body { background-color: var(--obsidian); }
 .compare-option span { font-size: .75rem; color: var(--muted); }
 .compare-option .compare-lookup-evidence { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .compare-option .compare-price-match { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.compare-option [data-candidate-price-extreme], .compare-price-taste-matches [data-candidate-price-extreme] { color: var(--ink); font-size: .875rem; white-space: normal; overflow-wrap: anywhere; }
 .compare-output-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
 .compare-output-heading h3 { color: var(--gold); font: 600 1.3125rem var(--serif); margin: 0; }
 .compare-output-actions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }

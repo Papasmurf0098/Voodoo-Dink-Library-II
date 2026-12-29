@@ -39,6 +39,8 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [Archives](README.md) · [Verified index](audits/docs-archive-index.json).
 [1056](NEXT_SESSION_HISTORY_through-1056.md),[1051](NEXT_SESSION_HISTORY_through-1051.md),[1046](NEXT_SESSION_HISTORY_through-1046.md)
 [1061](NEXT_SESSION_HISTORY_through-1061.md);[1066](NEXT_SESSION_HISTORY_through-1066.md);[1071](NEXT_SESSION_HISTORY_through-1071.md);[1076](NEXT_SESSION_HISTORY_through-1076.md);[1082](NEXT_SESSION_HISTORY_through-1082.md);[1087](NEXT_SESSION_HISTORY_through-1087.md);[1092](NEXT_SESSION_HISTORY_through-1092.md);[1097](NEXT_SESSION_HISTORY_through-1097.md);[1102](NEXT_SESSION_HISTORY_through-1102.md);[1107](NEXT_SESSION_HISTORY_through-1107.md);[1112](NEXT_SESSION_HISTORY_through-1112.md);[1117](NEXT_SESSION_HISTORY_through-1117.md);[1122](NEXT_SESSION_HISTORY_through-1122.md);[1127](NEXT_SESSION_HISTORY_through-1127.md);[1133](NEXT_SESSION_HISTORY_through-1133.md);[1138](NEXT_SESSION_HISTORY_through-1138.md);[1146](NEXT_SESSION_HISTORY_through-1146.md);[1158](NEXT_SESSION_HISTORY_through-1158.md);[1166](NEXT_SESSION_HISTORY_through-1166.md);[1175](NEXT_SESSION_HISTORY_through-1175.md)
+## Verified1541 (PR348)
+Main 3c21d1ebbf09f6e8b3086da6a8a45ae40e33a89a; tree1b02a44e65c9fc9b23cc1182a4143fa6a631adb8;3191/zone,720 paths. [1541](NEXT_SESSION_HISTORY_through-1541.md)
 ## Verified1529 (PR346)
 Main b1435f164326740258b0e11e14994c7dab9339bb; treebb5c2fe2bead0b9deaa4c0a6ee5b0660eac12119;3154/zone,708 paths. [1529](NEXT_SESSION_HISTORY_through-1529.md)
 ## Verified1519 (PR345)
@@ -122,4 +124,11 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 History: [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md).
 
 [1514–16](audits/price-tasting-1514.md).
-Candidate 1530. Candidate 1531. Candidate 1532. Candidate 1533. Candidate 1534. Candidate 1535. Candidate 1536. Candidate 1537. Candidate 1538. Candidate 1539. Candidate 1540. Candidate 1541. Candidate 1542. Candidate 1543. Candidate 1544. Candidate 1545. Candidate 1546. Candidate 1547.
+Candidate 1542. Candidate 1543. Candidate 1544. Candidate 1545. Candidate 1546. Candidate 1547.
+Candidate 1548.
+Candidate 1549.
+Candidate 1550.
+Candidate 1551.
+Candidate 1552.
+Candidate 1553.
+Candidate 1554.
