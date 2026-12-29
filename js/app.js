@@ -2,7 +2,7 @@ import { loadCatalog, loadFood } from './data.js';
 import { BUILD_SHEET_SOURCE, COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
-import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier, getBeverageListingRecheck, getBeverageListingDiscrepancy } from './provenance.js';
+import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getVintageStrengthReference, getWhiskeyMenuAvailabilityQualifier, getBeverageListingRecheck, getBeverageListingDiscrepancy } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER, DRINK_QUESTION_FAMILIES, positiveReferenceTerms, positiveReferenceGroups, regularPriceSectionSubject, regularPriceSectionQuestionWords,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1881;
+const APP_REVISION = 1886;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2844,10 +2844,15 @@ function handleClick(event) {
     copyReviewedRelatedPairings(actionTarget);
   } else if(action==='related-return-copy'){
     const section=elements.profilePanel.querySelector('#profileRelated'),button=section?.querySelector('[data-action="copy-reviewed-related"]'),entry=state.entries.find(e=>e.id===state.selectedId);
-    if(!button||actionTarget!==section.querySelector('[data-action="related-return-copy"]')||actionTarget.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending||!relatedPairingCopyText(entry))return;
+    if(!button||actionTarget!==section.querySelector('[data-action="related-return-copy"]')||actionTarget.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending||!relatedPairingCopySelection(entry))return;
     focusProfileReadingTarget(button);rememberProfilePosition(button);flushProfilePosition();
   } else if(action==='toggle-related-compact'){
     toggleRelatedCompact(actionTarget);
+  } else if(action==='jump-related-name'){
+    const controls=relatedNameJumpControls();
+    if(!controls||actionTarget!==controls.jump||controls.jump.disabled)return;
+    const target=controls.target(controls.select.value);if(!target)return;
+    focusProfileReadingTarget(target);rememberProfilePosition(target);flushProfilePosition();
   } else if(action==='show-more-reviewed-related'||action==='show-first-reviewed-related'||action==='show-all-reviewed-related'){
     changeReviewedRelated(actionTarget,action==='show-first-reviewed-related',action==='show-all-reviewed-related');
   } else if(action==='close-reviewed-related-copy'){
@@ -3235,6 +3240,15 @@ function handleClick(event) {
 }
 
 function handleChange(event) {
+  if(event.target.id==='relatedNameJumpSelect'){
+    const controls=relatedNameJumpControls();
+    if(controls&&event.target===controls.select){
+      const target=controls.target(controls.select.value);
+      if(!target)controls.select.value='';
+      controls.jump.disabled=!target;
+    }
+    return;
+  }
   if(event.target.id==='programReferenceSelect'){
     renderProgramReferenceChooser();return;
   }
@@ -8290,7 +8304,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
         <div class="profile-hero__strength">
-          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry)?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(sourceMatchedStrength(entry)?'Strength source':'Reference source')+' ↓</button>':''}
+          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry)||getVintageStrengthReference(entry)?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(sourceMatchedStrength(entry)?'Strength source':getVintageStrengthReference(entry)?'Vintage reference':'Reference source')+' ↓</button>':''}
         </div>
       </section>
 
@@ -9425,19 +9439,28 @@ function formatPairingReferenceText(entry,pair,{includeHistorical=true,requested
     ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url),'Pairing reference: '+target.href].join('\n');
 }
 function relatedPairingCopyControls(){return {button:elements.profilePanel.querySelector('[data-action="copy-reviewed-related"]'),fallback:elements.profilePanel.querySelector('#relatedPairingCopyFallback')};}
-function relatedPairingCopyText(origin){
-  if(!origin||studyRound||state.foodUnavailable||state.pendingDish)return '';
+// Validate the exact displayed reviewed roster without constructing the
+// full reference transcript. A reciprocal navigation action only needs this
+// validated selection; explicit copy still formats every source and reason.
+function relatedPairingCopySelection(origin){
+  if(!origin||studyRound||state.foodUnavailable||state.pendingDish)return null;
   const dishes=relatedProfileDishScope(origin),selection=displayedRelatedSelection(origin,dishes);
-  if(!selection.scoped||!selection.reviewedIds.size)return '';
+  if(!selection.scoped||!selection.reviewedIds.size)return null;
   const matches=selection.entries.filter(e=>selection.reviewedIds.has(e.id));
   const shown=[...elements.profilePanel.querySelectorAll('#profileRelated [data-related-pairing-match="true"]')].map(el=>el.dataset.drinkId);
-  if(JSON.stringify(shown)!==JSON.stringify(matches.map(e=>e.id)))return '';
-  const blocks=[];
+  if(JSON.stringify(shown)!==JSON.stringify(matches.map(e=>e.id)))return null;
+  const groups=[];
   for(const entry of matches){
     const pairs=dishes.map(d=>entry.pairings?.restaurant?.find(p=>p.dishId===d.id));
-    if(pairs.some(p=>!p?.reason||!p.editorialReview||!safeUrl(p.sourceUrl)||!safeUrl(p.editorialReview.drinkSourceUrl)||!safeUrl(p.editorialReview.foodSourceUrl)))return '';
-    blocks.push([entry.name,...formatBeverageMenuScopeLines(entry),...pairs.map((pair,i)=>formatPairingReferenceText(entry,pair,{includeHistorical:false,includeMenuNotice:i===0}))].join('\n'));
+    if(pairs.some(p=>!p?.reason||!p.editorialReview||!safeUrl(p.sourceUrl)||!safeUrl(p.editorialReview.drinkSourceUrl)||!safeUrl(p.editorialReview.foodSourceUrl)))return null;
+    groups.push({entry,pairs});
   }
+  return {dishes,groups};
+}
+function relatedPairingCopyText(origin){
+  const selected=relatedPairingCopySelection(origin);if(!selected)return '';
+  const {dishes,groups}=selected;
+  const blocks=groups.map(({entry,pairs})=>[entry.name,...formatBeverageMenuScopeLines(entry),...pairs.map((pair,i)=>formatPairingReferenceText(entry,pair,{includeHistorical:false,includeMenuNotice:i===0}))].join('\n'));
   return ['Reviewed related references · '+dishes.map(d=>d.name).join(' and '),'Same beverage family and recorded profile connections, not interchangeable drinks or confirmed current stock. Not filtered to the original price, strength, tasting or ingredient conditions. Exact displayed reviewed choices only; not an overall ranking or a dietary guarantee.',...blocks,...dishes.flatMap(d=>dishHistoricalMenuCopyLines(d))].join('\n\n');
 }
 async function copyReviewedRelatedPairings(actionTarget){
@@ -11330,6 +11353,27 @@ function displayedRelatedSelection(entry,dishes){
   const visible=scope?.dataset.relatedScope===key?Number(scope.dataset.relatedVisible):6;
   return relatedSelectionForProfile(entry,dishes,visible);
 }
+const RELATED_NAME_JUMP_MIN=13;
+function relatedNameJumpMarkup(related,selection,compact){
+  const ordered=related.filter(e=>selection.reviewedIds.has(e.id)).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+  if(ordered.length<RELATED_NAME_JUMP_MIN)return '';
+  return `<div class="profile-pairing-navigation" id="relatedNameJump"${compact?'':' hidden'}>
+    <label for="relatedNameJumpSelect">Find a displayed name</label>
+    <select id="relatedNameJumpSelect" aria-describedby="relatedNameJumpScope"><option value="">Choose from ${ordered.length} reviewed names</option>${ordered.map(e=>`<option value="${escapeAttribute(e.id)}">${escapeHtml(e.name)}</option>`).join('')}</select>
+    <button type="button" class="text-button" data-action="jump-related-name" aria-controls="relatedReaderRail" disabled>Jump to name ↓</button>
+    <small id="relatedNameJumpScope">Displayed reviewed choices only; does not change the list or copy.</small>
+  </div>`;
+}
+function relatedNameJumpControls(){
+  const entry=state.entries.find(e=>e.id===state.selectedId),section=elements.profilePanel.querySelector('#profileRelated'),nav=section?.querySelector('#relatedNameJump');
+  if(!entry||!nav||nav.closest('[hidden],[inert]')||section.dataset.relatedCompact!=='true'||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return null;
+  const selection=displayedRelatedSelection(entry,relatedProfileDishScope(entry)),matches=selection.entries.filter(e=>selection.reviewedIds.has(e.id));
+  const cards=[...section.querySelectorAll('.related-card[data-related-pairing-match="true"]')];
+  if(!selection.scoped||matches.length<RELATED_NAME_JUMP_MIN||JSON.stringify(cards.map(c=>c.dataset.drinkId))!==JSON.stringify(matches.map(e=>e.id)))return null;
+  const select=nav.querySelector('#relatedNameJumpSelect'),jump=nav.querySelector('[data-action="jump-related-name"]');
+  if(!select||!jump)return null;
+  return {select,jump,target:id=>selection.reviewedIds.has(id)?cards.find(c=>c.dataset.drinkId===id)||null:null};
+}
 function storedRelatedCompact(entry,dishes){
   const position=currentProfilePosition();
   return position?.selectedId===entry.id&&position.relatedScope===dishes.map(d=>d.id).join('|')&&position.relatedCompact===true;
@@ -11342,6 +11386,7 @@ function toggleRelatedCompact(button){
   const compact=section.dataset.relatedCompact!=='true';
   section.dataset.relatedCompact=String(compact);button.setAttribute('aria-pressed',String(compact));button.querySelector('[data-related-compact-status]').textContent=compact?' · on':' · off';
   const all=section.querySelector('[data-action="show-all-reviewed-related"]');if(all)all.hidden=!compact;
+  const nameJump=section.querySelector('#relatedNameJump');if(nameJump)nameJump.hidden=!compact;
   focusProfileReadingTarget(button);rememberProfilePosition(button);flushProfilePosition();
 }
 function changeReviewedRelated(button,collapse=false,all=false){
@@ -11369,6 +11414,7 @@ function relatedMarkup(origin,related,selection,dishes,compact=storedRelatedComp
       ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
       ${compactEligible?'<button type="button" class="text-button related-compact-toggle" data-action="toggle-related-compact" aria-pressed="'+Boolean(compact)+'" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope" aria-label="Names-only related cards">Names-only related cards<span aria-hidden="true" data-related-compact-status>'+(compact?' · on':' · off')+'</span></button>':''}
       ${compactEligible&&selection.eligibleCount-copyCount>6?'<button type="button" class="text-button related-compact-toggle" data-action="show-all-reviewed-related" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope"'+(compact?'':' hidden')+'>Show all '+selection.eligibleCount+' reviewed names</button>':''}
+      ${compactEligible?relatedNameJumpMarkup(related,selection,compact):''}
       <div class="related-rail" id="relatedReaderRail">${related.map((entry) => `
         <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}"${scoped?' data-related-pairing-match="'+selection.reviewedIds.has(entry.id)+'"':''}>
           <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))?' · '+escapeHtml(exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))):''}</small>
@@ -12003,11 +12049,11 @@ function profileMenuAvailabilityMarkup(entry,seasonal){
 function serviceStrengthMarkup(entry){
   if(!entry.strength?.note)return '';
   const scope=strengthScope(entry.strength),proof=scope==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proof+' proof':'';
-  const info=productStrengthEvidenceInfo(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry);
+  const info=productStrengthEvidenceInfo(entry),vintage=getVintageStrengthReference(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry)||vintage;
   const named=returnOrigin?.kind==='study'&&studyRound?.mode==='strength-source'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===entry.id?namedStrengthStudyPair():null;
   const namedMarkup=named?`<section data-named-strength-study><p>Explicitly sourced ${escapeHtml(namedStrengthUnitLabel(named.unit))}: <strong>${escapeHtml(namedStrengthNumber(entry,named.unit))}</strong></p><small>Product reference, not verified venue strength.</small> ${explicitStrengthUnitEvidence(entry,named.unit).slice(0,2).map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} · checked ${escapeHtml(source.accessed)} ↗</a>`).join(' ')}</section>`:'';
   const gap=requestedStrengthGapScope(entry);
-  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(vintage?'Read vintage source':'Read strength source')+' ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
@@ -12076,6 +12122,8 @@ function sourceEvidenceMarkup(entry) {
   </section>`;
 }
 function productStrengthEvidenceMarkup(entry){
+  const vintage=getVintageStrengthReference(entry);
+  if(vintage)return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">Vintage-specific strength reference</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>${escapeHtml(vintage.scopeLabel+' · '+vintage.abv+'% ABV')}. Documented producer vintage only, not confirmation of the current venue bottle or serving size.</p><p class="service-scope">Check the actual vintage and bottle label. No numeric venue strength is assigned; this value does not enter reference-strength filters or practice.</p>${sourceListMarkup([vintage])}</section>`;
   const alternate=getAlternateStrengthReference(entry);
   if(alternate){const recordedSources=referenceStrengthEvidence(entry).matching.filter(source=>source.url!==alternate.url);return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${alternate.kind==='sample'?'Alternate reviewed-sample strength reference':alternate.kind==='label'?'Producer label strength reference':alternate.kind==='version'?'Alternate offered strength version':'Alternate-market strength reference'}</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>Recorded reference: ${alternate.recordedAbv}% ABV · ${alternate.recordedProof} proof. ${alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':alternate.kind==='version'?'Alternate offered version':'Another market listing'}: ${escapeHtml(alternateStrengthNumbers(alternate)+(alternate.scopeLabel?' ('+alternate.scopeLabel+')':''))}. Check the actual served bottle; not verified venue strength or serving size.</p> ${sourceListMarkup([alternate])}${recordedSources.length?'<h4>Separate support for the recorded reference</h4>'+sourceListMarkup(recordedSources):''}</section>`;}
   const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry),conditional=conditionalStrengthSources(entry);
@@ -15164,7 +15212,7 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
       needsLabelCheck(e)?clean(e.research?.ambiguityStatus)||clean(e.strength?.note)||'Confirm exact expression, release or vintage and label strength.':
       'Manually saved for checking; verify current label or listing if needed.';
-    const strength=e.strength,alternate=getAlternateStrengthReference(e);
+    const strength=e.strength,alternate=getAlternateStrengthReference(e),vintage=getVintageStrengthReference(e);
     // Only the existing numeric product reference qualifies. Never turn a
     // menu designation, unresolved identity or ingredient into a measured pour.
     const reference=!conflict&&strengthScope(strength)==='reference'
@@ -15172,8 +15220,9 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':alternate.kind==='version'?'Alternate offered version':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. '+[clean(alternate.scopeLabel),!Number.isFinite(alternate.proof)?'alternate proof not stated':'','Verify the served label.'].filter(Boolean).join(' · ')+'\nAlternate source: '+alternate.url+(alternate.accessed?' · checked '+alternate.accessed:'')+(alternate.title?' · '+clean(alternate.title):''):'';
     const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
     const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.accessed?'checked '+recordedSource.accessed:'',recordedSource.url].filter(Boolean).join(' · '):'';
+    const vintageNote=vintage?'\nDocumented producer vintage: '+clean(vintage.scopeLabel)+' · '+vintage.abv+'% ABV, not the current venue bottle. Check exact vintage and label.\nVintage source: '+safeUrl(vintage.url)+' · checked '+vintage.accessed+' · '+clean(vintage.title):'';
     const conflictNotes=[...labelConflictSourceLines(e,conflict),...labelIdentityContextLines(e)];
-    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
+    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+vintageNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
 function prepareLabelChecklist(actionTarget,action){
