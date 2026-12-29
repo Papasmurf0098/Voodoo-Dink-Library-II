@@ -359,6 +359,9 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .catalog-card:has(.card-open:focus-visible) { outline: 2px solid var(--green); outline-offset: 5px; }
 .card-save { position: relative; z-index: 1; flex-shrink: 0; }
 .card-label-check { position: relative; z-index: 1; }
+/* The full-card button must not intercept an exact evidence disclosure or link. */
+.catalog-card__pairing details[data-pairing-evidence-dish] > summary,
+.catalog-card__pairing details[data-pairing-evidence-dish] .source-links a { position: relative; z-index: 1; }
 
 button:disabled { cursor: default; opacity: .45; }
 .active-filter { max-width: 100%; min-height: 44px; text-align: left; }

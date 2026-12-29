@@ -1,0 +1,8 @@
+# Release 1618 verification · 2026-12-29 UTC
+
+- [PR368](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/368), actual main `d9b767741ad192f96e251777bbee0ad508167470`, tree `7f2f47918b36192554a5a6b578385c08f720fa49`, synthetic `bc89c3d7e5edfb776a91a91be4dec8e49947d340`.
+- [CI52463473503](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52463473503): all eight exact logs plus both gates green, 875+822+796+866=3359 tests each NY/UTC, zero fail/skip/cancel/todo. Node22 ms 301111/260080/298845/293398, Node24 431649/297154/336475/387710. Local broad NY 439/439.
+- [Pages52464554655](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52464554655) three jobs successful. Browser initially displayed1616; normal update, close and reopen displayed1618.
+- Actual desktop 1363×936 root16px, document width1348. Ceviche 29 results, 13 source disclosures all folded, legacy Clase Azul had no source disclosure. Beefeater historical 47% evidence is correctly scoped; keyboard Enter opens the summary without opening a profile, other disclosures remain folded.
+- **Release defect found:** Clicking the Beefeater summary opens its profile; summary remains closed. At the visible summary center, elementFromPoint is the full-card profile-open button (summary 271×44px). Merely asserting height/open state did not detect this pointer overlay. 1622 corrects summary/link stacking and extends the fixed narrow QA probe; actual pointer verification is required after deployment.
+- Full published byte comparison unavailable; no physical iPhone, narrow live viewport, VoiceOver or offline upgrade verification. Prior [1616](release-1616.md).

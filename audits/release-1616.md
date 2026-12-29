@@ -1,0 +1,8 @@
+# Release 1616 verification · 2026-12-29 UTC
+
+- [PR367](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/367), actual main `e13d69dd8e86172bf85033bd2ac5518345f8fe84`, tree `12738874bd49cf0824281d1f28f78d9595764162`, tested synthetic `08df9a6222496edecc3b3c80f2793900f152d3dd`.
+- [CI52462375550](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52462375550): eight exact logs and both gates succeeded, 935+792+885+744=3356 tests each NY/UTC; zero fail, cancel, skip or todo. Node22 ms 289296/322044/351639/268092; Node24 420949/373830/323588/304296. Prior [stale assertion repair](ci-regression-1616.md) never merged a failing run.
+- [Pages52463429274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52463429274) all three jobs success. Actual Chrome displayed Page revision 1616.
+- At desktop viewport 1363×936 and 16px root, document width1363. Direct Casamigos/Garden District Ceviche lookup opens exact pairing reason: grapefruit/vanilla on palate, citrus and agave aroma, jalapeño/spirit heat; source disclosure opens, exact menu/producer/mechanistic evidence links each 44px high. Dish species and actual preparation unspecified. 
+- Ghost entry title explicitly says expression unconfirmed. Exact listed Ceviche pairing shows ghost-pepper reference versus jalapeño, not a guaranteed mild taste; source scope names Ghost Blanco not Reposado, no venue identity/heat certainty. No full published byte count.
+- Full published byte comparison unavailable; desktop interaction, not physical iPhone, narrow live viewport, VoiceOver or offline upgrade verification. Prior [1613](release-1613.md).

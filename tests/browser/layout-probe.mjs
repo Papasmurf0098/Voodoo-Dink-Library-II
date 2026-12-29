@@ -8,6 +8,7 @@ export const SCENARIOS=Object.freeze({
   profile:'../../?drink=the-big-lebowski',
   'long-profile':'../../?drink=angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels',
   dish:'../../?dish=roast-chicken',
+  'catalog-pairing-source':'../../?dish=garden-district-ceviche&q=beefeater',
   comparison:'../../?drink=lagavulin-16-year&compare=laphroaig-10-year',
   'palate-dish':'../../?drink=makers-mark-46&dish=roast-chicken&family=Whiskey',
   'special-oysters':'../../?dish=oysters-rockefeller&family=Wine',
@@ -409,14 +410,14 @@ export function measureLayout(frame){
   let cardActionHitSampleCount=0;
   const blockedCardActions=[];
   if(typeof doc.elementFromPoint==='function'){
-    for(const el of doc.querySelectorAll('.catalog-card .card-save,.catalog-card .card-label-check')){
+    for(const el of doc.querySelectorAll('.catalog-card .card-save,.catalog-card .card-label-check,.catalog-card details[data-pairing-evidence-dish] > summary,.catalog-card details[data-pairing-evidence-dish][open] .source-links a')){
       if(!visible(el)||el.disabled)continue;
       const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
       if(r.width<=0||r.height<=0||x<0||x>=viewport||y<0||y>=win.innerHeight)continue;
       const hit=doc.elementFromPoint(x,y);
       cardActionHitSampleCount++;
       if(hit===el||el.contains(hit))continue;
-      blockedCardActions.push({kind:el.matches('.card-label-check')?'label-check':'bookmark',
+      blockedCardActions.push({kind:el.matches('summary')?'pairing-source-summary':el.matches('a')?'pairing-source-link':el.matches('.card-label-check')?'label-check':'bookmark',
         blockedBy:hit?.closest('.card-open')?'profile-open':hit?'other':'none'});
     }
   }
