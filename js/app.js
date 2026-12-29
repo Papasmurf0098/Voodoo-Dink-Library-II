@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1732;
+const APP_REVISION = 1733;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13999,6 +13999,22 @@ function exactFoodCopyProspect(target){
 // A selected ordinary dish has its own public source, even when no
 // reviewed beverage matches. Reuse the named lookup copy host; a precise
 // named answer always takes precedence over a general selected dish.
+function selectedFoodCopyPriceLines(dish){
+  const rates=getPublishedRegularDishRates(dish).filter(row=>safeUrl(row.sourceUrl));
+  const servings=namedDishServingRows(dish).filter(row=>safeUrl(row.sourceUrl));
+  const both=rates.length===2&&rates[0].service==='Lunch'&&rates[1].service==='Dinner'&&
+    ['rate','portion','sourceUrl','checkedAt'].every(key=>rates[0][key]===rates[1][key]);
+  const groups=both?[{...rates[0],service:'Lunch / Dinner'}]:rates;
+  return [
+    ...(groups.length?['Published regular menu prices',...groups.flatMap(row=>[
+      row.service+' regular · '+row.rate+' · price checked '+row.checkedAt,
+      ...(row.portion&&!servings.some(serving=>serving.text===row.portion&&
+        (serving.service===row.service||serving.service==='Lunch / Dinner'))?[row.portion]:[]),
+      'Price source: '+safeUrl(row.sourceUrl)])]:regularDishPriceNeedsRecheck(dish)?['Regular menu price needs recheck; no older price copied.']:[]),
+    ...servings.flatMap(row=>[row.service+' regular · listed portion: '+row.text+' · checked '+row.checkedAt,'Portion source: '+safeUrl(row.sourceUrl)]),
+    ...(groups.length||servings.length||regularDishPriceNeedsRecheck(dish)?['Confirm current price and portion. Special and combination charges remain separate.']:[])
+  ];
+}
 function selectedFoodCopyProspect(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable||state.query.trim()||
      document.querySelector('#selectedDish').hidden||!document.querySelector('#dishNamedPriceReference').hidden)return null;
@@ -14008,6 +14024,7 @@ function selectedFoodCopyProspect(){
   const text=['Recorded menu reference',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
     dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
     ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
+    ...selectedFoodCopyPriceLines(dish),
     'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients, preparation and availability.',
     ...dishHistoricalMenuCopyLines(dish)].join('\n');
   return {text,action:'copy-exact-food-reference',label:'Copy menu reference',name:'menu reference',selected:dish.id,accessibleLabel:'Copy menu reference for '+dish.name};
