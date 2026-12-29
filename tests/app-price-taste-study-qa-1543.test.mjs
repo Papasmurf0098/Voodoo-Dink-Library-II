@@ -11,4 +11,4 @@ test('fixed public scenario exercises the complete matched-stage comparison and 
   u.click('[data-action="compare-return-price-tasting-candidates"]');m=measureLayout({contentDocument:doc,contentWindow:u.win});assert.equal(m.comparePriceTasteAnswerGeometry.focusedHeading,false);assert.equal(m.comparePriceTasteStudyAdjacent,true);
  }finally{u.close()}
 });
-test('versioned public fixture exposes the new fixed scenario',()=>{const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=80/);assert.ok(html.includes('value="'+route+'"'));});
+test('versioned public fixture exposes the new fixed scenario',()=>{const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=81/);assert.ok(html.includes('value="'+route+'"'));});
