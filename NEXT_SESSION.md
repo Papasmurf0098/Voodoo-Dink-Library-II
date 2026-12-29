@@ -123,3 +123,4 @@ Candidate 1878
 Candidate 1879
 Candidate 1880
 Candidate 1881
+Candidate 1882
