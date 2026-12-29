@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1905;
+const APP_REVISION = 1906;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10519,8 +10519,8 @@ function comparisonStrengthMarkup(entries,strength){
     if(strengthScope(entry.strength)!=='reference'){
       const ref=scoped[index];if(!ref)return `<div>${value}</div>`;
       const other=getAlternateNonVintageStrengthReference(entry),sourceLabel=ref.vintage?'Documented '+(ref.authority||'producer')+' vintage':ref.kind==='producer'?'Producer specification':'Non-vintage review listing';
-      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeAttribute(label.toLowerCase())} source for ${escapeAttribute(entry.name)} (opens in new tab)">${escapeHtml(label)} source ↗</a>`;
-      return `<div data-wine-scoped-strength>${value}<p class="compare-strength-status">${escapeHtml(ref.scopeLabel+' · '+ref.abv+'% ABV')}. ${escapeHtml(sourceLabel)} only; not the current venue bottle.</p>${sourceLink(ref,ref.vintage?'Vintage':ref.kind==='producer'?'Producer':'NV review')}${other?`<p class="compare-strength-status">${escapeHtml(other.scopeLabel+' · '+other.abv+'% ABV')}. Other listing; check bottle.</p>${sourceLink(other,'Other listing')}`:''}</div>`;
+      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.title)}" aria-label="${escapeAttribute(label+' · '+entry.name+' · '+item.title+' · source checked '+item.checkedAt+' (opens in new tab)')}">${escapeHtml(label)} ↗</a>`;
+      return `<div data-wine-scoped-strength>${value}<p class="compare-strength-status">${escapeHtml(ref.scopeLabel+' · '+ref.abv+'% ABV')}. ${escapeHtml(sourceLabel)} only; not the current venue bottle.</p>${sourceLink(ref,ref.vintage?'Vintage source':ref.kind==='producer'?'Producer source':'Review source')}${other?`<p class="compare-strength-status">${escapeHtml(other.scopeLabel+' · '+other.abv+'% ABV')}. Other listing; check bottle.</p>${sourceLink(other,'Other listing')}`:''}</div>`;
     }
     const {status,label,source}=productStrengthEvidenceInfo(entry);
     const alternate=getAlternateStrengthReference(entry);
