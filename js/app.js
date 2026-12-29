@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1886;
+const APP_REVISION = 1887;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11412,7 +11412,7 @@ function relatedMarkup(origin,related,selection,dishes,compact=storedRelatedComp
       <div class="section-heading"><span>03</span><h2>Related references</h2></div>
       ${scoped?'<p class="comparison-hint" id="relatedDishScope" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':'<p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>'}
       ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
-      ${compactEligible?'<button type="button" class="text-button related-compact-toggle" data-action="toggle-related-compact" aria-pressed="'+Boolean(compact)+'" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope" aria-label="Names-only related cards">Names-only related cards<span aria-hidden="true" data-related-compact-status>'+(compact?' · on':' · off')+'</span></button>':''}
+      ${compactEligible?'<button type="button" class="text-button related-compact-toggle" data-action="toggle-related-compact" aria-pressed="'+Boolean(compact)+'" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope" aria-label="Names-only related cards">Names only<span aria-hidden="true" data-related-compact-status>'+(compact?' · on':' · off')+'</span></button>':''}
       ${compactEligible&&selection.eligibleCount-copyCount>6?'<button type="button" class="text-button related-compact-toggle" data-action="show-all-reviewed-related" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope"'+(compact?'':' hidden')+'>Show all '+selection.eligibleCount+' reviewed names</button>':''}
       ${compactEligible?relatedNameJumpMarkup(related,selection,compact):''}
       <div class="related-rail" id="relatedReaderRail">${related.map((entry) => `
