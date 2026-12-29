@@ -2,19 +2,19 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1807: [PR401](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/401),3665/zone; [QA](audits/release-1807.md).
+Verified1812: [PR402](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/402),3677/zone; [QA](audits/release-1812.md).
 
 ## Quick guide
 
-- **Search:** names, tasting stages, price, proof, training, family, dish, source. Compare recorded amounts by placement: same date/unit.
+- **Search:** name, taste stage, price, proof, build, family, dish, source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste, strength, recipe, pairing; confirm bottle/venue.
-- **Food:** portions/prices/specials separate; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ returns without changing filters. Copy menu/price/match refs + sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
+- **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ keeps filters. Copy refs + sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
 - **Study:** Study action beside references; Reveal/inspect/pause/resume/reload; no streaks.
 - **Training:** 25 originals; versions separate. [Guide](README_HISTORY_through-999.md).
 
 ## Privacy/offline
 
-No accounts/keys/telemetry/fees; local saves/merge restore; preserve unreadable `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees. Local saves/merge restore; preserve unreadable `nightcap:v2:*`/backups.
 
 Offline repair;25 evictable PDFs(14MB); reopen on update. iPhone unverified.
 
@@ -34,7 +34,7 @@ CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simu
 
 `data/`; PDFs `assets/build-sheets/`.
 
-**No legacy DOCX rebuilds.** Preserve data/provenance/IDs/links; identical catalogs. No invented claims.
+No legacy DOCX rebuilds. Preserve data/provenance/IDs/links, identical catalogs; no invented claims.
 
 ## Records
 
@@ -43,7 +43,7 @@ CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simu
 [Index](audits/docs-archive-index.json)·[Checkpoint segments](audits/checkpoint-segments.json)
 
 [Handoff](NEXT_SESSION.md)·[Releases](RELEASE_NOTES.md)·[Audit](RESEARCH_AUDIT.md)·[Metrics](METRICS.md)·[Backlog](BACKLOG.md)·[Arch](architecture.md)·[Orig](README_HISTORY_2026-12-24.md)·[121](CHECKPOINT_HISTORY_001-121.md).
-H handoff;B backlog;M metrics;N notes. All manifests in the linked verified index.
+H handoff; B backlog; M metrics; N notes. Manifests indexed above.
 - [499](README_HISTORY_through-499.md)[H](NEXT_SESSION_HISTORY_through-499.md)[B](BACKLOG_HISTORY_through-499.md)[M](METRICS_HISTORY_through-499.md)[N](RELEASE_NOTES_HISTORY_through-499.md)[635](README_HISTORY_through-635.md)[H](NEXT_SESSION_HISTORY_through-635.md)[B](BACKLOG_HISTORY_through-635.md)[M](METRICS_HISTORY_through-635.md)[N](RELEASE_NOTES_HISTORY_through-635.md)[710](README_HISTORY_through-710.md)[H](NEXT_SESSION_HISTORY_through-710.md)[B](BACKLOG_HISTORY_through-710.md)[M](METRICS_HISTORY_through-710.md)[N](RELEASE_NOTES_HISTORY_through-710.md)[813](README_HISTORY_through-813.md)[H](NEXT_SESSION_HISTORY_through-813.md)[B](BACKLOG_HISTORY_through-813.md)[M](METRICS_HISTORY_through-813.md)[N](RELEASE_NOTES_HISTORY_through-813.md)[899](README_HISTORY_through-899.md)[H](NEXT_SESSION_HISTORY_through-899.md)[B](BACKLOG_HISTORY_through-899.md)[M](METRICS_HISTORY_through-899.md)[N](RELEASE_NOTES_HISTORY_through-899.md)[916](README_HISTORY_through-916.md)[H](NEXT_SESSION_HISTORY_through-916.md)[B](BACKLOG_HISTORY_through-916.md)[M](METRICS_HISTORY_through-916.md)[N](RELEASE_NOTES_HISTORY_through-916.md)
 - [929](README_HISTORY_through-929.md)[H](NEXT_SESSION_HISTORY_through-929.md)[B](BACKLOG_HISTORY_through-929.md)[M](METRICS_HISTORY_through-929.md)[N](RELEASE_NOTES_HISTORY_through-929.md)[939](README_HISTORY_through-939.md)[H](NEXT_SESSION_HISTORY_through-939.md)[B](BACKLOG_HISTORY_through-939.md)[M](METRICS_HISTORY_through-939.md)[N](RELEASE_NOTES_HISTORY_through-939.md)[947](README_HISTORY_through-947.md)[H](NEXT_SESSION_HISTORY_through-947.md)[B](BACKLOG_HISTORY_through-947.md)[M](METRICS_HISTORY_through-947.md)[N](RELEASE_NOTES_HISTORY_through-947.md)[954](README_HISTORY_through-954.md)[H](NEXT_SESSION_HISTORY_through-954.md)[B](BACKLOG_HISTORY_through-954.md)[M](METRICS_HISTORY_through-954.md)[N](RELEASE_NOTES_HISTORY_through-954.md)[959](README_HISTORY_through-959.md)[H](NEXT_SESSION_HISTORY_through-959.md)[B](BACKLOG_HISTORY_through-959.md)[M](METRICS_HISTORY_through-959.md)[N](RELEASE_NOTES_HISTORY_through-959.md)[965](README_HISTORY_through-965.md)[H](NEXT_SESSION_HISTORY_through-965.md)[B](BACKLOG_HISTORY_through-965.md)[M](METRICS_HISTORY_through-965.md)[N](RELEASE_NOTES_HISTORY_through-965.md)
 - [971](README_HISTORY_through-971.md)[H](NEXT_SESSION_HISTORY_through-971.md)[B](BACKLOG_HISTORY_through-971.md)[M](METRICS_HISTORY_through-971.md)[N](RELEASE_NOTES_HISTORY_through-971.md)[976](README_HISTORY_through-976.md)[H](NEXT_SESSION_HISTORY_through-976.md)[B](BACKLOG_HISTORY_through-976.md)[M](METRICS_HISTORY_through-976.md)[N](RELEASE_NOTES_HISTORY_through-976.md)[981](README_HISTORY_through-981.md)[H](NEXT_SESSION_HISTORY_through-981.md)[B](BACKLOG_HISTORY_through-981.md)[M](METRICS_HISTORY_through-981.md)[N](RELEASE_NOTES_HISTORY_through-981.md)[987](README_HISTORY_through-987.md)[H](NEXT_SESSION_HISTORY_through-987.md)[B](BACKLOG_HISTORY_through-987.md)[M](METRICS_HISTORY_through-987.md)[N](RELEASE_NOTES_HISTORY_through-987.md)
