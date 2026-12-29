@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1788;
+const APP_REVISION = 1789;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -938,6 +938,7 @@ function renderShell() {
           <span id="pairingQuestionReturnHome" hidden aria-hidden="true"></span>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <div id="pairingShortlistCopy" class="pairing-shortlist-copy" hidden>
+            <div id="pairingShortlistNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistNameScope">All matching reviewed menu-listed references · not ranked; confirm current availability and price.</p><ul aria-labelledby="pairingShortlistNameScope"></ul></div>
             <button type="button" class="text-button" data-action="copy-pairing-shortlist" aria-controls="pairingShortlistCopyFallback" aria-expanded="false">Copy reviewed shortlist</button>
             <div id="pairingShortlistCopyFallback" hidden><label for="pairingShortlistCopyText">Reviewed shortlist · select to copy</label><textarea id="pairingShortlistCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-shortlist-copy">Hide text</button></div>
           </div>
@@ -13350,6 +13351,10 @@ function pairingQuestionProspect(){
     return scope?{id:entry.id,name:entry.name,rate:rates[0],unit:scope.unit}:null;
   }):[];
   const shortlist=quotes.every(Boolean)?quotes:[],numeric=parseLibraryStrengthQuery(budget),cross=parseCrossStageTastingQuery(budget),phrase=parseRecordedIngredientPhraseQuery(budget);
+  // A small unpriced answer must contain the complete scoped result, not
+  // a partial top-five or an assumed price/availability. Repeat exact
+  // source checks on copy; retain the separate strict price shortlist.
+  const plainShortlist=!blocked&&!budget&&!tastingStage&&count>0&&count<=5&&matches.every(entry=>entry.menu?.status==='listed'&&[dish,second].filter(Boolean).every(d=>{const p=entry.pairings?.restaurant?.find(row=>row.dishId===d.id);return p?.reason&&safeUrl(p.sourceUrl)&&p.editorialReview?.checkedAt&&safeUrl(p.editorialReview.drinkSourceUrl)&&safeUrl(p.editorialReview.foodSourceUrl);}))?matches.map(entry=>({id:entry.id,name:entry.name})):[];
   const separateAvailable=Boolean(second&&!count&&!blocked&&(numeric?.valid||tastingStage||cross||phrase)&&separateTableSelectionFor(prospective,null,numeric)&&filterCatalog(state.entries,prospective).some(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&entry.pairings?.restaurant?.some(p=>p.dishId===dish.id||p.dishId===second.id)));
   const separateNumeric=Boolean(numeric?.valid&&separateAvailable),separateTasting=Boolean(tastingStage&&separateAvailable),separateCross=Boolean(cross&&separateAvailable),separatePhrase=Boolean(phrase&&separateAvailable);
   const tastingExpectation=Boolean(tastingStage&&!isAdditionalTastingScope(tastingStage)&&matches.some(entry=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind)));
@@ -13357,7 +13362,7 @@ function pairingQuestionProspect(){
     const independent=isAdditionalTastingScope(tastingStage),rows=exactPairingWordMatches(prospective,dish.id,second?.id,words);
     return {words,count:rows.length,independent,expectation:!independent&&rows.some(entry=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind))};
   }).filter(row=>row.count>0):[];
-  return {dish,second,family,category,budget,nonalcoholic,menuSection,tastingStage,tastingExpectation,count,blocked,scopeBlocked,shortlist,separateNumeric,separateTasting,separateCross,separatePhrase,alternatives};
+  return {dish,second,family,category,budget,nonalcoholic,menuSection,tastingStage,tastingExpectation,count,blocked,scopeBlocked,shortlist,plainShortlist,separateNumeric,separateTasting,separateCross,separatePhrase,alternatives};
 }
 function exactPairingWordMatches(selection,dish,second,words){
   const matches=filterCatalog(state.entries,{...selection,dish,query:'"'+words+'"'});
@@ -13432,17 +13437,19 @@ function pairingShortlistCopyControls(){
   return {host,button:host.querySelector('[data-action="copy-pairing-shortlist"]'),fallback:host.querySelector('#pairingShortlistCopyFallback')};
 }
 function pairingShortlistCopyText(target){
-  if(!target||target.blocked||target.count<1||target.count>2||target.shortlist.length!==target.count||!programReferenceChooserAllowed()||state.foodUnavailable)return '';
+  if(!target||target.blocked||target.count<1||!programReferenceChooserAllowed()||state.foodUnavailable)return '';
+  const priced=target.count<=2&&target.shortlist.length===target.count,plain=!priced&&target.count<=5&&target.plainShortlist?.length===target.count;
+  if(!priced&&!plain)return '';
   const dishes=[target.dish,target.second].filter(Boolean);
   const blocks=[];
-  for(const quote of target.shortlist){
-    const entry=state.entries.find(e=>e.id===quote.id),rate=quote.rate,priceSource=safeUrl(rate.sourceUrl);
-    if(!entry||!priceSource||!rate.checkedAt)return '';
+  for(const quote of (plain?target.plainShortlist:target.shortlist)){
+    const entry=state.entries.find(e=>e.id===quote.id),rate=quote.rate,priceSource=safeUrl(rate?.sourceUrl);
+    if(!entry||(plain?entry.menu?.status!=='listed':(!priceSource||!rate?.checkedAt)))return '';
     const pairs=dishes.map(dish=>({dish,pair:entry.pairings?.restaurant?.find(p=>p.dishId===dish.id)}));
     if(pairs.some(({pair})=>!pair?.reason||!safeUrl(pair.sourceUrl)))return '';
-    blocks.push(['',entry.name,
+    blocks.push(['',entry.name,...(plain?['Menu-listed reference; confirm current availability and price.']:[
       'Recorded regular price: '+rate.rate+(quote.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,
-      'Price source: '+priceSource]);
+      'Price source: '+priceSource])]);
     for(const {dish,pair} of pairs){
       const review=pair.editorialReview,links=new Map();
       for(const [role,raw] of [['Pairing source',pair.sourceUrl],['Menu components source',review?.foodSourceUrl],['Drink reference source',review?.drinkSourceUrl],['General pairing guidance source',review?.principleSourceUrl]]){
@@ -13456,10 +13463,15 @@ function pairingShortlistCopyText(target){
   return ['Reviewed drink shortlist · '+dishes.map(dish=>dish.name).join(' and '),
     'Recorded editorial suggestions, not tested pairings, venue endorsement, current stock, current price or dietary guarantees.',
     'Exact displayed choices only; not an overall ranking. Confirm actual bottle or recipe, service, current price and unit.',
+    ...(plain?['No price filter applied; no drink prices included in this shortlist.']:[]),
     ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat(),...dishes.flatMap(dish=>{const prior=dishHistoricalMenuCopyLines(dish);return prior.length?['',dish.name,...prior]:[];})].join('\n');
 }
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);
+  const preview=host.querySelector('#pairingShortlistNames'),list=preview.querySelector('ul'),names=text&&target?.plainShortlist?.length===target.count?target.plainShortlist:[];
+  const markup=names.map(row=>'<li>'+escapeHtml(row.name)+'</li>').join('');
+  if(list.innerHTML!==markup)list.innerHTML=markup;preview.hidden=!names.length;
+  if(names.length)button.setAttribute('aria-describedby','pairingShortlistNameScope');else button.removeAttribute('aria-describedby');
   if(text===pairingShortlistCopySignature){host.hidden=!text;return;}
   const focused=host.contains(document.activeElement);
   pairingShortlistCopySignature=text;++pairingShortlistCopySequence;
