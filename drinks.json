@@ -33882,8 +33882,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, black pepper and spice impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light vanilla and pepper on the producer-described palate could offer a spice contrast to crab cake and Creole mustard. Keep to a small sip so the spirit does not dominate.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.belvederevodka.com/en-us/collection/vodka/belvedere-vodka-organic",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes vanilla and cream nose, light vanilla and black pepper/spice palate, medium rounded velvety texture and almond, clotted cream and faint Brazil nut sensory finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard organic vodka producer reference, not verified venue pour; nut and dairy-like finish terms are sensory language, not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34067,9 +34077,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, earthy and creamy impressions offer a contrasting sensory accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
+            "reason": "The potato vodka reference’s earthy, creamy palate could accompany crab cake and add a texture contrast to the mustard sauce. Keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://chopinvodka.com/product/chopin-potato-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer identifies green apple and vanilla nose, earthy creamy palate, full body and long clean finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact potato expression, not Chopin rye or wheat vodka, or verified venue pour. Creamy denotes texture rather than dairy content. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34256,8 +34275,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, citrus and lemon zest impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus on the recorded palate and lemon-zest aroma offer a possible fresh contrast to mustard and crab cake; anise and pepper add spice direction. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.greygoose.com/stories/entertaining/how-to-taste-vodka.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer tasting guide gives lemon zest and baked bread nose; almond, apple, citrus, pepper and anise palate; full rounded body and rounded finish without independently specified finish flavor.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard Grey Goose reference, not verified venue pour, flavored variation or a lemon ingredient statement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34449,9 +34478,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "A clean, subtle spirit can contrast with crab and Creole mustard sauce; keep the sip small to avoid overpowering the dish. Editorial suggestion.",
+            "reason": "The legacy reference’s subtle sweetness and clean finish suggest a restrained contrast to crab cake and Creole mustard. Confirm the bottle and keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.stansfeldscott.com/media/brand_assets/SVEDKA_Sell_Sheet.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Legacy Swedish reference lists subtle sweetness, clean character, smooth rounded texture and clean crisp finish. Current corn product listing differs from the legacy wheat reference.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Legacy Swedish wheat and current American corn listings conflict; no transfer of the legacy sensory profile, grain source, sweetness measurement or formulation to an unknown venue bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34650,8 +34688,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, citrus impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded citrus palate and silky texture could contrast the crab cake and Creole mustard sauce. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.ketelone.com/en-ca/vodkas/ketel-one-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core vodka Canadian producer reference describes citrus and honey nose, citrus palate, silky body and long subtle citrus finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core expression producer reference, not Ketel One Citroen or verified venue pour; no ingredient, measured sugar or acidity inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -34835,8 +34883,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, mineral and mild salinity impressions offer a contrasting sensory accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer-recorded mineral and mildly saline palate could echo the savory crab cake as a contrast to mustard sauce. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.skyyvodka.com/products/skyy-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Product-specific producer reference describes toasted grain and faint fruit aroma, mineral and mild saline palate; body and finish not separately established.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact product reference, not verified venue pour. Mild salinity is sensory wording, not measured salt, mineral content or added salt; no strength or finish inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -35032,9 +35090,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Mineral and soft vanilla impressions may contrast with crab and mustard sauce; keep the sip small so the spirit does not dominate. Editorial suggestion.",
+            "reason": "The 2026 reviewed sample’s mineral character and soft vanilla palate could contrast crab cake and Creole mustard; its velvety texture offers another direction. Keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/elit-Vodka-Latvia-03-01-2026.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "March 2026 independent Latvia sample lists minerals, banana custard pastry, vanilla and rainwater impression in aroma; minerals, pastry, vanilla and faint honey on palate; velvety medium fairly dry body, smooth medium-length finish with hint of honey.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific March 2026 independent review sample, not the 2025 review or verified venue bottle. Pastry, vanilla and honey are sensory language, not ingredients or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -35410,8 +35477,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, black pepper and white pepper impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed sample’s black pepper palate and creamy texture may offer a spice and texture counterpoint to crab cake and Creole mustard. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Dated independent reference describes white pepper and grilled corn nose, grain, black pepper, mineral and faint corn palate, creamy body and black pepper warmth with faint Brazil nut finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Independent sample only, not verified venue pour; corn and nut aroma/palate wording does not establish ingredient or allergen status; do not assign nose-only white pepper to palate. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -35597,8 +35674,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the pour matches this reference, subtle vanilla and grain impressions offer a contrasting aromatic accent to crab and Creole mustard sauce, with succotash and frisée providing the food context. Keep the sip small so the spirit does not dominate the crab. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer reference’s subtle vanilla palate and clean finish might contrast the savory crab cake and mustard while keeping a relatively delicate texture. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/wheatley/wheatley-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes grain aroma (quoted IWSC reference), subtle vanilla palate, delicate body and clean crisp finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard producer reference, not verified venue bottle; do not treat quoted grain aroma or vanilla wording as a formula or ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
