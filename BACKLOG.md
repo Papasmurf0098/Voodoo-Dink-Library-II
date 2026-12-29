@@ -1,13 +1,11 @@
 # Backlog
-
-[Index](README.md).
+[Index](README.md)
 
 1. Direct answers (scope/source), service UX (exact scope), strength (17 alternate,22 conditional; no venue inference).
 2. Evidence (301 supplements; labels).
 3. Menu (67/838;65 NA; no allergen/stock claims).
 4. Local/offline/PDFs,44px; iPhone unverified.
 5. Maintainability (history/tests/deploy).
-
 [Handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
 [499](BACKLOG_HISTORY_through-499.md);[635](BACKLOG_HISTORY_through-635.md);[710](BACKLOG_HISTORY_through-710.md);[813](BACKLOG_HISTORY_through-813.md);[899](BACKLOG_HISTORY_through-899.md)

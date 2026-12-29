@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1593;
+const APP_REVISION = 1594;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -5457,7 +5457,10 @@ function renderStudy() {
     document.querySelector('#menuSectionScope').hidden=true;
     elements.menuSectionSelect.removeAttribute('aria-describedby');
     document.querySelector('#beverageHappyHourRates').hidden=true;
-    renderStageHeader(getFiltered());
+    // Entering price practice conceals service-window clues in the header.
+    // Card navigation does not change the Library selection; any actual
+    // filter/food/storage change still gets a fresh header via renderLibrary.
+    if(!studyRound.priceHeaderPrepared){renderStageHeader(getFiltered());studyRound.priceHeaderPrepared=true;}
   }
   const guide=document.querySelector('#styleGuide');
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
