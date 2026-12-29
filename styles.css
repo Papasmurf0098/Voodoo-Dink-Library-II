@@ -1425,3 +1425,9 @@ body { background-color: var(--obsidian); }
   #studyAnswer > ul:not(.study-price-rows):not(.source-links) > li + li { margin-top: .25rem; }
   #studyAnswer > .service-scope { margin-block: .5rem; }
 }
+
+/* Exact source evidence on table/example stays collapsed until opened. */
+details[data-pairing-evidence-dish] { min-width: 0; overflow-wrap: anywhere; }
+details[data-pairing-evidence-dish] summary,
+details[data-pairing-evidence-dish] p { font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+details[data-pairing-evidence-dish] .source-links a { display: flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.4; }

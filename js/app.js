@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1608;
+const APP_REVISION = 1609;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6709,9 +6709,13 @@ function replacePairingCards(deck,markup,fallback,keep=true){
   const prior=new Map();
   const focusSelectors=['.pairing-primary-preview > summary','.pairing-reason-jump','[data-pairing-reason-target]','.pairing-reason-back'];
   const focusSelector=deck.contains(focused)?focusSelectors.find(selector=>focused.matches(selector)):null;
+  const evidenceFocus=deck.contains(focused)?focused.closest('details[data-pairing-evidence-dish]'):null;
+  const evidenceDetails=card=>[...card.querySelectorAll('details[data-pairing-evidence-dish]')];
+  const evidenceControls=detail=>[...detail.querySelectorAll('summary,a')];
   const key=card=>{
     const copy=card.cloneNode(true);
     copy.querySelector('.pairing-primary-preview')?.removeAttribute('open');
+    for(const detail of evidenceDetails(copy))detail.removeAttribute('open');
     // Prices are a separate live annotation, not a change to the tasting,
     // pairing, source or dish identity that controls disclosure recovery.
     if(copy.querySelector('[data-pairing-price-ref]')){
@@ -6723,7 +6727,9 @@ function replacePairingCards(deck,markup,fallback,keep=true){
   if(keep)for(const card of deck.children){
     const detail=card.querySelector('.pairing-primary-preview');
     const hadFocus=focusSelector&&card.contains(focused)?focusSelector:null;
-    if(detail?.open||hadFocus)prior.set(key(card),{open:Boolean(detail?.open),focus:hadFocus});
+    const sources=evidenceDetails(card),openSources=sources.filter(node=>node.open).map(node=>node.dataset.pairingEvidenceDish);
+    const sourceFocus=evidenceFocus&&card.contains(evidenceFocus)?{dish:evidenceFocus.dataset.pairingEvidenceDish,index:evidenceControls(evidenceFocus).indexOf(focused)}:null;
+    if(detail?.open||hadFocus||openSources.length||sourceFocus)prior.set(key(card),{open:Boolean(detail?.open),focus:hadFocus,openSources,sourceFocus});
   }
   deck.innerHTML=markup;
   let restored=false;
@@ -6732,9 +6738,16 @@ function replacePairingCards(deck,markup,fallback,keep=true){
     if(!previous)continue;
     const detail=card.querySelector('.pairing-primary-preview');
     if(detail)detail.open=previous.open;
+    const sources=evidenceDetails(card);
+    for(const node of sources)node.open=previous.openSources.includes(node.dataset.pairingEvidenceDish);
     if(previous.focus){card.querySelector(previous.focus)?.focus({preventScroll:true});restored=true;}
+    if(previous.sourceFocus){
+      const node=sources.find(source=>source.dataset.pairingEvidenceDish===previous.sourceFocus.dish);
+      const target=node&&evidenceControls(node)[previous.sourceFocus.index];
+      if(target&&(target===node.querySelector('summary')||node.open)){target.focus({preventScroll:true});restored=true;}
+    }
   }
-  if(focusSelector&&!restored)fallback.focus({preventScroll:true});
+  if((focusSelector||evidenceFocus)&&!restored)fallback.focus({preventScroll:true});
 }
 
 // The same exact source/field excerpts as the library selection. Do not
@@ -6856,7 +6869,7 @@ function tablePairingCardMarkup(entry,first,second,primary,secondary){
   const cautions=splitSharedPairingCautions(...pairs.map(pair=>pairingGuidance(entry,pair,{includeReferenceNote:false})));
   const sharedMarkup=cautions.shared.length?`<div class="table-pairing-shared-cautions"><strong>Consider for both dishes</strong>${cautions.shared.map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`:'';
   const nav=pairingReasonNavigation(entry,primary,secondary);
-  const reasons=`<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map((p,i)=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${(i===0?cautions.first:cautions.second).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}${sharedMarkup}`;
+  const reasons=`<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map((p,i)=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${(i===0?cautions.first:cautions.second).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}${editorialPairingEvidence(p,{entryName:entry.name})}</div>`).join('')}${sharedMarkup}`;
   return `<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(secondary.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${nav.top}${tablePairingQuickReadMarkup(entry)}${nav.wrap(reasons)}</article>`;
 }
 function refreshTableStudyControl(results,show=true){
@@ -7501,7 +7514,7 @@ function renderDishExamples(results) {
   const markup = available ? picks.map(({entry,pair,style})=>{
     const nav=pairingReasonNavigation(entry,{id:state.dish,name:pair.name});
     const reasons=`<p>${escapeHtml(pair.reason)}</p>
-    ${pairingGuidance(entry,pair).map(caution=>`<p class="dish-example-caution">${escapeHtml(caution)}</p>`).join('')}`;
+    ${pairingGuidance(entry,pair).map(caution=>`<p class="dish-example-caution">${escapeHtml(caution)}</p>`).join('')}${editorialPairingEvidence(pair,{entryName:entry.name})}`;
     return `<article class="dish-example">
     <small>${escapeHtml(style)} · ${escapeHtml(entry.category)}</small>
     <h3><button class="dish-example-open" data-drink-id="${escapeAttribute(entry.id)}">${escapeHtml(entry.name)}</button></h3>
@@ -10474,7 +10487,7 @@ function noteGroup(label, notes, stage='') {
   return `<div class="note-group"${stage?' data-primary-tasting-stage="'+escapeAttribute(stage)+'"':''}><small>${label}</small><div>${notes.map((note) => `<span>${escapeHtml(note)}</span>`).join('')}</div></div>`;
 }
 
-function editorialPairingEvidence(pair) {
+function editorialPairingEvidence(pair,{entryName=""}={}) {
   const review = pair.editorialReview;
   if (!review) return '';
   const links = new Map();
@@ -10489,11 +10502,14 @@ function editorialPairingEvidence(pair) {
     roles.push(role);
     links.set(url, roles);
   }
-  return `<details class="pairing-editorial-evidence"><summary>Editorial suggestion · evidence checked ${escapeHtml(review.checkedAt)}</summary>
+  const label='Editorial suggestion · evidence checked '+review.checkedAt;
+  const cardScope=entryName?` data-pairing-evidence-dish="${escapeAttribute(pair.dishId)}"`:'';
+  const summaryScope=entryName?` aria-label="${escapeAttribute(label+' · '+entryName+' · '+pair.name)}"`:'';
+  return `<details class="pairing-editorial-evidence"${cardScope}><summary${summaryScope}>${escapeHtml(label)}</summary>
     <p>${escapeHtml(review.scope)}</p><p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p>
     <ul class="source-links">${[...links].map(([url,roles])=>{
       const label = roles.join(' · ');
-      return `<li><a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label+' for '+pair.name+' (opens in new tab)')}">${escapeHtml(label)} ↗</a></li>`;
+      return `<li><a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label+' for '+(entryName?entryName+' · ':'')+pair.name+' (opens in new tab)')}">${escapeHtml(label)} ↗</a></li>`;
     }).join('')}</ul></details>`;
 }
 

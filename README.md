@@ -18,7 +18,7 @@ No accounts/keys/telemetry/fees. Local saves/merge restore. Preserve unreadable 
 
 Offline repair;25 PDFs(14MB), evictable; reopen after updates. iPhone unverified.
 
-## Development
+## Dev
 
 HTTP only: `python -m http.server 4173`. Node22.22.2+,24.15.0+ or26+:
 
