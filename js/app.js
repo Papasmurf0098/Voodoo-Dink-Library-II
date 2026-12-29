@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1557;
+const APP_REVISION = 1558;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7631,6 +7631,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         </div>
       </section>
 
+      ${profileIngredientPhraseAnswerMarkup(entry)}
       ${profilePriceLookupMarkup(entry)||profileRegularPriceShortcutMarkup(entry)}
       <section class="profile-facts">
         ${factMarkup('Producer', entry.producer,'profileProducerFact')}
@@ -7768,6 +7769,15 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     ?(candidateSources.trainingMatches.length&&!candidateSources.recordedMatches.length||!candidateSources.recorded.length?'training':'recorded'):'';
   const componentSources=candidateMode===componentMode?candidateSources:null;
   const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
+  const phraseContext=profileIngredientPhraseContext(entry),phraseSource=phraseContext?elements.profilePanel.querySelector('#profileIngredients'):null;
+  if(phraseSource){
+    const matches=new Set(phraseContext.rows);
+    for(const node of phraseSource.querySelectorAll('.note-group > div > span,.note-group > div > button')){
+      const line=node.querySelector('strong')?.textContent??node.textContent;
+      if(matches.has(line))node.dataset.componentSourceHit='true';
+    }
+  }
+  const phraseTarget=!fromHistory&&phraseContext&&returnId===id&&['card','example','table-pairing','table-separate','regular-price-member'].includes(returnOrigin?.kind)?elements.profilePanel.querySelector('#'+phraseContext.anchor):null;
   const markedIngredientSection=componentSources&&componentMode==='recorded'?elements.profilePanel.querySelector('#profileIngredients'):null;
   if(markedIngredientSection){
     const matches=new Set(componentSources.recordedMatches);
@@ -7881,6 +7891,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       focusProfileSource(noteTarget,id,true);
     } else if(pairingTarget?.isConnected){
       focusProfileReadingTarget(pairingTarget);
+    } else if(phraseTarget?.isConnected){
+      focusProfileReadingTarget(phraseTarget);
     } else if (ingredientTarget?.isConnected){
       focusProfileSource(ingredientTarget,id,Boolean(reverseCatalog||drinkQuestion));
     } else if(tastingTarget?.isConnected){
@@ -10329,6 +10341,7 @@ function servicePairingMarkup(entry,summary) {
 // navigation to a separate catalog reference, not a recipe verification.
 function profileIngredientMarkup(entry,recipe) {
   if(!entry.ingredients?.length)return '';
+  const phrase=profileIngredientPhraseContext(entry);
   const references=ingredientReferences.forward.get(entry.id)||[];
   const linkByLine=new Map(references.map(row=>[row.line,row]));
   const notesByLine=new Map(getSupplementalIngredientNotes(entry).filter(row=>row.catalogLine).map(row=>[row.catalogLine,row.product]));
@@ -10351,6 +10364,7 @@ function profileIngredientMarkup(entry,recipe) {
     ? `<div class="note-group"><small>${recipe?'Ingredients · menu / training reference':'Documented ingredients'}</small><div>${rows}</div></div>`
     : noteGroup(recipe ? 'Ingredients · menu / training reference' : 'Documented ingredients', entry.ingredients);
   return `<div id="profileIngredients" tabindex="-1" role="group" aria-label="Recorded ingredients" aria-describedby="profileIngredientScope">
+      ${phrase?'<button type="button" class="text-button training-field-return" data-ingredient-phrase-return data-profile-section="'+phrase.anchor+'" aria-controls="'+phrase.anchor+'">Back to exact ingredient answer ↑</button>':''}
       ${ingredients}
       <p id="profileIngredientScope" class="service-scope">Recorded references may be incomplete or describe different versions. Not allergen verification.${references.length?' Linked names open separate library references, not a confirmation of the current recipe or bottle.':''}${notesByLine.size?' Product note buttons reveal the exact named ingredient reference in this profile.':''}</p>
       ${getBuildSheet(entry)?.text?.ingredients?.length?'<button type="button" class="text-button training-field-return" data-ingredient-source-switch="original" aria-controls="profileTraining">Open original ingredient lines ↓</button>':''}
@@ -10664,6 +10678,23 @@ function selectedPriceMemberRate(entry){
   });
   return rates.length===1?rates[0]:null;
 }
+// Exact phrase evidence is useful at the profile entry point. Only matching
+// recorded rows qualify; original list order and version alternatives stay.
+function profileIngredientPhraseContext(entry){
+  if(studyRound)return null;
+  const price=activeRegularDrinkPriceQuery(),phrase=price?.ingredientPhrase?price:activeRecordedIngredientPhraseQuery();
+  if(!phrase||entry.family!==phrase.family||phrase.menuSection&&!getBeverageMenuSections(entry).includes(phrase.menuSection)||price?.ingredientPhrase&&!matchingRegularDrinkPriceRates(entry,price,state.menuSection).length)return null;
+  const rows=ingredientMatchLines(entry,ingredientEvidenceQuery(phrase));
+  return rows.length?{phrase,rows,anchor:price?.ingredientPhrase?'profilePriceLookup':'profileIngredientPhraseAnswer'}:null;
+}
+function ingredientPhraseSourceJumpMarkup(){
+  return '<button type="button" class="text-button training-field-return" data-ingredient-phrase-open data-profile-section="profileIngredients" aria-controls="profileIngredients">Read full recorded ingredient list ↓</button>';
+}
+function profileIngredientPhraseAnswerMarkup(entry){
+  const found=profileIngredientPhraseContext(entry);
+  if(found?.anchor!=='profileIngredientPhraseAnswer')return '';
+  return '<aside id="profileIngredientPhraseAnswer" tabindex="-1" class="profile-price-lookup" aria-label="Exact recorded ingredient phrase">'+ingredientCardMarkup(entry,ingredientEvidenceQuery(found.phrase))+ingredientPhraseSourceJumpMarkup()+'</aside>';
+}
 function profilePriceLookupMarkup(entry){
   const query=activeRegularDrinkPriceQuery(),memberRate=selectedPriceMemberRate(entry);
   const named=!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&state.scope==='all'&&exactListedDrinkName(namedPriceQuestionSubject(state.query))?.id===entry.id;
@@ -10686,6 +10717,7 @@ function profilePriceLookupMarkup(entry){
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
     ${!named&&!namedStudy&&query&&regularPriceSubjectNote(query)?'<p class="dish-lookup-note">'+escapeHtml(regularPriceSubjectNote(query))+'</p>':''}
     ${!named&&!namedStudy&&query?.ingredientWords?ingredientCardMarkup(entry,ingredientEvidenceQuery(query)):''}
+    ${!named&&!namedStudy&&query?.ingredientPhrase&&profileIngredientPhraseContext(entry)?ingredientPhraseSourceJumpMarkup():''}
     ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileBrunchDailyRate" aria-controls="profileBrunchDailyRate">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;
 }
