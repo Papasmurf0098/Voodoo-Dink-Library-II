@@ -6169,3 +6169,10 @@ export function getBeverageListingRecheck(entry){
   if(!row||entry.name!==row.name||entry.family!==row.family||row.category&&entry.category!==row.category&&!(entry.family==='Whiskey'&&row.category==='American Whiskey'&&entry.category==='American whiskey'&&entry.recordedCategory==='American Whiskey')||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-29')return null;
   return {...row,scope:'Menu listing only',checkedAt:'2026-12-29',sourceUrl:'https://voodoobayou.com/menu/'};
 }
+
+// An unresolved current menu wording discrepancy, not a verified mapping.
+// Keep this separate from exact listing and exact availability qualifiers.
+export function getBeverageListingDiscrepancy(entry){
+  if(entry?.id!=='widow-jane-10-year'||entry.name!=='Widow Jane 10 Year'||entry.family!=='Whiskey'||entry.category!=='Bourbon'||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-29')return null;
+  return {menuLabel:'Willow Jane 10YR',section:'Allocated Bourbons',scope:'Unresolved menu wording',checkedAt:'2026-12-29',sourceUrl:'https://voodoobayou.com/menu/'};
+}
