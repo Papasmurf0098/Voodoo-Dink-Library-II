@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1903;
+const APP_REVISION = 1908;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10519,8 +10519,8 @@ function comparisonStrengthMarkup(entries,strength){
     if(strengthScope(entry.strength)!=='reference'){
       const ref=scoped[index];if(!ref)return `<div>${value}</div>`;
       const other=getAlternateNonVintageStrengthReference(entry),sourceLabel=ref.vintage?'Documented '+(ref.authority||'producer')+' vintage':ref.kind==='producer'?'Producer specification':'Non-vintage review listing';
-      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeAttribute(label.toLowerCase())} source for ${escapeAttribute(entry.name)} (opens in new tab)">${escapeHtml(label)} source ↗</a>`;
-      return `<div data-wine-scoped-strength>${value}<p class="compare-strength-status">${escapeHtml(ref.scopeLabel+' · '+ref.abv+'% ABV')}. ${escapeHtml(sourceLabel)} only; not the current venue bottle.</p>${sourceLink(ref,ref.vintage?'Vintage':ref.kind==='producer'?'Producer':'NV review')}${other?`<p class="compare-strength-status">${escapeHtml(other.scopeLabel+' · '+other.abv+'% ABV')}. Other listing; check bottle.</p>${sourceLink(other,'Other listing')}`:''}</div>`;
+      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.title)}" aria-label="${escapeAttribute(label+' · '+entry.name+' · '+item.title+' · source checked '+item.accessed+' (opens in new tab)')}">${escapeHtml(label)} ↗</a>`;
+      return `<div data-wine-scoped-strength>${value}<p class="compare-strength-status">${escapeHtml(ref.scopeLabel+' · '+ref.abv+'% ABV')}. ${escapeHtml(sourceLabel)} only; not the current venue bottle.</p>${sourceLink(ref,ref.vintage?'Vintage source':ref.kind==='producer'?'Producer source':'Review source')}${other?`<p class="compare-strength-status">${escapeHtml(other.scopeLabel+' · '+other.abv+'% ABV')}. Other listing; check bottle.</p>${sourceLink(other,'Other listing')}`:''}</div>`;
     }
     const {status,label,source}=productStrengthEvidenceInfo(entry);
     const alternate=getAlternateStrengthReference(entry);
@@ -12124,12 +12124,17 @@ function researchBadgeMarkup(entry) {
     <span class="research-badge research-badge--${escapeAttribute(confidence.toLowerCase())}">${escapeHtml(confidence)} confidence</span>`;
 }
 
-function sourceListMarkup(sources) {
+function sourceListMarkup(sources,{wineStrength=false}={}) {
   if (!sources.length) return '';
-  return `<ul class="source-links">${sources.map(source => {
+  return `<ul class="source-links">${sources.map((source,index) => {
     const url = safeUrl(source.url);
-    const title = escapeHtml(source.title || 'Source record');
-    return `<li>${url ? `<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<strong>${title} · Link unavailable</strong>`}<p>${escapeHtml(source.supports || '')}</p><small class="source-meta">${escapeHtml(source.type || 'Unspecified source type')} · ${escapeHtml(source.accessed || 'Date not recorded')} · ${escapeHtml(accessStatusLabel(source.accessStatus))}${source.sourceDate ? ' · Publication: ' + escapeHtml(source.sourceDate) : ''}</small></li>`;
+    const exactTitle = source.title || 'Source record',title = escapeHtml(exactTitle);
+    // The wine reader names the scope and source type beside these controls.
+    // Avoid wrapping the same long wine name/date into a giant tap target.
+    // Exact source title remains in the accessible name, tooltip and copied checklist.
+    const short=wineStrength?(index>0?'Other listing':source.kind==='producer'?'Producer source':source.vintage?'Vintage source':'Review source'):'';
+    const attrs=short?` title="${escapeAttribute(exactTitle)}" aria-label="${escapeAttribute(short+' · '+exactTitle+' (opens in new tab)')}"`:'';
+    return `<li>${url ? `<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer"${attrs}>${short?escapeHtml(short):title} ↗</a>` : `<strong>${title} · Link unavailable</strong>`}<p>${escapeHtml(source.supports || '')}</p><small class="source-meta">${escapeHtml(source.type || 'Unspecified source type')} · ${escapeHtml(source.accessed || 'Date not recorded')} · ${escapeHtml(accessStatusLabel(source.accessStatus))}${source.sourceDate ? ' · Publication: ' + escapeHtml(source.sourceDate) : ''}</small></li>`;
   }).join('')}</ul>`;
 }
 function sourceEvidenceMarkup(entry) {
@@ -12146,9 +12151,9 @@ function sourceEvidenceMarkup(entry) {
 }
 function productStrengthEvidenceMarkup(entry){
   const vintage=getVintageStrengthReference(entry);
-  if(vintage)return `<section id="profileProductStrengthEvidence" data-vintage-strength-reference class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">Vintage-specific strength reference</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>${escapeHtml(vintage.scopeLabel+' · '+vintage.abv+'% ABV')}. Documented ${escapeHtml(vintage.authority||'producer')} vintage only, not confirmation of the current venue bottle or serving size.</p><p class="service-scope">Check the actual vintage and bottle label. No numeric venue strength is assigned; this value does not enter reference-strength filters or practice.</p>${sourceListMarkup([vintage])}</section>`;
+  if(vintage)return `<section id="profileProductStrengthEvidence" data-vintage-strength-reference class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">Vintage-specific strength reference</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>${escapeHtml(vintage.scopeLabel+' · '+vintage.abv+'% ABV')}. Documented ${escapeHtml(vintage.authority||'producer')} vintage only, not confirmation of the current venue bottle or serving size.</p><p class="service-scope">Check the actual vintage and bottle label. No numeric venue strength is assigned; this value does not enter reference-strength filters or practice.</p>${sourceListMarkup([vintage],{wineStrength:true})}</section>`;
   const nonVintage=getNonVintageStrengthReference(entry),alternateNV=getAlternateNonVintageStrengthReference(entry);
-  if(nonVintage)return `<section id="profileProductStrengthEvidence" data-nonvintage-strength-reference class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">Non-vintage strength reference</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>${escapeHtml(nonVintage.scopeLabel+' · '+nonVintage.abv+'% ABV')}. ${nonVintage.kind==='producer'?'Producer specification only':'Independent review listing only'}, not confirmation of the current venue bottle or serving size.</p>${alternateNV?'<p>Other published listing: '+escapeHtml(alternateNV.scopeLabel+' · '+alternateNV.abv+'% ABV')+'. Published references differ; neither confirms the bottle.</p>':''}<p class="service-scope">Check the actual cuvée and bottle label. No numeric venue strength is assigned; this value does not enter reference-strength filters or practice.</p>${sourceListMarkup(alternateNV?[nonVintage,alternateNV]:[nonVintage])}</section>`;
+  if(nonVintage)return `<section id="profileProductStrengthEvidence" data-nonvintage-strength-reference class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">Non-vintage strength reference</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>${escapeHtml(nonVintage.scopeLabel+' · '+nonVintage.abv+'% ABV')}. ${nonVintage.kind==='producer'?'Producer specification only':'Independent review listing only'}, not confirmation of the current venue bottle or serving size.</p>${alternateNV?'<p>Other published listing: '+escapeHtml(alternateNV.scopeLabel+' · '+alternateNV.abv+'% ABV')+'. Published references differ; neither confirms the bottle.</p>':''}<p class="service-scope">Check the actual cuvée and bottle label. No numeric venue strength is assigned; this value does not enter reference-strength filters or practice.</p>${sourceListMarkup(alternateNV?[nonVintage,alternateNV]:[nonVintage],{wineStrength:true})}</section>`;
   const alternate=getAlternateStrengthReference(entry);
   if(alternate){const recordedSources=referenceStrengthEvidence(entry).matching.filter(source=>source.url!==alternate.url);return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${alternate.kind==='sample'?'Alternate reviewed-sample strength reference':alternate.kind==='label'?'Producer label strength reference':alternate.kind==='version'?'Alternate offered strength version':'Alternate-market strength reference'}</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>Recorded reference: ${alternate.recordedAbv}% ABV · ${alternate.recordedProof} proof. ${alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':alternate.kind==='version'?'Alternate offered version':'Another market listing'}: ${escapeHtml(alternateStrengthNumbers(alternate)+(alternate.scopeLabel?' ('+alternate.scopeLabel+')':''))}. Check the actual served bottle; not verified venue strength or serving size.</p> ${sourceListMarkup([alternate])}${recordedSources.length?'<h4>Separate support for the recorded reference</h4>'+sourceListMarkup(recordedSources):''}</section>`;}
   const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry),conditional=conditionalStrengthSources(entry);
@@ -13336,20 +13341,28 @@ function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   }
   return {label:[heading,...rows.map(row=>row.item.name+' · '+row.displayed),rank,difference,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),caution].filter(Boolean).join(' · '),outcome:rank,difference};
 }
-function exactStrengthQuestionLabel(entry,unit=''){
+function exactStrengthQuestionAnswer(entry,unit=''){
   const label=strengthScopeLabel(entry.strength),reference=label==='Reference ABV'&&Number.isFinite(entry.strength?.abv),knownProof=reference&&Number.isFinite(entry.strength?.proof),prefix=(unit==='proof'?(knownProof?'Recorded reference proof':reference?'No recorded proof':'No exact proof assigned'):label)+' · '+entry.name;
   // Numeric previews are limited to recorded reference bottlings. An
   // alternate market/sample is a separate source, not a replacement value.
   if(label==='Reference ABV'&&Number.isFinite(entry.strength?.abv)){
     const qualification=numericQuestionQualification(entry,unit==='proof');
     const check=entry.family==='Beer'?'check served bottle or keg':'check bottle';
-    return [prefix,unit==='proof'&&knownProof?entry.strength.proof+' proof':'',formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ');
+    return {label:[prefix,unit==='proof'&&knownProof?entry.strength.proof+' proof':'',formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ')};
   }
   const vintage=unit==='proof'?null:getVintageStrengthReference(entry);
-  if(vintage)return [prefix,vintage.scopeLabel,vintage.abv+'% ABV','documented vintage only; check bottle','read scoped reference'].join(' · ');
+  if(vintage)return {label:[prefix,vintage.scopeLabel,vintage.abv+'% ABV','documented vintage only; check bottle','read scoped reference'].join(' · ')};
   const nonVintage=unit==='proof'?null:getNonVintageStrengthReference(entry);
-  if(nonVintage){const other=getAlternateNonVintageStrengthReference(entry);return [prefix,nonVintage.scopeLabel,nonVintage.abv+'% ABV',(nonVintage.kind==='producer'?'producer specification only':'review listing only')+(other?'; '+other.scopeLabel+' · '+other.abv+'% ABV':''),'check bottle','read scoped reference'].join(' · ');}
-  return prefix+(unit==='proof'?' · '+label:'')+' · read scoped reference';
+  if(nonVintage){
+    const other=getAlternateNonVintageStrengthReference(entry),qualification=nonVintage.kind==='producer'?'producer specification only':'review listing only';
+    const first=[nonVintage.scopeLabel,nonVintage.abv+'% ABV',qualification].join(' · ');
+    if(other){
+      const blocks=[prefix,first,[other.scopeLabel,other.abv+'% ABV'].join(' · '),'check bottle · read scoped reference'];
+      return {label:blocks.join(' · '),blocks};
+    }
+    return {label:[prefix,first,'check bottle','read scoped reference'].join(' · ')};
+  }
+  return {label:prefix+(unit==='proof'?' · '+label:'')+' · read scoped reference'};
 }
 // Keep the entire answer in a single native action, including every
 // qualifier. Emphasize only values already displayed by the exact answer.
@@ -13775,10 +13788,11 @@ function renderDrinkQuestion(){
     const stageAnswer=target.mode==='tasting'?(namedTastingPairStages(target.unit)?exactNamedTwoTastingAnswer(target.entry,namedTastingPairStages(target.unit)):namedIndependentTastingStage(target.unit)?exactNamedIndependentTastingAnswer(target.entry,namedIndependentTastingStage(target.unit)):namedPrimaryTastingStage(target.unit)?exactNamedTastingStageAnswer(target.entry,namedPrimaryTastingStage(target.unit)):null):null;
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const priceAnswer=target.mode==='price'?exactPriceQuestionAnswer(target.entry,rates):null;
-    const label=component?component.label:priceAnswer?priceAnswer.label:target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?(stageAnswer?.label||exactTastingQuestionLabel(target.entry)):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const strengthAnswer=target.mode==='strength'?exactStrengthQuestionAnswer(target.entry,target.unit):null;
+    const label=component?component.label:priceAnswer?priceAnswer.label:target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):strengthAnswer?strengthAnswer.label:target.mode==='tasting'?(stageAnswer?.label||exactTastingQuestionLabel(target.entry)):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
     const compact=Boolean(target.componentWords)||Boolean(comparisonTwoTastingStages(target.unit)||primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
-    renderDirectAnswer(button,label,compact,stageAnswer?.values||comparison?.values||values,component?.outcomes||comparison?.outcome||'',stageAnswer?.blocks||comparison?.blocks||priceAnswer?.blocks||[]);
+    renderDirectAnswer(button,label,compact,stageAnswer?.values||comparison?.values||values,component?.outcomes||comparison?.outcome||'',stageAnswer?.blocks||comparison?.blocks||priceAnswer?.blocks||strengthAnswer?.blocks||[]);
   }else renderDirectAnswer(button,'',false);
 }
 function resolveNamedPairingQuestion(query){
@@ -15190,9 +15204,10 @@ function suspendPendingCandidateChecklist(){
 function labelWineSourceCoverage(members){
   const wines=members.filter(entry=>entry.family==='Wine'&&!entry.duplicateOf);
   if(!wines.length)return '';
-  const available=wines.filter(entry=>getVintageStrengthReference(entry)||getNonVintageStrengthReference(entry)).length;
+  const missing=wines.filter(entry=>!getVintageStrengthReference(entry)&&!getNonVintageStrengthReference(entry)),available=wines.length-missing.length;
+  const gapName=missing.length===1&&wines.length>1?' ('+missing[0].name+')':'';
   const differing=wines.filter(entry=>getAlternateNonVintageStrengthReference(entry)).length;
-  return available+' of '+wines.length+' wine'+(wines.length===1?'':'s')+(available===1||wines.length===1?' has':' have')+' scoped ABV references · '+(wines.length-available)+' without'+(differing?' · '+differing+' with differing published references':'')+'. All still need bottle checks.';
+  return available+' of '+wines.length+' wine'+(wines.length===1?'':'s')+(available===1||wines.length===1?' has':' have')+' scoped ABV references · '+missing.length+' without'+gapName+(differing?' · '+differing+' with differing published references':'')+'. All still need bottle checks.';
 }
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
@@ -15259,7 +15274,7 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
     const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.accessed?'checked '+recordedSource.accessed:'',recordedSource.url].filter(Boolean).join(' · '):'';
     const vintageNote=vintage?'\nDocumented '+(vintage.authority||'producer')+' vintage: '+clean(vintage.scopeLabel)+' · '+vintage.abv+'% ABV, not the current venue bottle. Check exact vintage and label.\nVintage source: '+safeUrl(vintage.url)+' · checked '+vintage.accessed+' · '+clean(vintage.title):'';
-    const nonVintageNote=nonVintage?'\nDocumented '+(nonVintage.kind==='producer'?'producer cuvée specification':'non-vintage review listing')+': '+clean(nonVintage.scopeLabel)+' · '+nonVintage.abv+'% ABV, not the current venue bottle. Check exact cuvée and label.\nNon-vintage source: '+safeUrl(nonVintage.url)+' · checked '+nonVintage.accessed+' · '+clean(nonVintage.title)+(alternateNV?'\nOther non-vintage source: '+clean(alternateNV.scopeLabel)+' · '+alternateNV.abv+'% ABV, not the current venue bottle. '+safeUrl(alternateNV.url)+' · checked '+alternateNV.accessed:''):'';
+    const nonVintageNote=nonVintage?'\nDocumented '+(nonVintage.kind==='producer'?'producer cuvée specification':'non-vintage review listing')+': '+clean(nonVintage.scopeLabel)+' · '+nonVintage.abv+'% ABV, not the current venue bottle. Check exact cuvée and label.\nNon-vintage source: '+safeUrl(nonVintage.url)+' · checked '+nonVintage.accessed+' · '+clean(nonVintage.title)+(alternateNV?'\nOther non-vintage source: '+clean(alternateNV.scopeLabel)+' · '+alternateNV.abv+'% ABV, not the current venue bottle. '+safeUrl(alternateNV.url)+' · checked '+alternateNV.accessed+' · '+clean(alternateNV.title):''):'';
     const conflictNotes=[...labelConflictSourceLines(e,conflict),...labelIdentityContextLines(e)];
     return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+vintageNote+nonVintageNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');

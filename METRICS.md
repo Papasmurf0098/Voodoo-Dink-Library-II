@@ -7,7 +7,7 @@
 Food67/70;858 editorial pairs;65/67 NA.
 25 sheets/237 lines;301 refs.
 iPhone/VoiceOver/offline unverified.
-[1898](audits/release-1898.md):3850/zone;61 paths;33 wine refs.
+[1903](audits/release-1903.md):3865/zone;63 paths;35/36 wines.
 
 [1018](METRICS_HISTORY_through-1018.md)[992](METRICS_HISTORY_through-992.md)[976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
