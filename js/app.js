@@ -37,7 +37,7 @@ import {
   findSupplementalProductMatches,
   filterCatalog, countTastingStageOptions,
   getCategories,
-  getRelated, getRelatedForReviewedDishes,
+  getRelated, getRelatedForReviewedDishes, createRelatedSelectionReader,
   relatedReasons,
   normalizeText, resolveExactListedDrink, resolveExactAvailabilityDrink, parseMenuAvailabilityQuery,
   sortCatalog,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1873;
+const APP_REVISION = 1874;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -237,6 +237,7 @@ state.density = preferences.density;
 state.shortcuts = preferences.shortcuts;
 
 let facets = null;
+let relatedSelectionReader=null;
 let ingredientReferences={forward:new Map(),reverse:new Map(),trainingForward:new Map(),trainingReverse:new Map()};
 let supplementalRecipeReferences=new Map();
 let renderedSupplementalMarkup=null;
@@ -382,6 +383,7 @@ async function boot() {
     let foodResult;
     const foodTask=loadFood().then(value=>foodResult={status:'fulfilled',value},reason=>foodResult={status:'rejected',reason});
     state.entries = await loadCatalog();
+    relatedSelectionReader=createRelatedSelectionReader(state.entries);
     state.food = foodResult?.status === 'fulfilled' ? foodResult.value : [];
     state.foodUnavailable = foodResult?.status !== 'fulfilled';
     state.foodLoading = !foodResult;
@@ -11253,7 +11255,7 @@ function relatedPairingRecord(entry,snapshot=history.state?.voodoo,{allowPending
   if(!source)return null;
   const visible=row.visible===undefined?6:row.visible;
   if(!Number.isSafeInteger(visible)||visible<6||visible>Math.max(6,state.entries.length))return null;
-  const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,visible);
+  const related=readRelatedSelection(source,row.dishIds,visible);
   return related.reviewedIds.has(entry.id)?{source,row}:null;
 }
 function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
@@ -11291,12 +11293,13 @@ function relatedProfileDishScope(entry){
 }
 // Expanded results are bounded and private to the current profile entry
 // and exact dish IDs. Fresh public links retain the original six.
+function readRelatedSelection(entry,ids,limit){return relatedSelectionReader?relatedSelectionReader(entry,ids,limit):getRelatedForReviewedDishes(state.entries,entry,ids,limit);}
 function relatedSelectionForProfile(entry,dishes,wanted=undefined){
-  const ids=dishes.map(d=>d.id),base=getRelatedForReviewedDishes(state.entries,entry,ids,6);
+  const ids=dishes.map(d=>d.id),base=readRelatedSelection(entry,ids,6);
   if(!base.scoped||base.eligibleCount<=6)return base;
   const position=currentProfilePosition(),stored=position?.selectedId===entry.id&&position.relatedScope===ids.join('|')?Number(position.relatedVisible):6;
   const limit=wanted===undefined?stored:wanted;
-  return Number.isSafeInteger(limit)&&limit>6?getRelatedForReviewedDishes(state.entries,entry,ids,Math.min(limit,base.eligibleCount)):base;
+  return Number.isSafeInteger(limit)&&limit>6?readRelatedSelection(entry,ids,Math.min(limit,base.eligibleCount)):base;
 }
 function displayedRelatedSelection(entry,dishes){
   const scope=elements.profilePanel.querySelector('#profileRelated'),key=dishes.map(d=>d.id).join('|');

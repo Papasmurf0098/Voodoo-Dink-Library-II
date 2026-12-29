@@ -2632,6 +2632,26 @@ export function getRelatedForReviewedDishes(entries,origin,dishIds=[],limit=6){
   return {entries:shown,reviewedIds:new Set(shown.filter(e=>allReviewedIds.has(e.id)).map(e=>e.id)),eligibleCount:matches.length,scoped:true};
 }
 
+// App catalogs are immutable for the lifetime of one loaded page. Cache
+// the complete deterministic related order per exact origin/dish tuple so
+// expanding, copying, nested validation and return need not re-rank it.
+// Bounded session-only LRU; every read returns a fresh array and Set.
+export function createRelatedSelectionReader(entries,capacity=32){
+  const refs=new Map(entries.map((entry,index)=>[entry,index])),contexts=new Map();
+  const max=Number.isSafeInteger(capacity)?Math.max(1,Math.min(64,capacity)):32;
+  return (origin,dishIds=[],limit=6)=>{
+    if(!refs.has(origin)||!Array.isArray(dishIds)||dishIds.length>2||dishIds.some(id=>typeof id!=='string')||!Number.isSafeInteger(limit)||limit<0)return getRelatedForReviewedDishes(entries,origin,dishIds,limit);
+    const key=JSON.stringify([refs.get(origin),dishIds]);
+    let full=contexts.get(key);
+    if(full)contexts.delete(key);
+    else full=getRelatedForReviewedDishes(entries,origin,dishIds,entries.length);
+    contexts.set(key,full);
+    if(contexts.size>max)contexts.delete(contexts.keys().next().value);
+    const shown=full.entries.slice(0,limit);
+    return {entries:shown,reviewedIds:new Set(shown.filter(e=>full.reviewedIds.has(e.id)).map(e=>e.id)),eligibleCount:full.eligibleCount,scoped:full.scoped};
+  };
+}
+
 export function catalogStats(entries) {
   const families = new Set(entries.map((entry) => entry.family));
   const highConfidence = entries.filter((entry) => entry.research?.confidence === 'High').length;
