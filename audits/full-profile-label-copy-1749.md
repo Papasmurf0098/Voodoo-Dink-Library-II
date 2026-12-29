@@ -1,0 +1,5 @@
+# Exhaustive exact profile label-check copy audit · 1749
+
+Optional script `node scripts/verify-profile-label-copy.mjs` traverses every currently eligible public profile with the actual DOM/profile entry point, using synthetic private search fixture text only. Runs in bounded isolated batches to avoid concurrent fixture ownership. Verified exact stable checkout 1748 `3748ee6a80323d0b19cc3af78ecb5abe2ff074af` at start and end of independently run New York and UTC passes. Each zone: 133 eligible profiles (69 Whiskey, 24 Spirit, 36 Wine, 4 Beer) and eight representative ineligible controls; 10 identity, 4 recorded conflicts, 17 alternate references. All exact profile labels, public reference routes, blank observation fields, absence of query/saved-group leakage, unchanged favorite/group storage and ineligible control absence checked. No physical bottle, device, clipboard or live data verification claimed. The executable audit is available outside routine CI to avoid adding minutes to every small batch.
+
+No catalog or strength data changed.

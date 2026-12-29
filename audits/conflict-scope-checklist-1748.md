@@ -1,0 +1,5 @@
+# Existing exact menu-strength-conflict filter becomes a direct source checklist · 1748
+
+The current menu/product ABV conflict scope can now copy the four exact current matches without saving them first or switching to a broader label filter. The existing candidate-copy host and lifecycle are reused; the button labels the conflict count and the text identifies the scope, separate recorded menu/product numeric sources and blank observation fields. Existing filters continue to narrow the copy, no automatic favorite/group changes, stale clipboard fallback clears when scope changes. No new filter, dashboard or storage.
+
+Also regression-checked direct profile label versus service copy mutual exclusivity: readonly fallback from one clears the other; late failed label copy cannot replace a newer service copy. The initial conflict-list tests reproduced the missing action. 17 related tests per zone passed, including old exact conflict/filter and guide negative preflight. 44 hashes and nine guide contracts; no data or strength changes, synthetic clipboard only.

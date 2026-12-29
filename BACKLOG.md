@@ -1,7 +1,7 @@
 # Backlog
 [Index](README.md)
-1. [Service audit](audits/service-workflow-priorities-1709.md):838 active pairs sourced. Strength17 alt/22 conditional; no venue inference.
-2. Reference labels (301).
+1. [Service audit](audits/service-workflow-priorities-1709.md):838 active pairs sourced. ABV17 alt/22 conditional; no venue inference.
+2. References (301).
 3. Menu: no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
 5. QA/deploy.
