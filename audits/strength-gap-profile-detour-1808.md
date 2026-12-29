@@ -1,0 +1,3 @@
+# 1808 · One tap into exact unresolved strength evidence
+
+The expanded source-gap roster now opens each missing member's existing profile strength section directly. Exact original query/route, bound unit, first and second dish, current gap membership and public profile are revalidated; no broadening to another profile, no automatic label-queue save. Back to strength-copy gaps reopens the exact disclosure, restores the same button and prior private filters. Existing source links, verification cues and optional individual label checklist remain intact. Examples: Rough Rider reference needs exact expression, Stella recorded menu/product conflict. Stale buttons cannot open after editing. No catalog or evidence changes.
