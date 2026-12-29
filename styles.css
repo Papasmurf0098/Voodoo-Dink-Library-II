@@ -1321,6 +1321,7 @@ body { background-color: var(--obsidian); }
    A compact leading tightens long labels without clipping text or reducing the
    target, and user text-spacing styles may freely override it. */
 .direct-answer { display: block; min-height: 44px; max-width: 100%; border-radius: 12px; overflow-wrap: anywhere; text-align: left; line-height: 1.35; }
+#drinkQuestionJump.direct-answer { scroll-margin-top: 12px; }
 .direct-answer-copy { display: block; min-width: 0; overflow-wrap: anywhere; }
 .direct-answer-block { display: block; min-width: 0; overflow-wrap: anywhere; }
 .direct-answer-value { color: var(--gold); font-weight: 700; }
