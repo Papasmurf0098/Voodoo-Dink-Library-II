@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1778;
+const APP_REVISION = 1779;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11888,7 +11888,12 @@ function pairingQuestionIntent(query,allowServiceAlias=true){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
   // budget question names one drink scope and one or two entire listed dishes.
-  const raw=String(query||'').trim().replace(/\?$/,'').trim().replace(/\b(?:would\s+)?(?:pairs?|go(?:es)?)\s+(?:well\s+)?with\b/i,'pair with');
+  const raw=String(query||'').trim().replace(/\?$/,'').trim()
+    // Explicit numeric dollars are the menu's printed USD unit; no word
+    // numbers, negative amounts, other currencies or rounding are inferred.
+    .replace(/\bbetween\s+(\d+(?:\.\d{1,2})?)\s+and\s+(\d+(?:\.\d{1,2})?)\s+(?:US\s+)?dollars?\b/gi,(_,a,b)=>'between $'+a+' and $'+b)
+    .replace(/(^|[\s(])(\d+(?:\.\d{1,2})?)\s+(?:US\s+)?dollars?\b/gi,(_,space,n)=>space+'$'+n)
+    .replace(/\b(?:would\s+)?(?:pairs?|go(?:es)?)\s+(?:well\s+)?with\b/i,'pair with');
   const compound=compoundCrossStagePairingIntent(raw)||compoundStrengthTastingPairingIntent(raw)||compoundPriceTastingPairingIntent(raw)||compoundIngredientPhrasePairingIntent(raw)||compoundWordTastingPairingIntent(raw);if(compound)return compound;
   const numeric=numericPairingQuestionIntent(raw);if(numeric)return numeric;
   const priced=/^(?:what|which)\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
