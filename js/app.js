@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1863;
+const APP_REVISION = 1864;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9659,7 +9659,7 @@ function pendingSharedPriceMemberMatches(entry){
   return regularPricePlacementGroups(candidates,'query',price).some(item=>item.key===origin.placement&&item.rows.some(row=>row.entry.id===entry.id));
 }
 function pendingSharedComparisonKey(origin){
-  const related=pendingRelatedComparisonKey(origin);if(related)return related;
+  const related=pendingRelatedComparisonKey(origin);if(related.startsWith('table:'))return related;
   if(!origin||history.length<2||!state.foodUnavailable||!state.pendingDish||
      returnId!==origin.id||history.state?.voodoo?.depth!==1||
      tablePairing?.primary!==state.pendingDish||!tablePairing.open||
@@ -10087,7 +10087,12 @@ function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
 function comparisonPairingMarkup(choice,entries){
-  if(state.foodUnavailable&&choice===pendingRelatedComparisonKey(entries[0]))return '<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">Both reviewed related dishes · menu source unavailable</h4><p class="comparison-hint">The exact related dish scope is retained. Retry the food menu to restore these reasons and the pairing copy. No current dish or service confirmation.</p></div>';
+  const dormant=state.foodUnavailable?pendingRelatedComparisonKey(entries[0]):'';
+  if(dormant&&choice===dormant){
+    const name=entries[0].pairings?.restaurant?.find(p=>p.dishId===dormant)?.name;
+    const label=dormant.startsWith('table:')?'Both reviewed related dishes':'Related dish'+(name?' · '+name:'');
+    return '<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">'+escapeHtml(label)+' · menu source unavailable</h4><p class="comparison-hint">The exact related dish scope is retained. Retry the food menu to restore these reasons and the pairing copy. No current dish or service confirmation.</p></div>';
+  }
   // For an already chosen named comparison, the drinks' exact saved
   // pairing references survive loss of the optional menu. Do not replace
   // the selected-dish answer with unrelated dish names or invent service.
@@ -10100,12 +10105,16 @@ function comparisonPairingMarkup(choice,entries){
     return comparisonRowMarkup([label,get,'comparePairingRow',choice],entries);
   }
   const shared=sharedComparisonContext(entries[0]);
-  if(!shared||choice!==shared.id)return comparisonRowMarkup(comparisonPairingRow(comparisonDishId(choice)),entries);
+  if(!shared||choice!==shared.id){
+    const row=comparisonPairingRow(comparisonDishId(choice)),related=relatedPairingCheckpoint(entries[0]);
+    if(related?.dishes.length===1&&choice===related.dish.id)row[0]='Related dish · '+related.dish.name;
+    return comparisonRowMarkup(row,entries);
+  }
   const groups=[shared.primary,shared.second].map(dish=>{
     const [,get]=comparisonPairingRow(dish.id),service=pairingMenuServiceText(dish.id);
     return `<section class="compare-table-dish" data-compare-table-dish="${escapeAttribute(dish.id)}"><h5>${escapeHtml(dish.name)}</h5>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}<div class="compare-columns">${entries.map(entry=>comparisonPairingCell(entry,get,dish.id)).join('')}</div>${dishHistoricalMenuContextMarkup(dish)}</section>`;
   }).join('');
-  return `<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">Both selected dishes</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>${groups}${comparisonPairingCopyMarkup(entries,[shared.primary.id,shared.second.id])}</div>`;
+  return `<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">${shared.related?'Both reviewed related dishes':'Both selected dishes'}</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>${groups}${comparisonPairingCopyMarkup(entries,[shared.primary.id,shared.second.id])}</div>`;
 }
 function comparisonPairingOpen(output){
   return ['left','right'].map(side=>Boolean(output?.querySelector('[data-compare-pair-list="'+side+'"]')?.open));
@@ -10318,9 +10327,10 @@ function updateCompareDishControl(output,left,right) {
   const nameWithService=dish=>dish.name+(pairedDishService(dish.id)?' · '+dish.service:'');
   const option=(value,label)=>`<option value="${escapeAttribute(value)}">${escapeHtml(label)}</option>`;
   const current=state.food.find(dish=>dish.id===choice);
-  const shared=sharedComparisonContext(left),pending=pendingSharedComparisonKey(left);
+  const shared=sharedComparisonContext(left),pending=pendingSharedComparisonKey(left),relatedPending=pendingRelatedComparisonKey(left),singlePending=relatedPending&&!relatedPending.startsWith('table:')&&choice===relatedPending;
   const markup=option('library',libraryDish?`Library: ${nameWithService(libraryDish)}`:'Library: all suggestions')+
-    (shared?option(shared.id,shared.related?'Both reviewed related dishes':'Both selected dishes'):pending&&choice===pending?option(pending,'Both selected dishes · unavailable'):'')+
+    (shared?option(shared.id,shared.related?'Both reviewed related dishes':'Both selected dishes'):pending&&choice===pending?option(pending,(relatedPending===pending?'Both reviewed related dishes':'Both selected dishes')+' · unavailable'):'')+
+    (singlePending?option(relatedPending,'Related dish · '+(left.pairings?.restaurant?.find(p=>p.dishId===relatedPending)?.name||'stored reference')+' · unavailable'):'')+
     (libraryDish||choice==='all'?option('all','All recorded suggestions'):'')+
     // Retain a chosen dish across a changed comparison, even if neither new
     // reference has a suggestion for it. Absence is not incompatibility.
@@ -11246,7 +11256,7 @@ function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
 }
 function pendingRelatedComparisonKey(entry){
   const record=state.foodUnavailable?relatedPairingRecord(entry,history.state?.voodoo,{allowPending:true}):null;
-  return record?.row.dishIds.length===2?'table:'+record.row.dishIds.join('|'):'';
+  return record?.row.dishIds.length===2?'table:'+record.row.dishIds.join('|'):record?.row.dishIds.length===1?record.row.dishIds[0]:'';
 }
 function relatedPairingFromTrigger(id,trigger){
   if(!state.selectedId||!trigger?.matches?.('.related-card[data-related-pairing-match="true"]')||trigger.dataset.drinkId!==id||!elements.profilePanel.contains(trigger))return null;
