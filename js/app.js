@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1647;
+const APP_REVISION = 1652;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3591,7 +3591,7 @@ function renderLibrary() {
   if(dishSourceCount){
     const pairs=results.flatMap(entry=>(entry.pairings?.restaurant||[]).filter(pair=>pair.dishId===dish.id));
     dishSourceCount.hidden=!pairs.length||Boolean(searchTimer||searchComposing);
-    const label='Individual source notes: '+pairs.filter(pair=>pair.editorialReview).length+' of '+pairs.length+' matching suggestions.';
+    const label='Individual sources: '+pairs.filter(pair=>pair.editorialReview).length+' of '+pairs.length+' matches.';
     if(dishSourceCount.textContent!==label)dishSourceCount.textContent=label;
   }
   const dishResultsJump=dishDetail.querySelector('[data-action="dish-results-jump"]');
@@ -7468,7 +7468,7 @@ function renderTablePairing(results){
   }
   const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
   sourceCount.hidden=!matches.length||Boolean(searchTimer||searchComposing);
-  const sourceLabel=sourceCount.hidden?'':'Individual source notes for both dishes: '+matches.filter(row=>row.first.editorialReview&&row.second.editorialReview).length+' of '+matches.length+' shared suggestions.';
+  const sourceLabel=sourceCount.hidden?'':'Both dishes: '+matches.filter(row=>row.first.editorialReview&&row.second.editorialReview).length+' of '+matches.length+' with sources.';
   if(sourceCount.textContent!==sourceLabel)sourceCount.textContent=sourceLabel;
 
   const lunchContext=Boolean(lunchChoices.length||exactLunchTablePair(primary,second));

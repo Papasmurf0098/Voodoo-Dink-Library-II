@@ -3504,9 +3504,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Dark chocolate and toasted barrel notes may contrast with pear and black cherry, and echo pecans; editorial suggestion.",
+            "reason": "Bittersweet chocolate on the palate and charred oak aroma may provide a dark contrast to Asian pear, black cherry and candied pecan; the powerful character may overwhelm lighter salad components.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/george-t-stagg/george-t-stagg-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer separates charred oak, dark chocolate, aged leather and brown sugar aroma from cigar tobacco, barrel char and bittersweet chocolate palate, powerful concentrated character and long oak/leather/dark confectionary close.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Named George T. Stagg reference, not a particular annual release or verified venue proof. Dark chocolate is sensory wording, not an ingredient. No fruit or sweetness level inferred from another release. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -4308,9 +4317,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference pineapple, banana impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Mango, pineapple and green banana aroma may complement Asian pear and black cherry, while caramel and nutmeg palate offer contrast to candied pecan and goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyanalysis.com/index.php/2017/12/21/kavalan-ex-bourbon-oak/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand review of miniature bottled 2015-05-08 describes tropical and green fruit, vanilla and hay aroma; vanilla, caramel, coconut and nutmeg palate; buttery texture and returning fruit with light spice.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Reviewed Ex-Bourbon Oak miniature bottled 2015-05-08, not Solist or any verified venue expression/barrel. Coconut impression is not proof of ingredient or allergen suitability. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -4872,9 +4890,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Baked-apple and cinnamon impressions may echo pear and black cherry; pecans add roast contrast. Editorial suggestion.",
+            "reason": "Baked apple pie crust aroma can connect to Asian pear, while apple pie spice and toasted cereal on the palate may echo candied pecan; creamy texture contrasts tangy dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://blog.heavenhilldistillery.com/detail.php?post_name=old-fitzgerald-bottled-in-bond-latest-release",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Spring 2025 producer reference identifies baked apple pie crust aroma, vanilla, butterscotch, toasted cereal and apple pie spice palate, viscous finish with baked apple yielding to oak and cinnamon.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Spring 2025 named 9-Year Bottled-in-Bond release, not other ages or annual releases. Apple pie and butter-like descriptors do not establish ingredients or added sugar. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -6231,9 +6258,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Cherry and dark fruit in the reviewed palate can connect directly to black cherry; the apple aroma and cinnamon impression may echo Asian pear and candied pecans. Consider warmth.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bourbonbanter.com/belle-meade-single-barrel-bourbon-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand reviewed 2017 barrel 2067 (108.7 proof) has apple/toffee/oak aroma, dark fruit, cinnamon, vanilla and cherry palate, soft coating texture and long warming pepper/cherry/caramel finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Reviewed 2017 barrel 2067, 108.7-proof reference, not a verified venue barrel or wholesale flavor guarantee. Actual serving proof and profile can vary. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -10895,9 +10931,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Chestnut and fruit impressions could echo the pear and black cherry with pecans; actual balance depends on the pour.",
+            "reason": "Chestnut and fruit aroma may echo candied pecan and Asian pear; cocoa and spice on the palate offer contrast to tangy goat cheese and balsamic dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/van-winkle/van-winkle-family-reserve-rye/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer general 13-Year Family Reserve Rye reference names chestnut, spice, vanilla and fruit aroma; cocoa, vanilla, spice and white pepper palate, with warming caramel, spice and dry oak finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. General producer 13-Year Family Reserve Rye reference, not a verified venue release or vintage. Chestnut impression does not establish ingredients or allergy clearance. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -12853,9 +12898,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference apple, raisin impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Apple and raisin on the palate may connect to Asian pear and black cherry, while toasted almond aroma gives a nut-like contrast to candied pecan. The light reviewed body differs from a heavier whisky.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-the-glenlivet-14/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent first-hand 14-Year review identifies honey, apple, vanilla, cinnamon, raisin and toasted almond aroma, apple/honey/vanilla/malt/raisin palate, light body and medium warming finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Exact Glenlivet 14-Year Cognac Cask Selection reference, not 18-Year or verified venue bottle. Toasted almond is an aroma impression, not an actual ingredient or allergen claim. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -13048,9 +13102,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference banana, plum impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Charred orange and dried cranberry on the palate can contrast black cherry and Asian pear; cinnamon and butterscotch suggest a spiced direction beside candied pecan.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theglenlivet.com/en-us/whisky/18-year-old-single-malt-scotch/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer’s staged 18-Year reference lists banana, plum, dark chocolate and toffee aroma; charred orange, dried cranberry, cinnamon, dark chocolate and butterscotch palate; long fruit and warming-spice finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. 18-Year producer reference, not 14-Year or another expression. No separate body or serving strength established; dark chocolate is an impression, not a food ingredient. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -13627,9 +13690,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference grapefruit, orchard fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Grapefruit and orchard fruit aroma may echo Asian pear and contrast balsamic dressing; herbal hops and citrus on the palate may offer a different direction with goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.jamesonwhiskey.com/en/our-whiskey/jameson-ipa-edition/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer IPA Edition reference lists floral/herbal hops, grapefruit, orchard fruit, wood and nuts aroma; hops, citrus, herbs and delicate spice palate; fresh fruit/hops give way to barley in finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Jameson Caskmates IPA Edition, not Stout Edition or standard Jameson. Nose fruit and nut descriptors are impressions; no juice, nut ingredient or measured bitterness inferred. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -15149,9 +15221,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "General fruit on the silky palate may contrast the pear and cherries, while toasted and sherry-like character gives a savory direction with pecan and goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbreastwhiskey.com/en-us/whiskey-collections/redbreast-12-year-old/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original 12-Year producer reference lists fruit, spice and toasted wood aroma; fruit, pot-still spice, sherry character and toasted impressions on the silky palate, with prolonged complex finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Original Redbreast 12-Year only, not cask strength or other ages. Producer does not specify particular fruit types; no separate pear, cherry or nut ingredient inferred. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -15339,9 +15420,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference berry fruit, fleshy fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Berry fruit aroma may connect to black cherry; fleshy fruit and toasted wood on the full palate could contrast Asian pear and candied pecan.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbreastwhiskey.com/en/whiskey-collections/redbreast-15-year-old-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 15-Year reference distinguishes berry fruit and aromatic oils in the nose from fleshy fruit, spice and toasted wood on the full palate; extended complex close.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Named Redbreast 15-Year producer reference, not 12-Year or proof of served bottle. Berry/fleshy fruit categories do not establish a particular fruit, added ingredient or sugar. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -15533,9 +15623,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference apple, raisin impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Apple and raisin aroma may connect to Asian pear, while cherry and toffee on the palate could echo black cherry and candied pecan. Velvety texture contrasts tangy dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyforeveryone.com/review-the-sexton-single-malt/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand independent tasting identifies guava, apple, prune, raisin and walnut aroma; toffee, butterscotch, cherry, orange and chocolate-coated raisin palate; velvety texture with fading fruit and warming wood spice/malt finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named Sexton Single Malt review only; walnut and chocolate-like impressions are not ingredient or allergy evidence, and not a verified venue bottle. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -15725,9 +15824,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Pear on both the aroma and palate can connect to Asian pear; caramel and cinnamon offer a candied-pecan contrast beside goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/28/tullamore-dew",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Difford’s later sample staged tasting identifies cereal, pear, honey and faint cocoa aroma; barley malt, caramel, pear and cinnamon palate; creamy body and lingering grain, mild cinnamon and black pepper.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Later reviewed Original reference, not the pre-2012 sample or other Tullamore D.E.W. expressions. Honey and caramel are sensory impressions, not added sugar; no venue bottle verification. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -17087,9 +17195,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference tropical fruit, banana impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Tropical fruit and banana aroma can complement Asian pear and black cherry, while vanilla-wafer palate offers a contrasting sweet-grain direction with candied pecan.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://nikkawhiskyusa.com/products/nikka-coffey-grain-whisky",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Coffey Grain profile distinguishes tropical fruit, coconut and banana aroma from soft sweet grain and vanilla-wafer palate, finishing with delicate honeyed citrus.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Coffey Grain reference only, not Coffey Malt or a confirmed venue bottle. Coconut, wafer and honey-like taste are impressions, not actual ingredients or measured sugar. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -17674,9 +17791,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference apple, pear impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "Pear and apple aroma may connect to Asian pear, while baked apple and raisin palate can contrast black cherry and candied pecans. The reviewed smoke impression offers a contrasting savory direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://roadtodram.com/nikka-yoichi-single-malt-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand reviewed Yoichi Single Malt describes apple, pear and banana aroma with restrained sooty smoke and ginger; baked apple, raisin, brown sugar, nutmeg and malt palate; nearly oily body and medium grain/fruit finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named Yoichi Single Malt review, not a verified venue batch or another Nikka release. Smoke is a sensory description, not proof of a smoke ingredient or intensity of the served drink. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -24012,9 +24138,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the bottle matches this reference: The reference red fruit impressions provide a fruit-to-fruit aromatic link with pear and black cherry; pecans supply a contrasting nutty element.",
+            "reason": "If the venue selection resembles the standard comparator, red fruit and vanilla could connect to black cherry and candied pecan; cedar and spice may contrast goat cheese. Confirm the actual private barrel before suggesting.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bourbonguy.com/blog/2022/7/7/whistlepig-old-world-rye-aged-12-years",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent 2022 purchased standard Old World 86-proof comparator: oak, vanilla and red fruit aroma; red fruit, vanilla and cedar palate; fruit, cinnamon, nutmeg and cedar finish. The private-barrel profile is not established.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 2022 standard 86-proof Old World comparator, not a private barrel tasting or proof of the Voodoo selection. Exact barrel, finish, serving proof and balance are unconfirmed. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -38963,8 +39098,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the pour matches this reference, pear impressions offer a fruit or floral aromatic link to Asian pear and black cherry, while goat cheese and balsamic provide a contrasting food profile. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "General pear, elderflower and peach impressions offer a fruit/floral connection beside the Asian pear; citrus character may contrast goat cheese and balsamic dressing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.stgermainliqueur.com/us/en/faq/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer general FAQ profile names elderflower, peach, pear and citrus, with a honeysuckle hint; separate aroma, texture and finish not established.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named St-Germain elderflower reference; not a separate aroma or measured acidity, sugar, body or finish claim, and not a confirmed venue bottle. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "beignets",
@@ -41238,8 +41383,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "If the pour matches this reference, banana and pineapple impressions provide a fruity or spiced aromatic contrast to fried chicken and its buttermilk biscuit; hot honey supplies the dish’s sweet and hot element. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Pineapple cake and cocoa palate impressions with grilled pineapple finish offer a fruit-spice direction alongside hot honey and biscuit; consider spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/Planteray-Stiggins-Fancy-Pineapple-Rum-Barbados-05-01-2025.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The previously audited 2025 Tastings judging panel reference supplies tropical/cocoa palate impressions, silky medium-to-full body and grilled pineapple/spiced cookie finish.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. 2025 judging panel reference, not a verified venue bottle. The separate Difford aroma reference is not merged into this sample; sensory cake or cookie impressions are not ingredients. No guarantee of cooling or actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -51662,9 +51817,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "If the pour matches this reference, cherry and plum-like fruit aromas may complement Asian pear and black cherry with goat cheese and balsamic as savory contrasts. Editorial suggestion; balance has not been tested.",
+            "reason": "Cherry aroma and plum-like sloe fruit palate relate to black cherry and Asian pear; the almond-like aroma may echo candied pecan without implying an ingredient.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.plymouthgin.com/en/product/plymouth-sloe-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 26% Plymouth Sloe Gin identifies sloe berry, sweet cherry and almond aroma, plum-like sweet-tart fruit on the palate, full smooth body and long fresh fruit finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 26% Plymouth Sloe Gin producer expression, not the original Plymouth Gin or Navy Strength, and not verified venue strength. Almond-like aroma is not allergen or ingredient clearance. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "beignets",
@@ -55060,9 +55224,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The reference’s strawberry and melon impressions sit alongside pear and black cherry. Mineral character contrasts the goat-cheese richness; producer's general description identifies refreshing acidity.",
+            "reason": "Watermelon and strawberry on the reviewed palate offer a fruit contrast to pear and black cherry; the clean mineral-like character gives another direction beside goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/fleurs-de-prairie-2024-rose-languedoc/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 Languedoc Wine Enthusiast blind-tasting reference describes bubblegum, peach and ripe melon aroma, watermelon and strawberry palate with stony mineral impression and clean precise character; separately rated finish not established.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Exact 2024 Languedoc rosé blind tasting, not other vintages or a confirmed venue bottle. Mineral-like flavor is not measured mineral content; separate general brand acidity is not assigned to the reviewed vintage. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -55268,9 +55441,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Strawberry aroma and taste add a fruit link to pear and black cherry; the dry medium-bodied style offers contrast to goat cheese and pecans.",
+            "reason": "Strawberry impressions in the named 2024 reviews can connect to black cherry and Asian pear; a dry-leaning medium body may contrast goat cheese and candied pecan.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.esclans.com/wp-content/uploads/2025/06/sheet-wa-2024-1.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 producer vintage sheet republishes named reviews: James Suckling strawberry/raspberry aroma, bright medium body and persistent finish; Decanter competition orange/grapefruit aroma and delicate strawberry with smoky lees palate. General producer style is bone dry.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 2024 vintage producer sheet with named separate reference reviews, not a venue bottle or tested salad pairing. General dry style is not measured residual sugar or a guarantee of actual served vintage. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -62674,8 +62856,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "If this historical recipe is served: peach sweetness complements hot honey; pineapple and lemon add acidity.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical recipe is still prepared, peach puree and pineapple/lemon ingredients could provide fruit-tart contrast to hot honey and biscuit, with tea and bourbon adding another direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/depeache-mode.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet names tea infusion, Horse Soldier, peach puree, pineapple and lemon juice, garnish lemon wheel and pineapple frond; printed full batch quantity and individual components differ. Current menu separately lists Bourbon Peach Tea, not this named cocktail.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Historical DePeache Mode training recipe only, not current Bourbon Peach Tea or a currently confirmed listing. Printed batch amount and liquid sum differ; no reconstruction, recipe guarantee, measured balance or strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -64155,8 +64347,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Fruit sweetness complements hot honey and offsets savory fried chicken.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed tropical fruit and citrus with grenadine suggest a fruit-led contrast to savory fried chicken and hot honey; actual sweetness and slushy texture depend on the served mixture.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/frozen-hurricane.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu labels Papa’s Pilar Blonde Rum, citrus, tropical notes and grenadine. Original frozen recipe names Papa’s Pilar Blonde and Hurricane Mix, with machine pour and orange wheel garnish.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Ingredient-based expectation; mix composition unknown, no assumption about actual sugars, citrus species, specific juice amounts, serving temperature, alcohol content or heat relief. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -64858,8 +65060,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Wheat softness and banana-like yeast fruit suit the fried crust and hot honey.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Smooth wheat body and general banana, citrus and clove impressions could contrast the fried crust while complementing hot honey and biscuit.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brewery identifies Floridian unfiltered wheat beer with banana, citrus and clove impressions and a smooth wheat body in the earlier profile evidence.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25; prior exact reference reused where applicable. Exact Floridian wheat beer reference, not a current venue keg or serving strength. No separate aroma or finish claim and no promise of cooling. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -65096,14 +65308,34 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Raspberry fruit connects with black cherry and balances tangy goat cheese.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Raspberry character can connect with black cherry; the named fruit impression may contrast goat cheese and tangy balsamic dressing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/purple-haze/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference identifies raspberry character in refreshed formulation; recipe ingredients do not establish separate aroma, body or finish. Venue menu names Raspberry Lager.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Exact Purple Haze Raspberry Lager reference; raspberry flavor is producer wording, not a separate aroma or finish. No sweetness level, current keg or exact recipe/strength inferred. The menu lists pecans and goat cheese; this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Fruity lager contrasts with the savory fried chicken.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Raspberry flavor could contrast savory fried chicken and complement hot-honey sweetness; not a claim of measured sweetness or cooling.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/purple-haze/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference identifies raspberry character in refreshed formulation; recipe ingredients do not establish separate aroma, body or finish. Venue menu names Raspberry Lager.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. Exact Purple Haze Raspberry Lager reference; raspberry character is not a separate aroma or finish measurement, nor proof of current venue keg, strength, recipe or actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66225,8 +66457,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "A light, carbonated lager refreshes between bites without crowding the chicken’s flavor.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light body and crisp finish could offer a contrasting mouthfeel between bites of the fried coating and biscuit, with malt giving a savory grain direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Previously audited 2024 trade brand sheet describes subtle sweet malt/mild fruity hops in aroma, balanced malt and light hop bitterness on the palate, light body and crisp snappy finish; US producer and venue menu strength differ.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. 2024 trade profile and different producer/menu strength references, not verified venue ABV or bottle, not a separate Budweiser expression. No heat relief claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "gumbo",
@@ -67083,8 +67325,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Pale malt sweetness complements the crust and hot honey.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The smooth slightly sweet malt character may echo biscuit and hot honey, while the assertive finish could contrast rich fried coating. Consider the stronger reference style.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/andygator/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Abita Andygator producer reference describes a smooth, slightly sweet character and strong finish; older separate brewery tasting notes describe malty sweetness and a dry slightly fruity close.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. Andygator named Helles Doppelbock producer reference, not verified venue bottle or strength. Older distinct brewery description is not a new sensory inspection or assurance of actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "voodoo-krewe-snapper",
@@ -68209,8 +68461,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Tea character is a conditional contrast to the fried coating; sweetening and tea strength should be confirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If served unsweetened, the expected brewed tea character may contrast the fried coating and hot honey while keeping the biscuit flavors central. Confirm sweetening.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea without supplying recipe, blend, sweetener or serving details.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Unsweetened recipe is not confirmed; distinct menu Iced Tea, not assumed Southern Sweet Tea. Tea blend, tannin, caffeine and sweetener amounts are unknown. Menu designation is not independent alcohol-content verification. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -68379,8 +68641,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Tea provides a familiar contrast to fried crust; sweet tea also connects with hot honey.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected sweetened tea may echo the hot honey and contrast savory chicken and biscuit; actual sweetness depends on preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea. Sweet Tea title supports sweetened brewed-tea expectation; recipe and amounts unspecified.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Menu title supports sweetened tea expectation only; no recipe, blend, tannin, caffeine or sweetener amount known. Do not infer Iced Tea recipe or heat relief. Menu designation is not independent alcohol-content verification. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -68566,8 +68838,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Carbonation and cola acidity contrast with the fried crust.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected cola character and carbonation could contrast savory fried coating, while the sweet flavor direction may echo hot honey. Confirm actual bottle.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Bottled Coca-Cola; earlier checked US Original Taste product reference supports the likely unqualified identity. Cola character and carbonation are style expectations.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. Original Taste reference is not confirmed by unqualified Bottled Coca-Cola menu wording. No exact formula, sugar or caffeine amount, portion, measured acidity, cooling effect or independent alcohol-content verification. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },

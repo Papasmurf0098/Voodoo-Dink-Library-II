@@ -7,7 +7,7 @@ Catalog:359/360;265 spirits reviewed.
 Food:67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
 Device:iPhone/VoiceOver/offline unverified.
-Live1631:3375/zone;320×568/200%,5/5 chicken examples. [QA](audits/release-1631.md).
+Live1637:3382/zone;320×568/200%,27/27 Gator. [QA](audits/release-1637.md).
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
