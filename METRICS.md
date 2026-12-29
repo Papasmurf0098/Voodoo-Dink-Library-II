@@ -7,7 +7,7 @@ Catalog:359/360;265 spirits reviewed.
 Food:67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
 Device:iPhone/VoiceOver/offline unverified.
-Live1700:3445/zone;320×568/200%,65/66 sourced;810 active notes. [QA](audits/release-1700.md).
+Live1710:3455/zone;320×568/200%,66/66 sourced;838 active notes. [QA](audits/release-1710.md).
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
@@ -99,6 +99,6 @@ Live1700:3445/zone;320×568/200%,65/66 sourced;810 active notes. [QA](audits/rel
 [1583](METRICS_HISTORY_through-1583.md)
 [1597](METRICS_HISTORY_through-1597.md)
 
-1712: [Measured render phases](audits/service-render-phases-1712.md); JSDOM diagnosis, not phone timing.
+[1712 phases](audits/service-render-phases-1712.md).
 
-1713: [Study-control cost](audits/study-control-cost-1713.md); 36→2 lookups, duplicate2→1; study phase 693.81→99.06ms synthetic, no overall speedup claim.
+[1713 study](audits/study-control-cost-1713.md):36→2 lookups; JSDOM, not device.

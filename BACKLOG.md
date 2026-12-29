@@ -99,4 +99,4 @@
 [1583](BACKLOG_HISTORY_through-1583.md)
 [1597](BACKLOG_HISTORY_through-1597.md)
 
-1712: isolate syncStudySelection cost before optimization; maintain exact visible eligibility and all checkpoint behavior. [Diagnostic](audits/service-render-phases-1712.md).
+Profile remaining render cost; [diagnostic](audits/study-control-cost-1713.md).
