@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1795;
+const APP_REVISION = 1796;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13362,10 +13362,10 @@ function pairingQuestionProspect(){
   // A small unpriced answer must contain the complete scoped result, not
   // a partial top-five or an assumed price/availability. Repeat exact
   // source checks on copy; retain the separate strict price shortlist.
-  const plainShortlist=!blocked&&(!budget||phrase||numeric?.valid||tastingStage&&isQuotedWordQuery(budget))&&count>0&&count<=5&&matches.every(entry=>entry.menu?.status==='listed'&&[dish,second].filter(Boolean).every(d=>{const p=entry.pairings?.restaurant?.find(row=>row.dishId===d.id);return p?.reason&&safeUrl(p.sourceUrl)&&p.editorialReview?.checkedAt&&safeUrl(p.editorialReview.drinkSourceUrl)&&safeUrl(p.editorialReview.foodSourceUrl);}))?matches.map(entry=>({id:entry.id,name:entry.name})):[];
+  const plainShortlist=!blocked&&(!budget||phrase||numeric?.valid||cross||tastingStage&&isQuotedWordQuery(budget))&&count>0&&count<=5&&matches.every(entry=>entry.menu?.status==='listed'&&[dish,second].filter(Boolean).every(d=>{const p=entry.pairings?.restaurant?.find(row=>row.dishId===d.id);return p?.reason&&safeUrl(p.sourceUrl)&&p.editorialReview?.checkedAt&&safeUrl(p.editorialReview.drinkSourceUrl)&&safeUrl(p.editorialReview.foodSourceUrl);}))?matches.map(entry=>({id:entry.id,name:entry.name})):[];
   const separateAvailable=Boolean(second&&!count&&!blocked&&(numeric?.valid||tastingStage||cross||phrase)&&separateTableSelectionFor(prospective,null,numeric)&&filterCatalog(state.entries,prospective).some(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&entry.pairings?.restaurant?.some(p=>p.dishId===dish.id||p.dishId===second.id)));
   const separateNumeric=Boolean(numeric?.valid&&separateAvailable),separateTasting=Boolean(tastingStage&&separateAvailable),separateCross=Boolean(cross&&separateAvailable),separatePhrase=Boolean(phrase&&separateAvailable);
-  const tastingExpectation=Boolean(tastingStage&&!isAdditionalTastingScope(tastingStage)&&matches.some(entry=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind)));
+  const tastingExpectation=Boolean((tastingStage&&!isAdditionalTastingScope(tastingStage)||cross&&!cross.independent)&&matches.some(entry=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind)));
   const alternatives=!count&&!blocked&&tastingStage&&tastingRequest?tastingRequest.split(' and ').map(words=>{
     const independent=isAdditionalTastingScope(tastingStage),rows=exactPairingWordMatches(prospective,dish.id,second?.id,words);
     return {words,count:rows.length,independent,expectation:!independent&&rows.some(entry=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind))};
@@ -13448,7 +13448,8 @@ function pairingShortlistCopyControls(){
 // An independent review is one different sample, never a substitute for
 // the primary record. A priced stage is a distinct source from the amount.
 function pairingShortlistTastingSpec(target,priceQuery=null){
-  const numeric=parseLibraryStrengthQuery(target?.budget);
+  const numeric=parseLibraryStrengthQuery(target?.budget),cross=parseCrossStageTastingQuery(target?.budget);
+  if(cross)return cross;
   if(numeric?.valid&&numeric.stage)return {stages:numeric.tastingGroups.map(words=>({stage:numeric.stage,words})),independent:false};
   if(priceQuery?.tastingStage)return {stages:[{stage:priceQuery.tastingStage,words:priceQuery.tastingPhrase}],independent:false};
   if(!target?.tastingStage||!isQuotedWordQuery(target.budget))return null;
