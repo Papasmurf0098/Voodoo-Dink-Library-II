@@ -182,6 +182,13 @@
       "sourceTree": "9eab9ed2ae68d2edc8d3f6b5fe5bdef38bcfb76b",
       "manifest": "audits/checkpoint-handoff-through-1769.json",
       "manifestSha256": "b502fcbd66945e97f1b4a1890ed900b7d2263a2682d52836640269a0c30e9bd7"
+    },
+    {
+      "revision": 1771,
+      "sourceCommit": "0552cd3773c8ec5ecdfd791a6dce3a3d922df4da",
+      "sourceTree": "d26f30362acdf98eeb5d573b6c33f699155e415c",
+      "manifest": "audits/checkpoint-handoff-through-1771.json",
+      "manifestSha256": "f68df2d31770b95c11951d6facaa19637973d2002e0de47cfd4bf10e9b3c05b5"
     }
   ]
 }
