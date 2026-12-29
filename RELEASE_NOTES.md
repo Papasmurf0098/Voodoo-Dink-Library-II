@@ -2,13 +2,14 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·[Index](README.md)
 
-- [1812](audits/release-1812.md):3677/zone, UI; bytes incomplete.
-- [1738](audits/release-1738.md):3510/zone, UI; bytes incomplete.
-- [1730](audits/release-1730.md):3490/zone, UI; bytes incomplete.
-- [1725](audits/release-1725.md):3480/zone, UI; bytes incomplete.
-- [1718](audits/release-1718.md):3467/zone, UI; bytes incomplete.
-- [1710](audits/release-1710.md):3455/zone, UI; bytes incomplete.
-- [1700](audits/release-1700.md):3445/zone, UI; bytes incomplete.
+UI verified for these releases; full public byte comparison incomplete.
+- [1824](audits/release-1824.md):3700/zone.
+- [1738](audits/release-1738.md):3510/zone.
+- [1730](audits/release-1730.md):3490/zone.
+- [1725](audits/release-1725.md):3480/zone.
+- [1718](audits/release-1718.md):3467/zone.
+- [1710](audits/release-1710.md):3455/zone.
+- [1700](audits/release-1700.md):3445/zone.
 - [1597](RELEASE_NOTES_HISTORY_through-1597.md):3312/zone,744 paths.
 - [1583](RELEASE_NOTES_HISTORY_through-1583.md):3278/zone,738 paths.
 - [1568](RELEASE_NOTES_HISTORY_through-1568.md):3248/zone,732 paths.

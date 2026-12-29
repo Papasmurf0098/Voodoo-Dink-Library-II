@@ -1,0 +1,260 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked HTML lines 1197–1418. Normalized factual menu labels; no tasting or vintage stated by this crosswalk. All 36 listed canonical wine records mapped. Menu describes Mannequin as a white blend and describes Chalk Hill by Chardonnay and Russian River; existing independently scoped reference identity remains distinct. Two Laurent-Perrier rows distinguished by Brut versus Rosé. No confirmation of served vintage, current stock, promotion, price, ABV, bottle identity, or ingredients.",
+  "mapped": [
+    {
+      "id": "beeker",
+      "name": "The Seeker Pinot Noir",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Seeker Pinot Noir"
+    },
+    {
+      "id": "meiomi",
+      "name": "Meiomi Pinot Noir",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Meiomi Pinot Noir"
+    },
+    {
+      "id": "eric-louis-pinot-noir",
+      "name": "Eric Louis Pinot Noir",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Eric Louis Pinot Noir"
+    },
+    {
+      "id": "belle-glos-clark-telephone",
+      "name": "Belle Glos Clark & Telephone Pinot Noir",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Belle Glos Clark & Telephone"
+    },
+    {
+      "id": "sterling-vintners",
+      "name": "Sterling Vintner's Collection Merlot",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Sterling Vintners Merlot"
+    },
+    {
+      "id": "terrazas",
+      "name": "Terrazas de los Andes Altos del Plata Malbec",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Terrazas Altos del Plata Malbec"
+    },
+    {
+      "id": "boneshaker",
+      "name": "Boneshaker Old Vine Zinfandel",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Boneshaker Zinfandel"
+    },
+    {
+      "id": "8-years-in-the-desert",
+      "name": "Orin Swift 8 Years in the Desert",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "8 Years in the Desert"
+    },
+    {
+      "id": "abstract",
+      "name": "Orin Swift Abstract",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Abstract red blend"
+    },
+    {
+      "id": "3-finger-jack",
+      "name": "Three Finger Jack East Side Ridge Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "3 Finger Jack Cabernet"
+    },
+    {
+      "id": "josh-cellars",
+      "name": "Josh Cellars Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Josh Cellars Cabernet"
+    },
+    {
+      "id": "martin-ray",
+      "name": "Martin Ray Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Martin Ray Cabernet"
+    },
+    {
+      "id": "mise-en-place",
+      "name": "Textbook 'Mise en Place' Oakville Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Mise en Place Cabernet"
+    },
+    {
+      "id": "silver-oak",
+      "name": "Silver Oak Alexander Valley Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Silver Oak Alexander Valley Cabernet"
+    },
+    {
+      "id": "caymus",
+      "name": "Caymus Napa Valley Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Caymus Napa Valley Cabernet"
+    },
+    {
+      "id": "darioush",
+      "name": "Darioush Signature Cabernet Sauvignon",
+      "family": "Wine",
+      "section": "Wine List · Reds",
+      "menuLabel": "Darioush Napa Valley Cabernet"
+    },
+    {
+      "id": "thomas-schmitt",
+      "name": "Thomas Schmitt Riesling",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Thomas Schmitt Riesling"
+    },
+    {
+      "id": "fleurs-de-prairie",
+      "name": "Fleurs de Prairie Rose",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Fleurs de Prairie Rosé"
+    },
+    {
+      "id": "whispering-angel",
+      "name": "Whispering Angel Rose",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Whispering Angel Rosé"
+    },
+    {
+      "id": "cave-de-lugny-les-charmes",
+      "name": "Cave de Lugny Macon-Lugny 'Les Charmes' Chardonnay",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Cave de Lugny Les Charmes"
+    },
+    {
+      "id": "proverb",
+      "name": "Proverb Chardonnay California",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Proverb Chardonnay"
+    },
+    {
+      "id": "chalk-hill",
+      "name": "Chalk Hill Chardonnay",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Chalk Hill Chardonnay"
+    },
+    {
+      "id": "barone-fini",
+      "name": "Barone Fini Pinot Grigio",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Barone Fini Pinot Grigio"
+    },
+    {
+      "id": "santa-margherita",
+      "name": "Santa Margherita Pinot Grigio",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Santa Margherita Pinot Grigio"
+    },
+    {
+      "id": "kim-crawford",
+      "name": "Kim Crawford Sauvignon Blanc",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Kim Crawford Sauvignon Blanc"
+    },
+    {
+      "id": "wither-hills",
+      "name": "Wither Hills Sauvignon Blanc",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Wither Hills Sauvignon Blanc"
+    },
+    {
+      "id": "far-niente",
+      "name": "Far Niente Chardonnay",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Far Niente Chardonnay"
+    },
+    {
+      "id": "mannequin",
+      "name": "Orin Swift Mannequin Chardonnay",
+      "family": "Wine",
+      "section": "Wine List · Whites",
+      "menuLabel": "Mannequin white blend"
+    },
+    {
+      "id": "laurent-perrier-brut-champagne",
+      "name": "Laurent-Perrier La Cuvee Brut Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Laurent-Perrier Brut Champagne"
+    },
+    {
+      "id": "opera-prima",
+      "name": "Opera Prima Brut Sparkling Wine",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Opera Prima sparkling wine"
+    },
+    {
+      "id": "perrier-jouet",
+      "name": "Perrier-Jouet Grand Brut Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Perrier-Jouët Brut Champagne"
+    },
+    {
+      "id": "taittinger",
+      "name": "Taittinger Brut Reserve Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Taittinger Brut Champagne"
+    },
+    {
+      "id": "veuve-clicquot-yellow-label",
+      "name": "Veuve Clicquot Yellow Label Brut Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Veuve Clicquot Yellow Label"
+    },
+    {
+      "id": "veuve-clicquot-rose",
+      "name": "Veuve Clicquot Rose Brut Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Veuve Clicquot Rosé"
+    },
+    {
+      "id": "laurent-perrier-rose-brut",
+      "name": "Laurent-Perrier Cuvee Rose Brut Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Laurent-Perrier Rosé Brut"
+    },
+    {
+      "id": "moet-chandon",
+      "name": "Moet & Chandon Imperial Brut Champagne NV",
+      "family": "Wine",
+      "section": "Wine List · Bubbles",
+      "menuLabel": "Moët & Chandon Brut Champagne"
+    }
+  ]
+}

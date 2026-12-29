@@ -1,0 +1,168 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked HTML lines 1678–1726, exact listed vodka and gin name references only. Normalized factual menu labels; manufacturer expression, market and currently served bottle not confirmed. Belvedere name does not establish Organic version; Stoli Elite mapped to existing elit reference only. Neither historical Plymouth Gin nor Plymouth Sloe Gin promoted. No inference of stock, strength, ingredients, price, availability or tasting.",
+  "mapped": [
+    {
+      "id": "belvedere-organic-vodka",
+      "name": "Belvedere Organic Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Belvedere"
+    },
+    {
+      "id": "chopin-potato-vodka",
+      "name": "Chopin Potato Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Chopin"
+    },
+    {
+      "id": "grey-goose-vodka",
+      "name": "Grey Goose Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Grey Goose"
+    },
+    {
+      "id": "svedka-vodka",
+      "name": "SVEDKA Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Svedka"
+    },
+    {
+      "id": "ketel-one-vodka",
+      "name": "Ketel One Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Ketel One"
+    },
+    {
+      "id": "skyy-vodka",
+      "name": "SKYY Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Skyy"
+    },
+    {
+      "id": "elit-vodka-by-stoli",
+      "name": "elit Vodka by Stoli",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Stoli Elite"
+    },
+    {
+      "id": "stoli-vanil",
+      "name": "Stoli Vanil",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Stoli Vanilla"
+    },
+    {
+      "id": "titos-handmade-vodka",
+      "name": "Tito's Handmade Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Tito's Handmade"
+    },
+    {
+      "id": "wheatley-vodka",
+      "name": "Wheatley Vodka",
+      "family": "Spirit",
+      "category": "Vodka",
+      "section": "Spirits · Vodka",
+      "menuLabel": "Wheatley"
+    },
+    {
+      "id": "aviation-american-gin",
+      "name": "Aviation American Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Aviation"
+    },
+    {
+      "id": "beefeater-london-dry-gin",
+      "name": "Beefeater London Dry Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Beefeater"
+    },
+    {
+      "id": "empress-1908-indigo-gin",
+      "name": "Empress 1908 Indigo Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Empress"
+    },
+    {
+      "id": "gray-whale-gin",
+      "name": "Gray Whale Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Gray Whale Gin"
+    },
+    {
+      "id": "hendricks-gin",
+      "name": "Hendrick's Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Hendrick's"
+    },
+    {
+      "id": "monkey-47-schwarzwald-dry-gin",
+      "name": "Monkey 47 Schwarzwald Dry Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Monkey 47"
+    },
+    {
+      "id": "sipsmith-london-dry-gin",
+      "name": "Sipsmith London Dry Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "Sipsmith"
+    },
+    {
+      "id": "st-george-botanivore",
+      "name": "St. George Botanivore",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "St. George Botanivore"
+    },
+    {
+      "id": "st-george-terroir-gin",
+      "name": "St. George Terroir Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "St. George Terroir"
+    },
+    {
+      "id": "the-botanist-islay-dry-gin",
+      "name": "The Botanist Islay Dry Gin",
+      "family": "Spirit",
+      "category": "Gin",
+      "section": "Spirits · Gin",
+      "menuLabel": "The Botanist"
+    }
+  ]
+}
