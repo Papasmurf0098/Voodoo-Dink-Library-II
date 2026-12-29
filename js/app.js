@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1898;
+const APP_REVISION = 1899;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10497,14 +10497,20 @@ function refreshComparisonStudyShortcut(output,left,right){
   slot.innerHTML=comparisonStudyButtonMarkup(choice);slot.hidden=!choice;
 }
 
-// Preserve the exact existing strength display. Only numeric product
-// references receive an evidence status; recipe/vintage/other scopes retain
-// their original text. A linked source is never presented as venue evidence.
+// Keep unconfirmed wine dates and cuvée listings separate from recorded numeric
+// product references. These contextual values never enter ranking or proof.
 function comparisonStrengthMarkup(entries,strength){
   const numeric=entries.some(entry=>strengthScope(entry.strength)==='reference');
-  const cells=entries.map(entry=>{
+  const question=exactNamedDrinkComparison(state.query),proofOnly=question?.unit==='proof-compare'&&exactComparisonPairMatches(question,entries[0].id,entries[1].id);
+  const scoped=proofOnly?[]:entries.map(entry=>getVintageStrengthReference(entry)||getNonVintageStrengthReference(entry));
+  const cells=entries.map((entry,index)=>{
     const value=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(strength(entry))}</p>`;
-    if(strengthScope(entry.strength)!=='reference')return `<div>${value}</div>`;
+    if(strengthScope(entry.strength)!=='reference'){
+      const ref=scoped[index];if(!ref)return `<div>${value}</div>`;
+      const other=getAlternateNonVintageStrengthReference(entry),sourceLabel=ref.vintage?'Documented '+(ref.authority||'producer')+' vintage':ref.kind==='producer'?'Producer specification':'Non-vintage review listing';
+      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeAttribute(label.toLowerCase())} source for ${escapeAttribute(entry.name)} (opens in new tab)">${escapeHtml(label)} source ↗</a>`;
+      return `<div data-wine-scoped-strength>${value}<p class="compare-strength-status">${escapeHtml(ref.scopeLabel+' · '+ref.abv+'% ABV')}. ${escapeHtml(sourceLabel)} only; not the current venue bottle.</p>${sourceLink(ref,ref.vintage?'Vintage':ref.kind==='producer'?'Producer':'NV review')}${other?`<p class="compare-strength-status">${escapeHtml(other.scopeLabel+' · '+other.abv+'% ABV')}. Other listing; check bottle.</p>${sourceLink(other,'Other listing')}`:''}</div>`;
+    }
     const {status,label,source}=productStrengthEvidenceInfo(entry);
     const alternate=getAlternateStrengthReference(entry);
     const recorded=alternate?referenceStrengthEvidence(entry).matching.find(item=>item.url!==alternate.url):null;
@@ -10513,11 +10519,11 @@ function comparisonStrengthMarkup(entries,strength){
     const recordedLink=recorded?`<a class="training-source-link" href="${escapeAttribute(safeUrl(recorded.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${recordedLabel.toLowerCase()} for ${escapeAttribute(entry.name)} (opens in new tab)">${recordedLabel} ↗</a>`:'';
     return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(alternate?numericQuestionQualification(entry,Number.isFinite(entry.strength.proof)):label)}</p>${link}${recordedLink}</div>`;
   }).join('');
-  const question=exactNamedDrinkComparison(state.query),difference=question&&!question.practice&&['abv-compare','proof-compare'].includes(question.unit)&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactNumericComparisonAnswer(entries[0],entries[1],question.unit,question.direction).difference:'';
+  const difference=question&&!question.practice&&['abv-compare','proof-compare'].includes(question.unit)&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactNumericComparisonAnswer(entries[0],entries[1],question.unit,question.direction).difference:'';
   const general=!question||!question.unit&&exactComparisonPairMatches(question,entries[0].id,entries[1].id);
   const manualDifferences=general?['abv-compare','proof-compare'].map(unit=>exactNumericComparisonAnswer(entries[0],entries[1],unit).difference).filter(Boolean):[];
   const manualDifference=manualDifferences.length?'<p id="compareManualStrengthDifference" class="comparison-hint">'+escapeHtml(manualDifferences.join(' · '))+'</p>':'';
-  return `<div class="compare-row" id="compareStrengthReference"><h4 id="compareStrengthHeading" tabindex="-1">Strength reference</h4><div class="compare-columns">${cells}</div>${difference?'<p id="compareStrengthDifference" class="comparison-hint">'+escapeHtml(difference)+'</p>':''}${manualDifference}${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}<button type="button" class="text-button compare-return-overview" data-action="compare-return-strength" aria-controls="compareHeading">Back to comparison top ↑</button></div>`;
+  return `<div class="compare-row" id="compareStrengthReference"><h4 id="compareStrengthHeading" tabindex="-1">Strength reference</h4><div class="compare-columns">${cells}</div>${difference?'<p id="compareStrengthDifference" class="comparison-hint">'+escapeHtml(difference)+'</p>':''}${manualDifference}${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}${scoped.some(Boolean)?'<p class="compare-strength-caveat">Separate wine references, not a numeric ranking. Confirm the actual bottle and label.</p>':''}<button type="button" class="text-button compare-return-overview" data-action="compare-return-strength" aria-controls="compareHeading">Back to comparison top ↑</button></div>`;
 }
 
 // Keep material verification alongside the compared reference strengths.
