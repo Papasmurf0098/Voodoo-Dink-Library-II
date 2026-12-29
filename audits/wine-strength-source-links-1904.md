@@ -1,0 +1,5 @@
+# Compact wine strength source controls · candidate 1904
+
+In actual release 1898 Chrome QA at 320×568, doubled root text, the last source link in Perrier-Jouët's dated-versus-product evidence reader was 283px high. Long visible source titles repeat the named scope already present directly above the source and in each explanatory record.
+
+Only the separate vintage/unvintaged strength reader now uses precise short visible link labels ("Vintage source", "Review source", "Producer source", "Other listing"); all retain the full original exact title in the accessible name and native title, with the visible label included in the accessible name, original URL/target/rel unchanged, source type/date and qualification unchanged. The exact source title remains in public label copies and normal source displays. General source list markup and all other evidence links are unaffected. Source targets retain existing minimum touch height and wrap; no font-size reduction. Validating the new actual height requires a published browser rerun; only label-length and synthetic semantic tests are verified here.
