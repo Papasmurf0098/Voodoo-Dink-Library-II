@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1752;
+const APP_REVISION = 1753;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -14493,6 +14493,7 @@ function suspendPendingCandidateChecklist(){
 }
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
+  const focused=wrap.contains(document.activeElement);
   const mode=labelChecklistMode(),candidates=mode==='candidates';
   const members=studyRound||state.selectedId||candidates&&(searchTimer||searchComposing)?[]:labelChecklistMembers(mode,results),key=mode+(candidates?':'+state.strengthScope:'')+'|'+members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
@@ -14507,6 +14508,10 @@ function renderLabelChecklistExport(results=null){
   // action area; no separate private list or extra management screen.
   const home=document.querySelector(candidates?'#labelChecklistCandidatesHome':'#labelChecklistSavedHome');
   if(home&&home.nextElementSibling!==wrap)home.after(wrap);
+  // An external group or favorite edit can hide this entire control while
+  // its trigger has keyboard focus. Recover to results without opening or
+  // focusing another private action; keep active readers and study intact.
+  if(!members.length&&focused&&!state.selectedId&&!studyRound&&!elements.catalogDeck.hidden)elements.resultCount.focus({preventScroll:true});
   return members;
 }
 function labelConflictSourceLines(entry,conflict){
