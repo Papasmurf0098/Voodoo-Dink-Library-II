@@ -51,6 +51,6 @@ test('the existing menu-question guide teaches explicit meal suffixes with expli
  try{
   u.click('#searchQuestionHelp summary');
   assert.match(u.$('#searchQuestionHelp .search-question-group').textContent,/at lunch, at dinner or at brunch.*How many ounces is Filet at dinner\?.*without borrowing another meal or special/is);
-  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,74);
+  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,76);
  }finally{u.close();}
 });

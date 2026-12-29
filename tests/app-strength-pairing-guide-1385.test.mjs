@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import{moun
 const q='Which bourbons under 100 proof pair with Filet?',separate='Which bourbons under 100 proof pair with Filet and Brick Oven Roasted Chicken?';
 test('existing pairing question guide offers one exact reference-strength example without changing earlier IDs',async()=>{
  const u=await mount('');try{u.click('#searchQuestionHelp summary');const h=u.$('#searchQuestionHelp'),buttons=[...h.querySelectorAll('[data-action="search-question-example"]')],example=buttons.find(b=>b.textContent===q);
- assert.ok(example);assert.equal(example.dataset.example,'64');assert.equal(buttons.length,74);assert.deepEqual(buttons.map(b=>Number(b.dataset.example)).sort((a,b)=>a-b),Array.from({length:74},(_,i)=>i));assert.equal(buttons.find(b=>b.textContent==='Which bourbons under 100 proof have vanilla on the palate?').dataset.example,'63');
+ assert.ok(example);assert.equal(example.dataset.example,'64');assert.equal(buttons.length,76);assert.deepEqual(buttons.map(b=>Number(b.dataset.example)).sort((a,b)=>a-b),Array.from({length:76},(_,i)=>i));assert.equal(buttons.find(b=>b.textContent==='Which bourbons under 100 proof have vanilla on the palate?').dataset.example,'63');
  const group=example.closest('.search-question-group');assert.equal(group.getAttribute('aria-label'),'Pairing questions');assert.match(group.textContent,/recorded numeric product references.*not verified venue strength.*separate.*same numeric/is);
  example.click();await until(()=>!u.$('#pairingQuestionJump').hidden);assert.equal(u.$('#pairingQuestionJump').dataset.count,'5');assert.equal(u.$('#pairingQuestionJump').dataset.budget,'under 100 proof');
  }finally{u.close();}
