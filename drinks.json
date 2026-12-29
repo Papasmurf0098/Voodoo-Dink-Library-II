@@ -55755,8 +55755,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "The reference wine’s broad, velvety texture offers an accompaniment to crab cake; citrus and acacia aromas add an aromatic contrast to Creole mustard.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference Chardonnay’s broad, velvety palate may accompany crab cake; citrus and acacia aroma offer a contrasting aromatic direction with Creole mustard.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://cave-lugny.com/boutique/produit/14/macon-lugny-les-charmes.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Mâcon-Lugny Les Charmes French-language winery reference describes hazelnut, honey, acacia and citrus nose; broad, rich and velvety, subtly spiced palate; no separate finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact named winery reference, not venue bottle or verified vintage. Citrus, acacia and hazelnut are nose descriptors, not separately confirmed palate fruit or ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "raw-oysters",
@@ -56418,8 +56428,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "If the bottle is the Valdadige reference, honeydew and ripe apple provide fruit contrast to crab cake; bright acidity contrasts with the sauce’s richness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the bottle is the Valdadige Pinot Grigio, honeydew and apple palate may contrast crab cake and mustard sauce; the cited bright acidity is a different direction. Confirm the label.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.baronefiniwines.com/our-wines/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Valdadige describes flowers and lemon aroma, honeydew, ripe apple and mineral palate, and lingering crispness; the Alto Adige description differs.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Valdadige producer reference only, not Alto Adige or verified venue bottle/vintage. Do not assign its acidity, flavors or crispness to a different expression; no acid measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "raw-oysters",
@@ -56611,8 +56631,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Golden Delicious apple aroma and the reference’s bright, dry style offer an accompaniment to crab cake and Creole mustard.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer-described bright, dry palate may contrast crab cake and mustard sauce; Golden Delicious apple aroma adds a fruit direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes Golden Delicious apple in the aroma, clean bright well-balanced dry palate, but does not specify that apple as a distinct palate note or separate finish length.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core named producer reference, not verified venue vintage. Dry style or balanced acidity is sensory characterization, not measured sugar or acid. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "raw-oysters",
@@ -61582,8 +61612,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Lemon freshness offsets the crab cake’s richness without strong tannin.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The historic build’s lemon, strawberry and honey suggest a tart-sweet contrast to crab cake and mustard sauce; basil offers an aromatic direction. Confirm current mix and sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/saint-vallencourt.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet p.9 lists strawberry puree, muddled basil, honey syrup and lemon; liquid measures sum to listed 4.25 oz batch. Current menu specifies orange blossom honey; sheet says honey syrup.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original training sheet recipe expectations, not direct tasting, measured dilution, finished serving or current build. 4.25 oz is the sum of documented liquid ingredients, not finished volume or measured ABV. Preserve the different honey wording. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -62804,8 +62844,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Lemon and bubbles offset the crab cake’s richness; floral lavender adds an aromatic contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The training recipe’s lemon, lavender syrup and Champagne suggest a tart, floral, effervescent contrast to crab cake and Creole mustard. Confirm current build and sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/lavender-love.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Training sheet p.12 and menu agree on gin, lavender syrup, lemon and Champagne; sheet records BTG Champagne and Love Powder without makeup.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact training build and ingredient-based expectations, not direct tasting or verified current preparation. No Champagne brand, gin expression, Love Powder composition, measured carbonation or finished strength inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -66247,8 +66297,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "The tripel’s fruit-and-spice profile can stand beside Creole mustard and crab cake.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s fruit and spice palate and dry finish could accompany crab cake and Creole mustard. Mild hop bitterness may be more noticeable if the mustard is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.unibroue.com/en-ca/beers/classics/la-fin-du-monde",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes flowers, fresh bread, honey, coriander and malt nose; grain, fruit, spice and mild hop bitterness palate; smooth dry finish; separate body not established.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named tripel producer reference, not verified venue bottle or heat, measured bitterness or exact serving. Honey and spice are recorded sensory language, not recipe claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66856,8 +66916,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Light malt and carbonation leave room for crab and mustard sauce.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The product reference’s light body, malt sweetness and crisp bitterness may contrast crab cake and Creole mustard without adding a heavier texture.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=4",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "April 2024 trade profile describes subtle citrus and trace malt sweetness aroma, malt sweetness, light fruit and crisp bitterness palate, light body and smooth crisp finish.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Michelob Ultra 2024 trade sheet reference, not verified venue pour or variants; no measured sugar, bitterness, calories or carbonation claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "frenchmen-fried-oysters",
@@ -67997,8 +68067,18 @@
           {
             "dishId": "crab",
             "name": "Jumbo Lump Crab Cake",
-            "reason": "Lemon freshness balances the crab cake, while honey adds a sweet contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed strawberry, lemon and honey suggest a tart-sweet non-alcoholic contrast to crab cake and Creole mustard. Confirm the current drink and desired sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Venue menu corroborates strawberry, lemon and honey for the Vicki Vallencourt. Basil is only from a supplied prior recipe expectation; no direct tasting, exact formula, measures or finish verified.",
+              "dishFacts": "Regular Jumbo Lump Crab Cake menu lists Creole Mustard Sauce, Succotash and Frisée. The retrieved menu does not establish sauce formula, heat, cake binder, ingredients in the succotash, exact preparation or portion; distinct from Brunch Crabcake Benedict.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu-labelled mocktail ingredient-based expectation, not actual tasting or measured sweetness/strength. Basil is from prior recipe context, not current menu confirmation; do not imply allergen clearance or a measured zero alcohol result. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "biscuits",
