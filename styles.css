@@ -1448,3 +1448,10 @@ details[data-pairing-evidence-dish] { min-width: 0; overflow-wrap: anywhere; }
 details[data-pairing-evidence-dish] summary,
 details[data-pairing-evidence-dish] p { font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
 details[data-pairing-evidence-dish] .source-links a { display: flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.4; }
+
+/* Reclaim nested horizontal gutter only for the foremost requested pairing.
+   Text, source scope, links, focus and 44px controls are unchanged. */
+@media (max-width: 540px) {
+  .pairing-group--requested-evidence { padding-inline: 11px; }
+  .pairing-group--requested-evidence > .profile-price-lookup { padding-inline: 8px; }
+}
