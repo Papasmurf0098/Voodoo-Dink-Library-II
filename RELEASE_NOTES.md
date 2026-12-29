@@ -3,7 +3,8 @@
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·[Index](README.md)
 
 - [1834](audits/release-1834.md):3725/zone,57 paths; UI unavailable.
-UI verified for these releases; full public byte comparison incomplete.
+UI verified below; full byte coverage incomplete.
+- [1846](audits/release-1846.md):3750/zone,53 paths.
 - [1841](audits/release-1841.md):3741/zone,55 paths.
 - [1824](audits/release-1824.md):3700/zone.
 - [1738](audits/release-1738.md):3510/zone.
