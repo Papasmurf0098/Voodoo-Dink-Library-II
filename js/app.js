@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1853;
+const APP_REVISION = 1854;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11228,13 +11228,15 @@ function relatedPairingFromTrigger(id,trigger){
   return {source:source.id,target:id,dishIds,route:relatedPairingRoute()};
 }
 function relatedProfileDishScope(entry){
-  if(studyRound||state.foodUnavailable||state.pendingDish||state.dishLegacy||entry.menu?.status!=='listed')return [];
+  if(studyRound||state.foodUnavailable||state.pendingDish||state.dishLegacy||entry?.menu?.status!=='listed')return [];
   const related=relatedPairingCheckpoint(entry);
   if(related)return related.dishes;
   if(history.state?.voodoo?.relatedPairing)return [];
   const kind=returnOrigin?.kind;
   let candidates=[];
   if(kind==='pairing-shortlist'){const request=shortlistProfilePairing(entry);if(!request)return [];candidates=[request.dish,request.second].filter(Boolean);}
+  else if(kind==='drink-question'&&returnOrigin.mode==='pairing-check'){const check=exactDrinkDishPairingCheck(state.query);if(returnId!==entry.id||check?.entry.id!==entry.id||check.dish.id!==returnOrigin.dish||!check.pair)return [];candidates=[check.dish];}
+  else if(kind==='strength-shortlist-gap'){if(!shortlistGapProfileReference(entry))return [];const request=resolveNamedPairingQuestion(state.query);if(!request?.dish)return [];candidates=[request.dish,request.second].filter(Boolean);}
   else if(kind==='table-separate'){const separate=tableSeparateProfileContext(entry);if(!separate)return [];candidates=[separate.dish];}
   else if(kind==='table-pairing'||kind==='regular-price-member'){const shared=tableProfileSecondary(entry);if(shared)candidates=[shared.primary,shared.dish];}
   if(!candidates.length){const primary=primaryServicePairing(entry);if(primary)candidates=[{id:primary.dishId}];}
