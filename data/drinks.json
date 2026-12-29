@@ -69638,8 +69638,18 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Sweet-tart carbonation contrasts with the fried coating; charred lemon links the acidic flavors.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the original is served, expected sweet-tart character and bubbles could contrast the fried coating and charred lemon. A menu-listed non-alcoholic choice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies the original Energy Drink; the restaurant menu lists Red Bull separately from Sugar-free Red Bull and Red Bull Watermelon. No detailed producer tasting profile is supplied.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Energy Drink reference only, not Zero, Sugarfree or a named fruit edition; sweet-tart character is a sensory expectation, not manufacturer tasting data, and bubbles are a product-style expectation. Menu designation is not independent alcohol-content verification. No claim of heat relief, nutritional amount, or dietary suitability. Confirm the actual label and preparation."
+            }
           },
           {
             "dishId": "burger",
@@ -69804,8 +69814,18 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Sweet-tart carbonation contrasts with the fried coating; charred lemon links the acidic flavors.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the original Sugarfree is served, expected sweet-tart character and bubbles could contrast the fried coating, with charred lemon providing citrus on the plate. A menu-listed non-alcoholic choice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies Sugarfree as its sugar-free original-style product, distinct from flavored Sugarfree editions; the menu separately lists Sugar-free Red Bull. No detailed producer tasting profile is supplied.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Sugarfree reference only, not Red Bull Zero or any flavored Sugarfree edition. Sweet-tart character is an expectation, not manufacturer tasting data; bubbles are a product-style expectation. Menu designation is not independent alcohol-content verification. No claim of heat relief, nutritional amount, or dietary suitability. Confirm the actual label and preparation."
+            }
           },
           {
             "dishId": "burger",
@@ -71761,9 +71781,18 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Watermelon flavor offers a fruit contrast to fried gator; carbonation contrasts with fried coating. Editorial suggestion.",
+            "reason": "Watermelon flavor could offer a fruit contrast to the savory fried coating; a carbonated serving may supply a contrasting texture. A menu-listed non-alcoholic choice.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/questions/what-s-the-difference-between-the-red-bull-energy-drink-and-the-red-bull-editions",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies the Red Edition as watermelon-flavored, separate from other editions; its earlier launch page also identifies a historical sugarfree watermelon edition. The menu lists Red Bull Watermelon without specifying a variant.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Watermelon reference only; regular or sugarfree status is not confirmed by the menu, nor is the current can, sugar/caffeine amount, serving volume or actual sweetness. No real fruit ingredient claim; bubbles are a product-style expectation. Menu designation is not independent alcohol-content verification. No claim of heat relief, nutritional amount, or dietary suitability. Confirm the actual label and preparation."
+            }
           },
           {
             "dishId": "burger",
