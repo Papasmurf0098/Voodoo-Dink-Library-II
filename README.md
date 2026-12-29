@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified1529: [PR346](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/346),3154 tests/zone,708 paths. Exact budget+taste comparison and recall; iPhone unverified.
+Verified1541: [PR348](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/348),3191 tests/zone,720 paths. Focused exact price+tasting answer and stage recall; iPhone unverified.
 
 ## Quick guide
 
@@ -151,3 +151,4 @@ After verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TAR
 - [1513](README_HISTORY_through-1513.md)[H](NEXT_SESSION_HISTORY_through-1513.md)[B](BACKLOG_HISTORY_through-1513.md)[M](METRICS_HISTORY_through-1513.md)[N](RELEASE_NOTES_HISTORY_through-1513.md)[X](audits/docs-archive-through-1513.json)
 - [1519](README_HISTORY_through-1519.md)[H](NEXT_SESSION_HISTORY_through-1519.md)[B](BACKLOG_HISTORY_through-1519.md)[M](METRICS_HISTORY_through-1519.md)[N](RELEASE_NOTES_HISTORY_through-1519.md)[X](audits/docs-archive-through-1519.json)
 - [1529](README_HISTORY_through-1529.md)[H](NEXT_SESSION_HISTORY_through-1529.md)[B](BACKLOG_HISTORY_through-1529.md)[M](METRICS_HISTORY_through-1529.md)[N](RELEASE_NOTES_HISTORY_through-1529.md)[X](audits/docs-archive-through-1529.json)
+- [1541](README_HISTORY_through-1541.md)[H](NEXT_SESSION_HISTORY_through-1541.md)[B](BACKLOG_HISTORY_through-1541.md)[M](METRICS_HISTORY_through-1541.md)[N](RELEASE_NOTES_HISTORY_through-1541.md)[X](audits/docs-archive-through-1541.json)

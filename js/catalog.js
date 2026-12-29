@@ -1523,11 +1523,24 @@ function regularPriceOverviewQuery(query){
   if(/^(?:drinks?|beverages?)$/.test(subject))return {kind:'overview',extreme};
   return Object.hasOwn(DRINK_QUESTION_FAMILIES,subject)?{kind:'overview',extreme,family:DRINK_QUESTION_FAMILIES[subject]}:null;
 }
+// Natural "taste like/of" is an affirmative recorded Palate question,
+// including a currency-free price comparison. Rewrite only exact grammar;
+// a named explicit stage or conjunction in the taste phrase is not inferred.
+function priceOverviewImpliedTasting(raw,stage='Palate'){
+  if(raw.length>160||/\b(?:on|in) the (?:palate|aroma|body|finish)\b/i.test(raw))return '';
+  const first=/^((?:what|which)\s+.+?)\s+(?:and|that)\s+tastes?\s+(?:like|of)\s+([a-z0-9]+(?: [a-z0-9]+)*)$/i.exec(raw);
+  const last=!first&&/^((?:what|which)\s+.+?)\s+tastes?\s+(?:like|of)\s+([a-z0-9]+(?: [a-z0-9]+)*?)\s+and\s+(.+)$/i.exec(raw);
+  const match=first||last;
+  if(!match||!regularPriceOverviewQuery(first?match[1]:match[1]+' '+match[3])||positiveReferenceGroups(normalizeText(match[2]))?.sets.length!==1)return '';
+  const phrase=match[2]+' '+(stage==='Palate'?'on':'in')+' the '+stage.toLowerCase();
+  return first?match[1]+' and have '+phrase:match[1]+' have '+phrase+' and '+match[3];
+}
 export function parseRegularDrinkPriceQuery(query){
   // Currency-free exact superlatives are treated separately; ordinary
   // name searches and unrelated text are not price queries.
   if(!String(query||'').includes('$')){
     const raw=String(query||'').trim().replace(/\?$/,'').trim();
+    const implied=priceOverviewImpliedTasting(raw);if(implied)return parseRegularDrinkPriceQuery(implied);
     // Exact tasting criteria may restrict the existing like-for-like price
     // overview. No currency threshold or global rank is inferred.
     const first=raw.length<=160?/^((?:what|which)\s+.+?)\s+and\s+(?:has|have)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)$/i.exec(raw):null;
@@ -1588,7 +1601,7 @@ export function changePriceTastingStageQuery(query,stage){
   const priceAfter=/(?:on|in) the (?:palate|aroma|body|finish)(?=\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
   const implied=/(?:that\s+)?(tastes?)\s+(?:like|of)\s+([a-z0-9]+(?: [a-z0-9]+)*?)(?=$|\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
   const overviewAfter=/(?:on|in) the (?:palate|aroma|body|finish)(?=\s+and\s+(?:are|is|costs?|has|have)\b)/i;
-  const revised=terminal.test(raw)?raw.replace(terminal,wording):priceAfter.test(raw)?raw.replace(priceAfter,wording):parsed.kind==='overview'?raw.replace(overviewAfter,wording):
+  const revised=terminal.test(raw)?raw.replace(terminal,wording):priceAfter.test(raw)?raw.replace(priceAfter,wording):parsed.kind==='overview'?(priceOverviewImpliedTasting(raw,stage)||raw.replace(overviewAfter,wording)):
     raw.replace(implied,(_,verb,phrase)=>(/^show/i.test(raw)?'with':verb.toLowerCase()==='tastes'?'has':'have')+' '+phrase+' '+wording);
   const target=revised+'?';
   const next=parseRegularDrinkPriceQuery(target);

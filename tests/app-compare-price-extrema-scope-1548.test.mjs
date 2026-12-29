@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount} from './app-fixture.mjs';
+const lowest='Which beers are cheapest and have citrus on the palate?',highest='Which beers are most expensive and have honey in the aroma?',budget='Which beers under $8 have citrus on the palate?',scope='[data-action="compare-library-scope"]';
+const setQuery=(u,q)=>{const f=u.$('#compareSearch');f.value=q;f.dispatchEvent(new u.win.Event('input',{bubbles:true}));};
+const checkStatus=u=>{const t=u.$('#compareStatus').textContent;assert.match(t,/alphabetical.*not a price rank/i);assert.match(t,/Library.*comparable placements.*no budget set/i);};
+test('local compare extrema shows unranked exact tasting candidates in alphabetical order',async()=>{const u=await mount('?drink=bud-light');try{
+ if(!u.$('#profileCompare').open)u.click('#profileCompare summary');setQuery(u,lowest);checkStatus(u);assert.match(u.$('#compareStatus').textContent,/Palate phrase: citrus/);const ids=[...u.win.document.querySelectorAll('#compareResults [data-compare-id]')].map(b=>b.dataset.compareId);assert.deepEqual(ids,['funky-buddha-floridian','voodoo-ranger']);
+ setQuery(u,highest);checkStatus(u);assert.match(u.$('#compareStatus').textContent,/Aroma phrase: honey/);assert.match(u.$('#compareResults').textContent,/Corona Light.*La Fin du Monde/is);
+ setQuery(u,budget);assert.doesNotMatch(u.$('#compareStatus').textContent,/not a price rank|no budget set/i);assert.match(u.$('#compareStatus').textContent,/Published regular price lookup/);
+ }finally{u.close()}});
+test('inherited exact Library extrema clarifies that comparison candidates are not a price ranking',async()=>{const u=await mount('?drink=funky-buddha-floridian&q='+encodeURIComponent(lowest));try{if(!u.$('#profileCompare').open)u.click('#profileCompare summary');u.click(scope);checkStatus(u);assert.match(u.$('#compareStatus').textContent,/Using the current library price and tasting question/);assert.match(u.$('#compareResults').textContent,/Voodoo Ranger Juicy Haze IPA/);}finally{u.close()}});
