@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1749;
+const APP_REVISION = 1754;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1512,7 +1512,7 @@ function bindEvents() {
     if(programBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(programBack.originRoute,()=>{window.scrollTo({top:state.scrollY,behavior:'auto'});const sectionButton=document.querySelector('#sectionProgramReferenceOpen'),dayButton=document.querySelector('#venueDayQueryJump');const related=document.querySelector('#relatedBeverageProgram');const target=programBack.kind==='related-beverage'&&!related.hidden&&!related.disabled?related:programBack.kind==='day-query'&&!dayButton.hidden&&!dayButton.disabled?dayButton:programBack.kind==='food'&&document.querySelector('#dishLookup').open&&!document.querySelector('#dishLookup').hidden?document.querySelector('#dishServiceSelect'):programBack.kind==='section'&&!sectionButton.hidden&&!sectionButton.disabled?sectionButton:elements.filterToggle;target.focus({preventScroll:true});});
     }
-    if(labelReturnRoute===location.pathname+location.search&&!state.selectedId&&isLabelCheckScope(state.strengthScope)){
+    if(labelReturnRoute===location.pathname+location.search&&!state.selectedId&&isLabelQueueCandidateScope(state.strengthScope)){
       scheduleCollectionReturnFocus(labelReturnRoute,()=>{window.scrollTo({top:state.scrollY,behavior:'auto'});const button=document.querySelector('[data-action="review-label-candidates-queue"]');(button&&!button.hidden&&!button.disabled?button:elements.resultCount).focus({preventScroll:true});});
     }
   });
@@ -2674,7 +2674,7 @@ function handleClick(event) {
     if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'label-check-card') {
     const id=actionTarget.dataset.labelCheckId,card=actionTarget.closest('[data-card-id]');
-    if(searchTimer||studyRound||state.selectedId||!isLabelCheckScope(state.strengthScope)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||!renderedCardIds?.includes(id)||
+    if(searchTimer||searchComposing||studyRound||state.selectedId||!isLabelQueueCandidateScope(state.strengthScope)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||!renderedCardIds?.includes(id)||
        !elements.catalogDeck.contains(actionTarget)||card?.dataset.cardId!==id||actionTarget!==card.querySelector('[data-label-check-id]')||
        !getFiltered().some(entry=>entry.id===id&&needsLabelCheck(entry)))return;
     const focused=document.activeElement===actionTarget;
@@ -3092,7 +3092,7 @@ function handleClick(event) {
     state.strengthScope=target.scope;elements.strengthScopeSelect.value=target.scope;state.visible=PAGE_STEP;syncUrl();renderLibrary();
     (button.hidden||button.disabled?elements.resultCount:button).focus({preventScroll:true});
   } else if (action === 'review-label-candidates-queue') {
-    if(actionTarget!==document.querySelector('[data-action="review-label-candidates-queue"]')||!usableLabelQueueAction(actionTarget)||!isLabelCheckScope(state.strengthScope))return;
+    if(actionTarget!==document.querySelector('[data-action="review-label-candidates-queue"]')||!usableLabelQueueAction(actionTarget)||!isLabelQueueCandidateScope(state.strengthScope))return;
     refreshFavoritesFromStorage();refreshGroupsFromStorage();
     if(!labelCheckQueueCount()){refreshLabelCandidateActions();return;}
     const originRoute=location.pathname+location.search,key=groupKey(LABEL_CHECK_GROUP);
@@ -3622,8 +3622,8 @@ function renderLibrary() {
   const focusKey = ['family', 'category', 'scope', 'density'].find((key) => focused?.dataset?.[key]);
   const activeFilter = elements.activeFilters.contains(focused) && focused?.dataset?.filter;
   const emptyAction = elements.catalogDeck.contains(focused) && focused?.closest('.empty-state') && focused?.dataset?.action;
-  const cardKey = elements.catalogDeck.contains(focused) ? ['drinkId', 'favoriteId'].find(key => focused?.dataset?.[key]) : null;
-  const cardAttribute = cardKey === 'drinkId' ? 'data-drink-id' : 'data-favorite-id';
+  const cardKey = elements.catalogDeck.contains(focused) ? ['drinkId', 'favoriteId', 'labelCheckId'].find(key => focused?.dataset?.[key]) : null;
+  const cardAttribute = cardKey === 'drinkId' ? 'data-drink-id' : cardKey === 'labelCheckId' ? 'data-label-check-id' : 'data-favorite-id';
   const oldCardControls = cardKey ? [...elements.catalogDeck.querySelectorAll(`[${cardAttribute}]`)] : [];
   const cardIndex = oldCardControls.indexOf(focused);
   document.body.dataset.family = state.selectedId ? state.entries.find((entry) => entry.id === state.selectedId)?.family : state.family;
@@ -3707,8 +3707,10 @@ function renderLibrary() {
     elements.resultCount.focus({preventScroll:true});
   } else if (cardKey && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
     const controls = [...elements.catalogDeck.querySelectorAll(`[${cardAttribute}]`)];
+    // An externally removed label-check card must not focus an unrelated
+    // save/remove action. The exact control or the stable result count is safe.
     const target = controls.find(node => node.dataset[cardKey] === focused.dataset[cardKey])
-      || controls[Math.max(0, Math.min(cardIndex, controls.length - 1))] || elements.resultCount;
+      || (cardKey !== 'labelCheckId' ? controls[Math.max(0, Math.min(cardIndex, controls.length - 1))] : null) || elements.resultCount;
     target.focus({ preventScroll: true });
   }
   return results;
@@ -4451,7 +4453,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   renderCollectionPriceRecoveryReturn();
   renderStrengthTastingRecoveryReturn();
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,isLabelCheckScope(state.strengthScope),numericStrengthEvidenceActive()]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,isLabelCheckScope(state.strengthScope),isLabelQueueCandidateScope(state.strengthScope),numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
   const sourceFlag=String(Boolean(reference)),countText=reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   // Stable display changes must not rewrite the polite live region.
@@ -4486,7 +4488,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     state.strengthScope==='reference'?'Numeric product references; source cues reflect explicit retrieved evidence, not verified venue strength or serving size.':'',
     sourceMatchedActive?'Numeric product references with retrieved exact matching strength evidence; label-dependent and conflicting samples excluded. Not verified venue pours or alcohol per serving.':'',
     menuNonalcoholicActive?MENU_NONALCOHOLIC_SCOPE_TEXT:'',
-    conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
+    conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg. Save individual profiles to your private Label checks list if needed.':'',
     labelPriorityActive?'Label review order only: exact identity or formulation unresolved first, then menu/product strength conflicts, alternate market/version/sample references, other label checks, and remaining matches. Not a risk, quality, or stock ranking.':'',
     labelCheckActive?(state.strengthScope==='label-identity-needed'?'Exact identity or expression unresolved for these listed profiles; check the exact label or vintage. Not a verified bottle. ':'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. ')+ 'Browsing does not save anything or confirm stock. Identity checks only (when shown) narrows to exact identity or expression gaps; All label checks restores the prior scope. Copy candidate checklist exports all current matching profiles without saving. Save individual profiles separately to your private Label checks list.':''
   ].filter(Boolean).join(' ');
@@ -11316,6 +11318,7 @@ function labelCheckQueueCount(){
 
 // This return marker is local history, never a private group in a URL. It
 // survives an empty queue but not a deliberate unrelated selection.
+function isLabelQueueCandidateScope(scope){return isLabelCheckScope(scope)||scope==='menu-strength-conflict';}
 function validLabelCandidateReturn(marker,targetRoute){
   const key=groupKey(LABEL_CHECK_GROUP);
   if(!marker||marker.group!==key||marker.targetRoute!==targetRoute||history.length<1||state.selectedId||state.scope!=='favorites'||state.pendingDish||
@@ -11323,7 +11326,7 @@ function validLabelCandidateReturn(marker,targetRoute){
     !(state.savedGroup===key||!state.savedGroup&&!state.groups.some(g=>groupKey(g.name)===key))||
     typeof marker.originRoute!=='string'||marker.originRoute.length>1200)return null;
   try{const url=new URL(marker.originRoute,location.origin);if(url.origin!==location.origin||url.pathname!==location.pathname||url.hash||
-     !isLabelCheckScope(url.searchParams.get('strength'))||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
+     !isLabelQueueCandidateScope(url.searchParams.get('strength'))||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
   return marker;
 }
 // Same exact private review can be launched from a service-brief profile.
@@ -11363,8 +11366,11 @@ function refreshLabelCandidateActions(){
   const jump=document.querySelector('[data-action="review-label-candidates-queue"]'),back=document.querySelector('[data-action="return-label-candidates"]');
   if(!jump||!back)return;
   const count=labelCheckQueueCount();
-  const showJump=!studyRound&&!state.selectedId&&isLabelCheckScope(state.strengthScope)&&count>0;
-  const showBack=!studyRound&&history.length>=2&&Boolean(validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search));
+  const showJump=!studyRound&&!state.selectedId&&isLabelQueueCandidateScope(state.strengthScope)&&count>0;
+  const marker=!studyRound&&history.length>=2?validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search):null;
+  const showBack=Boolean(marker);
+  const backLabel=marker&&new URL(marker.originRoute,location.origin).searchParams.get('strength')==='menu-strength-conflict'?'Return to ABV conflicts':'Return to label candidates';
+  if(back.textContent!==backLabel)back.textContent=backLabel;
   for(const [button,show] of [[jump,showJump],[back,showBack]]){
     if(!show&&document.activeElement===button&&!state.selectedId)elements.resultCount.focus({preventScroll:true});
     if(button.hidden===show)button.hidden=!show;
@@ -11380,7 +11386,7 @@ function labelCheckMarkup(entry){
   return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${count&&!studyRound?'':' hidden'}>Review Label checks (${count}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle${recordedStrengthConflict(entry)?' or keg':''}.</small>${!studyRound?`<div class="service-brief-copy"><button type="button" class="text-button service-label-check" data-action="copy-profile-label-checklist" aria-label="Copy label checklist for ${escapeAttribute(entry.name)}" aria-controls="profileLabelCopyFallback" aria-expanded="false">Copy label checklist</button><div id="profileLabelCopyFallback" class="pairing-copy-fallback" hidden><label for="profileLabelCopyText">Public label checklist · select to copy</label><textarea id="profileLabelCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-profile-label-checklist">Hide text</button></div></div>`:''}`;
 }
 function cardLabelCheckMarkup(entry){
-  if(!isLabelCheckScope(state.strengthScope)||!needsLabelCheck(entry))return '';
+  if(!isLabelQueueCandidateScope(state.strengthScope)||!needsLabelCheck(entry))return '';
   const active=hasLabelCheck(entry.id);
   const label=active?'Remove from Label checks':'Save to Label checks';
   return `<button type="button" class="text-button service-label-check card-label-check" data-action="label-check-card" data-label-check-id="${escapeAttribute(entry.id)}" aria-pressed="${active}" aria-label="${escapeAttribute(label+' · '+entry.name)}">${label}</button>`;
@@ -13975,8 +13981,10 @@ function exactServingCopyLines(item){
 function exactFoodCopyProspect(target){
   if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable)return null;
   if(target.kind==='dish-detail'&&target.count===1){
-    const dish=ordinaryFoodCopyDish(target.exactId),rows=document.querySelectorAll('#dishLookupResults [data-action="choose-dish"]');
-    if(!dish||rows.length!==1||rows[0].dataset.dish!==dish.id||rows[0].hidden)return null;
+    const rows=document.querySelectorAll('#dishLookupResults [data-action="choose-dish"]');
+    if(rows.length!==1||rows[0].dataset.dish!==target.exactId||rows[0].hidden)return null;
+    const dish=ordinaryFoodCopyDish(target.exactId);
+    if(!dish)return selectedSpecialFoodCopyProspect(target.exactId,true);
     const text=['Recorded menu detail',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
       dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
       ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
@@ -14052,27 +14060,27 @@ function selectedFoodCopyQueryAllowed(){
   const drink=exactListedDrinkName(query);
   return Boolean(drink&&!exactListedDishName(query)&&drink.pairings?.restaurant?.some(pair=>pair.dishId===state.dish));
 }
-function selectedSpecialFoodCopyProspect(){
-  const dish=state.food.find(row=>row.id===state.dish&&row.status==='listed');
+function selectedSpecialFoodCopyProspect(dishId=state.dish,detail=false){
+  const dish=state.food.find(row=>row.id===dishId&&row.status==='listed');
   if(!dish||!safeUrl(dish.sourceUrl)||!dish.checkedAt||!dish.components?.trim())return null;
   let evidence=[];
   if(['cajun-fries-lunch-special','fried-chicken-lunch-special'].includes(dish.id)&&dish.service==='Monday–Friday special (Open–3 PM)'){
     const choice=exactLunchChoiceEvidence(dish),combo=getPublishedLunchComboScope(dish,'','program:you-pick-2');
     if(!choice?.group||!choice.specialComponents||!safeUrl(choice.sourceUrl))return null;
     evidence=[lunchChoiceLabel(choice.group),choice.detail,'Choice source: '+safeUrl(choice.sourceUrl)+' · checked '+choice.checkedAt,
-      ...(combo&&safeUrl(combo.sourceUrl)?['Standard combination price: '+combo.rate+' · '+combo.scope+' · checked '+combo.checkedAt,combo.detail,'Combination price source: '+safeUrl(combo.sourceUrl)]:['Standard combination price needs recheck; no individual price inferred.'])];
+      ...(detail?[]:combo&&safeUrl(combo.sourceUrl)?['Standard combination price: '+combo.rate+' · '+combo.scope+' · checked '+combo.checkedAt,combo.detail,'Combination price source: '+safeUrl(combo.sourceUrl)]:['Standard combination price needs recheck; no individual price inferred.'])];
   }else if(dish.id==='thursday-prime-rib'&&dish.service==='Thursday special (Dine-in only)'){
     const note=(dish.serviceEvidence||[]).find(row=>row.label==='Thursday special · October 12, 2026 PDF'&&row.checkedAt===dish.checkedAt&&safeUrl(row.sourceUrl));
     if(!note)return null;
     const rates=getPublishedDishServiceRates(dish).filter(row=>row.programId==='program:prime-rib-thursday'&&!row.groupOnly&&safeUrl(row.sourceUrl));
     evidence=[note.label,note.detail,'Special note source: '+safeUrl(note.sourceUrl)+' · checked '+note.checkedAt,
-      ...rates.flatMap(row=>['Published special price: '+row.rate+' · '+row.scope+' · checked '+row.checkedAt,row.detail,'Special price source: '+safeUrl(row.sourceUrl)])];
-    if(!rates.length)evidence.push('Special price needs recheck; no regular price inferred.');
+      ...(detail?[]:rates.flatMap(row=>['Published special price: '+row.rate+' · '+row.scope+' · checked '+row.checkedAt,row.detail,'Special price source: '+safeUrl(row.sourceUrl)]))];
+    if(!detail&&!rates.length)evidence.push('Special price needs recheck; no regular price inferred.');
   }else return null;
-  const text=['Recorded special menu reference',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,dish.components,
+  const text=[detail?'Recorded special menu detail':'Recorded special menu reference',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,dish.components,
     'Menu source: '+safeUrl(dish.sourceUrl),...evidence,
     'Confirm current service, price, portion, ingredients and preparation. Not a complete recipe or allergen verification; no regular or separate item price inferred.'].join('\n');
-  return {text,action:'copy-exact-food-reference',label:'Copy special menu reference',name:'special menu reference',selected:dish.id,accessibleLabel:'Copy special menu reference for '+dish.name};
+  return {text,action:'copy-exact-food-reference',label:detail?'Copy special menu detail':'Copy special menu reference',name:detail?'special menu detail':'special menu reference',...(detail?{detail:dish.id}:{selected:dish.id}),accessibleLabel:(detail?'Copy special menu detail for ':'Copy special menu reference for ')+dish.name};
 }
 function selectedCombinationCopyProspect(primary,secondary){
   if(!exactLunchTablePair(primary,secondary))return null;
@@ -14453,7 +14461,7 @@ function setGroupMarkup(node, markup) {
 // intentionally do not affect this checklist; no saved edits or network.
 function labelChecklistMode(){
   if(state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))return 'saved';
-  return (isLabelCheckScope(state.strengthScope)||state.strengthScope==='menu-strength-conflict')?'candidates':'';
+  return isLabelQueueCandidateScope(state.strengthScope)?'candidates':'';
 }
 function labelChecklistMembers(mode=labelChecklistMode(),results=null){
   if(mode==='candidates')return (results??getFiltered()).filter(entry=>!entry.duplicateOf&&needsLabelCheck(entry));
@@ -14489,6 +14497,7 @@ function suspendPendingCandidateChecklist(){
 }
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
+  const focused=wrap.contains(document.activeElement);
   const mode=labelChecklistMode(),candidates=mode==='candidates';
   const members=studyRound||state.selectedId||candidates&&(searchTimer||searchComposing)?[]:labelChecklistMembers(mode,results),key=mode+(candidates?':'+state.strengthScope:'')+'|'+members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
@@ -14503,6 +14512,10 @@ function renderLabelChecklistExport(results=null){
   // action area; no separate private list or extra management screen.
   const home=document.querySelector(candidates?'#labelChecklistCandidatesHome':'#labelChecklistSavedHome');
   if(home&&home.nextElementSibling!==wrap)home.after(wrap);
+  // An external group or favorite edit can hide this entire control while
+  // its trigger has keyboard focus. Recover to results without opening or
+  // focusing another private action; keep active readers and study intact.
+  if(!members.length&&focused&&!state.selectedId&&!studyRound&&!elements.catalogDeck.hidden)elements.resultCount.focus({preventScroll:true});
   return members;
 }
 function labelConflictSourceLines(entry,conflict){
