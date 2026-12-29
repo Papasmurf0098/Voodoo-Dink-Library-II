@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1594;
+const APP_REVISION = 1595;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -938,6 +938,8 @@ function renderShell() {
             <summary class="text-button">Paused ingredient lists</summary>
             <p>Resume an exact unchanged recorded list without changing your current search. Kept in this tab only.</p>
             <div id="pausedIngredientList" class="search-question-examples"></div>
+            <p id="pausedIngredientUnavailable" class="service-scope" role="status" hidden></p>
+            <button type="button" class="text-button" data-action="discard-unavailable-ingredient-pauses" hidden>Discard unavailable pauses</button>
           </details>
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
@@ -1743,6 +1745,15 @@ function handleClick(event) {
     const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
     if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.group||!group||actionTarget!==button||button.textContent!==group.label)return;
     const heading=help.querySelector('#searchQuestionGroup'+index+'Title');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+  }
+  if(action==='discard-unavailable-ingredient-pauses'){
+    const host=document.querySelector('#pausedIngredientPractice'),button=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
+    if(!programReferenceChooserAllowed()||host.hidden||!host.open||actionTarget!==button||button.hidden||!button.isConnected)return;
+    const {unavailable}=pausedRecordedIngredientState();if(!unavailable.length)return;
+    for(const slot of unavailable)pausedStudyRounds.delete(slot);
+    saveStudyCheckpoints();renderPausedIngredientPractice();
+    (host.hidden?elements.resultCount:host.querySelector(':scope > summary')).focus({preventScroll:true});
+    showToast(studyCheckpointUnavailable?'Unavailable pauses cleared here; reload recovery could not be saved.':'Unavailable ingredient pauses cleared');return;
   }
   if(action==='resume-paused-ingredient-cohort'){
     const host=document.querySelector('#pausedIngredientPractice'),row=pausedRecordedIngredientOptions().find(item=>item.slot===actionTarget.dataset.slot);
@@ -5020,29 +5031,36 @@ function renderPausedMealPairPractice(){
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="open-paused-meal-pair" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
   if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
-function pausedRecordedIngredientOptions(){
-  if(!programReferenceChooserAllowed())return [];
-  const choices=[];
+function pausedRecordedIngredientState(){
+  if(!programReferenceChooserAllowed())return {rows:[],unavailable:[]};
+  const rows=[],unavailable=[];
   for(const [slot,snapshot] of [...pausedStudyRounds].reverse()){
     if(!validRecordedIngredientSnapshot(snapshot,slot)||slot===availableStudySelections['recorded-ingredients']?.key)continue;
     const pool=recordedIngredientCohortPool(slot);
-    if(!pool.length||!restoreStudyCheckpoint('recorded-ingredients',snapshot,pool,slot))continue;
+    if(!pool.length||!restoreStudyCheckpoint('recorded-ingredients',snapshot,pool,slot)){unavailable.push(slot);continue;}
     const names=pool.slice(0,2).map(entry=>entry.name).join(' / ')+(pool.length>2?' +'+(pool.length-2):'');
     const position=snapshot.index<snapshot.cards.length?(snapshot.index+1)+' of '+snapshot.cards.length:'next round';
-    choices.push({slot,pool,label:'Resume '+names+' · '+pool.length+' list'+(pool.length===1?'':'s')+' ('+position+')'});
+    rows.push({slot,pool,label:'Resume '+names+' · '+pool.length+' list'+(pool.length===1?'':'s')+' ('+position+')'});
   }
-  return choices;
+  return {rows,unavailable};
 }
+function pausedRecordedIngredientOptions(){return pausedRecordedIngredientState().rows;}
 function renderPausedIngredientPractice(){
   const host=document.querySelector('#pausedIngredientPractice'),list=document.querySelector('#pausedIngredientList');
   if(!host||!list)return;
-  const rows=pausedRecordedIngredientOptions(),focused=document.activeElement,hadFocus=host.contains(focused),focusSlot=hadFocus?focused.dataset.slot:'';
-  if(!rows.length&&hadFocus)elements.resultCount.focus({preventScroll:true});
-  host.hidden=!rows.length;if(!rows.length)host.open=false;
+  const {rows,unavailable}=pausedRecordedIngredientState(),focused=document.activeElement,hadFocus=host.contains(focused),focusSlot=hadFocus?focused.dataset.slot:'';
+  const visible=Boolean(rows.length||unavailable.length);
+  if(!visible&&hadFocus)elements.resultCount.focus({preventScroll:true});
+  host.hidden=!visible;if(!visible)host.open=false;
   const title='Paused ingredient lists ('+rows.length+')',summary=host.querySelector(':scope > summary');
   if(summary.textContent!==title)summary.textContent=title;
+  const notice=host.querySelector('#pausedIngredientUnavailable'),discard=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
+  const message=unavailable.length?`${unavailable.length} paused ingredient list${unavailable.length===1?' no longer matches':'s no longer match'} its recorded source. Reopen the current profiles before starting new practice.`:'';
+  if(notice.textContent!==message)notice.textContent=message;
+  if(!unavailable.length&&discard===focused&&visible)summary.focus({preventScroll:true});
+  notice.hidden=!unavailable.length;discard.hidden=!unavailable.length;
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="resume-paused-ingredient-cohort" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
-  if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
+  if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&visible&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
 // Study controls live in the Library shell and may be moved beside an
 // exact answer. Reuse the same attached node; a replaced shell must be looked

@@ -1,7 +1,7 @@
 # Backlog
 [Index](README.md)
 
-1. Direct answers (scope/source), service UX (exact scope), strength (17 alternate,22 conditional; no venue inference).
+1. Direct answers/service UX (exact scope); strength (17 alternate,22 conditional; no venue inference).
 2. Evidence (301 supplements; labels).
 3. Menu (67/838;65 NA; no allergen/stock claims).
 4. Local/offline/PDFs,44px; iPhone unverified.
