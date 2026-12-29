@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1596;
+const APP_REVISION = 1597;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -938,7 +938,7 @@ function renderShell() {
             <summary class="text-button">Paused ingredient lists</summary>
             <p>Resume an exact unchanged recorded list without changing your current search. Kept in this tab only.</p>
             <div id="pausedIngredientList" class="search-question-examples"></div>
-            <p id="pausedIngredientUnavailable" class="service-scope" role="status" hidden></p>
+            <p id="pausedIngredientUnavailable" class="study-recovery-note" role="status" hidden></p>
             <button type="button" class="text-button" data-action="discard-unavailable-ingredient-pauses" hidden>Discard unavailable pauses</button>
           </details>
           <details id="searchQuestionHelp" class="search-question-help" hidden>
