@@ -204,8 +204,12 @@ test('lower-confidence existing suggestions are acknowledged without promoting t
     try{
       const brief=ui.$('.service-pairings');
       assert.match(brief.textContent,/Recorded suggestion.*confirm/is);
-      assert.doesNotMatch(brief.textContent,/No reviewed suggestion|sweet-tart carbonation contrasts/i);
-      assert.match(ui.$('.pairing-group--selected').textContent,/Sweet-tart carbonation contrasts.*Confirm the bottle or recipe/is);
+      const pair=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries.find(e=>e.id===id).pairings.restaurant.find(p=>p.dishId==='gator');
+      assert.ok(pair.conditional&&pair.editorialReview);
+      assert.doesNotMatch(brief.textContent,/No reviewed suggestion/i);
+      assert.ok(!brief.textContent.includes(pair.reason),'lower-confidence rationale stays in the full pairing');
+      assert.ok(ui.$('.pairing-group--selected').textContent.includes(pair.reason));
+      assert.match(ui.$('.pairing-group--selected').textContent,/Confirm the bottle or recipe/is);
     }finally{ui.close();}
   }
   const absent=await mount('?drink=red-bull&dish=redfish');

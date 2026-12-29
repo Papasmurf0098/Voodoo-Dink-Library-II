@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+const read=n=>JSON.parse(readFileSync(new URL('../'+n,import.meta.url))),{entries}=read('data/drinks.json'),ids=['casamigos-blanco','clase-azul-tequila-plata','corazon-tequila-blanco','don-fulano-blanco','don-julio-blanco','espolon-blanco'];
+const pair=id=>entries.find(e=>e.id===id).pairings.restaurant.find(p=>p.dishId==='gator');
+const reviewed=new Map(['ceviche-tequila-pairing-review','ceviche-tequila-completion'].flatMap(n=>read('audits/'+n+'-2026-12-29.json').items.map(x=>[x.drinkId,x.after.editorialReview])));
+test('Six distinct Gator tequila pairings reuse exact drink facts from independently reviewed same-day references, not Ceviche dish or rationale',()=>{
+ for(const id of ids){const p=pair(id),r=p.editorialReview,old=reviewed.get(id);assert.ok(r,id);assert.equal(p.conditional,true);assert.equal(r.drinkSourceUrl,old.drinkSourceUrl);assert.equal(r.drinkFacts,old.drinkFacts);assert.match(r.dishFacts,/Chicken-Fried.*Onions.*Charred Lemon.*Chipotle Aioli/i);assert.match(r.scope,/not a tested pairing.*dietary guarantee/i);assert.doesNotMatch(r.scope+' '+p.reason,/restaurant ceviche/i);assert.match(p.reason,/chipotle.*heat|heat.*chipotle/i);}
+ assert.match(pair(ids[0]).reason,/grapefruit.*flavor.*charred lemon/i);assert.match(pair(ids[1]).reason,/Meyer lemon.*mint.*palate/i);assert.match(pair(ids[2]).reason,/tangerine zest.*aroma.*creamy palate/i);assert.match(pair(ids[3]).reason,/butterscotch.*oiliness/i);assert.match(pair(ids[4]).reason,/lemon.*lime.*aroma.*light.*sweet agave/i);assert.match(pair(ids[5]).reason,/lemon zest.*aroma.*pepper.*palate/i);
+});

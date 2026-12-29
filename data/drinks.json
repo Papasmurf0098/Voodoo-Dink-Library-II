@@ -42586,8 +42586,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, grapefruit and citrus impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grapefruit flavor could connect with charred lemon, while the smooth finish offers contrast to the fried coating. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer distinguishes citrus and agave aromas from fruit-forward grapefruit and vanilla flavor, with a long, smooth finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The standard Blanco reference, not Reposado, Añejo or Mezcal Joven; grapefruit is a taste impression, not an ingredient confirmation. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -43419,8 +43430,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, citrus impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Meyer lemon and mint on the palate could echo charred lemon and contrast the savory onions; the lighter-to-middle weight offers a contrasting direction. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.dunells.com/media/xx5lxqrp/cam_2024_blue-book-en.pdf#page=13",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Clase Azul’s 2024 Blue Book lists orange, lime leaf and spearmint among the aromas, then vanilla, Meyer lemon, mint and green guava as palate impressions with a lighter-to-middle weight. It does not separately describe the finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2024 Blue Book Plata reference, not Reposado, Gold, or other expressions; the book’s general pairings are not this specific restaurant dish. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -43639,8 +43661,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, tangerine zest impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Tangerine zest aroma could link to charred lemon; the creamy palate can echo aioli texture and the spicy finish may reinforce chipotle. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tequilacorazon.com/single-estate-tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Corazón single-estate Blanco producer separates cooked pineapple, roasted jalapeño and tangerine zest in the aroma from a creamy palate with an iodine-like mineral note and spicy finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard Single Estate Blanco only, not Expresiones del Corazón. Mineral/iodine-like impression is not iodine content, actual jalapeño addition or proof of salinity. A pepper aroma does not establish a heat level. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -43863,8 +43896,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, grass impressions provide an aromatic contrast to fried gator and chipotle aioli, with the charred lemon supplying the dish’s citrus element. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Herbaceous notes and general grass impressions could contrast the fried coating; butterscotch oiliness may echo its richness. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://donfulano.com/products/blanco",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer describes delicate fruit, herbaceous character and butterscotch oiliness; grass, grilled pineapple and cooked agave are general named notes, not assigned to a specific stage.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The regular Don Fulano Blanco reference, not Fuerte or aged expressions; oiliness is a sensory descriptor, not a recipe or fat-content claim. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -44492,8 +44536,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, lemon and lime impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon and lime aromas echo charred lemon; the light, sweet agave taste and finish could contrast savory fried coating and onions. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.donjulio.com/en/our-tequilas/don-julio-blanco-tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer profile for Don Julio Blanco labels agave and lemon/lime/grapefruit as nose notes and a light, sweet agave impression for both taste and finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Blanco only, not Reposado or 70 Cristalino. Sweet agave is sensory wording, not an added-sugar or sugar content claim. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -45280,8 +45335,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, lemon zest impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon zest aroma could echo charred lemon; the soft lighter, peppery palate contrasts the fried coating while the grilled pineapple finish adds fruit. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.espolontequila.com/en-us/our-tequilas/tequila-blanco/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer assigns lemon zest and tropical fruit to aroma, pepper to the soft lighter palate, and vanilla and grilled pineapple to the finish. The producer also suggests seafood with citrus generally.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The standard Blanco reference only. A general producer seafood suggestion, not a test of this exact restaurant dish. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -45503,8 +45569,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, citrus and lime impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus and lime flavor could echo charred lemon, while basil and olive impressions offer a savory contrast to fried coating and onions. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tequilafortaleza.com/tequila-fortaleza-blanco/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer assigns basil, olive, citrus and lime to flavor; vegetal, cooked-agave and pepper impressions also appear in aroma, with a lengthy finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard 80-proof Blanco producer reference, not the separate Still Strength expression; olive/basil are tasting descriptors rather than established ingredients. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -46127,9 +46204,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the venue pour matches the spicy Blanco reference, its brief pepper heat may intensify the gator’s chipotle aioli, and citrus aroma may echo the charred lemon. Taste cautiously; editorial suggestion.",
+            "reason": "The citrus and cooked agave aroma could echo charred lemon; actual ghost-pepper addition makes this a spice-forward option, not a cooling choice. Consider chipotle and spirit heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ghosttequila.com/products/blanco",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer identifies actual ghost-pepper addition; citrus and cooked agave aroma, initial agave sweetness and spice followed by pepper heat and silky finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Ghost Blanco, not Reposado. The producer’s sensory claim is not a guarantee of mild heat or absence of burn; combined spice varies. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -46358,8 +46445,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, citrus impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The robust body and agave, herb, spice and fruit palate could complement the savory fried coating and onions; the sweet finish may contrast chipotle. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.herradura.com/en-us/blog/product/blanco/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Herradura Blanco product page describes robust body, toasted and fresh agave plus herbs, spice and fruit on the palate, followed by an enduring sweet finish.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Herradura Blanco reference as named by producer, not the Herradura Silver expression; do not equate their production, taste or strength. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -46968,8 +47066,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, citrus impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus and fruit aromas echo charred lemon; clean agave and a light peppery finish can offer contrast to the fried coating and savory onions. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.patrontequila.com/products/patron-silver.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer describes citrus and fruit aroma, clean agave character and a light peppery finish. General honeydew and lemongrass icons are not stage-assigned.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Classic Silver, not Ahumado Silver, Patron 100 or El Cielo; no actual flavoring, citrus juice or pepper ingredient claim. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -47384,8 +47493,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, citrus and citrus blossom impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Fresh mint and citrus taste could echo charred lemon and contrast fried coating, while the weight and lingering fruit, vanilla and caramel offer a richer direction. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://casasieteleguas.com/en/nuestros-tequilas/siete-leguas-blanco/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer’s named Blanco profile distinguishes fresh mint, cooked agave and citrus taste from shaken-glass floral/herbal aromas; the palate has weight and the lingering aftertaste emphasizes fruit, vanilla and caramel.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 40% producer reference only, not verified venue bottle, not Siete Leguas Reposado, Añejo or Siete Décadas. Sweet and wood-like taste are not sugar content or aging evidence. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -48220,8 +48340,19 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "If the pour matches this reference, bright citrus impressions connect aromatically with the charred lemon beside fried gator, onion and chipotle aioli; no drink acidity is inferred from those notes. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "General bright citrus character could echo charred lemon; the smooth, fresh finish may contrast the fried coating and onions. Consider chipotle and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://teremana.com/pages/tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer’s product range describes general bright citrus character and a smooth, fresh finish for Blanco, without separate named aromas or texture notes.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard Teremana Blanco, not Reposado or Añejo. Source gives no specific citrus variety, distinct aroma stage or body description. Smooth finish is not a guarantee of mild heat. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual preparation and heat vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -69507,8 +69638,18 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Sweet-tart carbonation contrasts with the fried coating; charred lemon links the acidic flavors.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the original is served, expected sweet-tart character and bubbles could contrast the fried coating and charred lemon. A menu-listed non-alcoholic choice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies the original Energy Drink; the restaurant menu lists Red Bull separately from Sugar-free Red Bull and Red Bull Watermelon. No detailed producer tasting profile is supplied.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Energy Drink reference only, not Zero, Sugarfree or a named fruit edition; sweet-tart character is a sensory expectation, not manufacturer tasting data, and bubbles are a product-style expectation. Menu designation is not independent alcohol-content verification. No claim of heat relief, nutritional amount, or dietary suitability. Confirm the actual label and preparation."
+            }
           },
           {
             "dishId": "burger",
@@ -69673,8 +69814,18 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Sweet-tart carbonation contrasts with the fried coating; charred lemon links the acidic flavors.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the original Sugarfree is served, expected sweet-tart character and bubbles could contrast the fried coating, with charred lemon providing citrus on the plate. A menu-listed non-alcoholic choice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies Sugarfree as its sugar-free original-style product, distinct from flavored Sugarfree editions; the menu separately lists Sugar-free Red Bull. No detailed producer tasting profile is supplied.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Sugarfree reference only, not Red Bull Zero or any flavored Sugarfree edition. Sweet-tart character is an expectation, not manufacturer tasting data; bubbles are a product-style expectation. Menu designation is not independent alcohol-content verification. No claim of heat relief, nutritional amount, or dietary suitability. Confirm the actual label and preparation."
+            }
           },
           {
             "dishId": "burger",
@@ -71630,9 +71781,18 @@
           {
             "dishId": "gator",
             "name": "Shakey’s Gator Tail",
-            "reason": "Watermelon flavor offers a fruit contrast to fried gator; carbonation contrasts with fried coating. Editorial suggestion.",
+            "reason": "Watermelon flavor could offer a fruit contrast to the savory fried coating; a carbonated serving may supply a contrasting texture. A menu-listed non-alcoholic choice.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/questions/what-s-the-difference-between-the-red-bull-energy-drink-and-the-red-bull-editions",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies the Red Edition as watermelon-flavored, separate from other editions; its earlier launch page also identifies a historical sugarfree watermelon edition. The menu lists Red Bull Watermelon without specifying a variant.",
+              "dishFacts": "Regular Shakey’s Gator Tail is listed Chicken-Fried with Onions, Charred Lemon and Chipotle Aioli. The menu does not specify coating ingredients, aioli formula, preparation quantity or spice intensity.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Watermelon reference only; regular or sugarfree status is not confirmed by the menu, nor is the current can, sugar/caffeine amount, serving volume or actual sweetness. No real fruit ingredient claim; bubbles are a product-style expectation. Menu designation is not independent alcohol-content verification. No claim of heat relief, nutritional amount, or dietary suitability. Confirm the actual label and preparation."
+            }
           },
           {
             "dishId": "burger",
