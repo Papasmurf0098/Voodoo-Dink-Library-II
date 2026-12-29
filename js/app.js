@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1816;
+const APP_REVISION = 1817;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11041,6 +11041,17 @@ function profileShortlistPriceMarkup(entry,request,dishId){
   const ingredients=rows.length?'<div class="card-training-match card-ingredient-match"><strong>'+escapeHtml(price.ingredientPhrase?(price.ingredientPhraseGroups?'Both exact recorded ingredient phrases':'Exact recorded ingredient phrase'):'Recorded ingredient words')+'</strong><small>Recorded wording only; not allergen verification or a confirmed current recipe.</small><ul>'+rows.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ul></div>'+ingredientPhraseSourceJumpMarkup():'';
   return '<aside id="profileShortlistPriceLookup" class="profile-price-lookup" tabindex="-1" aria-label="Recorded regular price for requested pairing"><h2>Recorded regular price</h2><p><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''))+'</p><small>'+escapeHtml(namedPriceUnitScope(rate))+' Checked '+escapeHtml(rate.checkedAt)+' · Confirm current price, unit and service.</small> <a class="text-button" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>'+ingredients+'</aside>';
 }
+function profileShortlistTastingMarkup(entry,request,dishId){
+  if(!request||request.dish.id!==dishId||studyRound)return '';
+  const target=resolveNamedPairingQuestion(state.query),price=parseRegularDrinkPriceQuery(target?.budget),numeric=parseLibraryStrengthQuery(target?.budget),spec=pairingShortlistTastingSpec(target,price);
+  if(!spec)return '';
+  const evidence=pairingShortlistTastingEvidence(entry,spec);if(!evidence?.length)return '';
+  const sourcePrefix=spec.independent?'Independent tasting source: ':'Primary tasting reference source: ';
+  const sourceLinks=evidence.filter(line=>line.startsWith(sourcePrefix)).map(line=>safeUrl(line.slice(sourcePrefix.length))).filter(Boolean);
+  if(!sourceLinks.length)return '';
+  const rows=evidence.filter(line=>!line.startsWith(sourcePrefix));
+  return '<aside id="profileShortlistTastingLookup" class="profile-price-lookup" tabindex="-1" aria-label="Requested tasting evidence"><h2>Requested tasting evidence</h2><p>'+escapeHtml(pairingShortlistTastingLabel(spec))+'</p><small>'+escapeHtml(rows[0])+'</small><ul>'+rows.slice(1).map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ul>'+(price||numeric?.valid?'<p>Separate recorded '+(price?'price':'strength')+' and tasting references, not necessarily from the same reviewed sample or venue bottle.</p>':'')+sourceLinks.map((url,i)=>'<a class="text-button" href="'+escapeAttribute(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(sourcePrefix.trim().replace(/:$/,'')+(sourceLinks.length>1?' '+(i+1):''))+' ↗</a>').join('')+'</aside>';
+}
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
   const allPairs = entry.pairings?.restaurant || [],request=shortlistProfilePairing(entry);
@@ -11065,7 +11076,7 @@ function pairingsMarkup(entry) {
           ${pairingMenuServiceMarkup(pair.dishId)}
           <p>${escapeHtml(pair.reason)}</p>
           ${editorialPairingEvidence(pair)}
-          ${requestedIds.includes(pair.dishId)?profileIngredientPhraseAnswerMarkup(entry,pair.dishId)+profileShortlistPriceMarkup(entry,request,pair.dishId):''}
+          ${requestedIds.includes(pair.dishId)?profileIngredientPhraseAnswerMarkup(entry,pair.dishId)+profileShortlistPriceMarkup(entry,request,pair.dishId)+profileShortlistTastingMarkup(entry,request,pair.dishId):''}
           ${pairingGuidance(entry, pair).map((note) => `<p class="pairing-caution"><strong>Consider:</strong> ${escapeHtml(note)}</p>`).join('')}
           ${pair===separate?separatePairingReturnMarkup(pair.dishId):pair===primary?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-return" data-profile-section="profileService" data-profile-primary-return="${escapeAttribute(pair.dishId)}" aria-controls="profileService" aria-label="Back to ${escapeAttribute(pair.name)} service summary">Back to service summary ↑</button>`: ''}
           ${pairs.length>=PROFILE_PAIRING_NAV_MIN?`<button type="button" class="text-button service-pairing-jump" data-action="profile-return-pairing-picker" data-dish="${escapeAttribute(pair.dishId)}" aria-controls="profilePairingNavigation" hidden>Back to dish picker ↑</button>`:''}
