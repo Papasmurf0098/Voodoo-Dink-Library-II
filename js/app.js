@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1559;
+const APP_REVISION = 1560;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2678,7 +2678,7 @@ function handleClick(event) {
   } else if(action==='compare-return-price-tasting-candidates'){
     const compare=elements.profilePanel.querySelector('#profileCompare'),output=compare?.querySelector('#compareOutput'),results=compare?.querySelector('#compareResults'),field=compare?.querySelector('#compareSearch');
     const section=output?.querySelector('#comparePriceTastingContext'),status=compare?.querySelector('#compareStatus');
-    if(!section||section.hidden||output.hidden||actionTarget!==section.querySelector('[data-action="compare-return-price-tasting-candidates"]')||!usableComparisonFocus(actionTarget,compare)||!usableComparisonFocus(status,compare)||!currentComparePriceTastingMatch(output,results,field))return;
+    if(!section||section.hidden||output.hidden||actionTarget!==section.querySelector('[data-action="compare-return-price-tasting-candidates"]')||!usableComparisonFocus(actionTarget,compare)||!usableComparisonFocus(status,compare)||!(currentComparePriceTastingMatch(output,results,field)||currentCompareIngredientPhraseMatch(output,results,field)))return;
     focusProfileReadingTarget(status);checkpointComparisonPosition();
   } else if(action==='compare-price-stage'||action==='compare-price-stage-return'){
     const results=elements.profilePanel.querySelector('#compareResults'),field=elements.profilePanel.querySelector('#compareSearch'),host=elements.profilePanel.querySelector('#comparePriceStageAlternatives'),button=elements.profilePanel.querySelector('#comparePriceStageReturn');
@@ -8701,20 +8701,27 @@ function currentComparePriceTastingMatch(output,results,field){
   const rates=price?matchingRegularDrinkPriceRates(entry,price,snapshot.section):[],rows=price?priceTastingRows(entry,price):[];
   return rates.length&&rows.length?{entry,rates,rows,stage:price.tastingStage,extrema:snapshot.extrema}:null;
 }
+function currentCompareIngredientPhraseMatch(output,results,field){
+  const snapshot=results&&comparePriceTastingSnapshots.get(results),entry=output&&state.entries.find(item=>item.id===output.dataset.compareId);
+  const phrase=snapshot?.phrase;
+  if(!phrase||!entry||!field||compareComposing.has(field)||snapshot.query!==results.dataset.query||snapshot.query!==field.value||!snapshot.ids.has(entry.id))return null;
+  const rows=ingredientMatchLines(entry,ingredientEvidenceQuery(phrase)),rates=snapshot.price?matchingRegularDrinkPriceRates(entry,snapshot.price,snapshot.section):[];
+  return rows.length&&(!snapshot.price||rates.length)?{entry,rows,rates,ingredient:phrase.ingredientWords}:null;
+}
 function syncComparePriceTastingContext(){
   const results=elements.profilePanel.querySelector('#compareResults'),output=elements.profilePanel.querySelector('#compareOutput'),section=output?.querySelector('#comparePriceTastingContext');
   if(!section)return;
-  const match=currentComparePriceTastingMatch(output,results,elements.profilePanel.querySelector('#compareSearch'));
+  const field=elements.profilePanel.querySelector('#compareSearch'),match=currentComparePriceTastingMatch(output,results,field)||currentCompareIngredientPhraseMatch(output,results,field);
   if(!match){const wasFocused=section.contains(document.activeElement);section.hidden=true;section.classList.remove('compare-row');section.replaceChildren();if(wasFocused&&!output.hidden&&usableComparisonFocus(output.querySelector('#compareHeading'),output.closest('#profileCompare')))output.querySelector('#compareHeading').focus({preventScroll:true});return;}
-  const {entry,rates,rows,stage,extrema}=match,context=pricedTastingEvidenceContext(entry,stage);
+  const {entry,rates,rows,stage,extrema,ingredient}=match,context=ingredient?{label:'Exact recorded ingredient phrase: '+ingredient}:pricedTastingEvidenceContext(entry,stage);
   const placement=rate=>(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular';
   const priceRows=rates.map(rate=>'<li><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml(placement(rate))+candidatePriceExtremaMarkup(rate,entry,extrema)+'</li>').join('');
   const extremaNote=extrema&&extrema.count===0?'<p class="comparison-hint">No comparable candidate placement; origin excluded.</p>':'';
-  const tastingRows=rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('');
+  const tastingRows=rows.map(row=>ingredient?'<li>'+escapeHtml(row)+'</li>':'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('');
   const priceSources=rates.map(rate=>'<li>'+(rates.length>1?escapeHtml(rate.rate+' · '+placement(rate))+' · ':'')+'Checked '+escapeHtml(rate.checkedAt)+' · <a class="training-source-link" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source for '+escapeAttribute(rate.rate+' · '+placement(rate))+' checked '+escapeAttribute(rate.checkedAt)+' (opens in a new tab)">Price source ↗</a></li>').join('');
   // Put the two requested facts together before lengthy link/date details.
   // The short caution and evidence type stay next to the answer.
-  const markup='<h4 id="comparePriceTastingTitle" tabindex="-1">Candidate · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">Separate recorded references; not verified venue taste.</p><div class="compare-price-taste-matches"><ul>'+priceRows+'</ul>'+extremaNote+'<p class="service-scope">'+escapeHtml(context.label)+'</p><ul>'+tastingRows+'</ul></div>'+(context.scope?'<p class="service-scope">'+escapeHtml(context.scope)+'</p>':'')+'<ul class="compare-price-taste-sources">'+priceSources+'</ul><p class="comparison-hint">Origin not evaluated by this candidate lookup. Confirm current price and bottle or recipe.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price-tasting-candidates" aria-controls="compareResults">Back to candidate matches ↑</button>';
+  const markup='<h4 id="comparePriceTastingTitle" tabindex="-1">Candidate · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">'+(ingredient?'Recorded ingredient wording only; not allergen verification or a confirmed current recipe.':'Separate recorded references; not verified venue taste.')+'</p><div class="compare-price-taste-matches">'+(rates.length?'<ul>'+priceRows+'</ul>':'')+extremaNote+'<p class="service-scope">'+escapeHtml(context.label)+'</p><ul>'+tastingRows+'</ul></div>'+(context.scope?'<p class="service-scope">'+escapeHtml(context.scope)+'</p>':'')+(rates.length?'<ul class="compare-price-taste-sources">'+priceSources+'</ul>':'')+'<p class="comparison-hint">Origin not evaluated by this candidate lookup. '+(ingredient?(rates.length?'Confirm current price, unit and recipe.':'Confirm current recipe.'):'Confirm current price and bottle or recipe.')+'</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price-tasting-candidates" aria-controls="compareResults">Back to candidate matches ↑</button>';
   if(section.innerHTML!==markup)section.innerHTML=markup;
   section.classList.add('compare-row');section.hidden=false;
 }
@@ -9091,6 +9098,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const matches=sourceScoped?sourceMatches:allMatches;
   const extrema=priceQuery?.kind==='overview'?comparisonPriceCandidateExtrema(matches,priceQuery,priceSection):null;
   if(priceQuery?.tastingStage&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id)),extrema});syncComparePriceTastingContext();}
+  else if(phraseQuery||priceQuery?.ingredientPhrase&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,phrase:phraseQuery||priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id))});syncComparePriceTastingContext();}
   renderComparePriceStageRecovery(results,pool,origin,query,priceQuery,priceSection,matches);
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
