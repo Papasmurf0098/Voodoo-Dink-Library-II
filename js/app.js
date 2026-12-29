@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1583;
+const APP_REVISION = 1584;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8798,6 +8798,16 @@ function notifyUnavailableComparison(){
 // Copy only the public profile reference, never the current query, saved
 // group, private table choice, or study answer. No automatic sharing.
 let serviceBriefCopySequence=0;
+function formatServicePriceLines(entry){
+  const {rows,brunchConflict}=comparisonMenuPriceRows(entry);
+  const result=rows.length?['Recorded published prices, not current quotes:',...rows.map(row=>
+    '• '+row.rate+' · '+row.label+' · checked '+row.checkedAt+(row.program==='Happy Hour'?' · '+HAPPY_HOUR_RATE_REFERENCE.window:'')),
+    ...(brunchConflict?['Different published rates; confirm current price and charging unit.']:[]),
+    ...(rows.some(row=>row.heading==='Whiskey flights')?['Flight total only; not confirmation of flight contents or portion.']:[]),
+    ...[...new Set(rows.map(row=>safeUrl(row.sourceUrl)).filter(Boolean))].map(url=>'Menu price source: '+url)]:[];
+  if(beverageMenuPriceNeedsRecheck(entry))result.push('Recorded price needs recheck; confirm current menu amount and eligibility.');
+  return result;
+}
 function formatServiceBriefText(entry){
   const summary=tastingSummary(entry,4),recipe=['Cocktail','Mocktail'].includes(entry.family),scope=entry.research?.profileLevel||'Reference profile';
   const flavor=summary.label+': '+summary.text;
@@ -8805,7 +8815,7 @@ function formatServiceBriefText(entry){
   const strength=[formatStrength(entry.strength)||'ABV not published',strengthScopeLabel(entry.strength),entry.strength?.note].filter(Boolean).join(' · ');
   const menu=comparisonMenuAvailability(entry),checked=entry.menu?.checkedAt,ambiguity=entry.research?.ambiguityStatus;
   return [entry.name,flavor,qualifier,'Strength: '+strength,'Menu scope: '+menu+(checked&&!menu.includes(checked)?' Menu checked '+checked+'.':''),
-    'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
+    ...formatServicePriceLines(entry),'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
 function formatRecordedIngredientText(entry){
   const checked=entry.menu?.checkedAt;
