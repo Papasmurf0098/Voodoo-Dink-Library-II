@@ -171,3 +171,6 @@ A narrowed Library selection of reviewed Cocktail/Mocktail profiles with recorde
 
 ### 1573 — preserve separate ingredient study selections
 A second narrowed recorded-ingredient cohort previously overwrote the first mode's paused round. Keep newest six exact sorted public-ID cohort slots, no search strings or answer text. Validate each stored card against its own roster, retain source fingerprint, migrate the preceding exact single-slot checkpoint, reject foreign cards, bound oldest cohort removal without evicting any other study mode. Ending one round preserves the other. Prior 1572 assertions now target their exact roster key with all previous scope/fingerprint/alternative/independent build checks retained.
+
+### 1574 — fail fast on user-facing help regressions
+Nine active service-guide workflow contracts already asserted by full DOM tests now have a quick read-only preflight in npm run check before long test shards. Checks only the active Quick guide, not historical archives; synthetic regression of 1567 trimming fails with actionable names. Existing DOM tests remain intact. No application feature or data change; reduces risk of spending a full workflow run to find missing documentation. Actual text retained.
