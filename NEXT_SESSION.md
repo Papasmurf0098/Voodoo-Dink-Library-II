@@ -121,3 +121,4 @@ Audit:359/360,265 spirits;67/70 dishes,858 pairs;65 NA,301 supplements.
 Candidate 1877
 Candidate 1878
 Candidate 1879
+Candidate 1880
