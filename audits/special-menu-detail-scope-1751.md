@@ -1,0 +1,3 @@
+# Exact special component question and clipboard transition regression · 1751
+
+Completes the three special-only generic detail scopes with a synthetic Cajun Fries component question: exact current special group/shape wording is copied, private requested phrase and unsupported absence, regular recipe or amount are not. A second synthetic test proves a late denied Thursday special copy cannot reappear after the precise ordinary Braised Green Beans lookup opens; existing pairing dish remains Raw Oysters and the fallback is empty. Seven related tests per America/New_York and UTC passed. No production behavior change beyond revision marker, no menu or catalog edits. Synthetic clipboard only.

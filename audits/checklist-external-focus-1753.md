@@ -1,0 +1,3 @@
+# Focus recovery when external changes hide a checklist · 1753
+
+Two initial cases failed: removing every externally saved member while Copy label checklist was focused, or removing the Label checks group while Show text was focused, left focus on the now-hidden button. The shared checklist renderer now returns focus to the stable result count if the focused control becomes unavailable, without stealing focus from a profile or practice. Partial removals retain the exact visible control and updated count. Twenty related tests per America/New_York and UTC passed, including manual fallback, candidate copying, menu/product conflict scopes and empty private queues. No extra controls, data changes or unsolicited clipboard writes. Synthetic DOM only.

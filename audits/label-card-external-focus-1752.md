@@ -1,0 +1,3 @@
+# Saved label checks retain exact keyboard focus on external edits · 1752
+
+An independent Saved roster update disconnected the focused label-check button and left focus on the body, both when the exact card remained and when it was removed. Two initial regression cases failed on the intended focus assertions. General library focus reconciliation now recognizes label-check identity; a surviving card restores its exact action, while a removed card moves to the stable result count rather than another destructive save/remove control. Existing direct action and ordinary card focus behavior remain intact. Ten related tests per America/New_York and UTC passed. No new controls, local storage writes, route changes or catalog edits. Synthetic DOM only.

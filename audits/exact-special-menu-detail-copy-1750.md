@@ -1,0 +1,5 @@
+# Exact generic special-only lookup copies its sourced detail without changing pairing dish · 1750
+
+The existing one exact-detail copy control is now available for the already recognized exact special-only items (two You Pick 2 choices and Thursday prime rib) after their single source row is opened. Reuses the selected-special source helper with a detail-only scope: public recorded service/portion wording, current source and exact special note, not the regular recipe, any price, a private query or a current-service confirmation. It does not select the lookup dish or replace the existing pairing filters. The separately selected special-menu reference retains eligible dated special prices; exact generic wording copy deliberately does not.
+
+Two initial tests failed on missing single special source copy. 15 related tests each in NY and UTC passed including exact primary dish retention, no amount leakage, ordinary exact detail, selected special price and complementary combination behavior. Existing source data and pairing records unchanged; 44 release hashes and nine guide contracts. Synthetic clipboard only.
