@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1784;
+const APP_REVISION = 1785;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3800,6 +3800,10 @@ function renderStyleGuide() {
 // answer, label it as a reference instead of reporting a misleading zero
 // followed by a second empty-state message.
 function sourceOnlyReferenceLabel(){
+  // An exact named pairing question has a prospective action, not a
+  // set of catalog cards. Keep the actual scoped match count in the
+  // action; do not label an unopened question as zero profiles.
+  if(programReferenceChooserAllowed()&&!state.foodUnavailable&&resolveNamedPairingQuestion(state.query))return 'Reviewed pairing question';
   if(drinkQuestionProspect())return 'Exact drink reference';
   const food=foodProgramQueryProspect();
   if(['dish-price','dish-meal-price','dish-pair-price','dish-detail','dish-serving','dish-serving-pair','dish-scoped-price-pair','dish-meal-listing','dish-meal-wording'].includes(food?.kind))return 'Exact menu reference';
@@ -14387,9 +14391,11 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     const recovery=normalizeText(state.query)?'Search all saved':Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value)?'Show matching saved':'Show all saved';
     return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }
-  if(sourceOnlyReferenceLabel())return '';
   const questionPair=pairingQuestionProspect();
   if(questionPair)return questionPair.scopeBlocked?'<div class="empty-state service-query-empty"><p>The requested drink family or category is outside your selected family or category. Change the filter explicitly to see the scoped pairing question; no selection was changed.</p></div>':questionPair.blocked?'<div class="empty-state service-query-empty"><p>No reviewed suggestions are documented for the first named dish; shared pairing cannot be established. This is an evidence gap, not an unsuitable pairing.</p></div>':'<div class="empty-state service-query-empty"><p>The question names exact listed '+(questionPair.second?'dishes':'dish')+'. Use the reviewed-pairing action above; your selection stays unchanged until you choose it.</p></div>';
+  // Pairing-specific conflict and evidence-gap explanations stay visible
+  // even when the heading correctly identifies a source-only question.
+  if(sourceOnlyReferenceLabel())return '';
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0)){
     const withoutDishCount=!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
