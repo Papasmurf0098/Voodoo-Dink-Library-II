@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1716;
+const APP_REVISION = 1717;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -829,6 +829,10 @@ function renderShell() {
             <p class="dish-examples-note">A few different styles from your current matching drinks, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.</p>
             <p id="dishExampleProgramPriceScope" class="program-price-scope" hidden></p>
             <p id="dishExampleRegularPriceScope" class="program-price-scope" hidden></p>
+            <div id="dishExamplesCopy" class="pairing-shortlist-copy" hidden>
+              <button type="button" class="text-button" data-action="copy-dish-examples" aria-controls="dishExamplesCopyFallback" aria-expanded="false" disabled>Copy reviewed examples</button>
+              <div id="dishExamplesCopyFallback" class="pairing-copy-fallback" hidden><label for="dishExamplesCopyText">Reviewed examples · select to copy</label><textarea id="dishExamplesCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-dish-examples-copy">Hide text</button></div>
+            </div>
             <div id="dishExamplesResults" class="dish-examples-results"></div>
           </details>
         </section>
@@ -1159,6 +1163,7 @@ function hidePendingSearchReferenceActions(){
   if(exampleJump){exampleJump.disabled=true;exampleJump.hidden=true;}
   const exampleBack=document.querySelector('#dishExamples [data-action="dish-examples-back"]');
   if(exampleBack){exampleBack.disabled=true;exampleBack.hidden=true;}
+  renderDishExampleCopy([]);
   renderPairingShortlistCopy(null);
   suspendPendingCandidateChecklist();
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
@@ -1915,6 +1920,12 @@ function handleClick(event) {
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.drink!==target.entry.id||button.dataset.mode!==target.mode||button.dataset.unit!==(target.unit||'')||button.dataset.second!==(target.second?.id||'')||button.dataset.dish!==(target.dish?.id||'')||button.dataset.componentWords!==(target.componentWords||''))return;
     openProfile(target.entry.id,button,{drinkQuestion:target.mode,drinkQuestionUnit:target.unit||'',drinkCompareId:target.second?.id||'',drinkPairingDishId:target.dish?.id||''});return;
+  }
+  if(action==='copy-dish-examples'){copyReviewedDishExamples(actionTarget);return;}
+  if(action==='close-dish-examples-copy'){
+    const {host,button,fallback}=dishExampleCopyControls();
+    if(host.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-dish-examples-copy"]'))return;
+    ++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
   }
   if(action==='copy-pairing-shortlist'){copyReviewedPairingShortlist(actionTarget);return;}
   if(action==='close-pairing-shortlist-copy'){
@@ -7594,6 +7605,42 @@ function renderTablePairing(results){
   }
 }
 
+let dishExampleCopySignature='',dishExampleCopySequence=0;
+function dishExampleCopyControls(){
+  const host=document.getElementById('dishExamplesCopy');
+  return {host,button:host.querySelector('[data-action="copy-dish-examples"]'),fallback:document.getElementById('dishExamplesCopyFallback')};
+}
+function dishExamplePicks(results){
+  const preferItemEvidence=!state.query.trim()&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!state.strengthScope;
+  return state.dish&&results.length>=8?pairingExamples(results,state.dish,5,{preferItemEvidence}):[];
+}
+function dishExampleCopyText(picks){
+  if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||picks.length<3||picks.length>5)return '';
+  const dish=state.food.find(item=>item.id===state.dish&&item.status==='listed');
+  if(!dish||picks.some(({pair})=>pair.dishId!==dish.id||!pair.reason||!pair.editorialReview||!safeUrl(pair.sourceUrl)||!safeUrl(pair.editorialReview.drinkSourceUrl)||!safeUrl(pair.editorialReview.foodSourceUrl)))return '';
+  return ['Reviewed examples · '+dish.name,'The exact displayed example shortlist, not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair))].join('\n\n');
+}
+function renderDishExampleCopy(picks){
+  const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks);
+  if(text!==dishExampleCopySignature){
+    const focused=host.contains(document.activeElement);
+    dishExampleCopySignature=text;++dishExampleCopySequence;
+    clearProfileCopyFallback({button,fallback});
+    host.hidden=!text;button.disabled=!text;
+    if(focused)(text?button:elements.resultCount).focus({preventScroll:true});
+  }else{host.hidden=!text;button.disabled=!text;}
+}
+async function copyReviewedDishExamples(actionTarget){
+  const {host,button,fallback}=dishExampleCopyControls();
+  const visible=()=>button.isConnected&&!host.hidden&&!button.disabled&&!button.closest('[hidden],[inert],details:not([open])');
+  if(actionTarget!==button||!visible()||searchTimer||searchComposing||state.selectedId||studyRound||state.pendingDish)return;
+  const read=()=>dishExampleCopyText(dishExamplePicks(getFiltered()));
+  const text=read();if(!text||text!==dishExampleCopySignature)return;
+  const seq=++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});
+  const current=()=>seq===dishExampleCopySequence&&visible()&&read()===text;
+  try{await navigator.clipboard.writeText(text);if(current())showToast('Reviewed examples copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the reviewed examples');}
+}
 function renderDishExamples(results) {
   const details = document.querySelector('#dishExamples');
   const deck = document.querySelector('#dishExamplesResults');
@@ -7604,7 +7651,7 @@ function renderDishExamples(results) {
   // Prefer exact pairing-specific references only in ordinary browsing.
   // A focused source, search, stage or strength task keeps its existing examples.
   const preferItemEvidence=!state.query.trim()&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!state.strengthScope;
-  const picks = state.dish && results.length>=8 ? pairingExamples(results,state.dish,5,{preferItemEvidence}) : [];
+  const picks = dishExamplePicks(results);
   const exampleNote=details.querySelector('.dish-examples-note');
   const note=preferItemEvidence?'A few different styles from your current matching drinks; item-specific evidence is preferred within each style, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.':'A few different styles from your current matching drinks, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.';
   if(exampleNote.textContent!==note)exampleNote.textContent=note;
@@ -7622,6 +7669,7 @@ function renderDishExamples(results) {
   const canJump=available&&!details.hidden&&!searchTimer&&!searchComposing&&!state.selectedId&&!state.foodUnavailable&&!state.pendingDish;
   if(jump){jump.hidden=!canJump;jump.disabled=!canJump;const label=headline+' ↓';if(jump.textContent!==label)jump.textContent=label;}
   back.hidden=!canJump;back.disabled=!canJump;
+  renderDishExampleCopy(canJump?picks:[]);
   const markup = available ? picks.map(({entry,pair,style})=>{
     const nav=pairingReasonNavigation(entry,{id:state.dish,name:pair.name});
     const reasons=`<p>${escapeHtml(pair.reason)}</p>
