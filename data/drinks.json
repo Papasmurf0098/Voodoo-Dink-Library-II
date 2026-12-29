@@ -30045,9 +30045,18 @@
           {
             "dishId": "biscuits",
             "name": "Buttermilk Biscuits",
-            "reason": "Wheat-bread and vanilla notes echo the biscuit and honey butter; pear jam brings a fruit contrast to the oak spice.",
+            "reason": "The reviewed Maker’s 46 sample’s wheat-bread and caramel palate offers a bakery-like direction with biscuit and honey butter; cinnamon contrasts the jalapeño pear jam. Consider actual jam heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/makers-46-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent Maker’s 46 review records caramel, toasted oak, vanilla, toffee and cinnamon-bread aroma; oak, caramel, cinnamon and wheat-bread palate; buttery texture and oak/spice finish leading to light tobacco/leather.",
+              "dishFacts": "Regular Buttermilk Biscuits in Lunch and Dinner lists honey butter and jalapeño pear jam. Not Brunch Biscuits & Gravy or the Chicken and Biscuit preparation. Exact jam heat and sweetness not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact ordinary Maker’s 46 review sample, not Cask Strength or verified venue bottle. Wheat-bread and butter are sensory impressions, not allergen or ingredients; no measured sugar inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -55444,8 +55453,18 @@
           {
             "dishId": "etouffee",
             "name": "Shrimp & Crawfish Étouffée",
-            "reason": "If the served bottle is the cited QbA, restrained sweetness offers a sweet contrast to spicy Creole sauce. Dry and Kabinett bottlings require a separate assessment.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the bottle matches the cited Estate Bottled QbA, moderate perceived sweetness and crisp acidity could contrast spicy Creole sauce. Dry and Kabinett need separate evaluation; no cooling guarantee.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Mosel QbA Estate Bottled producer describes moderate perceived sweetness balanced by crisp acidity. Other Dry and Kabinett expressions are distinct; exact venue bottle unresolved.",
+              "dishFacts": "Regular Shrimp & Crawfish Étouffée is marked spicy, with Creole sauce, holy trinity and white rice; andouille is an optional add-on. No exact heat, sauce formula or optional addition assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Exact QbA reference, not the Dry or Kabinett label or verified venue bottle. No measured sugar, acidity or actual cooling of spicy Creole sauce. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "wings",
@@ -57352,8 +57371,18 @@
           {
             "dishId": "caesar",
             "name": "Caesar Salad",
-            "reason": "Reference citrus and crushed-herb aromas offer a link to capers and leafy greens; vibrant acidity contrasts with Parmesan richness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference’s vibrant acidity and grapefruit, passion fruit and melon palate could contrast Parmesan and capers; crushed-herb aroma offers a leafy direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core producer reference describes citrus, tropical fruit and crushed herbs aroma; passion fruit, melon and grapefruit palate, juicy freshness and vibrant acidity with long finish.",
+              "dishFacts": "Regular Caesar Salad lists shaved Brussels, baby kale, Little Gem, sourdough croutons, capers, pistachio and Parmesan. No dressing formula, portion or added protein assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Core Sauvignon Blanc producer reference; do not use the 2024 award as a sensory vintage identity or claim a verified venue bottle; perceived acidity not measured. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "shrimp-po-boy",
@@ -57841,8 +57870,18 @@
           {
             "dishId": "carbonara",
             "name": "Cajun Carbonara",
-            "reason": "The 2020 reference’s silky palate offers a textural link to egg and cheese; lemon-zest flavor contrasts with smoky pork belly.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2020 Estate Bottled Chardonnay reference’s silky full texture could complement poached egg and Parmesan while lemon zest and nectarine palate offer contrast to smoked pork belly.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://farniente.com/shop/wines/2020-far-niente-estate-bottled-chardonnay-napa-valley?id=001-CH0204W",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 Napa Valley Estate Bottled Chardonnay reference has white fig and citrus blossom aroma; honeydew, nectarine and lemon zest palate; silky full fresh character, oak-supported finish. Prior exact winery indexed note corroborated by dated winery description.",
+              "dishFacts": "Regular Cajun Carbonara lists rigatoni, smoked pork belly, poached egg, Parmesan and peas, with optional chicken, shrimp, steak or crab cake. No sauce formula, precise preparation, add-on or measured heat assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Exact 2020 estate Chardonnay reference, not verified venue vintage or other wine expressions. Perceived freshness and texture are sensory rather than acid measurement; no sauce ingredients inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "scalloped-potatoes",
@@ -65198,8 +65237,18 @@
           {
             "dishId": "bbq-shrimp",
             "name": "BBQ Shrimp",
-            "reason": "Malt offers an editorial link to grilled baguette; a crisp lager is a contrasting accompaniment to garlic and NOLA BBQ sauce.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The trade-reference balanced malt and crisp dry finish could echo grilled baguette and offer a contrasting direction with the garlic and NOLA BBQ sauce.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "April 2024 producer trade sheet describes gentle malt sweetness and floral hops aroma, balanced malt and mild hop bitterness palate, medium body, quick dry crisp finish.",
+              "dishFacts": "Regular BBQ Shrimp Lunch/Dinner menu lists jumbo shrimp, garlic, shallot, NOLA BBQ sauce and grilled baguette. Sauce formula, butter content, heat and portion not specified here.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2024 producer trade sheet, not verified venue pour. Menu and producer strength differ; no venue ABV, actual sauce heat or precise bitterness inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "shrimp-po-boy",
@@ -66153,8 +66202,18 @@
           {
             "dishId": "corn-ribs",
             "name": "Corn Ribs",
-            "reason": "The reference IPA’s malt and citrus-hop character can contrast with the Parmesan and aioli. Cane vinegar adds a tangy element; the blackening seasoning and personal preference determine the final match.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The IPA reference’s grapefruit and pineapple hop flavors could contrast the Parmesan and cane vinegar aioli; caramel malt supplies a different direction. Blackening heat may amplify bitterness if spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/hop-gun-ipa/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer identifies grapefruit and pineapple hop flavor with caramel malt balancing the hop finish; no independent aroma/body. Current brewery posts use differing coast-style terminology.",
+              "dishFacts": "Current regular Corn Ribs in Lunch and Dinner lists cane vinegar aioli, Parmesan and blackening. No previous cheddar topping or blackening blend/heat level assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Hop Gun IPA producer reference, not verified venue bottle or alternate coast-style variant. No measured bitterness, heat or composition; do not infer blackening seasoning heat. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66367,9 +66426,18 @@
           {
             "dishId": "jambalaya",
             "name": "Jambalaya",
-            "reason": "A balanced amber’s caramel and toffee character can contrast with the dish’s chicken, andouille and rice; hops may intensify spice. Editorial suggestion.",
+            "reason": "The brewery reference’s gentle caramel and toffee palate could contrast smoky andouille, tasso and tomatoes; consider hop character alongside the dish’s marked spice.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brewery keg listing gives gentle caramel and toffee flavor, subtle hop finish; no separate aroma/body established.",
+              "dishFacts": "Regular Jambalaya is marked spicy; menu lists shrimp, andouille, chicken, okra, white rice, peppers, tomatoes and tasso. Crawfish or crab cake are optional add-ons, not included automatically.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Spearfish Amber brewery reference, not verified venue pour. Drink is not a spice-cooling guarantee; no measured bitterness, sweetness or heat inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "hanger-steak",
@@ -67124,8 +67192,18 @@
           {
             "dishId": "gumbo",
             "name": "Gumbo Ya Ya",
-            "reason": "A light, restrained malt profile leaves room for shrimp, andouille and the gumbo’s savory seasoning; this is not a claim that beer reduces chile heat.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The trade sample’s light body and balanced malt palate could accompany gumbo without a heavier texture; crisp finish offers a contrasting direction to andouille and okra.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "April 2024 trade sheet describes subtle sweet malt and mild fruity hops nose, balanced malt and light hop bitterness palate, light body, crisp finish.",
+              "dishFacts": "Regular Gumbo Ya Ya lists shrimp, andouille, chicken, okra and white rice, with small and large listed options. No heat, roux ingredients or actual portion inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2024 producer trade sensory sheet. Venue menu lists 5% while U.S. producer lists 4.2%; no strength change or venue bottle confirmation. Not evidence of cooling or actual sauce heat. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -69995,8 +70073,18 @@
           {
             "dishId": "watermelon",
             "name": "Watermelon Salad",
-            "reason": "Water leaves the brunch side’s fruit flavors central. Its current dressing and other ingredients are not specified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Plain still water offers a neutral direction with watermelon as named; the side’s current dressing and additions are unknown.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.acquapanna.com/us/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference supports still smooth water and balanced mineral sensory character. No numerical mineral composition or finish.",
+              "dishFacts": "Watermelon Salad is listed as a brunch side choice for Benedicts on the HTML menu; current components are not specified. Do not assume old full salad feta, fennel, pistachio vinaigrette or citronette. October 9 PDF side choices differ; confirm what is offered.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Acqua Panna producer reference checked 2026-12-23 and reused without new retrieval. Plain still water, not a flavored product; no actual bottle composition, packaging, health or dietary claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "etouffee",
@@ -70364,8 +70452,18 @@
           {
             "dishId": "watermelon",
             "name": "Watermelon Salad",
-            "reason": "Water leaves the brunch side’s fruit flavors central. Its current dressing and other ingredients are not specified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Plain sparkling water offers gentle bubbles as a texture contrast to the named watermelon side; current ingredients and dressing remain unknown.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer plain mineral water reference supports gentle bubbles, mineral character and slightly bitter finish; no actual composition amounts.",
+              "dishFacts": "Watermelon Salad is listed as a brunch side choice for Benedicts on the HTML menu; current components are not specified. Do not assume old full salad feta, fennel, pistachio vinaigrette or citronette. October 9 PDF side choices differ; confirm what is offered.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. San Pellegrino producer reference checked 2026-12-23 and reused without new retrieval. Plain sparkling mineral water, not flavored sparkling drink or citrus soda; no health or measured mineral claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "bbq-shrimp",
@@ -72078,14 +72176,34 @@
           {
             "dishId": "steak-eggs",
             "name": "Wood-Fired Steak & Eggs",
-            "reason": "Savory spices and meat garnishes connect with blackened sirloin and eggs.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Savory mix, Cajun spice and recorded meat garnish offer a direction alongside blackened sirloin and eggs. Taste intensity can vary; consider the steak seasoning and drink spice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/shakeys-cajun-bloody-mary.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet and current menu agree on Grey Goose, Charleston Fresh & Veggie mix, shrimp, meat garnishes and Cajun seasoning. Training specifies mild spice, Tajín rim, regular ice, olive, citrus and celery additions; actual balance and texture not tasted.",
+              "dishFacts": "Regular Brunch Wood-Fired Steak & Eggs menu lists 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus. Not the separate dinner steak plates; no actual doneness, heat, sauce formula or portion verification.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original training build checked 2026-12-23 and reused without new retrieval; current venue menu separately checked 2026-12-29 confirms core listing. Not the Endless Bloody Mary build; no measured heat, ratio, finished strength or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Tomato-style acidity offsets hollandaise while seafood garnish connects with crab.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Savory mix and Cajun seasoning in the recorded build could contrast the rich hollandaise; shrimp garnish offers a seafood direction alongside crab. Consider the actual spice level.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/shakeys-cajun-bloody-mary.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet and current menu agree on Grey Goose, Charleston Fresh & Veggie mix, shrimp, meat garnishes and Cajun seasoning. Training specifies mild spice, Tajín rim, regular ice, olive, citrus and celery additions; actual balance and texture not tasted.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original training build checked 2026-12-23 and reused without new retrieval; current venue menu separately checked 2026-12-29 confirms core listing. Not the Endless Bloody Mary build; no measured heat, ratio, finished strength or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -72228,14 +72346,34 @@
           {
             "dishId": "gravy",
             "name": "Biscuits & Gravy",
-            "reason": "Bacon and herbal bitters could accompany andouille gravy; sweetness depends on whether maple or the training sheet's brown sugar is used.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected bacon-infused bourbon and herbal bitters could connect with smoky andouille gravy while contrasting the biscuit texture. Sweetener differs by recipe; consider actual balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/breakfast-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Both menu and training sheet identify bacon-infused bourbon, Amaro Nonino and aromatic/orange bitters. Menu names maple syrup and double-smoked bacon; training sheet names brown sugar sweetener, Redemption and orange peel garnish. No composite recipe.",
+              "dishFacts": "Regular Brunch Biscuits & Gravy lists buttermilk biscuits with smoky andouille sausage gravy; different from ordinary Buttermilk Biscuits and Chicken and Biscuit. No measured spiciness, gravy formula or serving size assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Training source checked 2026-12-23 and reused; current menu rechecked 2026-12-29. Maple and brown sugar are different recipe records, not a composite recipe; no measured sweetness, actual pour strength or verified bourbon label. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "steak-eggs",
             "name": "Wood-Fired Steak & Eggs",
-            "reason": "Bourbon and bacon connect with steak and bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected bourbon and bacon notes may echo bourbon au jus and blackened sirloin; Nonino and bitters provide a contrasting herbal direction. Confirm sweetener and actual balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/breakfast-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Both menu and training sheet identify bacon-infused bourbon, Amaro Nonino and aromatic/orange bitters. Menu names maple syrup and double-smoked bacon; training sheet names brown sugar sweetener, Redemption and orange peel garnish. No composite recipe.",
+              "dishFacts": "Regular Brunch Wood-Fired Steak & Eggs menu lists 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus. Not the separate dinner steak plates; no actual doneness, heat, sauce formula or portion verification.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Training source checked 2026-12-23 and reused; current menu rechecked 2026-12-29. Maple and brown sugar are different recipe records, not a composite recipe; no measured sweetness, actual pour strength or verified bourbon label. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -72376,8 +72514,18 @@
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Peach and sparkling acidity offset rich hollandaise.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded peach and sparkling wine suggest a fruit-and-bubble contrast to crab cake, poached egg and hollandaise. Confirm the actual sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists crème de pêche, peach nectar and Champagne Brut. Bubbles, peach and fruit sweetness/tartness are recipe expectations; exact ratios and finish not measured.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named current menu recipe checked 2026-12-29; not a classic Prosecco assumption, specific Champagne label or finished ABV. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "waffles",
@@ -72662,8 +72810,18 @@
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Orange acidity and bubbles offset the hollandaise and fried green tomato.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded orange juice and sparkling wine suggest a citrus-and-bubbles contrast to the fried green tomato and rich hollandaise. Confirm the actual mix.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Champagne and freshly squeezed orange juice. Orange tartness and bubbles are expectations; no ratio or measured finish.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current menu checked 2026-12-29. Bottomless is a service designation, not a strength, per-serving volume, drinking goal or specific Champagne cuvée. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "waffles",
@@ -72786,8 +72944,18 @@
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Orange and Champagne acidity contrast with rich hollandaise.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected orange and sparkling wine fruit may contrast crab cake and hollandaise. Confirm the actual mix, sweetness and requested serving.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Moët & Chandon Champagne and freshly squeezed orange juice for Boujie Bottomless. No exact cuvée, ratio, finished strength or direct tasting documented.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current menu listing rechecked 2026-12-29; names Moët & Chandon, not a specific cuvée or a measured finished drink. The service designation is not a volume or strength claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "eggs",
@@ -72920,14 +73088,34 @@
           {
             "dishId": "gravy",
             "name": "Biscuits & Gravy",
-            "reason": "Savory tomato and spice work with smoky andouille; acidity contrasts with rich gravy.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded savory Bloody Mary mix and spiced rim suggest a tangy contrast to biscuits and smoky andouille gravy. Confirm the actual heat and mix; no garnish assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu names Irvine Vodka, Zing Zang Bloody Mary Mix and a spiced rim. Actual vegetable-mix taste, tanginess, ratio and intensity are recipe expectations, not direct tasting.",
+              "dishFacts": "Regular Brunch Biscuits & Gravy lists buttermilk biscuits with smoky andouille sausage gravy; different from ordinary Buttermilk Biscuits and Chicken and Biscuit. No measured spiciness, gravy formula or serving size assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current named menu recipe checked 2026-12-29; not Shakey’s Cajun Bloody Mary or its shrimp and meat garnish. Service program does not establish quantity consumed, recipe ratios or measured strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "steak-eggs",
             "name": "Wood-Fired Steak & Eggs",
-            "reason": "Tomato and seasoning accompany blackened steak and eggs.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed vodka, savory mix and spiced rim suggest a tangy savory contrast to sirloin and potatoes. Consider the blackening and drink spice; no garnishes from Shakey’s assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu names Irvine Vodka, Zing Zang Bloody Mary Mix and a spiced rim. Actual vegetable-mix taste, tanginess, ratio and intensity are recipe expectations, not direct tasting.",
+              "dishFacts": "Regular Brunch Wood-Fired Steak & Eggs menu lists 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus. Not the separate dinner steak plates; no actual doneness, heat, sauce formula or portion verification.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current named menu recipe checked 2026-12-29; not Shakey’s Cajun Bloody Mary or its shrimp and meat garnish. Service program does not establish quantity consumed, recipe ratios or measured strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74023,8 +74211,18 @@
           {
             "dishId": "salmon-tartare",
             "name": "Salmon Tartare au Citron",
-            "reason": "Herbal notes complement parsley and capers, while lime contrasts with rich salmon and lemon crème fraîche.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The documented lime, pear and herbal direction could echo the lemon crème fraîche and parsley while contrasting the salmon and kettle chips. Confirm which recipe is currently prepared.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/verdita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Menu and original sheet share gin, pear, aloe, lime, Carpano Bianco and Cocchi Americano. Training identifies Chareau, herb rim and pear-cube garnish; menu identifies herbs and vanilla. Expected cocktail directions only.",
+              "dishFacts": "Regular Salmon Tartare au Citron lists shallots, capers, relish, parsley, white wine vinaigrette, lemon crème fraîche and kettle chips alongside the salmon. Distinct from Creole Mustard Salmon; no precise formula or preparation guarantee.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original training sheet and separate menu version; menu names vanilla while training names its own garnish and sources, not a composite recipe. No measured texture, finished strength, raw-food safety or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74203,8 +74401,18 @@
           {
             "dishId": "corn-ribs",
             "name": "Corn Ribs",
-            "reason": "Recipe-led lime tartness offers contrast to Parmesan and aioli; the pepper and pineapple ingredients offer a possible aromatic link to corn. Neither this suggestion nor the menu establishes the blackening blend or heat level.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The documented lime, bell pepper and pineapple preparations suggest a tart fruit contrast with Parmesan and cane vinegar aioli. No blackening heat or pepper-spice assumption.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/gris-gris-rita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet and menu support tequila, Paw-Paw, bell pepper and pineapple preparations and lime; training names a 3.5 oz Gris Booze mixture without its complete batch formula. Paw-Paw producer supports expected botanical citrus and spice.",
+              "dishFacts": "Current regular Corn Ribs in Lunch and Dinner lists cane vinegar aioli, Parmesan and blackening. No previous cheddar topping or blackening blend/heat level assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact historical build and menu recipe expectations, not directly tasted. Named batch volume is not finished ABV or serving volume; actual heat and rim composition not inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74365,8 +74573,18 @@
           {
             "dishId": "cajun-crab-hushpuppies",
             "name": "Cajun Crab Hushpuppies",
-            "reason": "Lemon gives a tart contrast to the beer batter and remoulade; thyme adds an herbal link to the savory crab.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded lemon and citrus sherbet suggest tart contrast to the crab and crisp beer batter; thyme offers an herbal direction with remoulade. Confirm the actual build and heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/jameoretto-sour.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original menu/training sources agree on Jameson, Luxardo Amaretto, Paw-Paw, citrus sherbet, lemon and thyme; training specifies smoked thyme and lemon swathe garnish. Paw-Paw producer supports botanical citrus and spice expectations.",
+              "dishFacts": "Regular Cajun Crab Hushpuppies menu lists lump crab, Cajun seasoning, remoulade and crisp beer batter. No beer identity, binder, remoulade formula, heat or cooking-medium claim.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original build and menu recipe expectations; Paw-Paw producer botanical description is not proof of ingredients in the served mixture, allergen clearance or actual spice, ratio or finished strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
@@ -74698,8 +74916,18 @@
           {
             "dishId": "holy-sunday",
             "name": "Holy Sunday",
-            "reason": "Coffee and vanilla connect with the dessert’s coffee ice cream and cookie; roast offers contrast to its sweetness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded espresso and chicory suggest a roasted-coffee direction that may echo the coffee ice cream, while orange bitters contrast the warm cookie and brownie. Check the actual dessert and drink sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/espresso-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Menu and training share Pierre Ferrand Cognac, Old Forester Rye, Licor 43, chicory, espresso and orange. Training names Hoodoo Chicory Liqueur, saline, Regans Orange Bitters and Lady Creme Tea Syrup; grouped batch without full composition.",
+              "dishFacts": "Regular Holy Sunday dessert lists warm chocolate-chip cookie topped with butter-pecan, cookies-and-cream and coffee ice cream, brownie bites, beignets, rolled wafers and graham crumbs. Exact portion and composition not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original batch and menu recipe expectations, not finished volume, measured caffeine/ABV, actual sweetness or verified dilution. No unsupported separate vanilla palate or garnish transfer; historical ingredient labels are not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "date-cake",
