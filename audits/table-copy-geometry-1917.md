@@ -1,0 +1,3 @@
+# Geometry-only dual-menu reference placement QA · candidate 1917
+
+Candidate1916 moves the exact two-dish menu copy closer to the second selection after observed public1908 distance2572px in the Raw Oysters + Oysters Rockefeller fixture. Extend existing content-free layout probe with tableMenuCopyPlacement: relative distance from second chooser, height, inside table and adjacency to shared profile action; null when copy not visible in table. This measures the intended navigation improvement without recording dish names, query, IDs or clipboard text. Synthetic red then old/new relative positions and hidden cases, 48 related tests each zone; actual updated browser measurement remains required. No new user controls, data, source, or price claim.
