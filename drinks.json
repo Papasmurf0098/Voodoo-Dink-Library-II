@@ -3520,9 +3520,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Charred oak and tobacco-like notes may complement seared beef and bourbon jus; editorial suggestion.",
+            "reason": "The reference’s barrel char and cigar-tobacco palate may echo the seared beef and bourbon au jus, while bittersweet chocolate offers a darker contrast. Intense spirit and chili butter heat may combine.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/george-t-stagg/george-t-stagg-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer separates charred oak, dark chocolate, aged leather and brown sugar aroma from cigar tobacco, barrel char and bittersweet chocolate palate, powerful concentrated character and long oak/leather/dark confectionary close.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Named George T. Stagg reference, not a particular annual release or verified venue proof. Dark chocolate is sensory wording, not an ingredient. No fruit or sweetness level inferred from another release. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -4333,9 +4342,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference pineapple, banana impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The 2015 miniature’s caramel, vanilla and nutmeg palate could contrast savory Filet and bourbon au jus; the tropical aroma offers another direction. Check chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyanalysis.com/index.php/2017/12/21/kavalan-ex-bourbon-oak/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand review of miniature bottled 2015-05-08 describes tropical and green fruit, vanilla and hay aroma; vanilla, caramel, coconut and nutmeg palate; buttery texture and returning fruit with light spice.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Reviewed Ex-Bourbon Oak miniature bottled 2015-05-08, not Solist or any verified venue expression/barrel. Coconut impression is not proof of ingredient or allergen suitability. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -4906,9 +4924,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Oak and toasted cereal may complement the beef and bourbon jus; apple spice offers contrast. Editorial suggestion.",
+            "reason": "Spring 2025’s toasted cereal, butterscotch and apple-pie-spice palate may echo bourbon au jus while apple aroma contrasts beef. Consider the actual chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://blog.heavenhilldistillery.com/detail.php?post_name=old-fitzgerald-bottled-in-bond-latest-release",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Spring 2025 producer reference identifies baked apple pie crust aroma, vanilla, butterscotch, toasted cereal and apple pie spice palate, viscous finish with baked apple yielding to oak and cinnamon.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Spring 2025 named 9-Year Bottled-in-Bond release, not other ages or annual releases. Apple pie and butter-like descriptors do not establish ingredients or added sugar. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -6274,9 +6301,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "The 2017 barrel’s dark fruit, cherry and cinnamon palate may contrast Filet and bourbon au jus; warming pepper on the finish may reinforce chili-butter heat. Confirm barrel.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bourbonbanter.com/belle-meade-single-barrel-bourbon-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand reviewed 2017 barrel 2067 (108.7 proof) has apple/toffee/oak aroma, dark fruit, cinnamon, vanilla and cherry palate, soft coating texture and long warming pepper/cherry/caramel finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Reviewed 2017 barrel 2067, 108.7-proof reference, not a verified venue barrel or wholesale flavor guarantee. Actual serving proof and profile can vary. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -10965,9 +11001,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Dry oak and white pepper offer a savory counterpoint to the filet and bourbon jus. Editorial suggestion.",
+            "reason": "White pepper, cocoa and spice on the producer reference’s palate and dry oak on the finish could contrast beef and bourbon au jus. Consider the combined spice and heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/van-winkle/van-winkle-family-reserve-rye/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer general 13-Year Family Reserve Rye reference names chestnut, spice, vanilla and fruit aroma; cocoa, vanilla, spice and white pepper palate, with warming caramel, spice and dry oak finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. General producer 13-Year Family Reserve Rye reference, not a verified venue release or vintage. Chestnut impression does not establish ingredients or allergy clearance. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -12941,9 +12986,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference apple, raisin impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "Apple, raisin and malt palate in the reviewed 14-year reference provide a fruit/malt contrast to Filet and bourbon au jus; its light body gives another direction. Check chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-the-glenlivet-14/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent first-hand 14-Year review identifies honey, apple, vanilla, cinnamon, raisin and toasted almond aroma, apple/honey/vanilla/malt/raisin palate, light body and medium warming finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Exact Glenlivet 14-Year Cognac Cask Selection reference, not 18-Year or verified venue bottle. Toasted almond is an aroma impression, not an actual ingredient or allergen claim. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -13145,9 +13199,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference banana, plum impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The 18-year producer reference’s charred orange, dried cranberry and cinnamon palate could contrast the savory Filet and bourbon au jus. Warming spice may combine with chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theglenlivet.com/en-us/whisky/18-year-old-single-malt-scotch/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer’s staged 18-Year reference lists banana, plum, dark chocolate and toffee aroma; charred orange, dried cranberry, cinnamon, dark chocolate and butterscotch palate; long fruit and warming-spice finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. 18-Year producer reference, not 14-Year or another expression. No separate body or serving strength established; dark chocolate is an impression, not a food ingredient. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -13733,9 +13796,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference grapefruit, orchard fruit impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The named IPA Edition’s hop, citrus and herb palate offers a different direction from bourbon au jus and beef. Consider delicate spice alongside chili butter and do not assume it cools heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.jamesonwhiskey.com/en/our-whiskey/jameson-ipa-edition/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer IPA Edition reference lists floral/herbal hops, grapefruit, orchard fruit, wood and nuts aroma; hops, citrus, herbs and delicate spice palate; fresh fruit/hops give way to barley in finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Jameson Caskmates IPA Edition, not Stout Edition or standard Jameson. Nose fruit and nut descriptors are impressions; no juice, nut ingredient or measured bitterness inferred. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -15291,9 +15363,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference fruit impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "Pot-still spice, fruit, toasted notes and sherry character on the original 12-year palate could echo bourbon au jus while contrasting beef; consider actual chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbreastwhiskey.com/en-us/whiskey-collections/redbreast-12-year-old/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original 12-Year producer reference lists fruit, spice and toasted wood aroma; fruit, pot-still spice, sherry character and toasted impressions on the silky palate, with prolonged complex finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Original Redbreast 12-Year only, not cask strength or other ages. Producer does not specify particular fruit types; no separate pear, cherry or nut ingredient inferred. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -15490,9 +15571,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference berry fruit, fleshy fruit impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The 15-year reference’s fuller palate, fleshy fruit, spice and toasted wood may provide a richer fruit contrast to Filet and bourbon au jus. Check chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbreastwhiskey.com/en/whiskey-collections/redbreast-15-year-old-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 15-Year reference distinguishes berry fruit and aromatic oils in the nose from fleshy fruit, spice and toasted wood on the full palate; extended complex close.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23; no new source retrieval or venue tasting is claimed. Named Redbreast 15-Year producer reference, not 12-Year or proof of served bottle. Berry/fleshy fruit categories do not establish a particular fruit, added ingredient or sugar. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -15693,9 +15783,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference apple, raisin impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "Cherry, orange and chocolate-covered raisin impressions on the reviewed palate could contrast the Filet; toffee and malt offer another direction alongside bourbon au jus. Consider warming wood spice and chili heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskyforeveryone.com/review-the-sexton-single-malt/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand independent tasting identifies guava, apple, prune, raisin and walnut aroma; toffee, butterscotch, cherry, orange and chocolate-coated raisin palate; velvety texture with fading fruit and warming wood spice/malt finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named Sexton Single Malt review only; walnut and chocolate-like impressions are not ingredient or allergy evidence, and not a verified venue bottle. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -15894,9 +15993,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference fruit impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The later reviewed Original sample’s caramel, malt, pear and cinnamon palate may contrast savory beef and echo a bourbon-jus direction; consider cinnamon and chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/28/tullamore-dew",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Difford’s later sample staged tasting identifies cereal, pear, honey and faint cocoa aroma; barley malt, caramel, pear and cinnamon palate; creamy body and lingering grain, mild cinnamon and black pepper.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Later reviewed Original reference, not the pre-2012 sample or other Tullamore D.E.W. expressions. Honey and caramel are sensory impressions, not added sugar; no venue bottle verification. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -17265,9 +17373,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference tropical fruit, banana impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The Coffey Grain reference’s soft grain and vanilla-wafer palate gives a sweeter-seeming contrast to the savory Filet and bourbon au jus. Honeyed citrus finish offers another direction; check chili heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://nikkawhiskyusa.com/products/nikka-coffey-grain-whisky",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Coffey Grain profile distinguishes tropical fruit, coconut and banana aroma from soft sweet grain and vanilla-wafer palate, finishing with delicate honeyed citrus.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Coffey Grain reference only, not Coffey Malt or a confirmed venue bottle. Coconut, wafer and honey-like taste are impressions, not actual ingredients or measured sugar. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -17870,9 +17987,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference apple, pear impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "The reviewed Yoichi’s baked apple, raisin, nutmeg and malt palate may contrast savory beef; restrained smoke in the aroma offers a seared-food direction. Check chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://roadtodram.com/nikka-yoichi-single-malt-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Firsthand reviewed Yoichi Single Malt describes apple, pear and banana aroma with restrained sooty smoke and ginger; baked apple, raisin, brown sugar, nutmeg and malt palate; nearly oily body and medium grain/fruit finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. Named Yoichi Single Malt review, not a verified venue batch or another Nikka release. Smoke is a sensory description, not proof of a smoke ingredient or intensity of the served drink. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -24217,9 +24343,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "If the bottle matches this reference: The filet and bourbon jus provide savory contrast to the reference red fruit impressions; this is a contrast in perceived aromas, not a claim about whiskey sugar.",
+            "reason": "Only if the bottle resembles the cited standard Old World comparator, red fruit, vanilla and cedar could contrast Filet and bourbon au jus. Confirm exact private barrel and chili-butter heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bourbonguy.com/blog/2022/7/7/whistlepig-old-world-rye-aged-12-years",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent 2022 purchased standard Old World 86-proof comparator: oak, vanilla and red fruit aroma; red fruit, vanilla and cedar palate; fruit, cinnamon, nutmeg and cedar finish. The private-barrel profile is not established.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact profile reference checked 2026-12-23 and reused without new retrieval. 2022 standard 86-proof Old World comparator, not a private barrel tasting or proof of the Voodoo selection. Exact barrel, finish, serving proof and balance are unconfirmed. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -70067,8 +70202,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Still water is an editorial accompaniment that adds no documented fruit or spice flavors alongside beef.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Plain still water offers a neutral texture direction between bites of Filet and the sauces; it does not establish a reduction in chili-butter heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.acquapanna.com/us/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference supports still smooth water and balanced mineral sensory character. No numerical mineral composition or finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Acqua Panna producer reference checked 2026-12-23 and reused without new retrieval. Plain still water, not a flavored product; no actual bottle composition, packaging, health or dietary claim. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "watermelon",
@@ -70446,8 +70591,18 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Gentle bubbles and mineral character offer an editorial contrast between bites of beef; the water is not flavor-neutral.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Plain sparkling water offers gentle bubbles and mineral character as a texture contrast to Filet and its sauces; no cooling claim for chili-butter heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer plain mineral water reference supports gentle bubbles, mineral character and slightly bitter finish; no actual composition amounts.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. San Pellegrino producer reference checked 2026-12-23 and reused without new retrieval. Plain sparkling mineral water, not flavored sparkling drink or citrus soda; no health or measured mineral claim. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "watermelon",
