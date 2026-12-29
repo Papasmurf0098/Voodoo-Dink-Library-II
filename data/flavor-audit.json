@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 838,
+    "pairings": 843,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -4064,8 +4064,8 @@
         "pairings.restaurant reasons",
         "Replaced an undated merchant description with a 2022 independent blind-tasting profile. The 2021 review documents different tannin and fruit character; do not merge the references or assign precise body."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage and producer tasting sheet remain unconfirmed; the 2022 independent review is a reference."
       ]
@@ -4084,8 +4084,8 @@
         "research.sources type: retailer, not producer",
         "Recovered a vintage-specific importer sheet for the exact Altos del Plata line, rather than Reserva. A separate 2014 branded sheet supports a darker fruit profile for that vintage; no blended vintage claim."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Confirm actual Altos del Plata label and vintage. The 2012 reference is historical; 2014 shows darker fruits and toasted notes."
       ]
@@ -4164,8 +4164,8 @@
       "corrections": [
         "Fresh winery page gives overall blackberry, toasted nut, cinnamon, vanilla, oak notes, round juicy body but no separate aroma stage or finish; not Reserve or Hearth."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4206,8 +4206,8 @@
       "corrections": [
         "2019 notes describe overall berries, floral and spice without separate nose; separate finish explicitly blackcurrant and baking spice. No assumption that other vintages share profile."
       ],
-      "pairingCount": 6,
-      "pairingCautionCount": 8,
+      "pairingCount": 7,
+      "pairingCautionCount": 10,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4234,8 +4234,8 @@
       "corrections": [
         "Exact 2022 magnum product page identifies same vintage and cuvée; winery sensory stages retained, separate critic prose not merged."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 5,
+      "pairingCount": 5,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
