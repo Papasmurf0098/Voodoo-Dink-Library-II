@@ -23701,9 +23701,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference black pepper, oak impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "Burnt sugar and oak palate may echo bourbon jus, while blood orange, black pepper and licorice contrast roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.oldforester.com/products/old-forester-100-proof-rye-whisky/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "100-proof producer rye brown sugar/molasses/malt/root beer/dark fruit aroma, burnt sugar/blood orange/black pepper/licorice/oak palate and long pepper/citrus oil/toasted malt finish; body unspecified.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact named 100-proof reference, not bourbon; molasses is a sensory aroma, not dish or drink ingredient. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -23919,9 +23928,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference baking spice impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "The 2024 Small Batch's baking spice, golden apple, caramel and honey palate may echo bourbon jus; apple and warm spice contrast roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sagamorewhiskey.com/spirits/sagamore-small-batch-rye-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Small Batch producer notes vanilla/warm spice aroma, baking spice/golden apple/caramel/honey/brown sugar palate, mild oak and fading orchard fruit after honey/spice finish. 2024 release identifies Maryland-made reference.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2024 100% Maryland-distilled Small Batch reference, not older sourced releases or a verified venue bottle. No measured sugar or product mashbill inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -24116,9 +24134,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: Roasted chicken and bourbon jus provide savory contrast to the reference caramel, vanilla impressions; herb butter adds richness.",
+            "reason": "General caramel, toasted coconut and vanilla impressions may echo bourbon jus, with hazelnut and pecan-like sensory notes offering toasty contrast to roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sagamorewhiskey.com/spirits/double-oak-rye-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer general caramel/toasted coconut/hazelnut/pecan/vanilla notes; no separate aroma, body or finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact Double Oak reference, general notes rather than independently staged profile; nut descriptors not ingredients. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -24320,9 +24347,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference clove impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "If the 2020 standard reference matches, apricot, plum, caramel and vanilla palate could echo bourbon jus while orange peel and rye-spice finish contrast roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/sazerac-rye",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 standard 90-proof NAS review orange zest/clove/raisin/anise aroma, apricot/orange peel/plum/caramel/vanilla palate, light body and medium rye spice/licorice/dark fruit/pepper finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 2020 standard 90-proof NAS comparator; no current age statement established despite legacy ID. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -24541,9 +24577,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference aged wood, aged oak impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "The 2020 annual sample’s oak, tobacco and cherry palate may complement bourbon jus and roasted chicken; anise, cinnamon and dry tobacco finish contrast herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thebourbonculture.com/whiskey-reviews/sazerac-18-year-old-rye-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 independent annual reference describes candy corn, cherry, lemon, mint and aged wood aroma; oak/tobacco/cherry/anise/cinnamon palate, dry tobacco, bark, baking-chocolate and leather finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2020 Sazerac 18-Year reviewed release, not other annual releases, younger rye or verified venue bottle. No flavor ingredient or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -24731,9 +24776,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference pepper impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "The 2023 release's fruitcake, ginger, pepper and tangerine palate could complement roasted chicken and contrast herb butter while brown sugar and honey aroma echo bourbon jus. Consider intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thebourbonculture.com/whiskey-reviews/thomas-h-handy-rye-whiskey-2023-124-9-proof-quick-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Specific 2023 release reviewed November 2024: brown sugar/honey/vanilla/mint/citrus aroma, molasses/fruitcake/ginger/pepper/tangerine palate and stone fruit/citrus/anise/cinnamon/peppermint finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 2023 124.9-proof review, not other annual release or venue proof; molasses is palate descriptor only. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -25097,9 +25151,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference spice impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "The 2019 sample’s toasted caramel, spice and berry palate could echo bourbon jus, with stewed berries and biscuit finish contrasting roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://whiskeyconsensus.com/very-olde-st-nick-summer-rye-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 117.9-proof sample caramel/strawberry/vanilla/cherry/orange aroma, toasted caramel/spice/stewed berries/biscuit palate, medium-thick body and medium-long biscuit/caramel/spice/fruit finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact historical 2019 reviewed sample; no fixed proof or venue batch. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -25291,9 +25354,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: Roasted chicken and bourbon jus provide savory contrast to the reference faint butterscotch, caramel impressions; herb butter adds richness.",
+            "reason": "The historical sample’s caramel and faint cherry palate could echo bourbon jus; pine and herb aroma and spearmint finish offer contrast to roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thebourbonculture.com/whiskey-reviews/old-st-nick-8-year-old-rye-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Historical 2019 82.8-proof release review pine/hay/herbs/faint butterscotch aroma, caramel/faint cherry palate, viscous body and short banana/cinnamon/spearmint close with restrained spice.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact historical sample, not verified venue release or distillation origin. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -25709,9 +25781,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference allspice, oak impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "Caramel and vanilla palate may echo bourbon jus, while rye spice and mint complement roasted chicken and contrast herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/copy-of-small-batch-rye-aged-10-years-750ml",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer ten-year allspice/orange peel/anise/oak/caramel aroma, caramel/vanilla/rye spice/mint palate and long warm butterscotch/caramel finish; body unspecified.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 10-year producer reference, not 15-year or venue bottle. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -26118,9 +26199,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference oak, rye spice impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "The reviewed 15-year sample’s oak, vanilla and rye spice palate may echo bourbon jus with red fruit, lemon peel and dry wood offering contrast to roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskystudy.com/ryereviews/whistlepig-15-rye-year-shelf-review",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2021 46% ABV reviewed sample flowers/tropical fruit/pastry/toffee/oak aroma, oak/vanilla/rye spice/lemon peel/red fruit/dark chocolate palate and medium rye-spice/dry-wood finish; body unspecified.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 2021 46% ABV review, not verified venue label or 10-year. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -26333,9 +26423,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference grassy spice impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "If the fourth-edition reference matches, grassy rye and warming spice may contrast roasted chicken and herb butter while restrained honey palate and toasted almond aroma complement bourbon jus.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/double-malt-rye-aged-18-years-4th-edition-750ml",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fourth Edition PX Sherry-finished Double Malt producer describes toasted almond, caramel and smoked maple nose; warming spice, grassy rye and restrained honey palate, persistent dried-fruit finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact fourth-edition PX Sherry finished 18-Year Double Malt reference, not other editions or actual venue bottle. Smoked maple is aroma, not ingredient or proof of smoke. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -26537,9 +26636,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference oak, baking spice impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "Oak, toffee and baking spice palate may echo bourbon jus while rose and cherry aroma offer contrast to roasted chicken and herb butter; confirm exact FarmStock expression.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/farmstock-rye-750ml",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core FarmStock producer lists vanilla, maraschino cherry, roasted chestnut and cigar box aroma; oak/toffee/baking spice/crème brûlée/rose palate; extended warming rye-spice finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named core FarmStock blend reference, not an assumed numbered crop release or verified venue bottle. Chestnut and custard taste descriptors are sensory, not ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -26723,9 +26831,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference clove, rye spice impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "The historical batch’s rye spice, corn sweetness and orange peel palate may complement roasted chicken and bourbon jus; green apple and herb-like spice aroma contrast herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.whiskymonster.com/widow-jane-oak-apple-wood-aged-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Reviewed batch 40 green apple/citrus/anise/cardamom/clove/oak aroma, rye spice/oak/corn sweetness/nutmeg/orange peel palate and apple/caramel/cardamom/white pepper finish; body unestablished.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact historical batch 40 91-proof sample supplied by producer; current venue bottle not confirmed. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -26929,9 +27046,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle matches this reference: The reference black pepper, cedar impressions can complement roasted chicken and the bourbon jus; herb butter supplies a softer savory counterpoint.",
+            "reason": "Clove, mint, honey and apple palate could complement roasted chicken and herb butter, with malt and extended spice providing contrast to bourbon jus.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.woodfordreserve.com/whiskey/rye-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 90.4-proof rye black pepper/cedar/cassia/marzipan/pear aroma, clove/mint/molasses/honey/apple/malt palate, extended sweet-toned spice finish; body unspecified.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact rye producer reference, not bourbon; molasses is a sensory palate descriptor, not ingredient. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -27375,9 +27501,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Mild oak and spice may complement roasted chicken; bourbon jus links the dish to the whiskey. Editorial suggestion.",
+            "reason": "If the 2019 Chardonnay-finished sample matches, vanilla, brown sugar and red fruit palate may echo bourbon jus and contrast roasted chicken and herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskeycowboy.wordpress.com/2019/08/23/amador-double-barrel-bourbon-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 independent Chardonnay-finished sample describes grain, grass and oak aroma; vanilla, brown sugar and ripe red fruit palate, light texture and moderate oak/spice finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2019 Chardonnay-finished sample, not another Amador SKU or verified venue bottle; no other finish or proof transferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -27814,9 +27949,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Bourbon jus bridges the barrel flavors; herb butter and roasted chicken add a savory contrast.",
+            "reason": "Charred oak, brown sugar, black pepper and dried fruit palate may echo bourbon jus and complement roasted chicken, with pepper and fruit contrasting herb butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.basilhaydenbourbon.com/whiskies/basil-hayden-kentucky-straight-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Basil Hayden core describes charred oak, vanilla, caramel and dried fruit aroma; charred oak/brown sugar/black pepper/dried fruit palate, lingering oak/fruit finish; no separate body.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact core Kentucky Straight Bourbon, not Dark Rye or other expression; caramel is aroma, not palate. No measured sugar or venue confirmation. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -28434,9 +28578,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Roasted chicken and bourbon jus suit the spirit’s grain-and-oak reference profile.",
+            "reason": "Dry oak, corn, black tea, vanilla and honey palate could echo bourbon jus while tea and spice contrast roasted chicken and herb butter; reviewed tasters differ on balance.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bourbonbanter.com/duke-kentucky-straight-bourbon-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Two-person review green apple/spice/black tea/oak/honey/vanilla aroma, dry oak/spice/corn/black tea/vanilla/honey palate and persistent dry oak/spice finish; tasters differ on sweetness/tannic balance.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Named two-person tasting, not sourced-distillery attribution or verified venue proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -28864,9 +29017,18 @@
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "Bourbon jus bridges the barrel flavors; herb butter and roasted chicken add a savory contrast.",
+            "reason": "The core OBSV reference’s ripe plum and cherry palate offers fruit contrast to roasted chicken and herb butter, while dried spice, vanilla and maple aroma might echo bourbon jus. Confirm recipe.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.fourrosesbourbon.com/bourbon/single-barrel",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current named OBSV Single Barrel producer reference describes dried spice, pear, cocoa, vanilla and maple aroma; ripe plum and cherry palate, gentle sustained finish.",
+              "dishFacts": "Regular Brick Oven Roasted Chicken in Lunch and Dinner lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). Separate optional shrimp/crab cake additions are not assumed; not the shared steak-service header. Actual portion, herb or bourbon identity, ingredient amounts, preparation and heat unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core OBSV Single Barrel reference, not other Four Roses single-barrel recipes or verified venue proof. Maple syrup is aroma not ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
