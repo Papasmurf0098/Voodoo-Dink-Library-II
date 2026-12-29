@@ -42,9 +42,19 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "The reference whiskey’s chocolate or roasted notes offer an aromatic link to chocolate and coffee. This does not establish a sweet or dry finish, or guarantee balance with dessert.",
+            "reason": "Signature Port Finish’s ripe fruit, toast and bitter-chocolate palate could echo the dark mousse and brownie while fruit contrasts coffee ice cream. Check dessert sweetness and spirit intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.angelsenvy.com/us/en/whiskeys/signature-series/port-wine-finished-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer’s signature Port Finish reference includes ripe fruit, toasted notes and bitter chocolate on the palate, with a fading wine-like note in the finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Signature port-finished bourbon, not the cask-strength or other finishes; confirm actual bottle. Flavor impressions are not measured sugar or ingredient content. Exact drink reference checked 2026-12-29 and reused without new retrieval. Actual dessert sweetness, preparation and spirit intensity vary."
+            }
           },
           {
             "dishId": "ribeye",
@@ -247,9 +257,19 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "The reference whiskey’s chocolate or roasted notes offer an aromatic link to chocolate and coffee. This does not establish a sweet or dry finish, or guarantee balance with dessert.",
+            "reason": "The 2021 sample’s molasses, gingerbread and pecan-like palate could contrast the rich chocolate; roasted malt and cocoa-like finish may echo coffee ice cream. Check sweetness and spirit intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/balcones-texas-pot-still-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Eric Hasman’s dated review reports pecan, cream soda, molasses and gingerbread on the palate, then roasted malt, cocoa-like notes, oak and smoke in the finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2021-12-08 independently reviewed 92-proof sample only; pecan is a tasting descriptor, not an ingredient or allergen determination. Confirm actual bottle. Flavor impressions are not measured sugar or ingredient content. Exact drink reference checked 2026-12-29 and reused without new retrieval. Actual dessert sweetness, preparation and spirit intensity vary."
+            }
           },
           {
             "dishId": "ribeye",
@@ -1962,9 +1982,19 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "Reference cocoa and candied-almond impressions offer an aromatic link to chocolate and coffee. The producer describes a dry sensory finish, so dessert balance is a preference rather than a guarantee.",
+            "reason": "The ten-year producer reference’s cocoa and almond-like palate may echo chocolate and hazelnut flavor directions; dry finish offers a contrast rather than a matching sweetness. Confirm bottle and dietary needs.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/eagle-rare/eagle-rare-10/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer’s ten-year expression describes cocoa and candied almond as palate impressions and a lasting dry finish; toffee, orange, herbs and leather are aromatic references.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ten-year reference only, not Eagle Rare 12 or longer-aged releases; almond tasting note is not an ingredient or allergen determination. Confirm actual bottle. Flavor impressions are not measured sugar or ingredient content. Exact drink reference checked 2026-12-29 and reused without new retrieval. Actual dessert sweetness, preparation and spirit intensity vary."
+            }
           },
           {
             "dishId": "ribeye",
@@ -10021,9 +10051,18 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "If the bottle matches this reference: The reference chocolate custard, coffee impressions offer an aromatic link with the dessert’s chocolate and coffee. Dessert sweetness can still dominate a neat pour, so this link does not guarantee balance.",
+            "reason": "If the bottle matches the 2018 American Oak review, chocolate and dark coffee palate may echo brownie and coffee ice cream; smoky wood finish offers a contrast. Consider dessert sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/tnt/westland-american-single-malt-whiskey-american-oak",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2018 Breaking Bourbon American Oak sample: chocolate custard, coffee bean and raisin aroma; chocolate, marshmallow, dark coffee and smoke palate; light body and long marshmallow/smoky wood/spice finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Historical 2018 American Oak sample, not current Flagship or verified venue expression. No universal smoke intensity, ingredient or finished strength claim. Actual preparation, dessert sweetness, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -11400,9 +11439,18 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "The reference plum and cherry notes offer a fruit-led contrast to chocolate and coffee dessert; judge balance with a small taste. Editorial suggestion.",
+            "reason": "The 2025 20-year reference’s stone fruit, vanilla and citrus palate could counterpoint dark chocolate; plum/cherry finish provides a fruit direction. Check dessert sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/content/dam/sazerac/corporate/news/press-releases/2025/FINAL_2025%20Van%20Winkle%20Collection%20Press%20Release.pdf#page=3",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2025 collection release names citrus peel, dried fruits, plum and cherry aroma; vanilla, citrus, stone fruit and sherry-like impressions on palate; smooth balanced character with plum/cherry and warm spice finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact producer 2025 20-year reference, not other annual releases, confirmed venue bottle or actual sherry-cask maturation. No body weight or measured sweetness inferred. Actual preparation, dessert sweetness, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -11619,9 +11667,18 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "Sweet maple and cherry aromas may provide contrast to chocolate and coffee, not a guaranteed match or evidence of sugar content. Editorial suggestion.",
+            "reason": "The 2025 23-year reference’s vanilla, maple, honey-like and cherry palate could offer a sweet-seeming fruit contrast to dark mousse. Check actual sweetness and warming intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/content/dam/sazerac/corporate/news/press-releases/2025/FINAL_2025%20Van%20Winkle%20Collection%20Press%20Release.pdf#page=3",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2025 release names caramel, cream, oak, leather and ripe cherry aroma; vanilla, honey, maple and cherry palate; full warming body and long fruity woody spice finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2025 23-year producer release, not other vintages or venue bottle. Maple, cream and honey descriptors are sensory, not ingredient, allergen or measured sugar evidence. Actual preparation, dessert sweetness, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -14027,9 +14084,18 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "If the bottle matches this reference: The reference malt, coffee impressions offer an aromatic link with the dessert’s chocolate and coffee. Dessert sweetness can still dominate a neat pour, so this link does not guarantee balance.",
+            "reason": "Coffee, dark chocolate, toffee and malt on the 2021 Stout Edition palate may echo brownie, mousse and coffee ice cream. Tannic finish adds contrast; check dessert sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskeyramble.com/2021/09/23/jameson-caskmates-stout-edition-scoresheet-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2021 independent review documents honey, malt, lemon, coffee and cocoa aroma; malt, coffee, dark chocolate, toffee and praline palate with chewy body; chocolate/coffee finish with sweet-toned and tannic impressions.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2021 Stout Edition sample, not the IPA Edition, standard Jameson or verified venue bottle. Dessert-like descriptors are sensory and do not establish ingredients, sugar or tannin levels. Actual preparation, dessert sweetness, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -17642,9 +17708,18 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "If the bottle matches this reference: The reference milk chocolate impressions offer an aromatic link with the dessert’s chocolate and coffee. Dessert sweetness can still dominate a neat pour, so this link does not guarantee balance.",
+            "reason": "The reviewed lot’s milk-chocolate, pear and ginger palate may echo the chocolate bar while fruit and spice contrast coffee ice cream. Check sweetness; the chocolate descriptor is not an ingredient.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://roadtodram.com/nikka-miyagikyo-single-malt-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Lot 6/14C361505 flagship review: white flowers, apple, pear, banana, vanilla and light charcoal aroma; barley sugar, tangerine, pear, banana, milk chocolate and ginger palate, light texture; short-medium banana, licorice, oak and lemon-oil finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact reviewed lot 6/14C361505, not evidence of peat, verified venue bottle or another Nikka expression. Barley sugar and milk-chocolate sensory terms are not added sugar or ingredients. Actual preparation, dessert sweetness, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -24027,9 +24102,18 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "If the bottle matches this reference: The reference cocoa impressions offer an aromatic link with the dessert’s chocolate and coffee. Dessert sweetness can still dominate a neat pour, so this link does not guarantee balance.",
+            "reason": "The reference’s cocoa, cardamom and leather palate plus baking-spice finish could contrast dark mousse and complement chocolate flavor direction. Strong spice may dominate dessert; check preference.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/piggyback-100-rye-750ml",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "PiggyBack 6-Year 100% Rye producer reference describes cinnamon, black pepper and citrus nose; cocoa, cardamom, leather and strong spice palate; extended baking spice, vanilla and citrus finish. Separate body unspecified.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact six-year 100% rye 96.56-proof producer reference, not an actual venue bottle or higher-proof variant. No finished serving proof, measured sugar or cocoa ingredient inferred. Actual preparation, dessert sweetness, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "ribeye",
@@ -31510,9 +31594,19 @@
           {
             "dishId": "chocolate",
             "name": "Midnight Fortune",
-            "reason": "Mocha and roasted coffee notes may echo chocolate and coffee in the dessert; the slightly dry reference finish is a contrast, not a guaranteed balance.",
+            "reason": "The 1910 reference’s oatmeal-cookie, cinnamon and mocha palate could echo brownie and coffee ice cream, with smoky oak finish providing another direction. Consider dessert sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.oldforester.com/products/old-forester-1910-old-fine-whisky/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer 1910 reference documents oatmeal-cookie, cinnamon, nutmeg and mocha taste impressions, with a somewhat dry, viscous and smoky oak finish.",
+              "dishFacts": "Regular Midnight Fortune on Lunch and Dinner dessert menu lists Milk Chocolate Hazelnut Bar, crispy brownie, dark chocolate mousse and coffee ice cream. Exact portion, ingredient formula, nut/cross-contact status and measured sweetness not established; no toppings or other dessert components assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact twice-barreled 1910 reference, not 1897 or 1920; confirm actual bottle. Charred oak is a finish impression, not a claim the drink contains smoke flavoring. Flavor impressions are not measured sugar or ingredient content. Exact drink reference checked 2026-12-29 and reused without new retrieval. Actual dessert sweetness, preparation and spirit intensity vary."
+            }
           },
           {
             "dishId": "ribeye",
