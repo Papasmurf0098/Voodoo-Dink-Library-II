@@ -35,10 +35,20 @@ const hashes = Object.fromEntries(names.map(path=>[path,hash(readFileSync(new UR
 const release = hash(source.replace(pattern,'// generated release') + JSON.stringify(hashes));
 const block = `${start}\nconst RELEASE_ID = '${release.slice(0,24)}';\nconst RELEASE_REVISION = ${revision};\nconst RELEASE_HASHES = ${JSON.stringify(hashes,null,2)};\n${end}`;
 const output = source.replace(pattern,block);
+// The public QA fixture is not an offline core asset. Key its static module
+// URL to the same intended application revision so an older HTTP-cached
+// probe cannot silently omit freshly deployed geometry checks.
+const fixtureFile=new URL('tests/browser/layout.html',root),fixture=readFileSync(fixtureFile,'utf8');
+const probePattern=/layout-probe\.mjs\?v=81&revision=([1-9][0-9]*)/g;
+if([...fixture.matchAll(probePattern)].length!==1)throw Error('Missing or duplicate QA fixture probe revision');
+const fixtureOutput=fixture.replace(probePattern,'layout-probe.mjs?v=81&revision='+revision);
 if (process.argv.includes('--check')) {
   if (source !== output) { console.error('Release hashes are stale. Run node scripts/update-release-hashes.mjs.'); process.exitCode=1; }
-  else console.log(`Release hashes verified for ${names.length} assets.`);
+  if (fixture !== fixtureOutput) { console.error('QA fixture import revision is stale. Run node scripts/update-release-hashes.mjs.'); process.exitCode=1; }
+  if (source===output&&fixture===fixtureOutput){console.log(`Release hashes verified for ${names.length} assets.`);console.log('QA fixture import revision verified: '+revision);}
 } else {
   writeFileSync(file,output);
+  if(fixture!==fixtureOutput)writeFileSync(fixtureFile,fixtureOutput);
   console.log(`Generated release ${release.slice(0,24)} for ${names.length} assets.`);
+  console.log('QA fixture import revision set: '+revision);
 }
