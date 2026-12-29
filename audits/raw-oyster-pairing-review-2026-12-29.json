@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "raw-oysters",
+  "reviewType": "existing source-scoped editorial pairing review",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Fresh location-linked Lunch and Dinner listings confirm a daily raw oyster choice with unspecified accompaniments; no sauce, seasoning, species, region, stock or actual serving inferred."
+  },
+  "principles": [
+    {
+      "url": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+      "scope": "General oyster/shellfish guidance and salt/acidity interplay, not a venue-specific match; do not infer citrus or vinegar accompaniment."
+    },
+    {
+      "url": "https://www.mdpi.com/2813-513X/3/3/12",
+      "scope": "Marini Grassetti and Carlini 2025 section 3.3 proposed sensory water-pairing framework, not a direct test of these waters and oysters."
+    }
+  ],
+  "items": [
+    {
+      "drinkId": "cave-de-lugny-les-charmes",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "The reference is rich and broad, making this a fuller accompaniment to oysters rather than a light pairing. Oyster salinity offers contrast; strongly flavored toppings may dominate.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "The rich, broad and subtly spiced reference is a fuller alternative to a light white wine. Its velvety texture may contrast raw oysters; delicate oyster flavors or assertive accompaniments can change the match.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://cave-lugny.com/boutique/produit/14/macon-lugny-les-charmes.html",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "The named Les Charmes producer describes a rich, broad, velvety mouthfeel and subtle spice; hazelnut, honey, acacia and citrus are aromas, not confirmed palate fruit.",
+          "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+          "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. This is a fuller style alternative, not a claim of high acidity or an exact oyster recommendation by the producer."
+        }
+      }
+    },
+    {
+      "drinkId": "barone-fini",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "If the bottle is the Valdadige reference, crispness and lemon aroma offer a contrast to oyster salinity. Alto Adige notes require a separate assessment.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "If the Valdadige Pinot Grigio is poured, its bright acidity and crisp texture offer a fresher contrast to the oysters; lemon is an aroma in the reference, not a confirmed accompaniment.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.baronefiniwines.com/our-wines/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "The producer Valdadige DOC reference describes lemon/floral aroma, honeydew, ripe apple and mineral impressions with a crisp, acidic profile. The Alto Adige DOC is a separate wine.",
+          "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+          "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. Valdadige reference only; Alto Adige is distinct. Confirm the exact appellation and served bottle."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "The reference’s bright, dry style offers a contrast to oyster salinity; specific body weight and oak intensity are not asserted.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "The dry, bright, balanced Pinot Grigio reference is a fresh accompaniment to raw oysters; the apple aroma adds fruit interest without asserting a specific apple palate or an oak style.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "The producer describes dry, bright, balanced taste and Golden Delicious apple on the nose, with general seafood and shellfish serving suggestions.",
+          "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+          "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. Producer shellfish guidance is general; no exact tested pairing or actual oyster origin asserted."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "Water keeps the oyster’s salinity central without sweetness or competing aromas.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "Smooth still water with a balanced mineral character offers a lower-impact texture so the oyster’s own taste can stay central, without a competing fruit or herb flavor.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+          "drinkFacts": "The producer describes plain still natural spring water with balanced mineral character; no served sample or mineral amount is verified.",
+          "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+          "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. The water–food framework proposes lower-impact waters for delicate dishes; this product-specific oyster pairing is not tested. No mineralization classification or dietary claim."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "Water keeps the oyster’s salinity central without sweetness or competing aromas.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "raw-oysters",
+        "name": "Raw Oysters",
+        "reason": "Gentle bubbles and mineral character offer a more stimulating textural contrast to raw oysters than still water; the slightly bitter finish may appeal to guests who prefer sparkling water.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+          "drinkFacts": "The producer describes plain sparkling natural mineral water with added carbon dioxide, a gentle sparkle and a slight bitter close.",
+          "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+          "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. The proposed water–food framework describes carbon dioxide and tactile/acid sensations; the exact oyster pairing is not tested. No mineral content or dietary claim."
+        }
+      }
+    }
+  ],
+  "storedRelationshipCount": 840,
+  "activeRelationshipCount": 838,
+  "relationshipIdentitySha256": "1382319b09e99acaf6c9d82f49b9fc450d94e89efb1f48c9345f9ec3f6ecf06d",
+  "unchangedAllOtherCatalogFields": true
+}
