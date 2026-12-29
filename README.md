@@ -30,7 +30,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI22/NY,24/UTC,4 public shards/zone; local unsharded. [QA](tests/browser/layout.html): simulated.
+No build. CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simulated.
 
 `data/`; PDFs `assets/build-sheets/`.
 

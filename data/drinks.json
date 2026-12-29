@@ -48460,8 +48460,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "If the pour matches this reference, smoke impressions offer an aromatic link to the wood-fired preparation, with chili butter and garlic bread providing richer accompaniments. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Delicate smoke and black pepper may echo the wood-fired preparation; herbal notes bring a different aromatic direction beside garlic bread. Consider the combined chili and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/mezcal",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer describes smoke as delicate, with pepper on the palate, herbal and fruit aromas, and a silky finish.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current Joven reference only; no actual bottle or pour strength confirmed. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -48658,9 +48669,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "Earthy agave and chipotle aromas can connect with wood-fired oysters and chili butter; take a small taste first for combined heat. Editorial suggestion.",
+            "reason": "Roasted agave and chipotle aromas connect with the wood-fired preparation; mint in the long finish gives aromatic contrast. Warming spice may add to the perceived chili heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/chichicapa/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer Chichicapa describes roasted agave and chipotle on the nose, warming spice and chocolate on the palate, mint and mineral notes in the finish.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference is the current named Chichicapa, not a confirmation of venue strength. Mint aroma does not establish relief of chili burn. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -48854,8 +48875,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "If the pour matches this reference, cinnamon impressions contrast aromatically with wood-fired oysters, chili butter and garlic bread; no smoky flavor is assumed in this drink. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The creamy, earth-and-cinnamon profile could contrast the savory oysters and rich chili butter without relying on a smoke match; consider spirit warmth alongside chili heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/wp-content/uploads/2024/01/Tobala_NewBA_Sell_sheet_Del_Maguey.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The Santa Maria Albarradas technical sheet documents a creamy palate, earthy and cinnamon notes with delicate florals, and lingering mineral character.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Santa Maria Albarradas Tobalá technical-sheet reference only; no smoky flavor or actual lot inferred. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -49053,9 +49085,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "Tangerine and roasted-agave aromas may contrast with wood-fired oysters and chili butter; burnt wood character may echo the cooking method. Editorial suggestion.",
+            "reason": "Tangerine aroma and the burnt sandalwood finish could give contrasting fruit and char-like impressions against wood-fired oysters. Cinnamon and spirit warmth may compound chili heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/vida-clasico/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer Vida Clásico documents tangerine and roasted agave aromatics, warming cinnamon palate and a burnt sandalwood finish.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Vida Clásico reference only, not Vida Puebla or Vida de Muertos; confirm the expression poured. Tangerine aroma does not establish acidity. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -49247,8 +49289,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "If the pour matches this reference, ginger and green bell pepper impressions contrast aromatically with wood-fired oysters, chili butter and garlic bread; no smoky flavor is assumed in this drink. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Roasted fruit, ginger and green pepper impressions in the reference give a more vegetal and spicy contrast to the butter and garlic. Consider combined chili and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://bevinfogroup.com/2018/12/14/sazerac-partners-with-casa-san-matias-on-new-mezcal-line/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "2018 Espadín release report attributes a spice-led tasting progression through roasted tropical fruit, ginger and green pepper to the company, not specifically to aroma.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Dated Espadín release reference only, not the Tobalá or Ensamble. No smoke-flavor, capsaicin-content or current lot inference. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
