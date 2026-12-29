@@ -39,24 +39,20 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [Archives](README.md) · [Verified index](audits/docs-archive-index.json).
 [1056](NEXT_SESSION_HISTORY_through-1056.md),[1051](NEXT_SESSION_HISTORY_through-1051.md),[1046](NEXT_SESSION_HISTORY_through-1046.md)
 [1061](NEXT_SESSION_HISTORY_through-1061.md);[1066](NEXT_SESSION_HISTORY_through-1066.md);[1071](NEXT_SESSION_HISTORY_through-1071.md);[1076](NEXT_SESSION_HISTORY_through-1076.md);[1082](NEXT_SESSION_HISTORY_through-1082.md);[1087](NEXT_SESSION_HISTORY_through-1087.md);[1092](NEXT_SESSION_HISTORY_through-1092.md);[1097](NEXT_SESSION_HISTORY_through-1097.md);[1102](NEXT_SESSION_HISTORY_through-1102.md);[1107](NEXT_SESSION_HISTORY_through-1107.md);[1112](NEXT_SESSION_HISTORY_through-1112.md);[1117](NEXT_SESSION_HISTORY_through-1117.md);[1122](NEXT_SESSION_HISTORY_through-1122.md);[1127](NEXT_SESSION_HISTORY_through-1127.md);[1133](NEXT_SESSION_HISTORY_through-1133.md);[1138](NEXT_SESSION_HISTORY_through-1138.md);[1146](NEXT_SESSION_HISTORY_through-1146.md);[1158](NEXT_SESSION_HISTORY_through-1158.md);[1166](NEXT_SESSION_HISTORY_through-1166.md);[1175](NEXT_SESSION_HISTORY_through-1175.md)
-## Verified1554 (PR350)
-Main 7c24461edc46a70f8db6071db939eaab9bb47633; tree dde1ec5690b844772e8b8f3dfcd68d79cc694ffb;3219/zone,726 paths. [1554](NEXT_SESSION_HISTORY_through-1554.md)
-## Verified1541 (PR348)
-Main 3c21d1ebbf09f6e8b3086da6a8a45ae40e33a89a; tree1b02a44e65c9fc9b23cc1182a4143fa6a631adb8;3191/zone,720 paths. [1541](NEXT_SESSION_HISTORY_through-1541.md)
-## Verified1529 (PR346)
-Main b1435f164326740258b0e11e14994c7dab9339bb; treebb5c2fe2bead0b9deaa4c0a6ee5b0660eac12119;3154/zone,708 paths. [1529](NEXT_SESSION_HISTORY_through-1529.md)
-## Verified1519 (PR345)
-Main c31a2f52d33df44df84d19334a42b52a4820128e; tree640480b6ca2a3c54d7a4980f8ac21de205c118b7;3130/zone,708 paths. [1519](NEXT_SESSION_HISTORY_through-1519.md)
-Historical candidate IDs remain in the linked byte-verified handoffs.
-## Verified1513 (PR344)
-Main e3567e9011b8677d69faaeca0994ca1ea219c730; tree9abae8eaf52a99b8946cb9fa2513964c89ed10f8;3114/zone,701 paths. [1513](NEXT_SESSION_HISTORY_through-1513.md)
+## Verified1568 (PR352)
+Main 38d9108f48c9c192a10d182f7f00ed468517c7df; tree28064dbc6c12a9c6b674b9e606007e44070850be;3248/zone,732 paths. [1568](NEXT_SESSION_HISTORY_through-1568.md)
+1554 PR350: 7c24461edc46a70f8db6071db939eaab9bb47633; tree dde1ec5690b844772e8b8f3dfcd68d79cc694ffb;3219/zone,726 paths. [1554](NEXT_SESSION_HISTORY_through-1554.md)
+1541 PR348: 3c21d1ebbf09f6e8b3086da6a8a45ae40e33a89a; tree1b02a44e65c9fc9b23cc1182a4143fa6a631adb8;3191/zone,720 paths. [1541](NEXT_SESSION_HISTORY_through-1541.md)
+1529 PR346: b1435f164326740258b0e11e14994c7dab9339bb; treebb5c2fe2bead0b9deaa4c0a6ee5b0660eac12119;3154/zone,708 paths. [1529](NEXT_SESSION_HISTORY_through-1529.md)
+1519 PR345: c31a2f52d33df44df84d19334a42b52a4820128e; tree640480b6ca2a3c54d7a4980f8ac21de205c118b7;3130/zone,708 paths. [1519](NEXT_SESSION_HISTORY_through-1519.md)
+1513 PR344: e3567e9011b8677d69faaeca0994ca1ea219c730; tree9abae8eaf52a99b8946cb9fa2513964c89ed10f8;3114/zone,701 paths. [1513](NEXT_SESSION_HISTORY_through-1513.md)
 [1507](NEXT_SESSION_HISTORY_through-1507.md)
 [1501](NEXT_SESSION_HISTORY_through-1501.md)
 [1494](NEXT_SESSION_HISTORY_through-1494.md)
 [1487](NEXT_SESSION_HISTORY_through-1487.md)
 [1468](NEXT_SESSION_HISTORY_through-1468.md),[1453](NEXT_SESSION_HISTORY_through-1453.md) [X](audits/docs-archive-through-1453.json)
- [1444](NEXT_SESSION_HISTORY_through-1444.md)
- [1437](NEXT_SESSION_HISTORY_through-1437.md)
+[1444](NEXT_SESSION_HISTORY_through-1444.md)
+[1437](NEXT_SESSION_HISTORY_through-1437.md)
 [1432](NEXT_SESSION_HISTORY_through-1432.md)
 [1426](NEXT_SESSION_HISTORY_through-1426.md)
 [1419](NEXT_SESSION_HISTORY_through-1419.md)
@@ -80,22 +76,17 @@ Main e3567e9011b8677d69faaeca0994ca1ea219c730; tree9abae8eaf52a99b8946cb9fa25139
 [1267](NEXT_SESSION_HISTORY_through-1267.md)
 [1260](NEXT_SESSION_HISTORY_through-1260.md)
 [1254](NEXT_SESSION_HISTORY_through-1254.md)
-
 PR310: [1249](NEXT_SESSION_HISTORY_through-1249.md).
 PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1232](NEXT_SESSION_HISTORY_through-1232.md)
-
 [1225](NEXT_SESSION_HISTORY_through-1225.md)
-
 [1217](NEXT_SESSION_HISTORY_through-1217.md)
-
 [1209](NEXT_SESSION_HISTORY_through-1209.md)
+[1200](NEXT_SESSION_HISTORY_through-1200.md)
+[1194](NEXT_SESSION_HISTORY_through-1194.md)
+[1183](NEXT_SESSION_HISTORY_through-1183.md).
 
-[archive](NEXT_SESSION_HISTORY_through-1200.md)
-[archive](NEXT_SESSION_HISTORY_through-1194.md)
-[archive](NEXT_SESSION_HISTORY_through-1183.md).
-
-[recovery](NEXT_SESSION_HISTORY_through-1152.md).
+[1152](NEXT_SESSION_HISTORY_through-1152.md).
 
 [1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 dated qualifiers, seven unresolved.
 ## Candidates
@@ -118,31 +109,18 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [947](NEXT_SESSION_HISTORY_through-947.md)
 [939](NEXT_SESSION_HISTORY_through-939.md)
 [929](NEXT_SESSION_HISTORY_through-929.md)
-## Earlier · [916 recovery](NEXT_SESSION_HISTORY_through-916.md)
+[916 recovery](NEXT_SESSION_HISTORY_through-916.md)
 ## Baseline
 - 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 pairings;65 dishes with NA;301 supplements.
 - Preserve IDs/dates/originals/duplicate sync/local data/provenance/offline; no bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-History: [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md).
+[499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md).
 
 [1514–16](audits/price-tasting-1514.md).
-Candidate 1555.
-Candidate 1556.
-Candidate 1557.
-Candidate 1558.
-Candidate 1559.
-Candidate 1560.
-Candidate 1561.
-Candidate 1562.
-Candidate 1563.
-Candidate 1564.
-Candidate 1565.
-Candidate 1566.
-Candidate 1567.
-Candidate 1568.
 Candidate 1569.
 Candidate 1570.
 Candidate 1571.
 Candidate 1572.
 Candidate 1573.
 Candidate 1574.
+Candidate 1575.

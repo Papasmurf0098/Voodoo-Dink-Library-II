@@ -1,4 +1,4 @@
-# Voodoo · verified scorecard
+# Verified scorecard
 
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
@@ -10,8 +10,8 @@
 | Training | 25 sheets,237 exact lines. |
 | Supplements | 301; exact archive. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1541 | Chrome320×568/200%: focused exact candidate heading151px; source779px vs2373px prior; no horizontal overflow; exact aroma recall/return. |
-| CI | PR348:951 files,3191/zone,720 exact paths. |
+| Live1568 | Chrome320×568/200%: zero→one exact ingredient match; option213×137; both dishes and budget retained, reciprocal focus. |
+| CI | PR352:977 files,3248/zone,732 exact paths. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 
@@ -104,3 +104,5 @@
 [1541](METRICS_HISTORY_through-1541.md).
 
 [1554](METRICS_HISTORY_through-1554.md).
+
+[1568](METRICS_HISTORY_through-1568.md).
