@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1887;
+const APP_REVISION = 1888;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -12053,7 +12053,9 @@ function serviceStrengthMarkup(entry){
   const named=returnOrigin?.kind==='study'&&studyRound?.mode==='strength-source'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===entry.id?namedStrengthStudyPair():null;
   const namedMarkup=named?`<section data-named-strength-study><p>Explicitly sourced ${escapeHtml(namedStrengthUnitLabel(named.unit))}: <strong>${escapeHtml(namedStrengthNumber(entry,named.unit))}</strong></p><small>Product reference, not verified venue strength.</small> ${explicitStrengthUnitEvidence(entry,named.unit).slice(0,2).map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} · checked ${escapeHtml(source.accessed)} ↗</a>`).join(' ')}</section>`:'';
   const gap=requestedStrengthGapScope(entry);
-  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(vintage?'Read vintage source':'Read strength source')+' ↓</button>':''}</div>`;
+  const requested=namedStrengthQuestionIntent(state.query),requestedVintage=vintage&&!studyRound&&requested&&requested.unit!=='proof'&&exactListedDrinkName(requested.words)?.id===entry.id;
+  const vintageAnswer=requestedVintage?'<small class="service-scope" data-requested-vintage-strength>'+escapeHtml(vintage.scopeLabel+' · '+vintage.abv+'% ABV. Documented producer vintage only; not the current venue bottle.')+'</small>':'';
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${vintageAnswer}${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(vintage?'Read vintage source':'Read strength source')+' ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
@@ -13320,6 +13322,8 @@ function exactStrengthQuestionLabel(entry,unit=''){
     const check=entry.family==='Beer'?'check served bottle or keg':'check bottle';
     return [prefix,unit==='proof'&&knownProof?entry.strength.proof+' proof':'',formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ');
   }
+  const vintage=unit==='proof'?null:getVintageStrengthReference(entry);
+  if(vintage)return [prefix,vintage.scopeLabel,vintage.abv+'% ABV','documented vintage only; check bottle','read scoped reference'].join(' · ');
   return prefix+(unit==='proof'?' · '+label:'')+' · read scoped reference';
 }
 // Keep the entire answer in a single native action, including every
