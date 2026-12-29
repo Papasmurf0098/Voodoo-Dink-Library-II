@@ -1,4 +1,4 @@
-# Verified scorecard
+# Scorecard
 
 [Index](README.md).
 [916](METRICS_HISTORY_through-916.md)
