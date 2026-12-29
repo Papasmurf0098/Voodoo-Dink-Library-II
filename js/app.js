@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1876;
+const APP_REVISION = 1877;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11199,11 +11199,17 @@ function requestedPairingStrengthGap(entry,dishId){
   const scope=requestedStrengthGapScope(entry),target=scope?resolveNamedPairingQuestion(state.query):null;
   return scope&&[target?.dish?.id,target?.second?.id].includes(dishId)&&entry.pairings?.restaurant?.some(pair=>pair.dishId===dishId)?scope:'';
 }
+function exactRequestedPairingCheck(entry){
+  if(!entry||studyRound||state.foodUnavailable||state.pendingDish||returnId!==entry.id||returnOrigin?.kind!=='drink-question'||returnOrigin.mode!=='pairing-check')return null;
+  const check=exactDrinkDishPairingCheck(state.query);
+  return check?.entry.id===entry.id&&check.dish.id===returnOrigin.dish&&check.pair?check:null;
+}
 function requestedProfilePairingIds(entry){
   if(!entry||studyRound||state.foodUnavailable||state.pendingDish)return [];
   const request=shortlistProfilePairing(entry),related=relatedPairingCheckpoint(entry);
   const gap=!request&&!related&&shortlistGapProfileReference(entry)?resolveNamedPairingQuestion(state.query):null;
-  const ids=request?[request.dish.id,request.second?.id].filter(Boolean):related?.dishes.map(d=>d.id)||[gap?.dish?.id,gap?.second?.id].filter(Boolean);
+  const named=!request&&!related&&!gap?exactRequestedPairingCheck(entry):null;
+  const ids=request?[request.dish.id,request.second?.id].filter(Boolean):related?.dishes.map(d=>d.id)||[gap?.dish?.id||named?.dish.id,gap?.second?.id].filter(Boolean);
   return ids.filter(id=>entry.pairings?.restaurant?.some(p=>p.dishId===id));
 }
 function requestedPairingJumpMarkup(pair,ids,allPairs){
@@ -11293,7 +11299,7 @@ function relatedProfileDishScope(entry){
   const kind=returnOrigin?.kind;
   let candidates=[];
   if(kind==='pairing-shortlist'){const request=shortlistProfilePairing(entry);if(!request)return [];candidates=[request.dish,request.second].filter(Boolean);}
-  else if(kind==='drink-question'&&returnOrigin.mode==='pairing-check'){const check=exactDrinkDishPairingCheck(state.query);if(returnId!==entry.id||check?.entry.id!==entry.id||check.dish.id!==returnOrigin.dish||!check.pair)return [];candidates=[check.dish];}
+  else if(kind==='drink-question'&&returnOrigin.mode==='pairing-check'){const check=exactRequestedPairingCheck(entry);if(!check)return [];candidates=[check.dish];}
   else if(kind==='strength-shortlist-gap'){if(!shortlistGapProfileReference(entry))return [];const request=resolveNamedPairingQuestion(state.query);if(!request?.dish)return [];candidates=[request.dish,request.second].filter(Boolean);}
   else if(kind==='table-separate'){const separate=tableSeparateProfileContext(entry);if(!separate)return [];candidates=[separate.dish];}
   else if(kind==='table-pairing'||kind==='regular-price-member'){const shared=tableProfileSecondary(entry);if(shared)candidates=[shared.primary,shared.dish];}
@@ -15460,8 +15466,8 @@ function updateConnectionStatus() {
 // recovery. Keep existing pairing nodes (including open evidence) and reader
 // position; rebuild the previously unscoped related rail from the same data.
 function recoverRequestedProfileReader(entry,active){
-  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),request=shortlistProfilePairing(entry),gap=requestedStrengthGapScope(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
-  if(!grid||(!context&&!request&&!gap)||section.querySelector('#profileRelatedPairingScope')||(request||gap)&&section.querySelector('.pairing-shortlist-request-label'))return active;
+  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),request=shortlistProfilePairing(entry),gap=requestedStrengthGapScope(entry),named=exactRequestedPairingCheck(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
+  if(!grid||(!context&&!request&&!gap&&!named)||section.querySelector('#profileRelatedPairingScope')||(request||gap||named)&&section.querySelector('.pairing-shortlist-request-label'))return active;
   const template=document.createElement('template');template.innerHTML=pairingsMarkup(entry);
   const note=template.content.querySelector('#profileRelatedPairingScope'),compare=template.content.querySelector('[data-action="compare-previous-related"]');
   if(context&&(!note||!compare))return active;
