@@ -17,4 +17,4 @@ test('public layout fixture measures shortcut within the scrollable chooser, not
  }finally{u.close()}
 });
 
-test('published fixture imports the new geometry probe version',()=>{const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=79/);});
+test('published fixture imports the new geometry probe version',()=>{const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=80/);});

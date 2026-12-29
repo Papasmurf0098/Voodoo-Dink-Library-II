@@ -1526,7 +1526,19 @@ function regularPriceOverviewQuery(query){
 export function parseRegularDrinkPriceQuery(query){
   // Currency-free exact superlatives are treated separately; ordinary
   // name searches and unrelated text are not price queries.
-  if(!String(query||'').includes('$'))return regularPriceOverviewQuery(query);
+  if(!String(query||'').includes('$')){
+    const raw=String(query||'').trim().replace(/\?$/,'').trim();
+    // Exact tasting criteria may restrict the existing like-for-like price
+    // overview. No currency threshold or global rank is inferred.
+    const first=raw.length<=160?/^((?:what|which)\s+.+?)\s+and\s+(?:has|have)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)$/i.exec(raw):null;
+    const last=!first&&raw.length<=160?/^((?:what|which)\s+.+?)\s+(?:has|have)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)\s+and\s+(.+)$/i.exec(raw):null;
+    if(first||last){
+      const match=first||last,overview=regularPriceOverviewQuery(first?match[1]:match[1]+' '+match[4]),terms=positiveReferenceGroups(normalizeText(match[2]));
+      if(overview&&terms?.sets.length===1)return {...overview,tastingStage:TASTING_STAGES.find(stage=>stage.toLowerCase()===match[3].toLowerCase()),tastingPhrase:terms.words};
+      if(overview)return null;
+    }
+    return regularPriceOverviewQuery(query);
+  }
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   // A single exact affirmative primary phrase may be combined with the
@@ -1575,7 +1587,8 @@ export function changePriceTastingStageQuery(query,stage){
   const terminal=/(?:on|in) the (?:palate|aroma|body|finish)$/i;
   const priceAfter=/(?:on|in) the (?:palate|aroma|body|finish)(?=\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
   const implied=/(?:that\s+)?(tastes?)\s+(?:like|of)\s+([a-z0-9]+(?: [a-z0-9]+)*?)(?=$|\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
-  const revised=terminal.test(raw)?raw.replace(terminal,wording):priceAfter.test(raw)?raw.replace(priceAfter,wording):
+  const overviewAfter=/(?:on|in) the (?:palate|aroma|body|finish)(?=\s+and\s+(?:are|is|costs?|has|have)\b)/i;
+  const revised=terminal.test(raw)?raw.replace(terminal,wording):priceAfter.test(raw)?raw.replace(priceAfter,wording):parsed.kind==='overview'?raw.replace(overviewAfter,wording):
     raw.replace(implied,(_,verb,phrase)=>(/^show/i.test(raw)?'with':verb.toLowerCase()==='tastes'?'has':'have')+' '+phrase+' '+wording);
   const target=revised+'?';
   const next=parseRegularDrinkPriceQuery(target);

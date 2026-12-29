@@ -12,7 +12,7 @@ test('fixed alternate-strength spoken question covers exact grouped proof compar
  try{
   assert.equal(u.$('#drinkQuestionJump').querySelectorAll('.direct-answer-block').length,4);
   const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');
-  assert.match(html,/value="alternate-proof-two"/);assert.match(html,/layout-probe\.mjs\?v=79/);
+  assert.match(html,/value="alternate-proof-two"/);assert.match(html,/layout-probe\.mjs\?v=80/);
  }finally{u.close();}
 });
 

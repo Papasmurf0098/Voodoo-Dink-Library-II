@@ -75,3 +75,21 @@ Verified PR346 main b1435f164326740258b0e11e14994c7dab9339bb tree bb5c2fe2bead0b
 
 ### 1541 — exact matched comparison stage study
 Reproduced generic palate-study shortcut for two exact price-filtered Aroma matches (La Fin du Monde and Corona Light, honey Aroma). When both actual library profiles meet the complete priced-stage query and source eligibility, the existing Prepare action now selects the requested full recorded stage, labels full stage/not price practice, and restores the original comparison after recall. One-sided or ordinary name lookup does not silently acquire the matched-source scope; explicit named and local-dish study choices retain precedence. Red1, green20 source/practice/return tests per zone.
+
+### 1542 — study action beside the exact selected answer
+Move the existing full-stage price-cohort Prepare action immediately after the selected candidate context; selecting candidate focuses evidence first, study follows instead of requiring scrolling back above it. Ordinary comparison and explicitly selected non-price source/dish study keep their existing placement, no duplicate action. Exact return restores the same adjacent action. Red1, green17 source/practice/layout tests per zone; 44 hashes.
+
+### 1543 — verify immediate exact comparison answer and adjacent study
+Fixed public v80 honey-Aroma comparison scenario, numeric answer-heading geometry/focus, current candidate return access and adjacent-stage-study flag. No private names or queries in metrics. Red2; broad53 tested with two expected adjustment failures (new roster exact appended and synthetic geometry needed real positive rects), corrected; final47 per zone pass. Legacy fixture assertions version-only except exact one appended roster key; full CI still required.
+
+### 1544 — lowest/highest comparable recorded price with an exact tasting criterion
+Accept either order of explicit price superlative plus one affirmative recorded stage; no numeric budget or overall rank inferred. Existing comparable dated placement grouping receives only actual tasting matches. Tested citrus Palate two $7 Drafts equal; honey Aroma two $7 references have distinct placements (Drafts vs Bottles & Cans), correctly no comparable group; same criterion stage recovery and exact original return. Red3; broad85 per zone initially 84 pass (test expected a false shared group, corrected from exact source placement); final3/zone pass. 1543 restored environment legacy 116/zone pass after fresh dependency install using temporary npm cache.
+
+### 1545 — compact selected comparison answer before dated sources
+Live1541 at simulated320×568/200% put selected heading top151px but price source at779px. Shorten candidate heading and caution, group exact regular amount/placement and requested stage rows together before source dates/links, with scalable compact list typography. Full source date/URL/amount linkage and origin-not-evaluated qualification retained. Recipe expectations remain labeled. Red2, green19 comparison/source/layout/study tests per zone, final2/zone after explicit separate-reference wording. New physical browser distance not yet measured.
+
+### 1546 — exact source field labels
+Previously a verified primary Aroma result could say Reference palate above actual Aroma rows (including candidate list and selected compact answer). Derive the label from the requested affirmative stage while retaining evidence type and scope; ordinary generic palate preview remains unchanged. Recipe expectations remain explicitly Expected aroma rather than a firsthand tasting. Red2, green21 price/stage/comparison tests per zone. No source data changes.
+
+### 1547 — make same-placement recovery wording explicit
+Collection, local comparison and two-dish stage recovery now distinguish keeping a comparable price criterion from retaining a numeric price limit, and explain the exact natural query in the existing Prices guide (74 example identities retained). Two-dish Citrus Body→Palate retains both dishes and shows one shared candidate with no comparable shared placement, no budget; reciprocal exact restores work. Red3; broader21/zone initially20 pass, corrected fixture to inspect separate Price details for explicit no-budget note; final3/zone pass. 44 release hashes verified. No new product claims.
