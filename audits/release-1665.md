@@ -1,0 +1,7 @@
+# Release 1665 verification · 2026-12-29 UTC
+
+- [PR376](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/376), actual main `b7733ccbcd37794d1af65085116945feae9b0055`, tree `2950bd3052d59d91dfa22bfc0a0393382b6d0737`, tested synthetic `733161891e4c876a8157cdac1ae186ba89782225`.
+- [CI52481423743](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52481423743): 800+831+837+941=3409 tests each NY and UTC; all eight exact logs and both gates succeeded, zero fail/cancel/skip/todo; 44 hashes and nine guide contracts. [Pages52482522612](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52482522612): build/deploy/status succeeded.
+- Actual public Chrome fixture revision1659, checked update ready, closed only owned test tab and reopened revision1665. Simulated CSS320×568/200%. Deviled Eggs 20/20, Mushroom Bolognese 7/7, Fried Green Tomato 7/7, Beignets 9/9 individual source counts. Eggs example disclosure Browse 5 sourced examples, Beignets Browse 4 sourced examples.
+- Separate wine options question: Raw Oysters 3/3, Cajun Ribeye 0/12 with six initially shown, both note heights 121.78px at client/scroll 205/205. Name Barone 1/1 on the first and hidden count on empty second. Clear restores 3/3 and 0/12; showing six more renders twelve Ribeye rows and retains the full group count.
+- Full published byte comparison unavailable; desktop browser simulation and actual browser interaction, not physical iPhone, native touch, VoiceOver or offline upgrade verification.
