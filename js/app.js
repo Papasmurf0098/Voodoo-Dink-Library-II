@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1595;
+const APP_REVISION = 1596;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -5431,7 +5431,7 @@ function studyActionsMarkup() {
   return `<div class="study-actions">${revealed ? '' : '<button class="button button--primary" data-action="study-reveal">Reveal answer</button>'}
     <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?(studyRound.remaining.length||studyRound.revisit.length?'Finish round':'Finish'):'Next card') : 'Skip card'}</button>
     ${revealed?'<button class="text-button" data-action="study-mark" title="Set this card aside and continue">Review again later</button>':''}
-    ${inspectableStudyProfile()?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':studyRound.mode==='recorded-ingredients'?'Inspect recorded ingredients':'Inspect full profile') + '</button>':''}${studyUndoMarkup()}</div>`;
+    ${inspectableStudyProfile()?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':studyRound.mode==='recorded-ingredients'?'Inspect recorded ingredients':'Inspect full profile') + '</button>':''}</div>`;
 }
 
 function visibleStudyExamples(card){
@@ -5507,16 +5507,16 @@ function renderStudy() {
   const comparisonReturn=activeComparisonStudyReturn();
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
   const crossStudy=crossStageStudyQuery(mode);
-  const header = `<div class="study-heading"><h2 id="studyTitle">${crossStudy?'Study '+crossStageStudyLabel(crossStudy):mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode==='recorded-ingredients'?'Recorded ingredient practice':mode === 'pairing' ? (namedPairingStudyPair()?'Named dish pairing practice':'Dish pairing practice') : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?(priceStudyScopeKey().startsWith('program:')?'Published group rate practice':'Published menu price practice'):mode==='strength'?'Product-reference strength practice':mode==='strength-source'?'Source-matched strength practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(referencePracticeStage()!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(referencePracticeStage().slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}${comparisonReturn?`<button type="button" class="text-button" data-action="study-return-comparison">${unfinished?'Pause &amp; return to comparison':'Return to comparison'}</button>`:''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${crossStudy?'Study '+crossStageStudyLabel(crossStudy):mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode==='recorded-ingredients'?'Recorded ingredient practice':mode === 'pairing' ? (namedPairingStudyPair()?'Named dish pairing practice':'Dish pairing practice') : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?(priceStudyScopeKey().startsWith('program:')?'Published group rate practice':'Published menu price practice'):mode==='strength'?'Product-reference strength practice':mode==='strength-source'?'Source-matched strength practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(referencePracticeStage()!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(referencePracticeStage().slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}${studyUndoMarkup()}${comparisonReturn?`<button type="button" class="text-button" data-action="study-return-comparison">${unfinished?'Pause &amp; return to comparison':'Return to comparison'}</button>`:''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
     const nextLabel=`Next ${Math.min(remaining,STUDY_STEP)} new card${remaining===1?'':'s'}`;
     panel.innerHTML = `${header}<h3 id="studyQuestion" tabindex="-1">Round complete</h3>
       <p>Reviewed or skipped ${cards.length} card${cards.length===1?'':'s'}. ${remaining?`${remaining} new card${remaining===1?'':'s'} remaining in this selection.`:'No new cards remaining in this session.'} ${count?`${count} set aside for optional review.`:''}</p>
-      ${remaining||count||canUndoStudyAdvance()?`<div class="study-actions">
+      ${remaining||count?`<div class="study-actions">
         ${remaining?`<button class="button button--primary" data-action="study-continue">${nextLabel}</button>`:''}
-        ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}${studyUndoMarkup()}</div>`:''}`;
+        ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}</div>`:''}`;
     return;
   }
   if(mode==='dish-details'){
