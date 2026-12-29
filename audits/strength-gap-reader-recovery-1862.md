@@ -1,0 +1,2 @@
+# Strength gap after optional menu retry 1862
+Synthetic same-entry reload with food failure suppressed the validated source gap correctly, but after successful food retry the exact gap did not reappear in service summary or pairing card. Restore only revalidated private strength-gap context, preserve existing pairing nodes and copy warnings. Confirmed Buffalo Trace proof gap, unrelated selected burger unchanged, no proof number promoted, no query URL. Source data untouched.
