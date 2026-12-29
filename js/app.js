@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1856;
+const APP_REVISION = 1857;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11056,11 +11056,11 @@ function setPairingCopyVisibility(group,show){
 function refreshProfilePairingCopies(entry){
   const controls=profilePairingNavControls();if(!controls)return;
   const primary=selectedPairing(entry),separate=tableSeparateProfileContext(entry)?.pair;
-  const active=controls.nav.dataset.activeDish,requested=shortlistProfilePairing(entry);
+  const active=controls.nav.dataset.activeDish,requested=requestedProfilePairingIds(entry);
   for(const group of controls.groups){
     const copy=pairingCopyControls(group);if(!copy.button)continue;
     const own=group.dataset.pairingDish;
-    copy.button.dataset.primary=String(own===primary?.dishId||own===separate?.dishId||own===requested?.dish.id||own===requested?.second?.id);
+    copy.button.dataset.primary=String(own===primary?.dishId||own===separate?.dishId||requested.includes(own));
     setPairingCopyVisibility(group,own===active||copy.button.dataset.primary==='true');
   }
 }
@@ -15386,6 +15386,40 @@ function updateConnectionStatus() {
   document.querySelector('#connectionStatus').hidden = navigator.onLine !== false;
 }
 
+// Restore only the validated dormant private related context after food
+// recovery. Keep existing pairing nodes (including open evidence) and reader
+// position; rebuild the previously unscoped related rail from the same data.
+function recoverRelatedProfileReader(entry,active){
+  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
+  if(!context||!grid||section.querySelector('#profileRelatedPairingScope'))return active;
+  const template=document.createElement('template');template.innerHTML=pairingsMarkup(entry);
+  const note=template.content.querySelector('#profileRelatedPairingScope'),compare=template.content.querySelector('[data-action="compare-previous-related"]');
+  if(!note||!compare)return active;
+  const groups=[...grid.querySelectorAll('[data-pairing-dish]')],ids=context.dishes.map(d=>d.id);
+  const requested=ids.map(id=>groups.find(g=>g.dataset.pairingDish===id));
+  if(requested.some(g=>!g))return active;
+  const anchor=section.querySelector('#profilePairingNavigation')||grid;
+  anchor.before(note,compare);
+  for(const group of requested){
+    const replacement=[...template.content.querySelectorAll('[data-pairing-dish]')].find(g=>g.dataset.pairingDish===group.dataset.pairingDish);
+    const label=replacement?.querySelector('.pairing-shortlist-request-label'),jump=replacement?.querySelector('[data-action="jump-requested-pairing"]');
+    if(label&&!group.querySelector('.pairing-shortlist-request-label'))group.querySelector('h3')?.before(label);
+    if(jump&&!group.querySelector('[data-action="jump-requested-pairing"]'))group.querySelector('h3')?.after(jump);
+  }
+  for(const group of [...requested].reverse())grid.prepend(group);
+  const oldRail=panel.querySelector('#profileRelated');
+  if(oldRail){
+    const related=getRelatedForReviewedDishes(state.entries,entry,ids,6),markup=document.createElement('template');
+    markup.innerHTML=relatedMarkup(entry,related.entries,related,context.dishes);
+    const next=markup.content.querySelector('#profileRelated');
+    if(next){
+      if(oldRail.contains(active)){const id=active.closest('[data-drink-id]')?.dataset.drinkId;active=[...next.querySelectorAll('[data-drink-id]')].find(b=>b.dataset.drinkId===id)||next;}
+      oldRail.replaceWith(next);
+    }
+  }
+  return active;
+}
+
 // Food can recover after the user has opened a profile or started a new search.
 // Only refresh the dish-dependent content, keeping the reading/personal state intact.
 function refreshProfileFoodContext(dishChanged) {
@@ -15393,7 +15427,7 @@ function refreshProfileFoodContext(dishChanged) {
   const panel=elements.profilePanel;
   const scroll=panel.querySelector('.profile-scroll');
   if (!entry || !scroll) return;
-  const active=document.activeElement;
+  let active=document.activeElement;
   const oldTop=scroll.scrollTop;
   const oldRect=panel.contains(active) ? active.getBoundingClientRect() : null;
   const viewport=scroll.getBoundingClientRect();
@@ -15427,6 +15461,7 @@ function refreshProfileFoodContext(dishChanged) {
       }
     }
   }
+  active=recoverRelatedProfileReader(entry,active);
   refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);

@@ -8,7 +8,7 @@ Verified1852: [PR407](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 
 - **Search:** name, taste stage, price, proof, build, family, dish, source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste, strength, recipe, pairings; confirm venue.
-- **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ without changing filters. Copy refs + sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
+- **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples opens shortlist; Back restores dish/filter. Copy refs + sources. Separate options retain budget/name if no shared match. Jump between dishes; reasons on demand. Separate price scan is not a budget; Show prices, First recorded price/Back to price (expands as needed). Menu-designated non-alcoholic, ABV untested. Clear/restore scope. Related choices prioritize exact reviewed dishes; reciprocal requested dish jumps.
 - **Study:** Study action beside references; reveal/inspect/pause/resume/reload; no streaks.
 - **Training:** 25 originals; separate versions. [Guide](README_HISTORY_through-999.md).
 
@@ -34,7 +34,7 @@ CI22/NY,24/UTC,4 shards/zone. [QA](tests/browser/layout.html): simulated.
 
 `data/`; PDFs `assets/build-sheets/`.
 
-No legacy DOCX rebuilds. Preserve data/provenance/IDs/links, identical catalogs; no invented claims.
+No legacy DOCX rebuilds. Preserve provenance/IDs/links, identical catalogs; no invented claims.
 
 ## Records
 
