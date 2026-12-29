@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1810;
+const APP_REVISION = 1811;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4149,7 +4149,7 @@ function priceRecoveryScopeLabel(price){
   return [subject,tasting].filter(Boolean).join(' · ');
 }
 function ingredientEvidenceQuery(price){
-  return price?.ingredientWords?(price.ingredientPhrase?'Which cocktails list the exact '+(price.ingredientPhraseGroups?'phrases '+price.ingredientPhraseGroups.join(' and '):'phrase '+price.ingredientWords)+'?':'"'+price.ingredientWords+'"'):'';
+  return price?.ingredientWords?(price.ingredientPhrase?'Which cocktails list the exact '+(price.ingredientPhraseGroups?'phrases '+price.ingredientPhraseGroups.join(' and '):'phrase '+price.ingredientWords)+'?':!price.kind?'Which '+(regularPriceSectionQuestionWords(price.menuSection)||'cocktails')+' list '+price.ingredientWords+'?':'"'+price.ingredientWords+'"'):'';
 }
 function priceRecoveryQuery(price){
   if(price?.tastingStage)return 'Which drinks have the exact phrase '+price.tastingPhrase+(price.tastingStage==='Palate'?' on':' in')+' the '+price.tastingStage.toLowerCase()+'?';
@@ -9486,7 +9486,7 @@ function currentCompareIngredientPhraseMatch(output,results,field){
   const phrase=snapshot?.phrase;
   if(!phrase||!entry||!field||compareComposing.has(field)||snapshot.query!==results.dataset.query||snapshot.query!==field.value||!snapshot.ids.has(entry.id))return null;
   const rows=ingredientMatchLines(entry,ingredientEvidenceQuery(phrase)),rates=snapshot.price?matchingRegularDrinkPriceRates(entry,snapshot.price,snapshot.section):[];
-  return rows.length&&(!snapshot.price||rates.length)?{entry,rows,rates,ingredient:ingredientPhraseScopeLabel(phrase)}:null;
+  return rows.length&&(!snapshot.price||rates.length)?{entry,rows,rates,ingredient:phrase.ingredientPhrase?ingredientPhraseScopeLabel(phrase):'Recorded ingredient words: '+phrase.ingredientWords}:null;
 }
 function syncComparePriceTastingContext(){
   const results=elements.profilePanel.querySelector('#compareResults'),output=elements.profilePanel.querySelector('#compareOutput'),section=output?.querySelector('#comparePriceTastingContext');
@@ -9612,7 +9612,7 @@ function comparisonLibraryCandidates(origin,context,stage,selection,keepRedundan
 function comparisonLibraryKey(entries){return entries.map(entry=>entry.id).sort().join('|');}
 function libraryComparisonScopeLabel(){
   const price=activeRegularDrinkPriceQuery();
-  return price?.tastingStage?'Library price and tasting matches':price?.ingredientPhrase?'Library price and ingredient phrase matches':activeRecordedIngredientPhraseQuery()?'Library ingredient phrase matches':'Library matches';
+  return price?.tastingStage?'Library price and tasting matches':price?.ingredientPhrase?'Library price and ingredient phrase matches':activeRecordedIngredientPhraseQuery()?'Library ingredient phrase matches':activeRecordedIngredientWordQuery()?'Library recorded ingredient word matches':'Library matches';
 }
 
 function priceTasteComparisonShortcut(entry){
@@ -9893,7 +9893,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const matches=sourceScoped?sourceMatches:allMatches;
   const extrema=priceQuery?.kind==='overview'?comparisonPriceCandidateExtrema(matches,priceQuery,priceSection):null;
   if(priceQuery?.tastingStage&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id)),extrema});syncComparePriceTastingContext();}
-  else if(phraseQuery||priceQuery?.ingredientPhrase&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,phrase:phraseQuery||priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id))});syncComparePriceTastingContext();}
+  else if(phraseQuery||wordQuery||priceQuery?.ingredientPhrase&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,phrase:phraseQuery||wordQuery||priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id))});syncComparePriceTastingContext();}
   renderComparePriceStageRecovery(results,pool,origin,query,priceQuery,priceSection,matches);
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
@@ -11559,7 +11559,7 @@ function selectedPriceMemberRate(entry){
 // recorded rows qualify; original list order and version alternatives stay.
 function profileIngredientPhraseContext(entry){
   if(studyRound)return null;
-  const price=activeRegularDrinkPriceQuery(),phrase=price?.ingredientPhrase?price:activeRecordedIngredientPhraseQuery();
+  const price=activeRegularDrinkPriceQuery(),phrase=price?.ingredientPhrase?price:activeRecordedIngredientPhraseQuery()||activeRecordedIngredientWordQuery();
   if(!phrase||entry.family!==phrase.family||phrase.menuSection&&!getBeverageMenuSections(entry).includes(phrase.menuSection)||price?.ingredientPhrase&&!matchingRegularDrinkPriceRates(entry,price,state.menuSection).length)return null;
   const rows=ingredientMatchLines(entry,ingredientEvidenceQuery(phrase));
   return rows.length?{phrase,rows,anchor:price?.ingredientPhrase?'profilePriceLookup':'profileIngredientPhraseAnswer'}:null;
@@ -11578,7 +11578,7 @@ function ingredientPhraseCompareJumpMarkup(entry){
 function profileIngredientPhraseAnswerMarkup(entry){
   const found=profileIngredientPhraseContext(entry);
   if(found?.anchor!=='profileIngredientPhraseAnswer')return '';
-  return '<aside id="profileIngredientPhraseAnswer" tabindex="-1" class="profile-price-lookup" aria-label="Exact recorded ingredient phrase">'+ingredientCardMarkup(entry,ingredientEvidenceQuery(found.phrase))+ingredientPhraseSourceJumpMarkup()+ingredientPhraseCompareJumpMarkup(entry)+'</aside>';
+  return '<aside id="profileIngredientPhraseAnswer" tabindex="-1" class="profile-price-lookup" aria-label="'+(found.phrase.ingredientPhrase?'Exact recorded ingredient phrase':'Exact recorded ingredient words')+'">'+ingredientCardMarkup(entry,ingredientEvidenceQuery(found.phrase))+ingredientPhraseSourceJumpMarkup()+ingredientPhraseCompareJumpMarkup(entry)+'</aside>';
 }
 function profilePriceLookupMarkup(entry){
   const query=activeRegularDrinkPriceQuery(),memberRate=selectedPriceMemberRate(entry);
