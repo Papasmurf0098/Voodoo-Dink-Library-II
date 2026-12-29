@@ -2,11 +2,11 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1622: [PR369](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/369),3366/zone; [QA](audits/release-1622.md).
+Verified1625: [PR370](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/370),3369/zone; [QA](audits/release-1625.md).
 
 ## Quick guide
 
-- **Search:** names, tasting stages, price, proof, training, family, dish, source. Compare recorded amounts by placement: same dated placement/unit.
+- **Search:** names, tasting stages, price, proof, training, family, dish, source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste, strength, recipe, pairing; confirm bottle/venue.
 - **Food:** portions/prices/specials separate; no allergen clearance. No shared match? Separate options retain budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
 - **Study:** Study action beside references; Reveal/inspect/pause/resume/reload; no streaks.
@@ -14,7 +14,7 @@ Verified1622: [PR369](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 
 ## Privacy/offline
 
-No accounts/keys/telemetry/fees. Local saves/merge restore. Preserve unreadable `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees. Local saves/merge restore; preserve unreadable `nightcap:v2:*`/backups.
 
 Offline repair;25 PDFs(14MB), evictable; reopen after update. iPhone unverified.
 
@@ -34,7 +34,7 @@ Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.htm
 
 `data/`; PDFs `assets/build-sheets/`.
 
-**Never rebuild from legacy DOCX.** Preserve data/provenance/IDs/links and identical catalogs. No invented flavor/venue claims.
+**No legacy DOCX rebuilds.** Preserve data/provenance/IDs/links; identical catalogs. No invented flavor/venue claims.
 
 ## Records
 
@@ -46,7 +46,7 @@ H handoff;B backlog;M metrics;N notes;X manifest
 - [929](README_HISTORY_through-929.md)[H](NEXT_SESSION_HISTORY_through-929.md)[B](BACKLOG_HISTORY_through-929.md)[M](METRICS_HISTORY_through-929.md)[N](RELEASE_NOTES_HISTORY_through-929.md)[939](README_HISTORY_through-939.md)[H](NEXT_SESSION_HISTORY_through-939.md)[B](BACKLOG_HISTORY_through-939.md)[M](METRICS_HISTORY_through-939.md)[N](RELEASE_NOTES_HISTORY_through-939.md)[947](README_HISTORY_through-947.md)[H](NEXT_SESSION_HISTORY_through-947.md)[B](BACKLOG_HISTORY_through-947.md)[M](METRICS_HISTORY_through-947.md)[N](RELEASE_NOTES_HISTORY_through-947.md)[954](README_HISTORY_through-954.md)[H](NEXT_SESSION_HISTORY_through-954.md)[B](BACKLOG_HISTORY_through-954.md)[M](METRICS_HISTORY_through-954.md)[N](RELEASE_NOTES_HISTORY_through-954.md)[959](README_HISTORY_through-959.md)[H](NEXT_SESSION_HISTORY_through-959.md)[B](BACKLOG_HISTORY_through-959.md)[M](METRICS_HISTORY_through-959.md)[N](RELEASE_NOTES_HISTORY_through-959.md)[965](README_HISTORY_through-965.md)[H](NEXT_SESSION_HISTORY_through-965.md)[B](BACKLOG_HISTORY_through-965.md)[M](METRICS_HISTORY_through-965.md)[N](RELEASE_NOTES_HISTORY_through-965.md)
 - [971](README_HISTORY_through-971.md)[H](NEXT_SESSION_HISTORY_through-971.md)[B](BACKLOG_HISTORY_through-971.md)[M](METRICS_HISTORY_through-971.md)[N](RELEASE_NOTES_HISTORY_through-971.md)[976](README_HISTORY_through-976.md)[H](NEXT_SESSION_HISTORY_through-976.md)[B](BACKLOG_HISTORY_through-976.md)[M](METRICS_HISTORY_through-976.md)[N](RELEASE_NOTES_HISTORY_through-976.md)[981](README_HISTORY_through-981.md)[H](NEXT_SESSION_HISTORY_through-981.md)[B](BACKLOG_HISTORY_through-981.md)[M](METRICS_HISTORY_through-981.md)[N](RELEASE_NOTES_HISTORY_through-981.md)[987](README_HISTORY_through-987.md)[H](NEXT_SESSION_HISTORY_through-987.md)[B](BACKLOG_HISTORY_through-987.md)[M](METRICS_HISTORY_through-987.md)[N](RELEASE_NOTES_HISTORY_through-987.md)
 992: [G](README_HISTORY_through-992.md);[H](NEXT_SESSION_HISTORY_through-992.md);[B](BACKLOG_HISTORY_through-992.md);[M](METRICS_HISTORY_through-992.md);[N](RELEASE_NOTES_HISTORY_through-992.md)
-After CI/Pages: `python scripts/archive-verified-docs.py REV NEXT COMMIT TREE`; link/test.
+Archive: [script](scripts/archive-verified-docs.py); verified bytes only.
 - 999: Guide [H](NEXT_SESSION_HISTORY_through-999.md)[B](BACKLOG_HISTORY_through-999.md)[M](METRICS_HISTORY_through-999.md)[N](RELEASE_NOTES_HISTORY_through-999.md).
 - [1006](README_HISTORY_through-1006.md)[H](NEXT_SESSION_HISTORY_through-1006.md)[B](BACKLOG_HISTORY_through-1006.md)[M](METRICS_HISTORY_through-1006.md)[N](RELEASE_NOTES_HISTORY_through-1006.md)[1012](README_HISTORY_through-1012.md)[H](NEXT_SESSION_HISTORY_through-1012.md)[B](BACKLOG_HISTORY_through-1012.md)[M](METRICS_HISTORY_through-1012.md)[N](RELEASE_NOTES_HISTORY_through-1012.md)[1018](README_HISTORY_through-1018.md)[H](NEXT_SESSION_HISTORY_through-1018.md)[B](BACKLOG_HISTORY_through-1018.md)[M](METRICS_HISTORY_through-1018.md)[N](RELEASE_NOTES_HISTORY_through-1018.md)[1024](README_HISTORY_through-1024.md)[H](NEXT_SESSION_HISTORY_through-1024.md)[B](BACKLOG_HISTORY_through-1024.md)[M](METRICS_HISTORY_through-1024.md)[N](RELEASE_NOTES_HISTORY_through-1024.md)[1030](README_HISTORY_through-1030.md)[H](NEXT_SESSION_HISTORY_through-1030.md)[B](BACKLOG_HISTORY_through-1030.md)[M](METRICS_HISTORY_through-1030.md)[N](RELEASE_NOTES_HISTORY_through-1030.md)[1035](README_HISTORY_through-1035.md)[H](NEXT_SESSION_HISTORY_through-1035.md)[B](BACKLOG_HISTORY_through-1035.md)[M](METRICS_HISTORY_through-1035.md)[N](RELEASE_NOTES_HISTORY_through-1035.md)
 - [1041](README_HISTORY_through-1041.md)[H](NEXT_SESSION_HISTORY_through-1041.md)[B](BACKLOG_HISTORY_through-1041.md)[M](METRICS_HISTORY_through-1041.md)[N](RELEASE_NOTES_HISTORY_through-1041.md)
