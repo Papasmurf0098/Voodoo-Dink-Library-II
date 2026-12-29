@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1601;
+const APP_REVISION = 1603;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -729,6 +729,10 @@ function renderShell() {
             <button type="button" id="dishWordingPriceReturn" class="text-button dish-kids-jump" data-action="restore-dish-wording-price" hidden disabled>Restore price search</button>
             <section id="dishNamedPriceReference" class="dish-kids-reference" tabindex="-1" aria-label="Recorded regular dish prices" hidden></section>
             <div id="dishNamedPracticeActions" class="named-meal-practice-actions" role="group" aria-label="Practice this exact meal reference" hidden></div>
+            <div id="dishNamedPriceCopy" class="food-price-reference-copy" hidden>
+              <button type="button" class="text-button" id="dishNamedReferenceCopyButton" data-action="copy-exact-food-price" aria-controls="dishNamedPriceCopyFallback" aria-expanded="false">Copy menu price reference</button>
+              <div id="dishNamedPriceCopyFallback" hidden><label for="dishNamedPriceCopyText">Recorded regular price reference · select to copy</label><textarea id="dishNamedPriceCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-exact-food-price-copy">Hide text</button></div>
+            </div>
             <p id="dishLookupCount" role="status"></p>
             <button type="button" id="foodProgramNoteReturn" class="text-button dish-kids-jump" data-action="return-selected-dish-program-note" hidden disabled></button>
             <button type="button" id="foodProgramQueryReturn" class="text-button dish-kids-jump" data-action="return-food-program-query" hidden disabled>Back to exact food search ↑</button>
@@ -1145,6 +1149,7 @@ function hidePendingSearchReferenceActions(){
   document.querySelector('#drinkPriceLookupScope').hidden=true;
   document.querySelector('#drinkRegularPriceComparison').hidden=true;
   document.querySelector('#dishNamedPriceReference').hidden=true;
+  renderExactFoodPriceCopy(null);
   document.querySelector('#orderingReferenceAlternative').hidden=true;
   document.querySelector('#dailyDrinkReference').hidden=true;
   document.querySelector('#programReferenceOpen').disabled=true;
@@ -1989,6 +1994,12 @@ function handleClick(event) {
     const existing=document.querySelector('[data-action="study-start-'+practice.mode+'"]');
     if(!existing||existing.hidden||existing.disabled||existing.parentElement!==document.querySelector('#dishNamedPracticeActions')||pool.length!==practice.ids.length||!practice.ids.every(id=>pool.some(card=>card.id===id)))return;
     startStudy(practice.mode);return;
+  }
+  if(action==='copy-exact-food-price'||action==='copy-exact-food-reference'){copyExactFoodReference(actionTarget);return;}
+  if(action==='close-exact-food-price-copy'){
+    const {host,button,fallback}=exactFoodPriceCopyControls();
+    if(actionTarget!==fallback.querySelector('[data-action="close-exact-food-price-copy"]')||host.hidden||fallback.hidden)return;
+    ++foodPriceCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
   }
   if(action==='open-exact-food-program'){
     const target=foodProgramQueryProspect(),button=document.querySelector('#foodProgramQueryJump'),lookup=document.querySelector('#dishLookup');
@@ -6050,6 +6061,7 @@ function renderProgramPriceScope(id,rate,dish) {
 }
 
 function hideDishPricePracticeClues(){
+  renderExactFoodPriceCopy(null);
   for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishProgramDrinkContext','dishPriceLookupScope','dishWordingLookupScope','dishMealPriceRosterScope','dishWordingPriceReturn','dishNamedPriceReference','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','dishDessertScoopReference','dishAllergenGuides','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('#dishSpecialDescriptionsToggle').disabled=true;
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
@@ -13522,8 +13534,109 @@ function renderSelectedDishNoteReturn(foodTarget){
 // Move the existing exact meal practice control beside its named source.
 // A changed local scope or active round restores it to its ordinary home;
 // no duplicate control, fresh round or additional study roster is created.
+// Only the exact public recorded ordinary price reader can be copied.
+// Separate meal identities, printed units, optional extras and independent
+// serving dates are kept verbatim; never serialize a private search route.
+let foodPriceCopySequence=0,foodPriceCopySignature='';
+function exactFoodPriceCopyControls(){
+  const host=document.querySelector('#dishNamedPriceCopy');
+  return {host,button:host.querySelector('#dishNamedReferenceCopyButton'),fallback:host.querySelector('#dishNamedPriceCopyFallback')};
+}
+function exactFoodPriceCopyText(target){
+  if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable||document.querySelector('#dishNamedPriceReference').hidden)return '';
+  let items=[],comparison=[];
+  if(target.kind==='dish-price'&&target.count===1){
+    const dish=state.food.find(row=>row.id===target.exactId);if(!dish)return '';
+    const rates=target.service?[getPublishedRegularDishRate(dish,target.service)].filter(Boolean):getPublishedRegularDishRates(dish);
+    items=rates.map(rate=>({dish,meal:rate.service,rate}));
+  }else if(target.kind==='dish-scoped-price-pair'){
+    items=[target.scopedPricePair.first,target.scopedPricePair.second].map(({dish,meal})=>({dish,meal,rate:getPublishedRegularDishRate(dish,meal)}));
+  }else if(target.kind==='dish-pair-price'){
+    const pair=target.pair,{firstRate,secondRate,comparisons}=compareDishRegularPrices(pair.first,pair.second,pair.service);
+    items=[{dish:pair.first,meal:pair.service,rate:firstRate},{dish:pair.second,meal:pair.service,rate:secondRate}];
+    comparison=comparisons.length?comparisons.map(row=>dishPairPriceDifferenceLabel(pair,row)):['No exact comparable printed amount.'];
+  }else if(target.kind==='dish-meal-price'){
+    const dish=state.food.find(row=>row.id===target.exactId);if(!dish)return '';
+    const {lunch,dinner,comparisons}=compareDishMealPrices(dish);
+    items=[{dish,meal:'Lunch',rate:lunch},{dish,meal:'Dinner',rate:dinner}];
+    comparison=comparisons.length?comparisons.map(dishMealDifferenceLabel):['No exact price difference established.'];
+  }
+  if(!items.length||items.some(item=>!item.rate||!safeUrl(item.rate.sourceUrl)))return '';
+  return ['Recorded regular menu price reference'+(items.length===1?'':'s'),
+    'Separate printed prices, not current quotes, actual servings, serving equivalence or value.',
+    ...items.flatMap(({dish,meal,rate})=>['',dish.name+' · '+meal+' regular',
+      rate.rate+' · price checked '+rate.checkedAt,
+      ...(rate.portion?[rate.portion]:[]),
+      ...(rate.listedServing?[regularDishServingText(rate)]:[]),
+      'Price source: '+safeUrl(rate.sourceUrl),
+      ...(safeUrl(rate.listedServing?.sourceUrl)?['Portion source: '+safeUrl(rate.listedServing.sourceUrl)]:[])]),
+    ...(comparison.length?['','Recorded printed amount comparison:',...comparison]:[]),
+    'Specials, combinations and add-on charges remain separate. Confirm current price and portion.'].join('\n');
+}
+// Use the same one copy control for other exact public food sources.
+// The user's component question is deliberately excluded: only the public
+// printed description is copied, never a private phrase or absence claim.
+function exactServingCopyLines(item){
+  const {dish,program,unit=''}=item;
+  if(program.startsWith('program:')){
+    const ref=specialServingEvidence(dish,program,unit);
+    if(!ref||!safeUrl(ref.sourceUrl))return [];
+    return [namedSpecialServingLabel(dish,program,unit),...(ref.detail?[ref.detail]:[]),
+      'Menu source: '+safeUrl(ref.sourceUrl),
+      ...(safeUrl(ref.noteSourceUrl)&&ref.noteSourceUrl!==ref.sourceUrl?['Separate special note: '+safeUrl(ref.noteSourceUrl)]:[])];
+  }
+  const rows=namedDishServingRows(dish,unit,program);
+  if(!rows.length||rows.some(row=>!safeUrl(row.sourceUrl)))return [];
+  return rows.flatMap(row=>[dish.name+' · '+row.service+' regular',row.text+' · checked '+row.checkedAt,'Menu source: '+safeUrl(row.sourceUrl)]);
+}
+function exactFoodCopyProspect(target){
+  if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable||document.querySelector('#dishNamedPriceReference').hidden)return null;
+  const price=exactFoodPriceCopyText(target);
+  if(price)return {text:price,action:'copy-exact-food-price',label:'Copy menu price reference',name:'menu price reference'};
+  const result=(lines,label,name)=>({text:lines.join('\n'),action:'copy-exact-food-reference',label,name});
+  if(target.kind==='dish-serving'){
+    const dish=state.food.find(row=>row.id===target.exactId);if(!dish)return null;
+    const lines=exactServingCopyLines({dish,program:target.service,unit:target.servingUnit});
+    if(!lines.length)return null;
+    return result(['Recorded portion reference',...lines,'Published ordinary or special menu wording only; not a confirmation of the actual served amount or cooked weight. Regular, special and combination portions remain separate. Confirm current portion.'],'Copy portion reference','portion reference');
+  }
+  if(target.kind==='dish-serving-pair'){
+    const pair=target.servingPair,refs=pair.overlap?[pair.overlap.regular]:[pair.first,pair.second],groups=refs.map(exactServingCopyLines);
+    if(groups.some(lines=>!lines.length))return null;
+    const scope=pair.overlap?[pair.overlap.meal+' already included in the regular-menu reference; not a second independent portion.']:pair.sharedSource?['Both meals use the same recorded wording and source; not independent preparation confirmation.']:[];
+    return result(['Recorded portion '+(pair.overlap?'reference':'comparison'),...groups.flatMap(lines=>['',...lines]),...scope,'Not a comparison of actual served amounts, serving equivalence, or value. Confirm current portion.'],'Copy portion reference','portion reference');
+  }
+  if(['dish-meal-listing','dish-meal-wording'].includes(target.kind)){
+    const dish=state.food.find(row=>row.id===target.exactId),source=safeUrl(dish?.sourceUrl);
+    if(!dish||!source||!dish.checkedAt||!['Lunch','Dinner','Brunch'].includes(target.service))return null;
+    if(target.kind==='dish-meal-listing')return result(['Recorded menu service listing',namedMealListingLabel(dish,target.service),'Menu source: '+source,'Published menu placement, not confirmation of current stock, availability or serving hours. Special menu wording is separate from ordinary meal listings.'],'Copy menu listing','menu listing');
+    const answer=namedMealWordingAnswer(dish,target.service,'');
+    if(!answer.listed||!answer.description)return null;
+    return result(['Recorded menu wording',dish.name+' · '+target.service+' regular · checked '+dish.checkedAt,answer.description,'Menu source: '+source,'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.'],'Copy menu wording','menu wording');
+  }
+  return null;
+}
+function renderExactFoodPriceCopy(target){
+  const {host,button,fallback}=exactFoodPriceCopyControls(),ref=exactFoodCopyProspect(target),signature=ref?JSON.stringify(ref):'';
+  if(signature===foodPriceCopySignature){host.hidden=!ref;return;}
+  const hadFocus=host.contains(document.activeElement);
+  foodPriceCopySignature=signature;++foodPriceCopySequence;
+  clearProfileCopyFallback({button,fallback});host.hidden=!ref;
+  if(ref){button.dataset.action=ref.action;button.textContent=ref.label;fallback.querySelector('label').textContent='Recorded '+ref.name+' · select to copy';}
+  if(hadFocus)(ref?button:document.querySelector('#dishLookupInput')).focus({preventScroll:true});
+}
+async function copyExactFoodReference(actionTarget){
+  const {button,fallback}=exactFoodPriceCopyControls(),ref=exactFoodCopyProspect(foodProgramQueryProspect());
+  const visible=()=>button.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
+  if(actionTarget!==button||!ref||button.dataset.action!==ref.action||JSON.stringify(ref)!==foodPriceCopySignature||!visible())return;
+  const seq=++foodPriceCopySequence;clearProfileCopyFallback({button,fallback});
+  const current=()=>seq===foodPriceCopySequence&&visible()&&JSON.stringify(exactFoodCopyProspect(foodProgramQueryProspect()))===foodPriceCopySignature;
+  try{await navigator.clipboard.writeText(ref.text);if(current())showToast(ref.name[0].toUpperCase()+ref.name.slice(1)+' copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=ref.text;field.focus();field.select();showToast('Select and copy the recorded '+ref.name);}
+}
 const namedMealPracticeHomes=new Map();
 function placeNamedMealPracticeActions(target){
+  renderExactFoodPriceCopy(target);
   const panel=document.querySelector('#dishNamedPriceReference'),host=document.querySelector('#dishNamedPracticeActions');
   const price=document.querySelector('#dishPriceStudyStart'),details=document.querySelector('#dishDetailsStudyStart'),buttons=[price,details];
   if(!panel||!host||buttons.some(button=>!button))return;
