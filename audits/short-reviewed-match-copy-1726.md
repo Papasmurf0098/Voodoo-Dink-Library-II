@@ -1,0 +1,7 @@
+# Copy the exact small reviewed match set · 1726
+
+A small deck is already a shortlist, so no new card deck or dashboard is introduced. The existing copy control moves to an owning static anchor just after the selected dish when 1–5 matching profiles are all eligible listed, nonseasonal, individually source-scoped records. Label and accessible name reflect the exact number and public dish. The full displayed list is copied or nothing: if one item lacks individual evidence or eligible menu scope, the action is hidden rather than silently copying a subset. Large collections continue using the same control inside varied reviewed examples.
+
+Revalidation uses the current exact selection; public drink/dish links, reasons, dated source facts and any separately scoped prior evidence only. No query/family text, external send, current availability claim or unsupported ranking. Pending search, profile/study state, changed dish and mode invalidate stale copy/fallback. Entering practice hides it; ending restores the appropriate exact scope without reviving a previous clipboard error.
+
+Four new regression cases: two Rockefeller matches (historical note once), one filtered match and return to a large example disclosure with same DOM control, missing source hides the entire action, active pairing practice and delayed denial. 32 related tests per America/New_York and UTC passed, including the existing exact-question foreign-document regression and example detour/copy paths. Actual mobile sizing and full CI remain separate verification gates.

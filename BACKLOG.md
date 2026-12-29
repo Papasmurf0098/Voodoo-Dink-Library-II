@@ -1,6 +1,6 @@
 # Backlog
 [Index](README.md)
-1. [Service workflow priority audit](audits/service-workflow-priorities-1709.md); all 838 active pairings source-scoped in candidate 1702. Strength:17 alt/22 conditional; no venue inference.
+1. [Service audit](audits/service-workflow-priorities-1709.md):838 active pairs sourced. Strength17 alt/22 conditional; no venue inference.
 2. Reference labels (301).
 3. Menu: no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
@@ -99,4 +99,4 @@
 [1583](BACKLOG_HISTORY_through-1583.md)
 [1597](BACKLOG_HISTORY_through-1597.md)
 
-Profile remaining render cost; [diagnostic](audits/study-control-cost-1713.md).
+[Render cost](audits/service-render-comparison-1721.md): remaining deck work.
