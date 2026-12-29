@@ -1,0 +1,5 @@
+# Separate wine strength sources in detailed comparisons · candidate 1899
+
+A named ABV comparison previously withheld an unconfirmed wine number correctly, but its detailed strength reader also omitted the separately documented vintage or NV source. Users needed to leave the comparison and reopen both profiles just to see date, authority and source.
+
+The unchanged direct answer still declines numeric ranking; the detailed strength row now places each wine's separate reference with exact sample/listing scope, authority, actual bottle caveat and source link in that wine's own cell. Differing NV source values remain two explicitly scoped lines with independent source links. No numeric ranking or current bottle inference, no new values in the data, filter, source-matched or study paths. Explicit matched proof comparisons retain original nonnumeric wine cell and never derive proof. Unsupported wine remains unsupported; mixed spirit/wine preserves existing recorded spirit evidence and the wine qualification. Existing link touch CSS reused. Browser QA remains unavailable for fresh visual verification in this run.
