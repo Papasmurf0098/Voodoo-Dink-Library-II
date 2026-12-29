@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1640;
+const APP_REVISION = 1641;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -771,8 +771,8 @@ function renderShell() {
             <button type="button" class="text-button dish-kids-jump" data-action="table-ordering-reference" hidden>Open ordering reference</button>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
-            <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <p id="tableItemSourceCount" class="table-pairing-note" hidden></p>
+            <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
               <button id="tableSeparateFirstPriceJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-first-price" aria-describedby="tableSeparateRegularPriceScope" hidden disabled>First recorded price ↓</button>
