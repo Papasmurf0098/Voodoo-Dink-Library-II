@@ -1,4 +1,5 @@
 import {EXPECTED_PAIRING_COUNT,EXPECTED_EDITORIAL_PAIRING_COUNT,EXPECTED_GENERIC_ONLY_COUNT} from './pairing-expectations.mjs';
+import{reviewedAdditions}from'./pairing-addition-ledgers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -172,8 +173,8 @@ test('added dish suggestions preserve the exact original audit relationships and
     const original=entry.pairings.restaurant.flatMap(pair=>{const row=refined.get(entry.id+'|'+pair.dishId);return row?[row.before]:pair.editorialReview?[]:[pair];});
     assert.deepEqual(original,baseline.get(entry.id),entry.id);
   }
-  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions].map(row=>row.drinkId+'|'+row.pair.dishId);
-  assert.equal(addedKeys.length,142);assert.equal(new Set(addedKeys).size,142);assert.ok(addedKeys.every(key=>!refined.has(key)));
+  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions,...reviewedAdditions].map(row=>row.drinkId+'|'+row.pair.dishId);
+  assert.equal(addedKeys.length,157);assert.equal(new Set(addedKeys).size,157);assert.ok(addedKeys.every(key=>!refined.has(key)));
   assert.deepEqual(new Set([...addedKeys,...refined.keys()]),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of wave7.additions){
     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);

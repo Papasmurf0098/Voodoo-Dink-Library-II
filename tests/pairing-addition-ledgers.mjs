@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+// Keep successive exact additive waves explicit. This registry is not a
+// discovery glob: every approved new ledger must be added deliberately.
+const paths=[[1781,'filet-wine-pairings-1781.json'],[1782,'chicken-biscuit-wine-pairings-1782.json'],[1784,'wood-fired-oyster-wine-pairings-1784.json']];
+export const reviewedAdditionWaves=Object.freeze(paths.map(([revision,path])=>({revision,ledger:JSON.parse(readFileSync(new URL('../audits/'+path,import.meta.url),'utf8'))})));
+export const reviewedAdditions=Object.freeze(reviewedAdditionWaves.flatMap(w=>w.ledger.additions));
+export function catalogBeforePairingWave(catalog,revision){assert.ok(reviewedAdditionWaves.some(w=>w.revision===revision),'unknown wave');const baseline=structuredClone(catalog),seen=new Set();for(const w of reviewedAdditionWaves.filter(w=>w.revision>=revision)){assert.equal(w.ledger.additions.length,w.ledger.addedPairings);for(const a of w.ledger.additions){const key=a.drinkId+'|'+a.pair.dishId;assert.equal(a.before,null);assert.ok(!seen.has(key),key);seen.add(key);const entry=baseline.entries.find(e=>e.id===a.drinkId);assert.ok(entry,key);const matches=entry.pairings.restaurant.filter(p=>p.dishId===a.pair.dishId);assert.deepEqual(matches,[a.pair],key);entry.pairings.restaurant=entry.pairings.restaurant.filter(p=>p.dishId!==a.pair.dishId);}}return baseline;}

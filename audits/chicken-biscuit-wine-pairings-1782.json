@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "baselinePairings": 843,
+  "activePairings": 848,
+  "storedPairings": 850,
+  "addedPairings": 5,
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu."
+  },
+  "principles": [
+    "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+    "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/"
+  ],
+  "supplementalSource": "https://www.taittinger.com/en/champagnes/brut-reserve",
+  "additions": [
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "fried-chicken",
+        "name": "Chicken and Biscuit",
+        "reason": "The producer’s fine bubbles and delicate peach and white-fruit palate offer a fresh contrast to fried chicken and biscuit. Better if the guest prefers dry wine and the hot honey is not too sweet or fiery.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Fresh producer page rechecked 2026-12-29: La Cuvée has persistent fine mousse, citrus and white flowers on the nose, peach and white fruit on the palate, fruit-led finish.",
+          "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. La Cuvée non-vintage reference; do not infer a measured acid, sugar, current bottle or exact vintage. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "taittinger",
+      "before": null,
+      "pair": {
+        "dishId": "fried-chicken",
+        "name": "Chicken and Biscuit",
+        "reason": "Brioche, honey and vanilla impressions can echo biscuit and hot honey while the lively bubbles provide contrast to fried chicken. The wine is brut, not a sweet glaze match; check sauce intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Brut Réserve sheet retrieved in search 2026-12-29 describes lively palate, brioche, honey and vanilla flavors, long supple almond-like finish.",
+          "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Brut Réserve NV producer sheet only. Honey and almond descriptions are sensory rather than composition, sugar measurement or allergen clearance. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "moet-chandon",
+      "before": null,
+      "pair": {
+        "dishId": "fried-chicken",
+        "name": "Chicken and Biscuit",
+        "reason": "Fine bubbles and lively citrus, pear and peach can lighten the fried coating and biscuit. The brut style may taste sharper beside pronounced hot honey, so check the guest’s taste.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Fresh producer page rechecked 2026-12-29: Brut Impérial palate shows pear, peach, apple, citrus, gooseberry and fine bubbles.",
+          "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact core Brut Impérial reference, not Rosé or Moët Nectar Impérial; no venue sugar, vintage or bottle inferred. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "thomas-schmitt",
+      "before": null,
+      "pair": {
+        "dishId": "fried-chicken",
+        "name": "Chicken and Biscuit",
+        "reason": "If the bottle is the QbA Estate Bottled Mosel Riesling, restrained sweetness and crisp acidity may suit hot honey and refresh after each fried bite. Confirm the exact label before recommending it for heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Fresh QbA producer page rechecked 2026-12-29 describes restrained sweetness balanced by crisp acidity and suggests poultry.",
+          "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact QbA Estate Bottled reference, not verified venue Dry or Kabinett bottling or vintage. No sweetness, acidity, ABV or measured sugar transfer between versions. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "fried-chicken",
+        "name": "Chicken and Biscuit",
+        "reason": "For a guest who wants dry still white wine, this Pinot Grigio’s clean bright palate offers a crisp contrast to the fried chicken and buttery biscuit. Choose with a lighter amount of hot honey if sweetness or heat dominates.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Fresh producer Pinot Grigio page rechecked 2026-12-29 describes Golden Delicious apple aroma and a bright well-balanced dry taste; it does not specify apple on the palate.",
+          "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named producer core reference, not a verified bottle or vintage; dry and bright are descriptors, not measured residual sugar or acidity. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}

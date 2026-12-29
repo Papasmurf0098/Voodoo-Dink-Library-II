@@ -56848,6 +56848,38 @@
               "dishFacts": "Ordinary lunch and dinner Sides list Cajun Waffle Fries by name; preparation method, seasoning, oil and additional ingredients not specified. Separate from the named Cajun Fries lunch-special option.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
             }
+          },
+          {
+            "dishId": "fried-chicken",
+            "name": "Chicken and Biscuit",
+            "reason": "The producer’s fine bubbles and delicate peach and white-fruit palate offer a fresh contrast to fried chicken and biscuit. Better if the guest prefers dry wine and the hot honey is not too sweet or fiery.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fresh producer page rechecked 2026-12-29: La Cuvée has persistent fine mousse, citrus and white flowers on the nose, peach and white fruit on the palate, fruit-led finish.",
+              "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. La Cuvée non-vintage reference; do not infer a measured acid, sugar, current bottle or exact vintage. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+            }
+          },
+          {
+            "dishId": "wood-oysters",
+            "name": "Wood-Fired Oysters",
+            "reason": "Fine bubbles and fresh delicate white fruit can provide contrast to buttery wood-fired oysters and garlic bread. Brut may seem sharper with intense chili butter, so check the heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "La Cuvée producer page rechecked 2026-12-29: citrus and white flowers on the nose, peach and white fruits on the palate, fine persistent mousse and fruity finish.",
+              "dishFacts": "Regular Wood-Fired Oysters in Lunch and Dinner lists five oysters, Chili Butter, served with Garlic Bread. Distinct from Raw Oysters, Oysters Rockefeller, Frenchmen Fried Oysters and Wild Oyster Wednesdays; no actual butter formula, heat, portion, garnish or availability inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. La Cuvée non-vintage producer reference, not verified venue bottle or dosage. Actual preparation, chili-butter heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+            }
           }
         ]
       },
@@ -57669,6 +57701,22 @@
               "drinkFacts": "The producer reference for Brut Réserve NV describes brioche, honey and vanilla aromas/flavors; honey-like notes do not establish sweetness.",
               "dishFacts": "Honey butter with jalapeño and pear jam",
               "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+            }
+          },
+          {
+            "dishId": "fried-chicken",
+            "name": "Chicken and Biscuit",
+            "reason": "Brioche, honey and vanilla impressions can echo biscuit and hot honey while the lively bubbles provide contrast to fried chicken. The wine is brut, not a sweet glaze match; check sauce intensity.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Brut Réserve sheet retrieved in search 2026-12-29 describes lively palate, brioche, honey and vanilla flavors, long supple almond-like finish.",
+              "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Brut Réserve NV producer sheet only. Honey and almond descriptions are sensory rather than composition, sugar measurement or allergen clearance. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
             }
           }
         ]
@@ -58638,6 +58686,22 @@
               "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "fried-chicken",
+            "name": "Chicken and Biscuit",
+            "reason": "Fine bubbles and lively citrus, pear and peach can lighten the fried coating and biscuit. The brut style may taste sharper beside pronounced hot honey, so check the guest’s taste.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fresh producer page rechecked 2026-12-29: Brut Impérial palate shows pear, peach, apple, citrus, gooseberry and fine bubbles.",
+              "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact core Brut Impérial reference, not Rosé or Moët Nectar Impérial; no venue sugar, vintage or bottle inferred. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+            }
           }
         ]
       },
@@ -58876,6 +58940,38 @@
               "drinkFacts": "Mosel QbA Estate Bottled producer describes moderate perceived sweetness countered by crisp acidity, with poultry among its listed pairings. Venue exact QbA, Dry or Kabinett label not established; no sweetness transfer to other expressions.",
               "dishFacts": "Ordinary lunch and dinner list hickory-smoked wings with Buffalo sauce, blue cheese and celery. The You Pick 2 four-wing special, Happy Hour and Fat Tuesday listings do not restate ordinary sauce or accompaniments; heat level is not specified.",
               "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
+          },
+          {
+            "dishId": "fried-chicken",
+            "name": "Chicken and Biscuit",
+            "reason": "If the bottle is the QbA Estate Bottled Mosel Riesling, restrained sweetness and crisp acidity may suit hot honey and refresh after each fried bite. Confirm the exact label before recommending it for heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fresh QbA producer page rechecked 2026-12-29 describes restrained sweetness balanced by crisp acidity and suggests poultry.",
+              "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact QbA Estate Bottled reference, not verified venue Dry or Kabinett bottling or vintage. No sweetness, acidity, ABV or measured sugar transfer between versions. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+            }
+          },
+          {
+            "dishId": "wood-oysters",
+            "name": "Wood-Fired Oysters",
+            "reason": "If the venue bottle is the referenced QbA Mosel Riesling, restrained sweetness and crisp acidity may suit the chili butter while providing contrast to the oysters and garlic bread. Confirm the label.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Exact QbA Estate Bottled producer page rechecked 2026-12-29: restrained sweetness and crisp acidity, no specific fruit notes attributed to palate.",
+              "dishFacts": "Regular Wood-Fired Oysters in Lunch and Dinner lists five oysters, Chili Butter, served with Garlic Bread. Distinct from Raw Oysters, Oysters Rockefeller, Frenchmen Fried Oysters and Wild Oyster Wednesdays; no actual butter formula, heat, portion, garnish or availability inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Mosel QbA Estate Bottled reference only, not verified venue Dry or Kabinett bottling or vintage. No sweetness, ABV or acidity transfer. Actual preparation, chili-butter heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
             }
           }
         ]
@@ -59544,6 +59640,22 @@
               "drinkFacts": "The named Les Charmes producer describes a rich, broad, velvety mouthfeel and subtle spice; hazelnut, honey, acacia and citrus are aromas, not confirmed palate fruit.",
               "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
               "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. This is a fuller style alternative, not a claim of high acidity or an exact oyster recommendation by the producer."
+            }
+          },
+          {
+            "dishId": "wood-oysters",
+            "name": "Wood-Fired Oysters",
+            "reason": "The Mâcon-Lugny reference’s broad velvety texture and subtle spice could suit the butter and garlic bread, while remaining a white-wine alternative to firmer reds. Check chili heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://cave-lugny.com/boutique/produit/14/macon-lugny-les-charmes.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Exact Les Charmes producer French page rechecked 2026-12-29: hazelnut, honey, acacia and citrus aromas; rich, ample and velvety palate with slight spice.",
+              "dishFacts": "Regular Wood-Fired Oysters in Lunch and Dinner lists five oysters, Chili Butter, served with Garlic Bread. Distinct from Raw Oysters, Oysters Rockefeller, Frenchmen Fried Oysters and Wild Oyster Wednesdays; no actual butter formula, heat, portion, garnish or availability inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named Les Charmes reference, not limited Cuvée 100 Ans or venue vintage; no separate palate fruit or measured acidity inferred from aroma. Actual preparation, chili-butter heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
             }
           }
         ]
@@ -60574,6 +60686,38 @@
               "dishFacts": "Crawfish-Cornbread Stuffing is named as a standalone lunch and dinner side; additional ingredients, seasoning, richness and preparation not specified. No recipe inferred from the Snapper plate.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
             }
+          },
+          {
+            "dishId": "fried-chicken",
+            "name": "Chicken and Biscuit",
+            "reason": "For a guest who wants dry still white wine, this Pinot Grigio’s clean bright palate offers a crisp contrast to the fried chicken and buttery biscuit. Choose with a lighter amount of hot honey if sweetness or heat dominates.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fresh producer Pinot Grigio page rechecked 2026-12-29 describes Golden Delicious apple aroma and a bright well-balanced dry taste; it does not specify apple on the palate.",
+              "dishFacts": "Regular Chicken and Biscuit in Lunch and Dinner is listed as Claxton Farms four-piece fried chicken, Hot Honey & Buttermilk Biscuit. Distinct from Chicken and Waffles, the two-piece lunch special or fried chicken sandwich. Actual heat, sweetness, portion, recipe and allergens are not established by the menu.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named producer core reference, not a verified bottle or vintage; dry and bright are descriptors, not measured residual sugar or acidity. Actual preparation, hot-honey heat and sweetness, balance and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+            }
+          },
+          {
+            "dishId": "wood-oysters",
+            "name": "Wood-Fired Oysters",
+            "reason": "For a guest who wants dry white wine, the bright clean Pinot Grigio palate may balance the rich butter while leaving the oyster character prominent. Check the chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer page rechecked 2026-12-29 states Golden Delicious apple aroma and clean bright well-balanced dry taste, with no distinct apple palate note.",
+              "dishFacts": "Regular Wood-Fired Oysters in Lunch and Dinner lists five oysters, Chili Butter, served with Garlic Bread. Distinct from Raw Oysters, Oysters Rockefeller, Frenchmen Fried Oysters and Wild Oyster Wednesdays; no actual butter formula, heat, portion, garnish or availability inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core named product reference, not venue vintage; no measured sugar or acid. Actual preparation, chili-butter heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+            }
           }
         ]
       },
@@ -60845,6 +60989,22 @@
               "drinkFacts": "Marlborough Sauvignon Blanc producer describes crushed-herb and citrus/tropical aromas, juicy passion fruit/melon/grapefruit and bright acidity. Decanter May 2025 quotes a sommelier suggesting acidic wine to contrast a different Southern collards recipe; no venue bitterness or fat level verified.",
               "dishFacts": "The regular lunch and dinner Smokey Collards side marks pork; the You Pick 2 lunch special explicitly names ham hock. The regular cut of pork, other ingredients, preparation and degree of richness are not specified.",
               "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
+          },
+          {
+            "dishId": "wood-oysters",
+            "name": "Wood-Fired Oysters",
+            "reason": "The producer’s vibrant acidity and grapefruit/melon palate offer bright contrast to chili butter and garlic bread. Choose based on the actual heat rather than assume dry Sauvignon Blanc will soften it.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core Sauvignon Blanc producer page rechecked 2026-12-29 describes grapefruit, melon and passionfruit palate, lively acidity, long finish; producer also suggests oysters.",
+              "dishFacts": "Regular Wood-Fired Oysters in Lunch and Dinner lists five oysters, Chili Butter, served with Garlic Bread. Distinct from Raw Oysters, Oysters Rockefeller, Frenchmen Fried Oysters and Wild Oyster Wednesdays; no actual butter formula, heat, portion, garnish or availability inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact core Sauvignon Blanc producer reference; general oyster recommendation does not specifically verify this cooked dish or bottle, vintage or quantified acidity. Actual preparation, chili-butter heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
             }
           }
         ]
@@ -62539,6 +62699,22 @@
               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2022 Vintner’s Collection Merlot California blind tasting, not the distinct 2021 profile or a confirmed venue vintage. No precise body rating or measured tannin level. Actual preparation, balance and personal preference vary; confirm served reference and dish."
             }
+          },
+          {
+            "dishId": "filet",
+            "name": "Filet",
+            "reason": "The 2022 blind-tasted Merlot’s red fruit, toasted wood and earthy spice could complement the wood-fired Filet and contrast bourbon au jus; its soft dry finish offers a different direction from firm Cabernet. Check chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Vintner’s Collection California sample, independent blind tasting dated July 2025, source rechecked 2026-12-29. Not the 2021 sample, Napa Merlot or a verified venue vintage. Soft dry finish is not a measured tannin or body level. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -62753,6 +62929,22 @@
               "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2012 exact Altos del Plata Malbec reference, not the different 2014 sheet or Reserva expression, nor a confirmed venue vintage. No weight or separately documented finish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
+          },
+          {
+            "dishId": "filet",
+            "name": "Filet",
+            "reason": "If the bottle matches the 2012 Altos del Plata reference, fresh fruit, bright acidity and round texture may provide a fruit-led contrast to the Filet and bourbon au jus. Check chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 2012 importer sheet previously checked 2026-12-22; no fresh retrieval claimed. The 2012 reference is not the 2014 sheet, Reserva or a verified venue vintage. General producer Malbec style recommendations do not verify this vintage. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
             }
           }
         ]
@@ -63839,6 +64031,22 @@
               "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
               "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. Core Josh Cellars Cabernet Sauvignon, not Reserve or Hearth, not confirmed venue vintage. Overall descriptors lack distinct aroma assignment; toasted hazelnut is not allergen or ingredient clearance, and tannin firmness and finish remain unspecified. Actual preparation, balance and personal preference vary; confirm served reference and dish."
             }
+          },
+          {
+            "dishId": "filet",
+            "name": "Filet",
+            "reason": "The producer’s rounded, juicy fruit and oak-spice notes offer a fruit-led contrast to the wood-fired Filet and bourbon au jus; check the chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core California Cabernet producer page was retrieved 2026-12-29 and also recommends seasoned beef. No separate aroma or palate stage, tannin measurement, exact vintage or venue bottle is established. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -64621,6 +64829,22 @@
               "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "filet",
+            "name": "Filet",
+            "reason": "The 2019 reference’s bright mid-palate acidity and dark-fruit finish may contrast the Filet and bourbon au jus; residual baking-spice impressions may echo the sauce. Check chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer archive rechecked 2026-12-29, specifically the 2019 Alexander Valley sample. Not Napa Valley or a current verified venue vintage. No measured acidity or documented tannin firmness. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -65105,6 +65329,22 @@
               "drinkFacts": "2022 Signature Cabernet Sauvignon magnum winery reference: dark fruit, cocoa and smoked-thyme palate notes, velvety body and firm, polished tannins.",
               "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "filet",
+            "name": "Filet",
+            "reason": "For guests who prefer structured reds and mild chili heat, the 2022 reference’s firm tannins, dark fruit and cocoa may contrast the Filet and echo the wood-fired character.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
+              "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Existing 2022 Signature reference reused, additionally checked same-vintage producer large-format tasting page on 2026-12-29; no format, vintage or bottle assumed for the venue. Sensory cocoa and smoked thyme are not ingredients. Firm tannins may intensify the sensation of actual chili heat. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
             }
           }
         ]

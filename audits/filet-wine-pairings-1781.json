@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "baselinePairings": 838,
+  "activePairings": 843,
+  "storedPairings": 845,
+  "addedPairings": 5,
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred."
+  },
+  "principles": [
+    "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+    "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/"
+  ],
+  "supplementalSource": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon-large-format-bottles/",
+  "additions": [
+    {
+      "drinkId": "sterling-vintners",
+      "before": null,
+      "pair": {
+        "dishId": "filet",
+        "name": "Filet",
+        "reason": "The 2022 blind-tasted Merlot’s red fruit, toasted wood and earthy spice could complement the wood-fired Filet and contrast bourbon au jus; its soft dry finish offers a different direction from firm Cabernet. Check chili butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
+          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2022 Vintner’s Collection California sample, independent blind tasting dated July 2025, source rechecked 2026-12-29. Not the 2021 sample, Napa Merlot or a verified venue vintage. Soft dry finish is not a measured tannin or body level. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "terrazas",
+      "before": null,
+      "pair": {
+        "dishId": "filet",
+        "name": "Filet",
+        "reason": "If the bottle matches the 2012 Altos del Plata reference, fresh fruit, bright acidity and round texture may provide a fruit-led contrast to the Filet and bourbon au jus. Check chili butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
+          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 2012 importer sheet previously checked 2026-12-22; no fresh retrieval claimed. The 2012 reference is not the 2014 sheet, Reserva or a verified venue vintage. General producer Malbec style recommendations do not verify this vintage. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "josh-cellars",
+      "before": null,
+      "pair": {
+        "dishId": "filet",
+        "name": "Filet",
+        "reason": "The producer’s rounded, juicy fruit and oak-spice notes offer a fruit-led contrast to the wood-fired Filet and bourbon au jus; check the chili butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
+          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core California Cabernet producer page was retrieved 2026-12-29 and also recommends seasoned beef. No separate aroma or palate stage, tannin measurement, exact vintage or venue bottle is established. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "silver-oak",
+      "before": null,
+      "pair": {
+        "dishId": "filet",
+        "name": "Filet",
+        "reason": "The 2019 reference’s bright mid-palate acidity and dark-fruit finish may contrast the Filet and bourbon au jus; residual baking-spice impressions may echo the sauce. Check chili butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer archive rechecked 2026-12-29, specifically the 2019 Alexander Valley sample. Not Napa Valley or a current verified venue vintage. No measured acidity or documented tannin firmness. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "darioush",
+      "before": null,
+      "pair": {
+        "dishId": "filet",
+        "name": "Filet",
+        "reason": "For guests who prefer structured reds and mild chili heat, the 2022 reference’s firm tannins, dark fruit and cocoa may contrast the Filet and echo the wood-fired character.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
+          "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Existing 2022 Signature reference reused, additionally checked same-vintage producer large-format tasting page on 2026-12-29; no format, vintage or bottle assumed for the venue. Sensory cocoa and smoked thyme are not ingredients. Firm tannins may intensify the sensation of actual chili heat. Actual preparation, chili-butter heat, balance and preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
