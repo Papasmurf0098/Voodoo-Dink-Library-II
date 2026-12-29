@@ -30045,9 +30045,18 @@
           {
             "dishId": "biscuits",
             "name": "Buttermilk Biscuits",
-            "reason": "Wheat-bread and vanilla notes echo the biscuit and honey butter; pear jam brings a fruit contrast to the oak spice.",
+            "reason": "The reviewed Maker’s 46 sample’s wheat-bread and caramel palate offers a bakery-like direction with biscuit and honey butter; cinnamon contrasts the jalapeño pear jam. Consider actual jam heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/makers-46-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent Maker’s 46 review records caramel, toasted oak, vanilla, toffee and cinnamon-bread aroma; oak, caramel, cinnamon and wheat-bread palate; buttery texture and oak/spice finish leading to light tobacco/leather.",
+              "dishFacts": "Regular Buttermilk Biscuits in Lunch and Dinner lists honey butter and jalapeño pear jam. Not Brunch Biscuits & Gravy or the Chicken and Biscuit preparation. Exact jam heat and sweetness not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact ordinary Maker’s 46 review sample, not Cask Strength or verified venue bottle. Wheat-bread and butter are sensory impressions, not allergen or ingredients; no measured sugar inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -55444,8 +55453,18 @@
           {
             "dishId": "etouffee",
             "name": "Shrimp & Crawfish Étouffée",
-            "reason": "If the served bottle is the cited QbA, restrained sweetness offers a sweet contrast to spicy Creole sauce. Dry and Kabinett bottlings require a separate assessment.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the bottle matches the cited Estate Bottled QbA, moderate perceived sweetness and crisp acidity could contrast spicy Creole sauce. Dry and Kabinett need separate evaluation; no cooling guarantee.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Mosel QbA Estate Bottled producer describes moderate perceived sweetness balanced by crisp acidity. Other Dry and Kabinett expressions are distinct; exact venue bottle unresolved.",
+              "dishFacts": "Regular Shrimp & Crawfish Étouffée is marked spicy, with Creole sauce, holy trinity and white rice; andouille is an optional add-on. No exact heat, sauce formula or optional addition assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Exact QbA reference, not the Dry or Kabinett label or verified venue bottle. No measured sugar, acidity or actual cooling of spicy Creole sauce. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "wings",
@@ -57352,8 +57371,18 @@
           {
             "dishId": "caesar",
             "name": "Caesar Salad",
-            "reason": "Reference citrus and crushed-herb aromas offer a link to capers and leafy greens; vibrant acidity contrasts with Parmesan richness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference’s vibrant acidity and grapefruit, passion fruit and melon palate could contrast Parmesan and capers; crushed-herb aroma offers a leafy direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core producer reference describes citrus, tropical fruit and crushed herbs aroma; passion fruit, melon and grapefruit palate, juicy freshness and vibrant acidity with long finish.",
+              "dishFacts": "Regular Caesar Salad lists shaved Brussels, baby kale, Little Gem, sourdough croutons, capers, pistachio and Parmesan. No dressing formula, portion or added protein assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Core Sauvignon Blanc producer reference; do not use the 2024 award as a sensory vintage identity or claim a verified venue bottle; perceived acidity not measured. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "shrimp-po-boy",
@@ -57841,8 +57870,18 @@
           {
             "dishId": "carbonara",
             "name": "Cajun Carbonara",
-            "reason": "The 2020 reference’s silky palate offers a textural link to egg and cheese; lemon-zest flavor contrasts with smoky pork belly.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2020 Estate Bottled Chardonnay reference’s silky full texture could complement poached egg and Parmesan while lemon zest and nectarine palate offer contrast to smoked pork belly.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://farniente.com/shop/wines/2020-far-niente-estate-bottled-chardonnay-napa-valley?id=001-CH0204W",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 Napa Valley Estate Bottled Chardonnay reference has white fig and citrus blossom aroma; honeydew, nectarine and lemon zest palate; silky full fresh character, oak-supported finish. Prior exact winery indexed note corroborated by dated winery description.",
+              "dishFacts": "Regular Cajun Carbonara lists rigatoni, smoked pork belly, poached egg, Parmesan and peas, with optional chicken, shrimp, steak or crab cake. No sauce formula, precise preparation, add-on or measured heat assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Exact 2020 estate Chardonnay reference, not verified venue vintage or other wine expressions. Perceived freshness and texture are sensory rather than acid measurement; no sauce ingredients inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "scalloped-potatoes",
@@ -66153,8 +66192,18 @@
           {
             "dishId": "corn-ribs",
             "name": "Corn Ribs",
-            "reason": "The reference IPA’s malt and citrus-hop character can contrast with the Parmesan and aioli. Cane vinegar adds a tangy element; the blackening seasoning and personal preference determine the final match.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The IPA reference’s grapefruit and pineapple hop flavors could contrast the Parmesan and cane vinegar aioli; caramel malt supplies a different direction. Blackening heat may amplify bitterness if spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/hop-gun-ipa/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer identifies grapefruit and pineapple hop flavor with caramel malt balancing the hop finish; no independent aroma/body. Current brewery posts use differing coast-style terminology.",
+              "dishFacts": "Current regular Corn Ribs in Lunch and Dinner lists cane vinegar aioli, Parmesan and blackening. No previous cheddar topping or blackening blend/heat level assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Hop Gun IPA producer reference, not verified venue bottle or alternate coast-style variant. No measured bitterness, heat or composition; do not infer blackening seasoning heat. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74313,8 +74362,18 @@
           {
             "dishId": "corn-ribs",
             "name": "Corn Ribs",
-            "reason": "Recipe-led lime tartness offers contrast to Parmesan and aioli; the pepper and pineapple ingredients offer a possible aromatic link to corn. Neither this suggestion nor the menu establishes the blackening blend or heat level.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The documented lime, bell pepper and pineapple preparations suggest a tart fruit contrast with Parmesan and cane vinegar aioli. No blackening heat or pepper-spice assumption.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/gris-gris-rita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet and menu support tequila, Paw-Paw, bell pepper and pineapple preparations and lime; training names a 3.5 oz Gris Booze mixture without its complete batch formula. Paw-Paw producer supports expected botanical citrus and spice.",
+              "dishFacts": "Current regular Corn Ribs in Lunch and Dinner lists cane vinegar aioli, Parmesan and blackening. No previous cheddar topping or blackening blend/heat level assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact historical build and menu recipe expectations, not directly tasted. Named batch volume is not finished ABV or serving volume; actual heat and rim composition not inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
