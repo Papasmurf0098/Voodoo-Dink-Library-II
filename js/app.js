@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1589;
+const APP_REVISION = 1590;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2640,6 +2640,8 @@ function handleClick(event) {
     }
   } else if (action === 'study-next' || action === 'study-mark') {
     if (currentStudyAction(actionTarget)) advanceStudy(action === 'study-mark');
+  } else if(action==='study-undo'){
+    if(currentStudyAction(actionTarget)&&!state.selectedId&&actionTarget===document.querySelector('#studyPanel [data-action="study-undo"]'))undoStudyAdvance();
   } else if (action === 'study-repeat' || action === 'study-continue') {
     if (currentStudyAction(actionTarget)) continueStudy(action === 'study-repeat');
   } else if (action === 'study-return-comparison') {
@@ -5301,13 +5303,30 @@ function advanceStudy(marked) {
   if (!card || (marked && !studyRound.revealed)) return;
   // Skipping or explicitly setting aside a revealed card is an invitation
   // to another optional pass, not an assessment of the user's knowledge.
-  if (marked || !studyRound.revealed) studyRound.revisit.push(card);
+  const deferred=Boolean(marked||!studyRound.revealed);
+  // A single reversible navigation step stays in memory, not the saved
+  // checkpoint or a knowledge score. Preserve the exact pre-advance state.
+  studyRound.lastAdvance={card,index:studyRound.index,revealed:studyRound.revealed,examplesExpanded:Boolean(studyRound.examplesExpanded),deferred};
+  if(deferred)studyRound.revisit.push(card);
   studyRound.index++;
   studyRound.revealed=false;
   studyRound.examplesExpanded=false;
   renderStudy();
   document.querySelector('#studyQuestion')?.focus();
 }
+function canUndoStudyAdvance(){
+  const round=studyRound,step=round?.lastAdvance;
+  return Boolean(step&&round.index===step.index+1&&round.cards[step.index]===step.card&&(!step.deferred||round.revisit.at(-1)===step.card));
+}
+function undoStudyAdvance(){
+  if(!canUndoStudyAdvance())return;
+  const step=studyRound.lastAdvance;
+  if(step.deferred)studyRound.revisit.pop();
+  studyRound.index=step.index;studyRound.revealed=step.revealed;studyRound.examplesExpanded=step.examplesExpanded;
+  delete studyRound.lastAdvance;
+  renderStudy();document.querySelector('#studyQuestion')?.focus();
+}
+function studyUndoMarkup(){return canUndoStudyAdvance()?'<button type="button" class="text-button" data-action="study-undo" aria-label="Undo last card navigation">Undo last card</button>':'';}
 function continueStudy(reviewOnly=false) {
   if (studyRound.index < studyRound.cards.length) return;
   // Present new cards from the original shuffled pool once per session.
@@ -5315,6 +5334,7 @@ function continueStudy(reviewOnly=false) {
   // Retain the full original selection key for invalidation on filter changes.
   const queue=reviewOnly?studyRound.revisit:studyRound.remaining;
   if(!queue.length)return;
+  delete studyRound.lastAdvance;
   studyRound.cards=queue.splice(0,STUDY_STEP);
   studyRound.index=0;
   studyRound.revealed=false;
@@ -5335,7 +5355,7 @@ function studyActionsMarkup() {
   return `<div class="study-actions">${revealed ? '' : '<button class="button button--primary" data-action="study-reveal">Reveal answer</button>'}
     <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?(studyRound.remaining.length||studyRound.revisit.length?'Finish round':'Finish'):'Next card') : 'Skip card'}</button>
     ${revealed?'<button class="text-button" data-action="study-mark" title="Set this card aside and continue">Review again later</button>':''}
-    ${inspectableStudyProfile()?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':studyRound.mode==='recorded-ingredients'?'Inspect recorded ingredients':'Inspect full profile') + '</button>':''}</div>`;
+    ${inspectableStudyProfile()?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':studyRound.mode==='recorded-ingredients'?'Inspect recorded ingredients':'Inspect full profile') + '</button>':''}${studyUndoMarkup()}</div>`;
 }
 
 function visibleStudyExamples(card){
@@ -5415,9 +5435,9 @@ function renderStudy() {
     const nextLabel=`Next ${Math.min(remaining,STUDY_STEP)} new card${remaining===1?'':'s'}`;
     panel.innerHTML = `${header}<h3 id="studyQuestion" tabindex="-1">Round complete</h3>
       <p>Reviewed or skipped ${cards.length} card${cards.length===1?'':'s'}. ${remaining?`${remaining} new card${remaining===1?'':'s'} remaining in this selection.`:'No new cards remaining in this session.'} ${count?`${count} set aside for optional review.`:''}</p>
-      ${remaining||count?`<div class="study-actions">
+      ${remaining||count||canUndoStudyAdvance()?`<div class="study-actions">
         ${remaining?`<button class="button button--primary" data-action="study-continue">${nextLabel}</button>`:''}
-        ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}</div>`:''}`;
+        ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}${studyUndoMarkup()}</div>`:''}`;
     return;
   }
   if(mode==='dish-details'){

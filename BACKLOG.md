@@ -2,15 +2,11 @@
 
 [Index](README.md).
 
-| Rank | Work | Guard |
-|---|---|---|
-| 1 | Direct answers | Scope/source. |
-| 1 | Service UX | Exact scope. |
-| 1 | Strength | 17 alternate,22 conditional; no venue inference. |
-| 2 | Evidence | 301 supplements; labels. |
-| 3 | Menu | 67/838;65 NA. No allergen/stock claims. |
-| 4 | Reliability/access | Local/offline/PDFs,44px; iPhone unverified. |
-| 5 | Maintainability | History/tests/deploy. |
+1. Direct answers (scope/source), service UX (exact scope), strength (17 alternate,22 conditional; no venue inference).
+2. Evidence (301 supplements; labels).
+3. Menu (67/838;65 NA; no allergen/stock claims).
+4. Reliability/access (local/offline/PDFs,44px; iPhone unverified).
+5. Maintainability (history/tests/deploy).
 
 [Handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
