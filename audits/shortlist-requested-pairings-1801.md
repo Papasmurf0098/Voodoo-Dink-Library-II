@@ -1,0 +1,3 @@
+# 1801 · Keep the requested first and second pairing evidence together
+
+When opening a complete shortlist profile, place the exact requested dish row(s) first and adjacent in that private detour. Mark them "Requested pairing" separately from the unchanged selected dish. Preserve all other source records and existing selected-dish order outside this exact route. Existing per-pair source-copy actions stay available for both requested rows even for a profile with many pairings; no additional menu, duplicate action or route state. Tests cover Blackberry Lemonade's twelve pairings, Roast Chicken/Cornbread adjacent and copyable, original burger filter preserved, and a normal Darioush profile unchanged.

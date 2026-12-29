@@ -1,0 +1,3 @@
+# 1800 · Display explicit strength values beside each eligible shortlist name
+
+A complete source-eligible numeric shortlist now shows each exact stored requested-unit value (proof or ABV), labeled product reference, directly on its existing one-tap profile button. Scope still states not verified venue strength; no arithmetic conversion, extra unit, inferred serving amount, or price. Accessible name includes the value, and ordinary tasting or plain price-free lists contain no unrelated strength badge. Tests cover explicit 91.4 proof and 46.5% ABV, direct exact-dish inspection, ordinary queries, and preserve the earlier name identity assertion using the dedicated name span. No data changes.
