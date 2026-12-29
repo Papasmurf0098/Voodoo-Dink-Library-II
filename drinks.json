@@ -33939,8 +33939,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, light vanilla and black pepper impressions offer an aromatic contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference palate’s pepper and light vanilla could contrast Dijon and black truffle while the rounded texture offers a softer direction with egg and caviar. Start with a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.belvederevodka.com/en-us/collection/vodka/belvedere-vodka-organic",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes vanilla and cream nose, light vanilla and black pepper/spice palate, medium rounded velvety texture and almond, clotted cream and faint Brazil nut sensory finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard organic vodka producer reference, not verified venue pour; nut and dairy-like finish terms are sensory language, not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34133,9 +34143,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, earthy and creamy impressions offer an sensory contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
+            "reason": "The reference’s earthy, creamy palate can echo the savory black-truffle direction and egg texture without claiming the same ingredient. Start with a small sip to keep caviar central.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://chopinvodka.com/product/chopin-potato-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer identifies green apple and vanilla nose, earthy creamy palate, full body and long clean finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact potato expression, not Chopin rye or wheat vodka, or verified venue pour. Creamy denotes texture rather than dairy content. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34332,8 +34351,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, citrus and lemon zest impressions offer an aromatic link to the lemon oil, while Dijon and black truffle add a savory contrast. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus on the recorded palate and lemon-zest aroma may echo the lemon EVOO direction while pepper and anise contrast Dijon. Keep to a small sip alongside the egg and caviar.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.greygoose.com/stories/entertaining/how-to-taste-vodka.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer tasting guide gives lemon zest and baked bread nose; almond, apple, citrus, pepper and anise palate; full rounded body and rounded finish without independently specified finish flavor.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard Grey Goose reference, not verified venue pour, flavored variation or a lemon ingredient statement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34534,9 +34563,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "A clean reference vodka may contrast with Dijon and black truffle; keep the egg and caviar central with a small sip. Editorial suggestion.",
+            "reason": "The legacy reference’s clean finish and subtle sweetness offer a possible restrained contrast to egg and Dijon. Confirm the bottle first; keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.stansfeldscott.com/media/brand_assets/SVEDKA_Sell_Sheet.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Legacy Swedish reference lists subtle sweetness, clean character, smooth rounded texture and clean crisp finish. Current corn product listing differs from the legacy wheat reference.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Legacy Swedish wheat and current American corn listings conflict; no transfer of the legacy sensory profile, grain source, sweetness measurement or formulation to an unknown venue bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34745,8 +34783,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, citrus impressions offer an aromatic link to the lemon oil, while Dijon and black truffle add a savory contrast. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded citrus palate and silky texture may echo lemon EVOO and offer a texture direction alongside egg and caviar. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.ketelone.com/en-ca/vodkas/ketel-one-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core vodka Canadian producer reference describes citrus and honey nose, citrus palate, silky body and long subtle citrus finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core expression producer reference, not Ketel One Citroen or verified venue pour; no ingredient, measured sugar or acidity inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34940,8 +34988,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, mineral and mild salinity impressions offer an sensory contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Mineral and mildly saline palate impressions could echo the savory caviar direction while the Dijon adds contrast. Keep to a small sip; sensory salinity is not measured salt.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.skyyvodka.com/products/skyy-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Product-specific producer reference describes toasted grain and faint fruit aroma, mineral and mild saline palate; body and finish not separately established.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact product reference, not verified venue pour. Mild salinity is sensory wording, not measured salt, mineral content or added salt; no strength or finish inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -35146,9 +35204,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Mineral impressions may echo caviar brininess while vanilla-like aromas contrast with truffle and Dijon; keep the sip small. Editorial suggestion.",
+            "reason": "The 2026 reference’s mineral character and velvety texture might accompany caviar and egg; vanilla adds a different direction against Dijon and truffle. Keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/elit-Vodka-Latvia-03-01-2026.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "March 2026 independent Latvia sample lists minerals, banana custard pastry, vanilla and rainwater impression in aroma; minerals, pastry, vanilla and faint honey on palate; velvety medium fairly dry body, smooth medium-length finish with hint of honey.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific March 2026 independent review sample, not the 2025 review or verified venue bottle. Pastry, vanilla and honey are sensory language, not ingredients or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -35534,8 +35601,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, grain and black pepper impressions offer an aromatic contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed sample’s black pepper palate and creamy texture may contrast Dijon and accompany the egg; keep to a small sip so caviar remains central.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Dated independent reference describes white pepper and grilled corn nose, grain, black pepper, mineral and faint corn palate, creamy body and black pepper warmth with faint Brazil nut finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Independent sample only, not verified venue pour; corn and nut aroma/palate wording does not establish ingredient or allergen status; do not assign nose-only white pepper to palate. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -35731,8 +35808,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, subtle vanilla and grain impressions offer an aromatic contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer reference’s clean finish and delicate body could leave room for caviar and egg; subtle vanilla on the palate contrasts Dijon. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/wheatley/wheatley-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes grain aroma (quoted IWSC reference), subtle vanilla palate, delicate body and clean crisp finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard producer reference, not verified venue bottle; do not treat quoted grain aroma or vanilla wording as a formula or ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -36528,8 +36615,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "If the pour matches this reference, bittersweet citrus and orange zest impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The orange and herbal bittersweet palate may contrast the sweet pastry direction. If the guest dislikes bitter with dessert, choose a different style; actual sweetness balance is untested.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.aperol.com/our-products/aperol/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Aperol reference describes orange zest, herbs and vanilla aroma, orange and herbal bittersweet palate, rounded texture and lasting herbal bittersweet finish.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard Aperol reference, not the Aperol Spritz cocktail or verified venue pour. Perceived sweetness and bitterness are sensory, not measured sugar or a proven dessert balance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -36719,8 +36816,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "If the pour matches this reference, bitter orange and orange impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The bitter orange and herbal palate would be a contrasting direction with the sweet pastry, rather than a matching sweetness. Check whether the guest wants that bitterness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.campari.com/our-products/campari/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Campari reference establishes orange, floral and herbal aroma, bitter orange, herbs and wood palate, velvety aftertaste; no separate body.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Campari aperitif reference, not an assumed mixed cocktail or verified venue pour. No sweetness measurement, garnish or balance guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -37284,8 +37391,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "If the pour matches this reference, orange and lemon impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed sample’s citrus and warming spice palate could contrast the sweet pastry; bitter-orange-peel-like finish adds a different direction. Check the actual sweetness and spirit intensity.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/868/cointreau-lunique",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Difford’s tasting reference describes mandarin, orange oil, preserved lemon and spiced honey aroma; orange, lemon, nutmeg and cinnamon palate; dry impression with spice, bitter orange peel and whisky-marmalade character on finish.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact L’Unique independent sample, not verified venue pour; marmalade-like character is sensory, not a whisky ingredient. Dry impression is not a sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -38050,9 +38167,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "Candied orange and cognac aromas may supply contrast to the sweet fried pastry. Editorial suggestion.",
+            "reason": "Bitter-orange, toffee and cognac-like sweetness in the reference palate could provide a fruit-and-caramel direction against the sweet pastry. Check dessert sweetness and spirit intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.grandmarnier.com/en-us/our-collection/cordon-rouge/?gclsrc=aw.ds",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Cordon Rouge reference records orange and candied citrus peel with cognac vanilla aroma; bitter orange, hazelnut, toffee and cognac sweetness palate; full generous character and long balanced finish.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Cordon Rouge producer reference, not higher cuvées or verified venue pour. Nut and toffee descriptors are sensory, not ingredient, allergen or measured sugar claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -38833,9 +38959,18 @@
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "Anise and herbs offer an earthy aromatic connection to mushroom pasta and herbs, with Grana Padano as savory contrast. Dilute absinthe with water before assessing. Editorial suggestion.",
+            "reason": "The diluted review’s anise and coriander palate may echo the herbs while bitter woody wormwood offers a contrasting direction to mushroom pasta and Grana Padano. The reference was water-added, not a neat-pour claim.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1551/pernod-absinthe",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Published diluted tasting describes grass, violet, fennel, coriander and anise nose; anise, woody bitter wormwood and coriander palate with a long gently bitter herbal finish. Body not separately specified.",
+              "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Water-added tasting of the modern absinthe reference, not ordinary Pernod anise liqueur or verified venue bottle. No claim about preparation ratio or finished strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "chocolate",
@@ -39264,8 +39399,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "If the pour matches this reference, pear impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s overall elderflower, pear, peach and citrus direction offers a floral-fruit contrast to the sweet pastry. Check the actual sweetness; no separate nose or finish is assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.stgermainliqueur.com/us/en/faq/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer elderflower liqueur description names elderflower, peach, pear, citrus and honeysuckle in its overall sensory profile; no separately established nose, body or finish.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Overall producer flavor description, not separate nose or independently staged palate claims, nor verified venue pour or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49353,8 +49498,18 @@
           {
             "dishId": "tomato",
             "name": "Fried Green Tomato",
-            "reason": "If the pour matches this reference, smoke impressions offer an aromatic echo to smoked pork belly, while tomato jam and pimento cheese provide a different food flavor direction. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The Joven producer reference’s smoke and black pepper palate may echo smoked pork belly; tamarind and pomegranate aroma offer a fruit direction alongside tomato jam. Check the actual balance with pimento cheese.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/mezcal",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Casamigos Mezcal gives tamarind, pomegranate, mint, oregano and smoke in aroma, smoke and black pepper in palate, and extended silky finish. Separate body not established.",
+              "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Joven mezcal reference, not another Casamigos expression or verified venue bottle. Fruit and spice aroma does not prove ingredients or assign the fruit to palate. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49562,9 +49717,18 @@
           {
             "dishId": "tomato",
             "name": "Fried Green Tomato",
-            "reason": "Roasted agave and chocolate-like palate can offer a savory contrast to smoked pork belly, tomato jam and pimento cheese. Editorial suggestion.",
+            "reason": "Roasted-agave aroma and baking-chocolate and warming-spice palate in the producer reference may contrast the tomato jam and smoked pork belly; mineral-like finish offers another direction with pimento cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/chichicapa/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current named Chichicapa producer reference describes sweet earth, roasted agave and chipotle nose; baking chocolate and warming spice palate; long mint and mineral finish. No separate body.",
+              "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current Chichicapa 48% producer reference, not verified venue release or ABV. No added chocolate, chipotle or mint ingredient, or measured salinity inferred from sensory terms. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49768,8 +49932,18 @@
           {
             "dishId": "tomato",
             "name": "Fried Green Tomato",
-            "reason": "If the pour matches this reference, cinnamon impressions offer a fruity, vegetal or spiced aromatic contrast to smoked pork belly and pimento cheese, with tomato jam providing the dish’s fruit component. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The technical sheet’s moss, earth and cinnamon palate may contrast tomato jam and pimento cheese; creamy texture offers a different direction with the smoked pork belly.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/wp-content/uploads/2024/01/Tobala_NewBA_Sell_sheet_Del_Maguey.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Santa Maria Albarradas Tobalá sheet records sweet fruit aroma, moss, earth, cinnamon and floral palate, creamy texture and extended mineral finish; mango noted generally, not a distinct stage.",
+              "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Santa Maria Albarradas Tobalá technical sheet, not other Tobalá bottlings or verified venue expression. Creamy is a texture descriptor, not dairy content; no stage-specific mango. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49978,9 +50152,18 @@
           {
             "dishId": "tomato",
             "name": "Fried Green Tomato",
-            "reason": "Tropical fruit aromatics contrast with smoked pork belly and pimento cheese; sandalwood-like finish may echo smoke. Editorial suggestion.",
+            "reason": "If the bottle is the Clásico reference, tropical fruit and cinnamon palate could contrast tomato jam and smoked pork; the burnt-sandalwood-like finish offers a complementary aromatic direction. Confirm expression.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/vida-clasico/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "VIDA Clásico producer gives mango, tangerine, agave, ginger, honey and vanilla aroma; warming spice, cinnamon and tropical fruit palate; smooth round texture, long clean burnt-sandalwood finish.",
+              "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Clásico 42% producer reference, not Puebla or de Muertos variants or verified venue strength. Sandalwood is sensory wording, not measured smoke or an ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -50182,8 +50365,18 @@
           {
             "dishId": "tomato",
             "name": "Fried Green Tomato",
-            "reason": "If the pour matches this reference, roasted tropical fruit impressions offer a fruity, vegetal or spiced aromatic contrast to smoked pork belly and pimento cheese, with tomato jam providing the dish’s fruit component. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The release reference’s roasted tropical fruit and ginger direction may contrast tomato jam and smoked pork belly, while green-pepper-like notes provide another direction with pimento cheese.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://bevinfogroup.com/2018/12/14/sazerac-partners-with-casa-san-matias-on-new-mezcal-line/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2018 exact Espadín release report describes spice, roasted tropical fruit, young ginger and green bell pepper tasting progression. Separate nose/body not established by that report; distinct TAG competition sample had a medium finish.",
+              "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2018 Espadín release description, not Ensamble or Tobalá releases or verified venue bottle. Do not merge the separately reviewed TAG sample’s finish with an unidentified bottle, or infer ingredients from tasting language. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -51983,9 +52176,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "If the pour matches this reference, the sweet-tart fruit may contrast with the fried pastry; no extra garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
+            "reason": "The sweet-tart sloe-fruit palate in the producer reference may offer a fruit contrast to the pastry; its lingering fruit finish offers a complementary direction. Check dessert sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.plymouthgin.com/en/product/plymouth-sloe-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 26% Plymouth Sloe Gin reference describes sloe, cherry and almond nose, plum-like sloe fruit and balanced sweet-tart palate, full smooth texture and long fresh fruit finish.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 26% Plymouth Sloe Gin reference, not the original Plymouth Gin or verified venue bottle. Almond and plum-like language are sensory, not ingredient or allergen evidence; no actual sugar or ABV assertion. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -52609,8 +52811,18 @@
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "If the pour matches this reference, douglas fir and bay laurel impressions offer an herbal or earthy aromatic connection to mushroom pasta and herbs, with Grana Padano providing a savory contrast. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s overall bay, sage, coriander and earthy spice direction may echo the herbs while contrasting mushroom and Grana Padano. No individual palate or nose stage assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://stgeorgespirits.com/spirits/terroir-gin",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer experience notes Douglas fir, bay laurel, sage, roasted coriander, citrus and earthy spice in its overall sensory description; no separate aroma, palate, body or finish breakdown.",
+              "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Terroir Gin overall product description, not individually identified palate or nose notes, or verified venue pour. No herb identity in the pasta or ingredient claim beyond menu wording. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -53050,9 +53262,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The delicate fruit and persistent fine mousse refresh alongside creamy egg; caviar’s savory intensity provides contrast. Editorial suggestion.",
+            "reason": "The La Cuvée reference’s fine persistent mousse and white-fruit palate offer a fresh contrast to egg; vine peach adds a fruit direction against the savory caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer La Cuvée describes citrus and white blossoms in aroma, vine peach and white fruits in palate, fine persistent mousse and fruit-forward close.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact La Cuvée producer reference, not Laurent-Perrier rosé or verified venue bottle. No sugar, acidity or actual serving measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "salmon-tartare",
@@ -53432,9 +53653,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The fresh bubbles contrast with the creamy egg while caviar adds a savory accent.",
+            "reason": "If the listed bottle is the cited Brut, its fresh bubbles and light sweetness may contrast the egg; lychee gives a fruit counterpoint to caviar. Confirm the label.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Branded Brut sheet names pear and citrus aroma, bubbly fresh palate, light perceived sweetness and lychee flavor; no separate finish stated. The sheet identifies Macabeo/Airén and recommends fish, salad, cheeses and appetizers generally.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Sheet directly rechecked 2026-12-29: exact Opera Prima Brut, not other sparkling expressions or verified venue wine. Source pairing suggestions are general, not an endorsement of this dish; perceived sweetness does not establish the actual served wine. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken-lunch-special",
@@ -53746,9 +53976,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The reference's soft yet structured feel and rich finish sit beside the creamy egg; crisp entry offers contrast with the caviar's savory accent. Editorial suggestion.",
+            "reason": "Grand Brut’s crisp entry and supple structured texture could contrast egg and accompany the savory caviar; brioche and vanilla aroma add a contrasting aromatic direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.perrier-jouet.com/en-us/champagnes/grand-brut",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Grand Brut reference describes floral, fresh fruit, buttery brioche and vanilla nose; crisp entry, supple dense structured texture; rich lingering finish. Separate palate fruits are not specified.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Grand Brut producer reference, not another Perrier-Jouët expression or verified venue bottle. Brioche and vanilla aroma are not asserted ingredients or distinct palate flavors. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken-lunch-special",
@@ -53981,9 +54220,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Producer explicitly suggests deviled eggs; the bubbles and lively entry offer a contrast to creaminess, while brioche and honey notes add a richer counterpoint to caviar.",
+            "reason": "The Brut Réserve producer itself suggests deviled eggs generally. Fine mousse and lively entry could contrast this egg dish; brioche, honey and vanilla palate offer a richer direction against caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brut Réserve producer sheet p.4 describes persistent fine bubbles, lively entry, balanced middle palate, brioche/honey/vanilla flavors, and full-bodied long supple finish with light toasted almond; explicitly lists deviled eggs generally.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Producer PDF directly rechecked 2026-12-29; the recommendation is for deviled eggs generally, not this venue recipe, bottle or caviar pairing. Full body refers to the finish. Nut and honey wording is sensory, not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "caesar",
@@ -54233,9 +54481,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Persistent bubbles and the structured silky profile contrast the creamy egg; pear and pastry are aromatic counterpoints to the caviar. Editorial suggestion.",
+            "reason": "Yellow Label’s structured, fresh silky texture and persistent bubbles could contrast the egg; pear, peach and pastry palate add a fruit-and-bakery counterpoint to caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-yellow-label-brut-champagne-11003681.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Yellow Label describes pear, apple, peach, citrus and brioche aroma; pear, peach, pastry and dried fruit palate; persistent effervescence and silky structure, no separate finish duration.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Yellow Label Brut producer reference, not Rosé or verified venue vintage. Flavor words are sensory, not recipe or ingredient evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54458,9 +54715,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Freshness and Pinot Noir structure complement creamy egg; red berries and pastry impressions contrast the caviar's savory intensity. Editorial suggestion.",
+            "reason": "The Rosé reference’s fresh, rounded structure may accompany egg; red fruit and pastry on the palate provide a different direction against savory caviar and Dijon.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-rose-champagne-1100471.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Rosé describes cherry, strawberry and raspberry with broader spice and pastry aroma; red fruit, biscuit and pastry palate; fresh rounded Pinot Noir structure and long elegant close.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Rosé reference, not Yellow Label or verified venue bottle. Do not assign every aroma described to the separate palate; spice vocabulary is not an ingredient statement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54675,9 +54941,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "The red-fruit character contrasts caviar and the fresh entry refreshes against creamy egg, with the rounded texture supplying a softer counterpoint. Editorial suggestion.",
+            "reason": "The Cuvée Rosé reference’s fresh entry and supple rounded texture could contrast egg; freshly picked red-berry palate offers a fruit direction against caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Cuvée Rosé describes raspberry, redcurrant, strawberry and black cherry aroma; red-berry palate, fresh entry and supple rounded texture; no separately specified finish length.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Cuvée Rosé producer reference, not La Cuvée Brut or verified venue bottle. No distinct finish duration or measured acidity inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -54896,9 +55171,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Citrus and gooseberry freshness plus fine mousse contrast creamy egg; white-fruit notes counter the savory caviar. Editorial suggestion.",
+            "reason": "The Imperial reference’s fine mousse and fresh citrus and gooseberry palate could contrast egg, while pear and peach give a fruit direction against savory caviar.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Moët Impérial describes green apple, citrus, white flowers, mineral impression, brioche and fresh nuts nose; pear, peach, apple, citrus and gooseberry palate, fine mousse and gentle citrus freshness.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Moët Impérial producer reference, not another cuvée, the Boujie Mimosa or verified venue bottle. Nut and mineral wording is sensory, not ingredient, allergy or composition evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "carbonara",
@@ -58045,8 +58329,18 @@
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "Reference sweet-cherry fruit contrasts with savory mushrooms, while earth and spice offer an aromatic accompaniment to herbs and Grana Padano.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The Seeker reference’s sweet-cherry palate may contrast mushrooms and Grana Padano while earth and spice provide a savory direction with the herbs.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Pinot Noir specifies cherry, earth and spice in flavor, silky texture, fine ripe tannins, balanced acidity and smooth long finish. Overall red fruit/spice does not document a separate nose.",
+              "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named The Seeker Pinot Noir producer reference, not separately stated nose, measured sugar or current venue vintage. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "salmon",
@@ -58336,8 +58630,18 @@
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "The historical 2017 reference’s berry fruit contrasts with savory mushrooms and Grana Padano; no earthy wine note is assumed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2017 reference’s dark cherry and blackberry palate could provide a fruit contrast to mushrooms and Grana Padano; its supple tannins offer another texture direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://products.bottlecollective.com/assets/images/products/media/Meiomi-2017-Pinot-Noir-Tasting-Notes.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2017 technical sheet describes strawberry, jammy fruit, mocha, vanilla and toasted oak aroma; boysenberry, blackberry, dark cherry, strawberry and toasty mocha palate; silky texture and supple tannins. No separate finish described.",
+              "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2017 Pinot Noir technical sheet, not confirmed venue vintage or later vintages. No earthy palate descriptor inferred from the mushroom dish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -58560,9 +58864,18 @@
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "The red-berry fruit contrasts with the savory mushrooms and Grana Padano.",
+            "reason": "The 2018 Clark & Telephone reference’s cherry, cranberry and berry-pastry palate offers a possible fruit contrast to savory mushrooms and cheese; the rich texture gives another direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://belleglos.com/wp-content/uploads/sites/6/2019/12/2018-Belle-Glos-Clark-Telephone-Pinot-Noir-Tech-Sheet.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2018 winery sheet identifies cranberry, raspberry preserve, clove, cedar and baking spice aroma; ripe cherry, cranberry and blueberry-pastry palate, rich lively texture and warm structured finish.",
+              "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact 2018 technical sheet, directly retrieved 2026-12-22 and corroborated 2026-12-29 through indexed winery PDF tasting section after direct retrieval was unavailable; not verified venue vintage or other bottlings. No cocoa or earth inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -61896,8 +62209,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the supplied yuzu/green-apple recipe is used, its citrus and herbal notes could contrast with creamy egg and complement Dijon and chive.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical green-apple and yuzu build is available, its expected citrus and herbal direction may contrast egg and Dijon, with chive as a complementary food direction. Confirm current availability and recipe first.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/pimp-chalice.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet p.27 lists green apple, yuzu, gin, Chartreuse, honey, egg white and bitters; dry/wet shake suggests froth rather than measured texture. Not found on retrieved current menu.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact historical training recipe, not current availability or verified build/tasting. Gin brand spelling discrepancy, Chartreuse color and bitters identity unresolved; no legacy bergamot wording transferred. Do not infer egg preparation safety or allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -62155,8 +62478,18 @@
           {
             "dishId": "tomato",
             "name": "Fried Green Tomato",
-            "reason": "If this historical recipe is served: tart citrus and pomegranate contrast with rich pork belly and pimento cheese.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical recipe is available, expected tart yuzu, pomegranate and blood orange could contrast rich pork belly and pimento cheese while cinnamon offers a spice direction. Confirm the current build first.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/voodoo-child.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet p.28 lists Bulleit, unspecified Macallan 12 with missing unit, pomegranate, yuzu, blood orange, cinnamon demerara, egg white and activated charcoal. Expected sour/foam from recipe, not tasted.",
+              "dishFacts": "Regular Fried Green Tomato in the Lunch and Dinner menu lists smoked pork belly, pimento cheese, tomato jam and frisée. The menu does not establish cheese blend, frying medium, jam sweetness, pork preparation or portion.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact historical training sheet, not current menu availability, measured strength or a verified recipe. Macallan 12 variant and one unit unresolved; activated charcoal indicates color, not evidence of smoke flavor. No allergen or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -71140,8 +71473,18 @@
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "The 2025 Vin de France reference’s red fruit offers contrast to savory mushrooms and Grana Padano; no earthy or spicy wine note is assumed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The exact 2025 reference’s raspberry and strawberry palate may contrast savory mushroom and Grana Padano; light, rounded texture offers a less weighty direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sancerre-ericlouis.com/en/wp-content/uploads/sites/3/2020/12/Pinot-noir-anglais.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Specific 2025 Eric Louis Vin de France English producer sheet records red fruit aroma, fresh raspberry and strawberry palate and light rounded elegant character. No separate finish note.",
+              "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2025 producer sheet, not 2026 current English page or verified venue wine. No earthy or spice descriptor borrowed from the dish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "salmon",
@@ -71438,9 +71781,18 @@
           {
             "dishId": "beignets",
             "name": "Beignets",
-            "reason": "Mint-cocoa liqueurs and cream make a dessert-style aromatic accompaniment to fried pastry; sweetness balance not measured.",
+            "reason": "The documented mint and cacao liqueurs with whipped cream suggest a richer dessert-style contrast to the pastry. Actual sweetness and drink texture depend on the build; confirm both.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/grasshopper.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet records Tempus Fugit cacao and mint liqueurs, cream layer and mint garnish; venue menu lists cacao, menthe and whipped cream. Mint/cocoa are recipe expectations, not measured stages.",
+              "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original build and menu recipe expectation; whipped cream is recorded ingredient wording, not a finished serving or finished dairy/allergen assessment. No measured sweetness, texture or strength; liqueur names alone do not establish dairy. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -72440,8 +72792,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Bubbles and citrus refresh after creamy egg; the exact Champagne cuvée is unspecified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed fresh orange juice and sparkling wine suggest a citrus-and-bubbles contrast to egg and Dijon, with fruit sweetness a different direction against caviar. Confirm sweetness and serving mix.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Venue menu names Moët & Chandon and freshly squeezed orange juice. No ratio, exact cuvée, measured finished strength or direct tasting established.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu names Moët & Chandon, not a specific cuvée or measured finished recipe. Expected flavor from recorded ingredients only; do not import Moët Impérial tasting stages or finished ABV. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },

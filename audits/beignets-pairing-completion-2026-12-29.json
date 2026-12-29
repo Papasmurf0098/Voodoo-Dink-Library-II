@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "beignets",
+  "reviewType": "existing source-scoped editorial pairing review, same-day menu and prior exact drink references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation."
+  },
+  "items": [
+    {
+      "drinkId": "aperol",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "If the pour matches this reference, bittersweet citrus and orange zest impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The orange and herbal bittersweet palate may contrast the sweet pastry direction. If the guest dislikes bitter with dessert, choose a different style; actual sweetness balance is untested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.aperol.com/our-products/aperol/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Aperol reference describes orange zest, herbs and vanilla aroma, orange and herbal bittersweet palate, rounded texture and lasting herbal bittersweet finish.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard Aperol reference, not the Aperol Spritz cocktail or verified venue pour. Perceived sweetness and bitterness are sensory, not measured sugar or a proven dessert balance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "campari",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "If the pour matches this reference, bitter orange and orange impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The bitter orange and herbal palate would be a contrasting direction with the sweet pastry, rather than a matching sweetness. Check whether the guest wants that bitterness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.campari.com/our-products/campari/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Campari reference establishes orange, floral and herbal aroma, bitter orange, herbs and wood palate, velvety aftertaste; no separate body.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Campari aperitif reference, not an assumed mixed cocktail or verified venue pour. No sweetness measurement, garnish or balance guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "cointreau-lunique",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "If the pour matches this reference, orange and lemon impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The reviewed sample’s citrus and warming spice palate could contrast the sweet pastry; bitter-orange-peel-like finish adds a different direction. Check the actual sweetness and spirit intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/868/cointreau-lunique",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Difford’s tasting reference describes mandarin, orange oil, preserved lemon and spiced honey aroma; orange, lemon, nutmeg and cinnamon palate; dry impression with spice, bitter orange peel and whisky-marmalade character on finish.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact L’Unique independent sample, not verified venue pour; marmalade-like character is sensory, not a whisky ingredient. Dry impression is not a sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "grand-marnier-cordon-rouge",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "Candied orange and cognac aromas may supply contrast to the sweet fried pastry. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "Bitter-orange, toffee and cognac-like sweetness in the reference palate could provide a fruit-and-caramel direction against the sweet pastry. Check dessert sweetness and spirit intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.grandmarnier.com/en-us/our-collection/cordon-rouge/?gclsrc=aw.ds",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Cordon Rouge reference records orange and candied citrus peel with cognac vanilla aroma; bitter orange, hazelnut, toffee and cognac sweetness palate; full generous character and long balanced finish.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Cordon Rouge producer reference, not higher cuvées or verified venue pour. Nut and toffee descriptors are sensory, not ingredient, allergen or measured sugar claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "stgermain-elderflower-liqueur",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "If the pour matches this reference, pear impressions provide a contrasting aromatic accent to the listed sweet fried pastry; no additional garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The producer’s overall elderflower, pear, peach and citrus direction offers a floral-fruit contrast to the sweet pastry. Check the actual sweetness; no separate nose or finish is assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.stgermainliqueur.com/us/en/faq/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer elderflower liqueur description names elderflower, peach, pear, citrus and honeysuckle in its overall sensory profile; no separately established nose, body or finish.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Overall producer flavor description, not separate nose or independently staged palate claims, nor verified venue pour or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "plymouth-sloe-gin",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "If the pour matches this reference, the sweet-tart fruit may contrast with the fried pastry; no extra garnish or filling is assumed. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The sweet-tart sloe-fruit palate in the producer reference may offer a fruit contrast to the pastry; its lingering fruit finish offers a complementary direction. Check dessert sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.plymouthgin.com/en/product/plymouth-sloe-gin/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 26% Plymouth Sloe Gin reference describes sloe, cherry and almond nose, plum-like sloe fruit and balanced sweet-tart palate, full smooth texture and long fresh fruit finish.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 26% Plymouth Sloe Gin reference, not the original Plymouth Gin or verified venue bottle. Almond and plum-like language are sensory, not ingredient or allergen evidence; no actual sugar or ABV assertion. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "grasshopper",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "Mint-cocoa liqueurs and cream make a dessert-style aromatic accompaniment to fried pastry; sweetness balance not measured.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The documented mint and cacao liqueurs with whipped cream suggest a richer dessert-style contrast to the pastry. Actual sweetness and drink texture depend on the build; confirm both.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/grasshopper.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original training sheet records Tempus Fugit cacao and mint liqueurs, cream layer and mint garnish; venue menu lists cacao, menthe and whipped cream. Mint/cocoa are recipe expectations, not measured stages.",
+          "dishFacts": "Regular Beignets appear in the Lunch and Dinner dessert menu with a general sweet-pastry description rather than an ingredient list. The menu does not specify garnish, filling, toppings, dough formula, measured sugar, individual sizes or actual preparation.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original build and menu recipe expectation; whipped cream is recorded ingredient wording, not a finished serving or finished dairy/allergen assessment. No measured sweetness, texture or strength; liqueur names alone do not establish dairy. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}

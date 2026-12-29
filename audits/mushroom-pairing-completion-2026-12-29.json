@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "mushroom",
+  "reviewType": "existing source-scoped editorial pairing review, same-day menu and prior exact drinks; indexed exact Belle Glos 2018 technical sheet corroboration",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance."
+  },
+  "items": [
+    {
+      "drinkId": "pernod-absinthe-superieure",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "Anise and herbs offer an earthy aromatic connection to mushroom pasta and herbs, with Grana Padano as savory contrast. Dilute absinthe with water before assessing. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The diluted review’s anise and coriander palate may echo the herbs while bitter woody wormwood offers a contrasting direction to mushroom pasta and Grana Padano. The reference was water-added, not a neat-pour claim.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1551/pernod-absinthe",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Published diluted tasting describes grass, violet, fennel, coriander and anise nose; anise, woody bitter wormwood and coriander palate with a long gently bitter herbal finish. Body not separately specified.",
+          "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Water-added tasting of the modern absinthe reference, not ordinary Pernod anise liqueur or verified venue bottle. No claim about preparation ratio or finished strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "st-george-terroir-gin",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "If the pour matches this reference, douglas fir and bay laurel impressions offer an herbal or earthy aromatic connection to mushroom pasta and herbs, with Grana Padano providing a savory contrast. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The producer’s overall bay, sage, coriander and earthy spice direction may echo the herbs while contrasting mushroom and Grana Padano. No individual palate or nose stage assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://stgeorgespirits.com/spirits/terroir-gin",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer experience notes Douglas fir, bay laurel, sage, roasted coriander, citrus and earthy spice in its overall sensory description; no separate aroma, palate, body or finish breakdown.",
+          "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Terroir Gin overall product description, not individually identified palate or nose notes, or verified venue pour. No herb identity in the pasta or ingredient claim beyond menu wording. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "beeker",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "Reference sweet-cherry fruit contrasts with savory mushrooms, while earth and spice offer an aromatic accompaniment to herbs and Grana Padano.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The Seeker reference’s sweet-cherry palate may contrast mushrooms and Grana Padano while earth and spice provide a savory direction with the herbs.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Pinot Noir specifies cherry, earth and spice in flavor, silky texture, fine ripe tannins, balanced acidity and smooth long finish. Overall red fruit/spice does not document a separate nose.",
+          "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named The Seeker Pinot Noir producer reference, not separately stated nose, measured sugar or current venue vintage. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "meiomi",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The historical 2017 reference’s berry fruit contrasts with savory mushrooms and Grana Padano; no earthy wine note is assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The 2017 reference’s dark cherry and blackberry palate could provide a fruit contrast to mushrooms and Grana Padano; its supple tannins offer another texture direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://products.bottlecollective.com/assets/images/products/media/Meiomi-2017-Pinot-Noir-Tasting-Notes.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2017 technical sheet describes strawberry, jammy fruit, mocha, vanilla and toasted oak aroma; boysenberry, blackberry, dark cherry, strawberry and toasty mocha palate; silky texture and supple tannins. No separate finish described.",
+          "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2017 Pinot Noir technical sheet, not confirmed venue vintage or later vintages. No earthy palate descriptor inferred from the mushroom dish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "belle-glos-clark-telephone",
+      "drinkSourceRechecked": "2026-12-22",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The red-berry fruit contrasts with the savory mushrooms and Grana Padano.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The 2018 Clark & Telephone reference’s cherry, cranberry and berry-pastry palate offers a possible fruit contrast to savory mushrooms and cheese; the rich texture gives another direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://belleglos.com/wp-content/uploads/sites/6/2019/12/2018-Belle-Glos-Clark-Telephone-Pinot-Noir-Tech-Sheet.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2018 winery sheet identifies cranberry, raspberry preserve, clove, cedar and baking spice aroma; ripe cherry, cranberry and blueberry-pastry palate, rich lively texture and warm structured finish.",
+          "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact 2018 technical sheet, directly retrieved 2026-12-22 and corroborated 2026-12-29 through indexed winery PDF tasting section after direct retrieval was unavailable; not verified venue vintage or other bottlings. No cocoa or earth inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      },
+      "indexedSourceCorroborated": "2026-12-29"
+    },
+    {
+      "drinkId": "eric-louis-pinot-noir",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The 2025 Vin de France reference’s red fruit offers contrast to savory mushrooms and Grana Padano; no earthy or spicy wine note is assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "The exact 2025 reference’s raspberry and strawberry palate may contrast savory mushroom and Grana Padano; light, rounded texture offers a less weighty direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sancerre-ericlouis.com/en/wp-content/uploads/sites/3/2020/12/Pinot-noir-anglais.pdf#page=1",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Specific 2025 Eric Louis Vin de France English producer sheet records red fruit aroma, fresh raspberry and strawberry palate and light rounded elegant character. No separate finish note.",
+          "dishFacts": "Regular Mushroom “Bolognese” menu in Lunch and Dinner lists pasta, Grana Padano Cheese and herbs. The menu’s separate vegan request is to omit Grana Padano and herb butter; this suggestion refers to the regular dish, not the modified option or optional chicken, shrimp or steak. No sauce formula, mushroom variety or dietary clearance.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2025 producer sheet, not 2026 current English page or verified venue wine. No earthy or spice descriptor borrowed from the dish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
