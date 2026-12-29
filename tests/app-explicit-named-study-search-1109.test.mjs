@@ -1,9 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {mount,until,root} from './app-fixture.mjs';import {readFileSync} from 'node:fs';
+const pairedEntries=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries.filter(e=>['monkey-shoulder','makers-mark'].includes(e.id));
+const pairingReasons=new Map(pairedEntries.map(e=>[e.name,e.pairings.restaurant.find(p=>p.dishId==='roast-chicken').reason]));
+const quotedReason=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const pairedAnswer=new RegExp([...pairingReasons.values()].map(quotedReason).join('|'),'i');
 const items=[
  ['Study finish of Monkey Shoulder and The Glenlivet 12 Year','study-start',/Study named pair · finish/i,/cinnamon|gentle, extended close/i],
  ['Study independent finish of Monkey Shoulder and The Glenlivet 12 Year','study-start',/Study named independent pair · finish/i,/rooibos|moderate length/i],
  ['Study original glass and garnish for The Big Lebowski and Turbo Lover Espresso Martini','study-start-build-field',/Study named builds · glass \/ garnish/i,/powdered nutmeg|baby beignet/i],
- ["Study pairings for Monkey Shoulder and Maker's Mark with Brick Oven Roasted Chicken",'study-start-pairing',/Study named pairings/i,/orchard fruit impressions|bourbon jus bridges/i],
+ ["Study pairings for Monkey Shoulder and Maker's Mark with Brick Oven Roasted Chicken",'study-start-pairing',/Study named pairings/i,pairedAnswer],
  ['Study prices of Bellini and Aperol Spritz','study-start-price',/Study named prices/i,/\$11|\$14/],
 ];
 function submit(u,q){const f=u.$('#searchInput');f.value=q;f.dispatchEvent(new u.win.Event('input',{bubbles:true}));u.$('#librarySearch').dispatchEvent(new u.win.Event('submit',{bubbles:true,cancelable:true}));}
@@ -14,6 +18,12 @@ for(const [q,action,label,answer] of items)test('explicit study wording focuses 
   const jump=u.$('#drinkQuestionJump');assert.equal(jump.hidden,false);assert.match(jump.textContent,/open references instead/i);assert.doesNotMatch(jump.textContent,answer);
   assert.equal(u.$('#studyAnswer'),null);const route=u.win.location.href;b.click();await until(()=>u.$('#studyQuestion'));assert.equal(u.$('#studyAnswer'),null);
   assert.equal(u.win.location.href,route);u.click('[data-action="study-reveal"]');assert.match(u.$('#studyAnswer').textContent,answer);
+  if(action==='study-start-pairing'){
+   const first=u.$('#studyQuestion').textContent;assert.ok(pairingReasons.has(first));assert.ok(u.$('#studyAnswer').textContent.includes(pairingReasons.get(first)));
+   u.click('[data-action="study-next"]');await until(()=>u.$('#studyQuestion').textContent!==first);
+   const second=u.$('#studyQuestion').textContent;assert.ok(pairingReasons.has(second));assert.notEqual(second,first);assert.equal(u.$('#studyAnswer'),null);
+   u.click('[data-action="study-reveal"]');assert.ok(u.$('#studyAnswer').textContent.includes(pairingReasons.get(second)));
+  }
  }finally{u.close();}
 });
 test('plain Compare keeps the current preview and focus while explicit Study resumes identical checkpoint',async()=>{
