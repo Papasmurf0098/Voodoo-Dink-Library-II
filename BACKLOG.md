@@ -98,3 +98,5 @@
 [1568](BACKLOG_HISTORY_through-1568.md)
 [1583](BACKLOG_HISTORY_through-1583.md)
 [1597](BACKLOG_HISTORY_through-1597.md)
+
+Profile remaining render cost; [diagnostic](audits/study-control-cost-1713.md).
