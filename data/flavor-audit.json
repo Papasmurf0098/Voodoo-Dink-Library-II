@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 843,
+    "pairings": 848,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 12,
-      "pairingCautionCount": 12,
+      "pairingCount": 13,
+      "pairingCautionCount": 14,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3776,8 +3776,8 @@
       "corrections": [
         "Producer PDF lists dosage and assemblage but venue bottle unknown. Clarified specifically full-bodied finish, not a claim about the initial palate; sheet recommends deviled eggs generally."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 5,
+      "pairingCount": 5,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3832,8 +3832,8 @@
       "corrections": [
         "Producer explicitly includes mineral aromatic nuance; restored missing note and kept white fruit, citrus and gooseberry as palate cues."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 5,
+      "pairingCount": 6,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3846,8 +3846,8 @@
       "corrections": [
         "Producer distinguishes QbA restrained sweetness and crisp acidity, Dry fruit-led clean finish, and Kabinett pleasant sweetness. Exact label remains unresolved. Existing conditional pairings remain appropriate only for QbA."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 5,
+      "pairingCount": 4,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Exact QbA, Dry, Kabinett or other Private Collection label required. The cited QbA reference cannot determine venue residual sugar or strength."
       ]
@@ -3944,8 +3944,8 @@
       "corrections": [
         "Producer confirms clean intense aroma with Golden Delicious apple, bright well-balanced dry palate. Does not assign specific palate fruit or finish length."
       ],
-      "pairingCount": 11,
-      "pairingCautionCount": 11,
+      "pairingCount": 12,
+      "pairingCautionCount": 13,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]

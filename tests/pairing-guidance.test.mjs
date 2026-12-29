@@ -172,8 +172,8 @@ test('added dish suggestions preserve the exact original audit relationships and
     const original=entry.pairings.restaurant.flatMap(pair=>{const row=refined.get(entry.id+'|'+pair.dishId);return row?[row.before]:pair.editorialReview?[]:[pair];});
     assert.deepEqual(original,baseline.get(entry.id),entry.id);
   }
-  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions,...read('../audits/filet-wine-pairings-1781.json').additions].map(row=>row.drinkId+'|'+row.pair.dishId);
-  assert.equal(addedKeys.length,147);assert.equal(new Set(addedKeys).size,147);assert.ok(addedKeys.every(key=>!refined.has(key)));
+  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions,...read('../audits/filet-wine-pairings-1781.json').additions,...read('../audits/chicken-biscuit-wine-pairings-1782.json').additions].map(row=>row.drinkId+'|'+row.pair.dishId);
+  assert.equal(addedKeys.length,152);assert.equal(new Set(addedKeys).size,152);assert.ok(addedKeys.every(key=>!refined.has(key)));
   assert.deepEqual(new Set([...addedKeys,...refined.keys()]),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of wave7.additions){
     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
