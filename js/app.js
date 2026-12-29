@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, changePriceTastingStageQuery, createRegularPriceQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, priceTastingRows, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishServing, getPublishedDessertDishRate, getPublishedRegularDishRates, compareDishMealPrices, compareDishRegularPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, changePriceTastingStageQuery, createRegularPriceQueryReader, createExactQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, priceTastingRows, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishServing, getPublishedDessertDishRate, getPublishedRegularDishRates, compareDishMealPrices, compareDishRegularPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,exactFoodWordingQuery,parseFoodWordingLookupQuery,recordedFoodWordingMatches,foodDescriptionWordsMatch,exactFoodMealPriceRosterQuery,parseFoodMealPriceRosterLookup,foodMealPriceRosterMatches,prepareDishMealPriceRoster,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1580;
+const APP_REVISION = 1581;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3922,14 +3922,18 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
   if(button.textContent!==label)button.textContent=label;
   button.dataset.menuStatus=alt;
 }
+const readMenuAvailabilityQuery=createExactQueryReader(parseMenuAvailabilityQuery);
+const readCrossStageTastingQuery=createExactQueryReader(parseCrossStageTastingQuery);
+const readLibraryStrengthQuery=createExactQueryReader(parseLibraryStrengthQuery);
+const readRecordedIngredientPhraseQuery=createExactQueryReader(parseRecordedIngredientPhraseQuery);
 function activeMenuAvailabilityQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseMenuAvailabilityQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readMenuAvailabilityQuery(state.query):null;
 }
 function activeCrossStageTastingQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseCrossStageTastingQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readCrossStageTastingQuery(state.query):null;
 }
 function activeExactStrengthQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseLibraryStrengthQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readLibraryStrengthQuery(state.query):null;
 }
 function regularPriceRangeNote(query){
   if(query?.kind!=='range')return '';
@@ -3945,7 +3949,7 @@ const readRegularPriceQuery=createRegularPriceQueryReader();
 function activeRegularDrinkPriceQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?readRegularPriceQuery(state.query):null;
 }
-function activeRecordedIngredientPhraseQuery(){return !state.trainingOnly&&!state.tastingOnly?parseRecordedIngredientPhraseQuery(state.query):null;}
+function activeRecordedIngredientPhraseQuery(){return !state.trainingOnly&&!state.tastingOnly?readRecordedIngredientPhraseQuery(state.query):null;}
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
 // State only the exact parsed currency condition; the complete original
@@ -7377,7 +7381,7 @@ function trainingCardMarkup(entry) {
 }
 
 function ingredientCardMarkup(entry,query=state.query) {
-  const rows=ingredientMatchLines(entry,query),phrase=parseRecordedIngredientPhraseQuery(query);
+  const rows=ingredientMatchLines(entry,query),phrase=readRecordedIngredientPhraseQuery(query);
   const visible=rows.slice(0,4);
   return `<div class="card-training-match card-ingredient-match"><strong>${phrase?(phrase.ingredientPhraseGroups?'Both exact recorded ingredient phrases':'Exact recorded ingredient phrase'):normalizeText(query)?'Matching ingredient references':'Recorded ingredient references'}</strong>
     ${phrase?'<small>Recorded wording only; not allergen verification or a confirmed current recipe.</small>':''}<ul>${visible.map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul>
