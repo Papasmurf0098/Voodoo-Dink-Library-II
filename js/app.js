@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1743;
+const APP_REVISION = 1744;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -14484,6 +14484,21 @@ function renderLabelChecklistExport(results=null){
   if(home&&home.nextElementSibling!==wrap)home.after(wrap);
   return members;
 }
+function labelConflictSourceLines(entry,conflict){
+  if(!conflict)return [];
+  const rows=studyEvidence(entry).filter(source=>safeUrl(source.url)&&source.accessed);
+  const menu=rows.find(source=>source.type==='venue'&&/stated menu strength/i.test(source.supports||''));
+  // Reuse only the reviewed numeric reference tied to the actual conflict.
+  // “current reference” is an audited wording variant in the Bud Light
+  // record; it does not broaden the global strength/source eligibility.
+  const product=rows.find(source=>{
+    if(!/^producer(?: technical sheet)?$/i.test(source.type||''))return false;
+    const values=[...(source.supports||'').matchAll(/(\d+(?:\.\d+)?)\s*%\s*(?:current\s+)?(?:ABV|reference)\b/gi)].map(match=>Number(match[1]));
+    return values.length&&values.every(value=>value===Number(conflict.referenceAbv));
+  });
+  return [menu&&'Recorded menu listing source: '+menu.title+' · checked '+menu.accessed+' · '+safeUrl(menu.url),
+    product&&'Recorded product strength source: '+product.title+' · checked '+product.accessed+' · '+safeUrl(product.url)].filter(Boolean);
+}
 function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
@@ -14501,7 +14516,8 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':alternate.kind==='version'?'Alternate offered version':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. '+[clean(alternate.scopeLabel),!Number.isFinite(alternate.proof)?'alternate proof not stated':'','Verify the served label.'].filter(Boolean).join(' · ')+'\nAlternate source: '+alternate.url:'';
     const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
     const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.url].filter(Boolean).join(' · '):'';
-    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
+    const conflictNotes=labelConflictSourceLines(e,conflict);
+    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
 function prepareLabelChecklist(actionTarget,action){
