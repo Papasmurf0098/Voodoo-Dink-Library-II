@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1920;
+const APP_REVISION = 1921;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -12103,6 +12103,9 @@ function quickReadMarkup(entry) {
   const scope = entry.research?.profileLevel || 'Reference profile';
   const summary=tastingSummary(entry,4);
   const pairingBrief=servicePairingMarkup(entry,summary);
+  // Keep the primary palate first, then the existing full reference copy
+  // before long pairing and verification details; no extra action in study.
+  const serviceCopy=!studyRound?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-service-brief" aria-controls="serviceBriefCopyFallback" aria-expanded="false">Copy service reference</button><div id="serviceBriefCopyFallback" hidden><label for="serviceBriefCopyText">Service reference · select to copy</label><textarea id="serviceBriefCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-service-brief-copy">Hide text</button></div></div>':'';
   const additionalTasting=getIndependentTastingReference(entry);
   const palateLookup=!studyRound&&palateExplorationOptions(entry).length>0;
   const seasonal = entry.menu?.status === 'listed' && entry.menu?.seasonal;
@@ -12113,15 +12116,14 @@ function quickReadMarkup(entry) {
         <h2 id="serviceBriefTitle">Service brief</h2>
         <span class="service-menu-status">${escapeHtml(menuLabel)}</span>
       </div>
-      ${!summary.notes.length?`<p class="service-scope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</p>`:''}
+      ${!summary.notes.length?`<p class="service-scope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</p>${serviceCopy}`:''}
       <div class="service-brief-grid">
-        ${summary.notes.length ? `<div class="service-taste" id="profileServiceTaste" tabindex="-1" role="group" aria-labelledby="profileServiceTasteTitle" aria-describedby="profileServiceTasteScope"><h3 id="profileServiceTasteTitle">${escapeHtml(summary.label)}</h3><small class="service-scope" id="profileServiceTasteScope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</small><p data-service-taste-notes>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
+        ${summary.notes.length ? `<div class="service-taste" id="profileServiceTaste" tabindex="-1" role="group" aria-labelledby="profileServiceTasteTitle" aria-describedby="profileServiceTasteScope"><h3 id="profileServiceTasteTitle">${escapeHtml(summary.label)}</h3><small class="service-scope" id="profileServiceTasteScope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</small><p data-service-taste-notes>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}${serviceCopy}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         ${profileMenuAvailabilityMarkup(entry,seasonal)}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
         ${serviceStrengthMarkup(entry)}
       </div>
-      ${!studyRound?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-service-brief" aria-controls="serviceBriefCopyFallback" aria-expanded="false">Copy service reference</button><div id="serviceBriefCopyFallback" hidden><label for="serviceBriefCopyText">Service reference · select to copy</label><textarea id="serviceBriefCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-service-brief-copy">Hide text</button></div></div>':''}
       <section class="profile-facts" id="profileFacts" tabindex="-1" aria-label="Recorded producer, origin, style and proof">
         ${factMarkup('Producer', entry.producer,'profileProducerFact')}
         ${factMarkup('Origin', entry.origin?.display,'profileOriginFact')}
