@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1849;
+const APP_REVISION = 1850;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9619,6 +9619,7 @@ function pendingSharedPriceMemberMatches(entry){
   return regularPricePlacementGroups(candidates,'query',price).some(item=>item.key===origin.placement&&item.rows.some(row=>row.entry.id===entry.id));
 }
 function pendingSharedComparisonKey(origin){
+  const related=pendingRelatedComparisonKey(origin);if(related)return related;
   if(!origin||history.length<2||!state.foodUnavailable||!state.pendingDish||
      returnId!==origin.id||history.state?.voodoo?.depth!==1||
      tablePairing?.primary!==state.pendingDish||!tablePairing.open||
@@ -10046,6 +10047,7 @@ function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
 function comparisonPairingMarkup(choice,entries){
+  if(state.foodUnavailable&&choice===pendingRelatedComparisonKey(entries[0]))return '<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">Both reviewed related dishes · menu source unavailable</h4><p class="comparison-hint">The exact related dish scope is retained. Retry the food menu to restore these reasons and the pairing copy. No current dish or service confirmation.</p></div>';
   // For an already chosen named comparison, the drinks' exact saved
   // pairing references survive loss of the optional menu. Do not replace
   // the selected-dish answer with unrelated dish names or invent service.
@@ -11168,14 +11170,25 @@ function pairingsMarkup(entry) {
 // Private, exact related-dish detour. The public profile URL and all
 // library filters stay unchanged; no original search criteria transfer.
 // Revalidate the source/target identities and both reviewed edges on reload.
-function relatedPairingRoute(){return routeUrl(location.pathname,{...state,selectedId:'',sharedCompareId:''});}
-function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
+function relatedPairingRoute(){return routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish,selectedId:'',sharedCompareId:''});}
+function relatedPairingRecord(entry,snapshot=history.state?.voodoo,{allowPending=false}={}){
   const row=snapshot?.relatedPairing;
-  if(!row||studyRound||state.foodUnavailable||state.pendingDish||snapshot.depth<1||!snapshot.parentProfileId||snapshot.selectedId!==entry?.id||row.target!==entry.id||row.source!==snapshot.parentProfileId||row.route!==relatedPairingRoute()||!Array.isArray(row.dishIds)||row.dishIds.length<1||row.dishIds.length>2||new Set(row.dishIds).size!==row.dishIds.length)return null;
-  const source=state.entries.find(e=>e.id===row.source),dishes=row.dishIds.map(id=>state.food.find(d=>d.id===id&&d.status==='listed'));
-  if(!source||dishes.some(d=>!d))return null;
+  if(!row||studyRound||(!allowPending&&(state.foodUnavailable||state.pendingDish))||snapshot.depth<1||!snapshot.parentProfileId||snapshot.selectedId!==entry?.id||row.target!==entry.id||row.source!==snapshot.parentProfileId||row.route!==relatedPairingRoute()||!Array.isArray(row.dishIds)||row.dishIds.length<1||row.dishIds.length>2||new Set(row.dishIds).size!==row.dishIds.length)return null;
+  const source=state.entries.find(e=>e.id===row.source);
+  if(!source)return null;
   const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,6);
-  return related.reviewedIds.has(entry.id)?{dishes,entry,source,dish:dishes[0],pair:entry.pairings.restaurant.find(p=>p.dishId===dishes[0].id)}:null;
+  return related.reviewedIds.has(entry.id)?{source,row}:null;
+}
+function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
+  const record=relatedPairingRecord(entry,snapshot);
+  if(!record)return null;
+  const dishes=record.row.dishIds.map(id=>state.food.find(d=>d.id===id&&d.status==='listed'));
+  if(dishes.some(d=>!d))return null;
+  return {dishes,entry,source:record.source,dish:dishes[0],pair:entry.pairings.restaurant.find(p=>p.dishId===dishes[0].id)};
+}
+function pendingRelatedComparisonKey(entry){
+  const record=state.foodUnavailable?relatedPairingRecord(entry,history.state?.voodoo,{allowPending:true}):null;
+  return record?.row.dishIds.length===2?'table:'+record.row.dishIds.join('|'):'';
 }
 function relatedPairingFromTrigger(id,trigger){
   if(!state.selectedId||!trigger?.matches?.('.related-card[data-related-pairing-match="true"]')||trigger.dataset.drinkId!==id||!elements.profilePanel.contains(trigger))return null;
