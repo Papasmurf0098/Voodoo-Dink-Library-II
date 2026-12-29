@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1864;
+const APP_REVISION = 1865;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9669,6 +9669,7 @@ function pendingSharedComparisonKey(origin){
   if(!direct&&!pendingSharedPriceMemberMatches(origin))return '';
   return 'table:'+tablePairing.primary+'|'+tablePairing.second;
 }
+function pendingComparisonCandidateScopeKey(origin){return pendingRelatedComparisonKey(origin)||pendingSharedComparisonKey(origin);}
 function comparisonDishCandidateContext(origin,choice=currentComparisonDishChoice()) {
   const shared=sharedComparisonContext(origin);
   if(shared&&(choice==='before-comparison'||choice===shared.id)){
@@ -9801,7 +9802,7 @@ function syncCompareDishScopeControl(results,context,library) {
   const button=elements.profilePanel.querySelector('[data-action="compare-dish-scope"]');
   const available=Boolean(context.dish&&context.entries.length);
   const active=available&&results.dataset.dishScope===context.dish.id;
-  const pending=pendingSharedComparisonKey(state.entries.find(entry=>entry.id===state.selectedId));
+  const pending=pendingComparisonCandidateScopeKey(state.entries.find(entry=>entry.id===state.selectedId));
   if(!active&&(!pending||results.dataset.dishScope!==pending))results.dataset.dishScope='';
   if(button){
     button.hidden=!available;
@@ -9823,7 +9824,7 @@ function refreshCompareCandidateScope({followChoice=false}={}){
   if(!origin||!results||!input)return;
   const previous=results.dataset.dishScope||'',previousReference=results.dataset.referenceScope||'',previousLibrary=results.dataset.libraryScope||'';
   const context=comparisonDishCandidateContext(origin);
-  if(followChoice&&previous)results.dataset.dishScope=context.dish&&context.entries.length?context.dish.id:pendingSharedComparisonKey(origin)===previous?previous:'';
+  if(followChoice&&previous)results.dataset.dishScope=context.dish&&context.entries.length?context.dish.id:pendingComparisonCandidateScopeKey(origin)===previous?previous:'';
   const library=syncCompareLibraryScopeControl(results,origin,context);
   const scoped=syncCompareDishScopeControl(results,context,library);
   syncCompareReferenceScopeControl(results,origin,context,scoped,library);
@@ -9956,12 +9957,12 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const same=results.dataset.query===query&&results.dataset.renderedDishScope===results.dataset.dishScope&&results.dataset.renderedReferenceScope===results.dataset.referenceScope&&results.dataset.renderedLibraryScope===results.dataset.libraryScope&&results.dataset.renderedSourceScope===results.dataset.sourceScope;
   results.dataset.query=query;
   results.dataset.renderedDishScope=scoped?results.dataset.dishScope:'';
-  const pendingKey=pendingSharedComparisonKey(origin);
+  const pendingKey=pendingComparisonCandidateScopeKey(origin);
   if(pendingKey&&results.dataset.dishScope===pendingKey){
     // Do not silently broaden a previously chosen exact shared search while
     // the optional menu is unavailable. The existing comparison stays readable.
     results.replaceChildren();results.dataset.visible=String(Math.max(COMPARE_STEP,Math.min(state.entries.length,Math.trunc(Number(visible))||COMPARE_STEP)));
-    status.textContent='Both-dish matches unavailable until the food menu is restored.';syncComparePriceSource();
+    status.textContent=(pendingKey.startsWith('table:')?'Both-dish':'Dish')+' matches unavailable until the food menu is restored.';syncComparePriceSource();
     more.hidden=true;if(sourceButton)sourceButton.hidden=true;hideComparePriceStageRecovery(true);syncCompareSameStrengthControl(origin,[],query);return;
   }
   results.dataset.renderedReferenceScope=results.dataset.referenceScope;
