@@ -1540,6 +1540,27 @@ export function parseRecordedIngredientPhraseQuery(query){
   const menuSection=match[1]?regularPriceSectionSubject(match[1]+' cocktails'):'';
   return {family:'Cocktail',...fields,...(menuSection?{menuSection}:{})};
 }
+// Explicit unpriced recorded-word grammar uses the same positive word
+// groups as priced lookup, but never claims contiguous phrase or recipe.
+export function parseRecordedIngredientWordQuery(query){
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  if(raw.length>160)return null;
+  const match=/^(?:what|which)\s+(?:(brunch|spirit[- ]forward|frozen|after[- ]dinner)\s+)?cocktails?\s+lists?\s+([\p{L}\p{N} ]+)$/iu.exec(raw);
+  if(!match)return null;
+  const wording=normalizeText(match[2]);
+  if(/^the exact\b|\b(?:pairs?|go(?:es)?) with\b/.test(wording))return null;
+  const groups=positiveReferenceGroups(wording);if(!groups)return null;
+  const menuSection=match[1]?regularPriceSectionSubject(match[1]+' cocktails'):'';
+  return {family:'Cocktail',...(menuSection?{menuSection}:{}),ingredientWords:groups.words};
+}
+function recordedIngredientWordQueryLines(entry,query){
+  const words=query.ingredientWords.split(' '),rows=entry._ingredientRows||[];
+  if(!words.every(word=>entry._ingredientTokens?.includes(word)))return [];
+  return rows.filter(row=>words.some(word=>row.tokens.includes(word))).map(row=>row.line);
+}
+function recordedIngredientWordMatches(entry,query){
+  return entry.family===query.family&&(!query.menuSection||getBeverageMenuSections(entry).includes(query.menuSection))&&Boolean(recordedIngredientWordQueryLines(entry,query).length);
+}
 export function recordedIngredientPhraseLines(entry,phrase){
   const words=positiveReferenceTerms(normalizeText(phrase||''));if(!words)return [];
   const exact=' '+words.join(' ')+' ';
@@ -2143,6 +2164,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const crossStage=!state.trainingOnly&&!ingredients&&!tasting?parseCrossStageTastingQuery(state.query):null;
   const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
   const exactPhrase=!state.trainingOnly&&!tasting?parseRecordedIngredientPhraseQuery(state.query):null;
+  const exactIngredientWords=!state.trainingOnly&&!tasting?parseRecordedIngredientWordQuery(state.query):null;
   const exactAvailability=!state.trainingOnly&&!ingredients&&!tasting?parseMenuAvailabilityQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>exactWords?token===term:token.startsWith(term)));
   const sizes=exactWords?[]:bodySizeQuery(terms);
@@ -2164,8 +2186,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactPhrase&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
-    const matchesTraining=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactPhrase&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    const matchesAdditional=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactPhrase&&!exactIngredientWords&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
+    const matchesTraining=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactPhrase&&!exactIngredientWords&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
@@ -2211,6 +2233,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       navigationCounts.supplementalEligible?.add(entry.id);
     if(exactPhrase){
       if(!recordedIngredientPhraseMatches(entry,exactPhrase))return false;
+    } else if(exactIngredientWords){
+      if(!recordedIngredientWordMatches(entry,exactIngredientWords))return false;
     } else if (ingredients) {
       if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>ingredientWordMatches(token,term)))) return false;
     } else if (tasting) {
@@ -2301,6 +2325,7 @@ export function countTastingStageOptions(entries,state,{members=null,scan=filter
 // Display original lines unchanged, including alternatives and source qualifiers.
 export function ingredientMatchLines(entry,query) {
   const phrase=parseRecordedIngredientPhraseQuery(query);if(phrase)return recordedIngredientQueryLines(entry,phrase);
+  const words=parseRecordedIngredientWordQuery(query);if(words)return recordedIngredientWordQueryLines(entry,words);
   const terms=tokenize(query);
   const exact=isQuotedWordQuery(query);
   return (entry._ingredientRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>exact?token===term:token.startsWith(term)))).map(row=>row.line);
@@ -2501,6 +2526,7 @@ export function searchComparison(entries,originId,query,{priceSection=''}={}) {
   const priceQuery=parseRegularDrinkPriceQuery(query);
   if(priceQuery)return entries.filter(entry=>entry.id!==originId&&matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).length).sort((a,b)=>a.name.localeCompare(b.name));
   const phraseQuery=parseRecordedIngredientPhraseQuery(query);if(phraseQuery)return entries.filter(entry=>entry.id!==originId&&recordedIngredientPhraseMatches(entry,phraseQuery)&&(!priceSection||getBeverageMenuSections(entry).includes(priceSection))).sort((a,b)=>a.name.localeCompare(b.name));
+  const wordsQuery=parseRecordedIngredientWordQuery(query);if(wordsQuery)return entries.filter(entry=>entry.id!==originId&&recordedIngredientWordMatches(entry,wordsQuery)&&(!priceSection||getBeverageMenuSections(entry).includes(priceSection))).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
   return entries.filter(entry=>entry.id!==originId).map(entry=>{
