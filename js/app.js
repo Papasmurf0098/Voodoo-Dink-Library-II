@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1768;
+const APP_REVISION = 1769;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13773,7 +13773,7 @@ function scopedDishPriceCard(item,{omitRecheck=false}={}){
 function dishScopedPricePairMarkup(pair){
   const items=[pair.first,pair.second],sameDishMeals=items[0].dish.id===items[1].dish.id&&items.some(item=>item.meal==='Lunch')&&items.some(item=>item.meal==='Dinner');
   const joint=sameDishMeals?regularDishRecheckMarkup(items[0].dish,{field:'price'}):'';
-  return '<h3>Recorded meal price references</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded meal prices">'+items.map(item=>scopedDishPriceCard(item,{omitRecheck:Boolean(joint)})).join('')+'</div>'+joint+'<p class="serving-comparison-scope">Separate printed prices, not actual or equal servings or value. No specials/combinations. Confirm current price and portion.</p>';
+  return '<h3>Recorded meal price references</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded meal prices">'+items.map(item=>scopedDishPriceCard(item,{omitRecheck:Boolean(joint)})).join('')+'</div>'+joint+'<p class="serving-comparison-scope" id="dishScopedPricePairScope">Separate printed prices, not actual or equal servings or value. No specials/combinations. Confirm current price and portion.</p>';
 }
 function dishPairPriceDifferenceLabel(pair,row){
   return row.label+': '+(row.differenceCents===0?'equal recorded amount':(row.differenceCents>0?pair.first.name:pair.second.name)+' $'+(Math.abs(row.differenceCents)/100).toFixed(2)+' lower');
@@ -14031,7 +14031,11 @@ function exactFoodCopyProspect(target){
   }
   if(document.querySelector('#dishNamedPriceReference').hidden)return null;
   const price=exactFoodPriceCopyText(target);
-  if(price)return {text:price,action:'copy-exact-food-price',label:'Copy menu price reference',name:'menu price reference'};
+  if(price){
+    const pair=target.kind==='dish-scoped-price-pair'?target.scopedPricePair:null;
+    return {text:price,action:'copy-exact-food-price',label:'Copy menu price reference',name:'menu price reference',
+      ...(pair?{accessibleLabel:'Copy menu price reference for '+scopedPriceIdentity(pair.first)+' and '+scopedPriceIdentity(pair.second),descriptionId:'dishScopedPricePairScope'}:{})};
+  }
   const result=(lines,label,name)=>({text:lines.join('\n'),action:'copy-exact-food-reference',label,name});
   if(target.kind==='dish-serving'){
     const dish=state.food.find(row=>row.id===target.exactId);if(!dish)return null;
@@ -14170,6 +14174,7 @@ function renderExactFoodPriceCopy(target,allowSelected=false){
   clearProfileCopyFallback({button,fallback});host.hidden=!ref;
   if(ref){button.dataset.action=ref.action;button.textContent=ref.label;fallback.querySelector('label').textContent='Recorded '+ref.name+' · select to copy';}
   if(ref?.accessibleLabel)button.setAttribute('aria-label',ref.accessibleLabel);else button.removeAttribute('aria-label');
+  for(const control of [button,fallback.querySelector('textarea')]){if(ref?.descriptionId)control.setAttribute('aria-describedby',ref.descriptionId);else control.removeAttribute('aria-describedby');}
   if(hadFocus)(ref?button:document.querySelector(wasSelected?'#dishSelect':'#dishLookupInput')).focus({preventScroll:true});
 }
 async function copyExactFoodReference(actionTarget){
