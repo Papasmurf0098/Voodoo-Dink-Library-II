@@ -1,6 +1,6 @@
 # Voodoo Drink Library II
 
-[Open library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
+[Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
 Verified1601: [PR360](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/360),3317 tests/zone; [UI; bytes incomplete](audits/release-1601.md).
 
@@ -30,7 +30,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI22/NY,24/UTC,4 public shards/zone; local unsharded. [QA fixture](tests/browser/layout.html): simulated.
+No build. CI22/NY,24/UTC,4 public shards/zone; local unsharded. [QA](tests/browser/layout.html): simulated.
 
 `data/`; PDFs `assets/build-sheets/`.
 
