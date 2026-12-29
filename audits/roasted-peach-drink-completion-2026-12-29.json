@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "roasted-peach-salad",
+  "reviewType": "existing source-scoped editorial pairing review",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified."
+  },
+  "items": [
+    {
+      "drinkId": "saint-vallencourt",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Listed strawberry and lemon may echo roasted peach and lemon-thyme vinaigrette; basil gives a herbal direction against whipped ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/saint-vallencourt.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu names Tito’s, basil, lemon, orange blossom honey and strawberries. Exact original sheet instead lists strawberry puree, lemon juice, honey syrup, muddled basil and Tito’s; pellet ice and lemon wheel.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not actual finished taste or balance. Orange blossom honey is current menu wording; original sheet specifies honey syrup without the floral type. No inference about actual fruit, quantities or dilution. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "high-noon-black-cherry",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Black cherry flavor and light sparkling character could contrast roasted peach, creamy ricotta and cornbread crumble; not a claim of measured sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.highnoonspirits.com/black-cherry-vodka-seltzer.html",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved venue menu names High Noon Black Cherry Hard Seltzer. Earlier audited US Black Cherry Vodka Seltzer reference documented black/red cherry tasting impressions and light sparkling style, without dedicated aroma or finish.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The producer detail was last verified 2026-12-23; today the producer page returned an age gate, so only the menu name was rechecked. The earlier exact Black Cherry Vodka Seltzer reference is conditional, not a tequila or malt variant, confirmed venue can or serving volume. No separate aroma or finish claim. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      },
+      "drinkSourceBasis": "Prior exact producer review retained; today menu rechecked, producer page presented age gate"
+    },
+    {
+      "drinkId": "vicki-vallencourt",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Menu-listed strawberry and lemon offer a fruit-led contrast to roasted peach and lemon-thyme vinaigrette alongside creamy ricotta; sweetness depends on preparation.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu lists Vicki Vallencourt under Mocktails with strawberries, lemon and honey.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Menu designation only, not independent alcohol-content verification. Basil is a prior recipe expectation, not in the current menu for Vicki; do not infer the Saint Vallencourt recipe, amount, or finished sweetness. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "aperol-spritz",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Expected aperitif bitterness and bubbles could contrast whipped ricotta and sweet roasted peach, while citrus-like impressions may complement lemon-thyme vinaigrette.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved Brunch Bubbles menu identifies Aperol, Champagne Brut and sparkling water.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Brunch Bubbles placement only; not confirmation of availability with regular Lunch or Dinner salad. No assumed Prosecco, classic ratio, specific Champagne house, measured sweetness, or finished carbonation. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "bourbon-peach-tea",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Peach echoes the roasted fruit; tea and bourbon provide contrast to ricotta and candied pecans.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "The named peach ingredients echo roasted peach; brewed tea adds an expected herbal/tannic contrast to ricotta, cornbread crumble and candied pecans.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/bourbon-peach-tea.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu names peach-infused Benchmark, peach tea syrup and orchard citrus; original training sheet names peach-infused Benchmark, Bourbon Peach Oleo, tea syrup, tea cordial, Orchard and Saline Solutions, brewed tea blend.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original separate recipe components and menu wording retained. Orchard Solution is not evidence of a specific citrus juice, Saline Solution does not establish final salinity. No measured tannin, sweetness, alcohol, or exact batch reconstruction. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "jameoretto-sour",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Amaretto’s almond-like character complements pecans, while lemon and thyme connect directly with the vinaigrette.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Listed lemon and thyme connect to lemon-thyme vinaigrette; the amaretto’s expected nut-like character could echo candied pecans and contrast whipped ricotta.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/jameoretto-sour.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu names Jameson, Luxardo Amaretto, Munyon’s Paw-Paw, citrus sherbet, lemon and thyme. Original training sheet confirms those components plus a lemon swathe and smoked thyme garnish; its description suggests creamy/savory food in general.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not an actual taste test. The original general pairing suggestion is not evidence this salad combination was tested. Smoked thyme refers to garnish; exact nut ingredients, cross contact and dietary suitability cannot be inferred from flavor. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "blanche-devereaux-vol-3",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Nut-like sweetness and cinnamon complement pecans and roasted peach, with citrus matching the vinaigrette.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roasted-peach-salad",
+        "name": "Roasted Peach Salad",
+        "reason": "Grapefruit and lime could echo the vinaigrette, while amaretto, orgeat and smoked-cinnamon garnish suggest a nutty-spiced contrast to candied pecans and roasted peach.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-3.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu identifies Patrick’s Edition Vol. 3, Corazón Reposado, Luxardo Amaretto, grapefruit, lime, orgeat and cinnamon, with a nut allergy notice. Original Vol. 3 sheet separately lists grapefruit/lime juice, orgeat, named bitters blend and smoked cinnamon glass.",
+          "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Patrick’s Edition Vol. 3 only, not Vol. 2. Nut allergy notice is retained; no allergen clearance or exact orgeat recipe inferred. Historical original sheet has separate build details; no batch reconstruction or assumed current quantities/final balance. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    }
+  ]
+}
