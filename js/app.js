@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1820;
+const APP_REVISION = 1821;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9302,18 +9302,21 @@ function formatServiceBriefText(entry){
   const proof=strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proofDisplay||entry.strength.proof+' proof':'';
   const strength=[formatStrength(entry.strength)||'ABV not published',proof,strengthScopeLabel(entry.strength),entry.strength?.note].filter(Boolean).join(' · ');
   const menu=comparisonMenuAvailability(entry),checked=entry.menu?.checkedAt,ambiguity=entry.research?.ambiguityStatus;
-  return [entry.name,flavor,qualifier,'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),'Menu scope: '+menu+(checked&&!menu.includes(checked)?' Menu checked '+checked+'.':''),
+  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),'Menu scope: '+menu+(checked&&!menu.includes(checked)?' Menu checked '+checked+'.':''),
     ...formatServicePriceLines(entry),'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
 function formatComparisonServiceText(left,right){
   return [left.name+' vs '+right.name,'Separate recorded service references, not a verified venue comparison or ranking.','',formatServiceBriefText(left),'','---','',formatServiceBriefText(right),'','Comparison reference: '+comparisonUrl(location.href,left.id,right.id)].join('\n');
 }
+function formatMenuNoticeLines(entry){
+  const contrast=getRecipeContrast(entry);
+  // Standalone copies retain an attributed menu notice only for the exact
+  // listed expression. No inferred allergen or current preparation claims.
+  return contrast?.kind==='menu-warning'&&contrast.checkedAt&&safeUrl(contrast.menuUrl)?['Menu notice (checked '+contrast.checkedAt+'): '+contrast.menu,'Menu notice source: '+safeUrl(contrast.menuUrl),'Confirm the allergy concern with the venue; the references are not an allergen or cross-contact assessment.']:[];
+}
 function formatRecordedIngredientText(entry){
-  const checked=entry.menu?.checkedAt,contrast=getRecipeContrast(entry);
-  // The copied list stands alone: retain an exact, attributed menu warning
-  // only for the specific listed expression with that recorded evidence.
-  const warning=contrast?.kind==='menu-warning'&&contrast.checkedAt&&safeUrl(contrast.menuUrl)?['Menu notice (checked '+contrast.checkedAt+'): '+contrast.menu,'Menu notice source: '+safeUrl(contrast.menuUrl),'Confirm the allergy concern with the venue; the references are not an allergen or cross-contact assessment.']:[];
-  return [entry.name,...warning,'Recorded ingredient list (menu / training reference):',...entry.ingredients.map(line=>'• '+line),
+  const checked=entry.menu?.checkedAt;
+  return [entry.name,...formatMenuNoticeLines(entry),'Recorded ingredient list (menu / training reference):',...entry.ingredients.map(line=>'• '+line),
     'Recorded references may be incomplete or describe different versions. Not allergen verification and not confirmation of a current recipe.',
     'Menu scope: '+comparisonMenuAvailability(entry)+(checked?' Menu checked '+checked+'.':''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
@@ -9348,7 +9351,7 @@ function formatPairingReferenceText(entry,pair,{includeHistorical=true}={}){
   for(const [role,raw] of [['Pairing reference',pair.sourceUrl],['Menu service',dish?.sourceUrl],['Menu components',review?.foodSourceUrl],['Drink reference',review?.drinkSourceUrl],['General pairing guidance',review?.principleSourceUrl],...programs.map(note=>[note.label,note.sourceUrl])]){
     const url=safeUrl(raw);if(!url)continue;const roles=links.get(url)||[];roles.push(role);links.set(url,roles);
   }
-  return [entry.name+' with '+pair.name,'Recorded editorial suggestion, not a tested pairing, venue endorsement, current service or dietary guarantee.',
+  return [entry.name+' with '+pair.name,...formatMenuNoticeLines(entry),'Recorded editorial suggestion, not a tested pairing, venue endorsement, current service or dietary guarantee.',
     'Reason: '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
     ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
     ...programs.map(note=>'Separate menu program: '+note.label+' · '+note.detail+(note.checkedAt?' · checked '+note.checkedAt:'')),
@@ -13600,7 +13603,7 @@ function pairingShortlistCopyText(target){
     const ingredientTerms=phrase?(phrase.ingredientPhraseGroups||[phrase.ingredientWords]):recordedWords?recordedWords.ingredientWords.split(' '):[],ingredientLines=ingredientTerms.map(words=>recordedIngredientPhraseLines(entry,words)),ingredientSource=ingredientScope?safeUrl(entry.menu?.sourceUrl):'';
     if(ingredientScope&&(!ingredientSource||!ingredientLines.length||ingredientLines.some(lines=>!lines.length)))return '';
     const tastingEvidence=pairingShortlistTastingEvidence(entry,tasting),strengthEvidence=pairingShortlistStrengthEvidence(entry,numeric);if(tasting&&!tastingEvidence||numeric&&!strengthEvidence)return '';
-    blocks.push(['',entry.name,...(plain?['Menu-listed reference; confirm current availability and price.']:[
+    blocks.push(['',entry.name,...formatMenuNoticeLines(entry),...(plain?['Menu-listed reference; confirm current availability and price.']:[
       'Recorded regular price: '+rate.rate+(quote.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,
       'Price source: '+priceSource]),...(ingredientScope?[...[...new Set(ingredientLines.flat())].map(line=>'Recorded catalog ingredient line: '+line),'Ingredient menu reference: '+ingredientSource+(entry.menu?.checkedAt?' · listing checked '+entry.menu.checkedAt:'')]:[]),...(strengthEvidence||[]),...(tastingEvidence||[])]);
     for(const {dish,pair} of pairs){
