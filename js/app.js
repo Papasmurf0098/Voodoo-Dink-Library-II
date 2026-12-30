@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1976;
+const APP_REVISION = 1977;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3910,6 +3910,9 @@ function renderCategories(counts) {
 function styleQuestionProspect(){
   return programReferenceChooserAllowed()&&!exactDrinkQuestion()?exactStyleGuideQuestion(state.query):null;
 }
+function styleCategoryComparisonMarkup(comparison){
+  return `<dl class="style-category-comparison">${comparison.rows.map(row=>`<div class="style-category-comparison-row"><dt>${escapeHtml(row.label)}</dt><dd>${row.values.map((value,index)=>`<p><strong>${escapeHtml(comparison.labels[index])}</strong> ${escapeHtml(value)}</p>`).join('')}</dd></div>`).join('')}</dl><p class="style-guide-scope">These are distinct production and label standards, not a ranking of flavor, quality, strength or actual venue availability.</p>`;
+}
 function renderStyleGuide() {
   const details=document.querySelector('#styleGuide'),button=document.querySelector('#styleQuestionJump'),question=styleQuestionProspect();
   const guides=question?[question]:getStyleGuides(state.family,state.category);
@@ -3930,7 +3933,7 @@ function renderStyleGuide() {
   const content=document.querySelector('#styleGuideTopics');
   content.innerHTML=guides.length ? `<p class="style-guide-scope">General category education, not confirmation of any venue bottle or product compliance. For specific flavor and strength references, open an individual profile.</p>
     ${guides.map(guide=>`<section class="style-guide-topic"><h3${question?' id="styleGuideQuestionTitle" tabindex="-1"':''}>${escapeHtml(guide.title)}</h3>
-      <dl>${guide.points.map(([label,description])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(description)}</dd></div>`).join('')}</dl>
+      ${guide.comparison?styleCategoryComparisonMarkup(guide.comparison):`<dl>${guide.points.map(([label,description])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(description)}</dd></div>`).join('')}</dl>`}
       <p class="style-guide-sources">Sources checked ${guide.checkedAt||STYLE_GUIDES_CHECKED_AT}:${guide.sources.map(source=>` <a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a>`).join('')}</p>
     </section>`).join('')}` : '';
 }

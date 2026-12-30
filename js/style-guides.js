@@ -150,8 +150,31 @@ export function getStyleGuides(family,category='All'){
     (category==='All' || guide.categories.includes(category)));
 }
 
-// Exact education requests use the existing authored general guide. Do not
-// infer a product or a guide from a partial category or cross-guide pair.
+// Four deliberately authored cross-whiskey comparisons. These are legal
+// designation summaries, not sensory, strength or venue assertions. Reuse
+// only exact categories/aliases for an explicitly supported comparison.
+const SCOTCH_STANDARD={title:'UK Scotch Whisky Regulations 2009 · regulation 3',url:'https://www.legislation.gov.uk/uksi/2009/2890/made'};
+const IRISH_STANDARD={title:'Irish Department of Agriculture · Irish Whiskey technical file §§ 2–3',url:'https://assets.gov.ie/static/documents/irish-whiskey-technical-file-pdf-428kb.pdf'};
+const US_SINGLE_MALT={title:'TTB · American single malt standard, December 19, 2024',url:'https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity'};
+const whiskeyComparisonFacts={
+  bourbon:{name:'Bourbon',facts:['Distilled and aged in the United States under the U.S. designation.','At least 51% corn in the fermented grain mash.','New charred oak barrels; the basic designation has no minimum aging duration, while straight bourbon requires at least two years.'],sources:[US_WHISKY]},
+  scotch:{name:'Scotch whisky',facts:['Distilled and matured in Scotland.','Malted barley, with other whole cereal grains permitted for types other than single malt; single malt is a separate category.','Oak casks, maximum 700 liters, for at least three years.'],sources:[SCOTCH_STANDARD]},
+  irish:{name:'Irish whiskey',facts:['Distilled and matured on the island of Ireland, including Northern Ireland.','Malted cereals, with other whole cereal grains permitted; malt, pot still, grain and blends are distinct types.','Wooden casks, not limited to oak, maximum 700 liters, for at least three years.'],sources:[IRISH_STANDARD]},
+  americanSingleMalt:{name:'American single malt',facts:['Mashed, distilled at one U.S. distillery and matured in the United States.','100% malted barley in the fermented mash.','New or used oak barrels up to 700 liters, with new oak allowed charred or uncharred; straight requires at least two years.'],sources:[US_WHISKY,US_SINGLE_MALT]},
+  scotchSingleMalt:{name:'Single malt Scotch',facts:['Distilled at one distillery in Scotland and matured in Scotland.','Malted barley only, distilled in pot stills.','Oak casks, maximum 700 liters, for at least three years.'],sources:[SCOTCH_STANDARD]}
+};
+const whiskeyComparisonAliases=new Map([
+  ['bourbon','bourbon'],['bourbon whisky','bourbon'],['bourbon whiskey','bourbon'],['scotch','scotch'],['scotch whisky','scotch'],['scotch whiskey','scotch'],['irish whiskey','irish'],['irish whisky','irish'],['irish','irish'],['american single malt','americanSingleMalt'],['american single malt whisky','americanSingleMalt'],['american single malt whiskey','americanSingleMalt'],['single malt scotch','scotchSingleMalt'],['single malt scotch whisky','scotchSingleMalt'],['single malt scotch whiskey','scotchSingleMalt']
+]);
+const supportedWhiskeyComparisons=new Set(['bourbon|scotch','bourbon|irish','irish|scotch','americanSingleMalt|scotchSingleMalt']);
+function exactCrossWhiskeyComparison(left,right){
+  const canonical=word=>whiskeyComparisonAliases.get(word.replace(/^(?:a|an|the) /,'')),a=canonical(left),b=canonical(right);
+  if(!a||!b||a===b||!supportedWhiskeyComparisons.has([a,b].sort().join('|')))return null;
+  const l=whiskeyComparisonFacts[a],r=whiskeyComparisonFacts[b],sources=[...new Map([...l.sources,...r.sources].map(source=>[source.url,source])).values()];
+  return {id:'whiskey-comparison:'+a+'|'+b,family:'Whiskey',title:l.name+' vs. '+r.name,checkedAt:'2026-12-30',comparison:{labels:[l.name,r.name],rows:['Production location','Grain and production','Maturation'].map((label,i)=>({label,values:[l.facts[i],r.facts[i]]}))},points:[],sources};
+}
+// Exact education requests use the authored guides or one specifically
+// researched cross-whiskey comparison. Never infer a partial or arbitrary pair.
 export function exactStyleGuideQuestion(query){
   const text=normalizeText(query),aliases={rye:'rye whiskey',scotch:'scotch whisky',rose:'rose wine'};
   const byCategory=word=>{
@@ -160,8 +183,8 @@ export function exactStyleGuideQuestion(query){
     const found=guides.filter(guide=>guide.categories.some(value=>normalizeText(value)===category));
     return found.length===1?found[0]:null;
   };
-  const comparison=/^(?:what is the difference between|difference between|compare) (.+) (?:and|with|vs|versus) (.+)$/.exec(text)||/^(.+) (?:vs|versus) (.+)$/.exec(text);
-  if(comparison){const left=byCategory(comparison[1]),right=byCategory(comparison[2]);return left&&right&&left.id===right.id?left:null;}
+  const comparison=/^(?:what is the difference between|whats the difference between|difference between|compare) (.+) (?:and|with|vs|versus) (.+)$/.exec(text)||/^(.+) (?:vs|versus) (.+)$/.exec(text);
+  if(comparison){const left=byCategory(comparison[1]),right=byCategory(comparison[2]);return left&&right&&left.id===right.id?left:exactCrossWhiskeyComparison(comparison[1],comparison[2]);}
   const named=/^what is (.+)$/.exec(text)?.[1];return named?byCategory(named):null;
 }
 
