@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1942;
+const APP_REVISION = 1945;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -792,6 +792,10 @@ function renderShell() {
                 <div id="tableSeparateBriefCopyFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateBriefCopyText">Brief separate reviewed choices · select to copy</label><textarea id="tableSeparateBriefCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-separate-brief-copy">Hide text</button></div>
               </div>
               <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
+              <div id="tableSeparateQuestionLinkHost" class="pairing-shortlist-copy" hidden>
+                <button id="tableSeparateQuestionLink" type="button" class="text-button" data-action="copy-separate-question-link" aria-controls="tableSeparateQuestionLinkFallback" aria-expanded="false" hidden disabled>Copy public question link</button>
+                <div id="tableSeparateQuestionLinkFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateQuestionLinkText">Public pairing question link · select to copy</label><textarea id="tableSeparateQuestionLinkText" rows="3" readonly></textarea><button type="button" class="text-button" data-action="close-separate-question-link">Hide link</button></div>
+              </div>
               <div id="tableSeparateSearchControls" class="table-separate-search" hidden>
                 <label for="tableSeparateSearch">Find a separate drink by name</label>
                 <input id="tableSeparateSearch" type="search" class="select-control" maxlength="80" autocomplete="off" placeholder="Drink name" aria-describedby="tableSeparateSearchCount" disabled />
@@ -1967,6 +1971,12 @@ function handleClick(event) {
     const {host,button,fallback}=dishExampleCopyControls();
     if(host.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-dish-examples-copy"]'))return;
     ++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
+  }
+  if(action==='copy-separate-question-link'){copySeparateQuestionLink(actionTarget);return;}
+  if(action==='close-separate-question-link'){
+    const {host,button,fallback}=separateQuestionLinkControls();
+    if(host.hidden||button.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-separate-question-link"]'))return;
+    ++separateQuestionLinkSequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
   }
   if(action==='copy-separate-options'||action==='copy-separate-brief'){copyReviewedSeparateOptions(actionTarget,action==='copy-separate-brief');return;}
   if(action==='close-separate-options-copy'||action==='close-separate-brief-copy'){
@@ -6937,6 +6947,53 @@ function separateOptionsCopyControls(brief=false){
 function clearSeparateCopyFallbacks(){
   clearProfileCopyFallback(separateOptionsCopyControls());clearProfileCopyFallback(separateOptionsCopyControls(true));
 }
+// A public link is built exclusively from exact catalog identities and
+// a plain family/category or parsed ordinary budget; never re-use the original typed question,
+// free-text name search or a personal/compound/partially replayable scope.
+let separateQuestionLinkSignature='',separateQuestionLinkSequence=0;
+function separateQuestionLinkControls(){
+  return {host:document.querySelector('#tableSeparateQuestionLinkHost'),button:document.querySelector('#tableSeparateQuestionLink'),fallback:document.querySelector('#tableSeparateQuestionLinkFallback')};
+}
+function canonicalSeparateRegularBudget(price){
+  if(!price||price.valid===false||!Object.keys(price).every(key=>['kind','cents','minCents','maxCents','valid','family','menuSection'].includes(key)))return '';
+  const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999,money=cents=>'$'+(cents/100).toFixed(cents%100?2:0);
+  if(price.kind==='range')return valid(price.minCents)&&valid(price.maxCents)&&price.minCents<=price.maxCents?'between '+money(price.minCents)+' and '+money(price.maxCents):'';
+  if(!valid(price.cents))return '';
+  return price.kind==='under'?'under '+money(price.cents):price.kind==='at-most'?'at most '+money(price.cents):price.kind==='exact'?money(price.cents):'';
+}
+function separateQuestionLinkUrl(prospect){
+  if(!prospect||prospect.query.trim()||prospect.selection.legacy||searchTimer||searchComposing||studyRound||state.selectedId||state.foodUnavailable||state.pendingDish||state.scope!=='all'||state.savedGroup)return '';
+  const {budget:price,numeric,tasting,cross,phrase,nonalcoholic}=prospect.selection,amount=price?canonicalSeparateRegularBudget(price):'';
+  if(numeric||tasting||cross||phrase||nonalcoholic||price&&!amount||!price&&state.query||price?.family&&price.family!==state.family||price?.menuSection&&price.menuSection!==state.menuSection)return '';
+  if(!Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','family','category','menu','query','menuSection'].includes(key)||state[key]===value))return '';
+  if(!['','listed'].includes(state.menu))return '';
+  const category=state.category==='All'?'':state.category,family=state.family==='All'?'':state.family,section=state.menuSection;
+  if(section&&(!amount||category||family!=='Cocktail')||!family&&(category||!amount))return '';
+  const subject=section?regularPriceSectionQuestionWords(section):category||(!family?'drinks':Object.entries(DRINK_QUESTION_FAMILIES).filter(([,value])=>value===family).at(-1)?.[0]);
+  if(!subject)return '';
+  const query='Which '+subject+(amount?' '+amount:'')+(category?' pairs with ':' pair with ')+prospect.dishes.map(dish=>dish.name).join(' and ')+'?';
+  const pair=resolveNamedPairingQuestion(query);
+  if(!pair||pair.dish.id!==prospect.dishes[0].id||pair.second?.id!==prospect.dishes[1].id||(pair.family||'')!==family||(pair.category||'')!==category||pair.nonalcoholic||(pair.menuSection||'')!==section||pair.tastingStage)return '';
+  if(amount?canonicalSeparateRegularBudget(parseRegularDrinkPriceQuery(pair.budget))!==amount:pair.budget)return '';
+  return new URL(routeUrl(location.pathname,{...FILTER_DEFAULTS,query,family:state.family,category:state.category,menu:state.menu,menuSection:section}),location.origin).href;
+}
+function renderSeparateQuestionLink(prospect){
+  const {host,button,fallback}=separateQuestionLinkControls(),url=separateQuestionLinkUrl(prospect);
+  if(url!==separateQuestionLinkSignature){
+    const focused=host.contains(document.activeElement);separateQuestionLinkSignature=url;++separateQuestionLinkSequence;clearProfileCopyFallback({button,fallback});
+    if(focused)(url?button:document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});
+  }
+  host.hidden=button.hidden=button.disabled=!url;
+}
+async function copySeparateQuestionLink(actionTarget){
+  const {host,button,fallback}=separateQuestionLinkControls(),visible=()=>button.ownerDocument===document&&button.isConnected&&!host.hidden&&!button.disabled&&!button.closest('[hidden],[inert],details:not([open])');
+  const url=separateQuestionLinkUrl(separateTableProspect(tablePairing?.primary,tablePairing?.second));
+  if(actionTarget!==button||!url||url!==separateQuestionLinkSignature||!visible())return;
+  const seq=++separateQuestionLinkSequence;++separateOptionsCopySequence;clearSeparateCopyFallbacks();clearProfileCopyFallback({button,fallback});
+  const current=()=>seq===separateQuestionLinkSequence&&visible()&&separateQuestionLinkUrl(separateTableProspect(tablePairing?.primary,tablePairing?.second))===url;
+  try{await navigator.clipboard.writeText(url);if(current())showToast('Public pairing question link copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=url;field.focus();field.select();showToast('Select and copy the public pairing question link');}
+}
 function separateBriefEligible(selected){return Boolean(selected&&selected.rows.reduce((n,group)=>n+group.length,0)>1);}
 function briefSeparatePairingReference(entry,pair,sourceIndex){
   const review=pair.editorialReview,links=new Map();
@@ -7050,6 +7107,7 @@ function jumpSeparateCopyGap(actionTarget,action){
   checkpointCollectionPosition();
 }
 function renderSeparateOptionsCopy(prospect){
+  renderSeparateQuestionLink(prospect);
   const {host,button}=separateOptionsCopyControls(),brief=separateOptionsCopyControls(true),coverage={},selected=separateOptionsCopySelection(prospect,coverage),key=selected?.key||'',briefEligible=separateBriefEligible(selected);
   const notice=document.querySelector('#tableSeparateCopyCoverage'),jump=document.querySelector('#tableSeparateCopyGapJump'),gap=separateCopyGapInfo(coverage),message=gap?.message||'';
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;
@@ -7059,8 +7117,10 @@ function renderSeparateOptionsCopy(prospect){
   refreshSeparateCopyGapReturn(gap);
   const focused=host.contains(document.activeElement),focusedBrief=document.activeElement===brief.button||brief.fallback.contains(document.activeElement);
   if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearSeparateCopyFallbacks();if(focused)(selected?(focusedBrief&&briefEligible?brief.button:button):document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
-  host.hidden=button.hidden=button.disabled=!selected;brief.button.hidden=brief.button.disabled=!briefEligible;
-  if(selected){const label=selected.whole?'Copy separate reviewed options ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(button.textContent!==label)button.textContent=label;}
+  host.hidden=button.hidden=button.disabled=!selected;brief.button.hidden=brief.button.disabled=!briefEligible;host.classList.toggle('has-brief',briefEligible);
+  if(selected){const label=selected.whole?(briefEligible?'Copy full list (':'Copy separate reviewed options (')+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(button.textContent!==label)button.textContent=label;
+    if(briefEligible&&selected.whole)button.setAttribute('aria-label',label+' · separate reviewed options with full evidence');else button.removeAttribute('aria-label');
+  }else button.removeAttribute('aria-label');
   if(briefEligible){const label=selected.whole?'Copy brief list ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy brief · '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(brief.button.textContent!==label)brief.button.textContent=label;}
 }
 async function copyReviewedSeparateOptions(actionTarget,brief=false){
@@ -7068,7 +7128,7 @@ async function copyReviewedSeparateOptions(actionTarget,brief=false){
   const visible=()=>button.ownerDocument===document&&!host.hidden&&!button.disabled&&button.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
   const selected=separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second)),text=separateOptionsCopyText(selected,brief);
   if(actionTarget!==button||!text||brief&&!separateBriefEligible(selected)||selected.key!==separateOptionsCopySignature||!visible())return;
-  const seq=++separateOptionsCopySequence;clearSeparateCopyFallbacks();
+  const seq=++separateOptionsCopySequence;++separateQuestionLinkSequence;clearSeparateCopyFallbacks();clearProfileCopyFallback(separateQuestionLinkControls());
   const current=()=>seq===separateOptionsCopySequence&&visible()&&separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second))?.key===selected.key;
   try{await navigator.clipboard.writeText(text);if(current())showToast(brief?'Brief separate choices copied':'Separate reviewed options copied');}
   catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast(brief?'Select and copy brief separate choices':'Select and copy separate reviewed options');}
