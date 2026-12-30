@@ -1,5 +1,5 @@
 # Scorecard
-[Idx](README.md).
+[I](README.md).
 [916](METRICS_HISTORY_through-916.md)
 359/360 profiles;265 spirits.
 Food67/70;858 editorial pairs;65/67 NA.

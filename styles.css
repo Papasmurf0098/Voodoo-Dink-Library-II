@@ -1494,3 +1494,7 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 #venueObservationList li { border-top: 1px solid var(--glass-line); margin-block: .25rem; padding-block: .5rem; }
 .private-venue-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 .private-venue-date,#venueObservationStatus { color: var(--muted); font-size: .875rem; }
+
+.venue-observation-backup { margin-block-start: .5rem; border-top: 1px solid var(--glass-line); min-width: 0; overflow-wrap: anywhere; }
+.venue-observation-backup > summary { min-height: 44px; display: list-item; cursor: pointer; }
+.venue-observation-backup input[type="file"] { width: 100%; min-width: 0; font: inherit; }

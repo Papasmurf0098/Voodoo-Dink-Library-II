@@ -38,6 +38,7 @@ Files: js/app.js, styles.css, tests/app-private-venue-observations.test.mjs.
 
 ## Task 3 — explicit private export/import controls
 Files: js/app.js, styles.css, tests/app-private-venue-observation-backup.test.mjs.
-- [ ] Separate disclosure controls: Export my private observations (contains personal notes) and Import private notes, never mixed with generic Saved backup, clear partial/count/duplicate/unknown/malformed status.
-- [ ] On import present validated summary and local-only notice; merge without overwrites; tests no external destination and old backup behavior remains exact.
-- [ ] Read-only fallback when storage unavailable, no fake saved claims. Both zones, complete existing local-storage and copy/privacy tests, local checkpoints, full exact CI, Pages, real synthetic phone fixture. No private real data in repo/tests.
+- [x] Separate disclosure controls: Export my private observations (contains personal notes) and Import private notes, never mixed with generic Saved backup, clear partial/count/duplicate/unknown/malformed status.
+- [x] On import present validated summary and local-only notice; merge without overwrites; tests no external destination and old backup behavior remains exact.
+- [x] Read-only fallback when storage unavailable, no fake saved claims. Synthetic partial merge, late file read after closing/reopening, conflict and explicit cancel coverage. No real private data in repo/tests.
+- [ ] Verify final candidate in both zones, complete exact CI, Pages and real synthetic phone fixture. Record actual-device limitations.
