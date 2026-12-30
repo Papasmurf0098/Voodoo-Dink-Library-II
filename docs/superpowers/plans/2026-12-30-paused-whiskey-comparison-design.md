@@ -1,0 +1,8 @@
+# Recover a paused whiskey comparison without remembering its query
+
+In candidate 1983, comparison practice checkpoints are direction-specific and source-validated, but after changing search the user must remember and retype the exact category pair. Existing paused meal pairs demonstrate a bounded, collapsed recovery list. With the user's autonomous revision mandate, use the same established pattern instead of a new practice dashboard or auto-starting a drill.
+
+- Only show paused, still-valid curated category pairs in ordinary full-library search, excluding the pair already offered by the current query. Never display source answers or saved raw query text.
+- An explicit row opens the exact canonical category guide, preserving collection filters and giving the user the existing Resume comparison action. No automatic drill or answer reveal. The row identifies both categories and progress. Guard against pending search, stale/forged row, other scopes, and changed evidence.
+- Derive query from the finite existing authored facts and verify the full checkpoint against present card IDs and fingerprint. Old/changed checkpoints must not be advertised. No persistence schema, user data, catalog, pairing, or dependency changes. Keep GitHub Pages and offline operation.
+- Acceptance: two different/reversed paused pairs are recoverable independently after same-tab reload; stale/hidden/forged rows cannot change current search; no answer displayed before explicit resume; guide and checkpoint focus are meaningful; existing meal and ordinary study behavior remains unchanged. Use synthetic data only.

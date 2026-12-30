@@ -1,6 +1,6 @@
 import { loadCatalog, loadFood } from './data.js';
 import { BUILD_SHEET_SOURCE, COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
-import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyComparisonStudyCards, WHISKEY_COMPARISON_STUDY_PAIRS, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
+import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyComparisonStudyCards, WHISKEY_COMPARISON_STUDY_PAIRS, whiskeyComparisonQueryForPair, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getVintageStrengthReference, getNonVintageStrengthReference, getAlternateNonVintageStrengthReference, getWhiskeyMenuAvailabilityQualifier, getBeverageListingRecheck, getBeverageListingDiscrepancy } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1983;
+const APP_REVISION = 1984;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1007,6 +1007,11 @@ function renderShell() {
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study reference strengths</button>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength-source" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study sourced strengths</button>
           <button type="button" class="text-button" data-action="edit-search">Search selection</button>
+          <details id="pausedWhiskeyComparisonPractice" class="search-question-help" hidden>
+            <summary class="text-button">Paused whiskey comparisons</summary>
+            <p>Open an unchanged category pair to resume its exact practice. Kept in this tab only.</p>
+            <div id="pausedWhiskeyComparisonList" class="search-question-examples"></div>
+          </details>
           <details id="pausedMealPairPractice" class="search-question-help" hidden>
             <summary class="text-button">Paused meal price pairs</summary>
             <p>Exact unchanged meal references only. Open a pair to continue its recall.</p>
@@ -1235,6 +1240,7 @@ function hidePendingSearchReferenceActions(){
   document.querySelector('#programReferenceDay').disabled=true;
   const help=document.querySelector('#searchQuestionHelp');help.hidden=true;help.open=false;
   const pausedMeals=document.querySelector('#pausedMealPairPractice');pausedMeals.hidden=true;pausedMeals.open=false;
+  const pausedWhiskey=document.querySelector('#pausedWhiskeyComparisonPractice');pausedWhiskey.hidden=true;pausedWhiskey.open=false;
   const pausedIngredients=document.querySelector('#pausedIngredientPractice');pausedIngredients.hidden=true;pausedIngredients.open=false;
   for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','foodProgramStudyJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','collectionPriceRecoveryReturn','strengthTastingRecoveryReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump','drinkQuestionFilterRecovery','drinkQuestionMultiRecovery','drinkQuestionMultiReturn','nameChoiceReturn','styleQuestionJump','foodProgramQueryRetry','menuSectionQueryJump','labelScopeShortcut']){
     const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;
@@ -1900,6 +1906,15 @@ function handleClick(event) {
     if(!round)return;
     host.open=false;round.directIngredientOrigin=recordedIngredientOriginRoute();studyRound=round;pausedStudyRounds.delete(row.slot);
     refreshStudyLabels();updateShortcutUI();renderStudy();document.querySelector(round.revealed?'#studyAnswer':'#studyQuestion')?.focus();return;
+  }
+  if(action==='open-paused-whiskey-comparison'){
+    const host=document.querySelector('#pausedWhiskeyComparisonPractice'),row=pausedWhiskeyComparisonOptions().find(item=>item.slot===actionTarget.dataset.slot);
+    if(!row||!programReferenceChooserAllowed()||host.hidden||!host.open||!host.contains(actionTarget)||!actionTarget.isConnected||actionTarget.disabled||actionTarget.closest('[hidden],[inert]')||actionTarget.textContent!==row.label)return;
+    host.open=false;elements.searchInput.value=row.query;
+    document.querySelector('#librarySearch').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));
+    const jump=document.querySelector('#styleQuestionJump');
+    if(!jump.hidden&&!jump.disabled&&jump.dataset.guide===row.guideId&&state.query===row.query)jump.click();
+    return;
   }
   if(action==='open-paused-meal-pair'){
     const host=document.querySelector('#pausedMealPairPractice'),row=pausedNamedMealPairOptions().find(item=>item.slot===actionTarget.dataset.slot);
@@ -5477,6 +5492,32 @@ function pausedNamedMealPairOptions(){
   }
   return choices;
 }
+function pausedWhiskeyComparisonOptions(){
+  if(!programReferenceChooserAllowed())return [];
+  const rows=[],current=styleQuestionProspect()?.id;
+  for(const [slot,snapshot] of [...pausedStudyRounds].reverse()){
+    if(!validWhiskeyComparisonSnapshot(snapshot,slot))continue;
+    const pair=slot.slice(WHISKEY_COMPARISON_SLOT_PREFIX.length),query=whiskeyComparisonQueryForPair(pair);
+    const guide=exactStyleGuideQuestion(query);
+    if(!guide?.comparison||guide.id===current)continue;
+    const pool=getWhiskeyComparisonStudyCards(query),key=studySelectionKey(pool,'style');
+    if(!restoreStudyCheckpoint('style',snapshot,pool,key))continue;
+    const position=snapshot.index<snapshot.cards.length?(snapshot.index+1)+' of '+snapshot.cards.length:'next round';
+    rows.push({slot,query,guideId:guide.id,label:'Open paused comparison · '+guide.title+' ('+position+')'});
+  }
+  return rows;
+}
+function renderPausedWhiskeyComparisonPractice(){
+  const host=document.querySelector('#pausedWhiskeyComparisonPractice'),list=document.querySelector('#pausedWhiskeyComparisonList');
+  if(!host||!list)return;
+  const rows=pausedWhiskeyComparisonOptions(),focused=document.activeElement,hadFocus=host.contains(focused),focusSlot=hadFocus?focused.dataset.slot:'';
+  if(!rows.length&&hadFocus)elements.resultCount.focus({preventScroll:true});
+  host.hidden=!rows.length;if(!rows.length)host.open=false;
+  const title='Paused whiskey comparisons ('+rows.length+')',summary=host.querySelector(':scope > summary');
+  if(summary.textContent!==title)summary.textContent=title;
+  const markup=rows.map(row=>'<button type="button" class="text-button" data-action="open-paused-whiskey-comparison" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
+  if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
+}
 function renderPausedMealPairPractice(){
   const host=document.querySelector('#pausedMealPairPractice'),list=document.querySelector('#pausedMealPairList');
   if(!host||!list)return;
@@ -5580,6 +5621,7 @@ function refreshStudyLabels(onlyMode=null) {
       if(pair){const accessible=namedStudyActionLabel(label,pair);if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);}
     }
   }
+  if(!onlyMode||onlyMode==='style')renderPausedWhiskeyComparisonPractice();
   if(!onlyMode||onlyMode==='dish-price')renderPausedMealPairPractice();
   if(!onlyMode||onlyMode==='recorded-ingredients')renderPausedIngredientPractice();
 }

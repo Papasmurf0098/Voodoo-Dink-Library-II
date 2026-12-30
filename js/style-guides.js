@@ -168,6 +168,10 @@ const whiskeyComparisonAliases=new Map([
 ]);
 const supportedWhiskeyComparisons=new Set(['bourbon|scotch','bourbon|irish','irish|scotch','americanSingleMalt|scotchSingleMalt']);
 export const WHISKEY_COMPARISON_STUDY_PAIRS=Object.freeze([...supportedWhiskeyComparisons].flatMap(pair=>[pair,pair.split('|').reverse().join('|')]));
+export function whiskeyComparisonQueryForPair(pair){
+  if(!WHISKEY_COMPARISON_STUDY_PAIRS.includes(pair))return '';
+  return pair.split('|').map(key=>whiskeyComparisonFacts[key].name).join(' vs ');
+}
 function exactCrossWhiskeyComparison(left,right){
   const canonical=word=>whiskeyComparisonAliases.get(word.replace(/^(?:a|an|the) /,'')),a=canonical(left),b=canonical(right);
   if(!a||!b||a===b||!supportedWhiskeyComparisons.has([a,b].sort().join('|')))return null;
