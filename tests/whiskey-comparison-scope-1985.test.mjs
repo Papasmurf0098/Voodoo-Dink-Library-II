@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {exactStyleGuideQuestion,getWhiskeyComparisonStudyCards} from '../js/style-guides.js';import {mount} from './app-fixture.mjs';
+test('American single malt distinguishes single distillation site from domestic mash and maturation',()=>{
+ const guide=exactStyleGuideQuestion('American single malt vs Single malt Scotch'),reverse=exactStyleGuideQuestion('Single malt Scotch vs American single malt');
+ const us=guide.comparison.rows[0].values[0];assert.match(us,/mash.*maturation.*United States/i);assert.match(us,/all distillation.*one U\.S\. distillery/i);assert.match(guide.comparison.briefs[0],/distilled at one distillery/);assert.equal(reverse.comparison.rows[0].values[1],us);const card=getWhiskeyComparisonStudyCards('American single malt vs Single malt Scotch')[0];assert.ok(card.answer.includes(us));assert.ok(card.sources.some(source=>source.url.includes('american-single-malt-whisky-standard-identity')));
+});
+test('comparison disclosure identifies the three selected dimensions rather than suggesting a complete compliance checklist',async()=>{
+ const u=await mount('?q=American+single+malt+vs+Single+malt+Scotch');try{u.click('#styleQuestionJump');assert.equal(u.$('#styleCategoryFullStandards > summary').textContent,'Production, grain and maturation details');assert.match(u.$('#styleGuide .style-guide-scope').textContent,/not confirmation.*product compliance/i);u.click('#styleCategoryComparisonShow');assert.match(u.$('#styleCategoryComparisonText').value,/not an exhaustive compliance checklist/i);assert.match(u.$('#styleCategoryComparisonText').value,/all distillation.*one U\.S\. distillery/i);}finally{u.close();}
+});
