@@ -144,7 +144,6 @@ export const SCENARIOS=Object.freeze({
   'compare-price-taste-study':'../../?drink=la-fin-du-monde&q=Which+beers+under+%248+have+honey+in+the+aroma%3F',
   'conflict-checklist':'../../?strength=menu-strength-conflict',
   'profile-label-checklist':'../../?drink=bud-light',
-  'saved-private-notes':'../../?scope=favorites',
   'whiskey-category-comparison':'../../?q=Bourbon+vs+Scotch',
   'special-combo-copy':'../../?dish=cajun-fries-lunch-special',
   'special-detail-copy':'../../?dish=raw-oysters&q=What+is+in+House-Smoked+Angus+Prime+Rib%3F',

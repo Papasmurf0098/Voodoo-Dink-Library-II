@@ -6,7 +6,7 @@ Verified1970:[QA](audits/release-1970.md).
 - **Profiles/compare:** taste/strength/recipe/pairings; confirm venue.
 - **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ without changing filters. Copy refs/sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
 - **Study:** Study action beside references; reveal/inspect/pause/resume/reload; no streaks.
-- **Training:** 25 originals; separate versions. [Guide](README_HISTORY_through-999.md).
+- **Training:** 25 originals; separate versions. [G](README_HISTORY_through-999.md).
 ## Offline
 No accounts/keys/telemetry/fees; local save/merge; keep unreadable `nightcap:v2:*`/backups.
 Offline repair;25 evictable PDFs(14MB); reopen to update. iPhone unverified.
@@ -22,7 +22,7 @@ cmp data/drinks.json drinks.json
 ```
 CI22/NY,24/UTC;4 shards/zone. [QA](tests/browser/layout.html)
 `data/`; PDFs `assets/build-sheets/`.
-No DOCX rebuilds; keep provenance/IDs/links/catalog.
+No DOCX rebuild; keep provenance/IDs/links/catalog.
 ## Index
 [P](audits/pairing-source-coverage-1703.md).
 [I](audits/docs-archive-index.json)·[S](audits/checkpoint-segments.json)
