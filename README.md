@@ -1,11 +1,11 @@
 # Voodoo Drink Library II
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·iPhone-first.
-Verified1923: [PR420](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/420),3897/zone; [QA](audits/release-1923.md).
+Verified1924: [PR421](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/421),3902/zone; [QA](audits/release-1924.md).
 ## Quick guide
 - **Search:** name/taste stage/price/proof/build/family/dish/source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste/strength/recipe/pairings; confirm venue.
-- **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ without changing filters. Copy refs/sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
+- **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ without changing filters. Copy refs/sources. Separate options retain budget/search; jump dish groups. Compact: reasons on demand. Separate price scan is not a budget; Show prices opens list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
 - **Study:** Study action beside references; reveal/inspect/pause/resume/reload; no streaks.
 - **Training:** 25 originals; separate versions. [Guide](README_HISTORY_through-999.md).
 
