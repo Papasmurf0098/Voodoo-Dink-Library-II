@@ -12,5 +12,5 @@ iPhone/VoiceOver/offline unverified.
 [1529](METRICS_HISTORY_through-1529.md):3154/zone,937 files,708 paths
 [1541](METRICS_HISTORY_through-1541.md)[1554](METRICS_HISTORY_through-1554.md)
 [1568](METRICS_HISTORY_through-1568.md)[1583](METRICS_HISTORY_through-1583.md)[1597](METRICS_HISTORY_through-1597.md)
-[1712 phases](audits/service-render-phases-1712.md).
-[1713 study](audits/study-control-cost-1713.md):36→2 lookups; JSDOM, not device.
+[1712](audits/service-render-phases-1712.md).
+[1713](audits/study-control-cost-1713.md):36→2 lookups; JSDOM, not device.

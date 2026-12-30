@@ -56,11 +56,12 @@ PR309:[1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1041](NEXT_SESSION_HISTORY_through-1041.md)[1035](NEXT_SESSION_HISTORY_through-1035.md)[1030](NEXT_SESSION_HISTORY_through-1030.md)[1024](NEXT_SESSION_HISTORY_through-1024.md)[1018](NEXT_SESSION_HISTORY_through-1018.md)[1012](NEXT_SESSION_HISTORY_through-1012.md)[1006](NEXT_SESSION_HISTORY_through-1006.md)[999](NEXT_SESSION_HISTORY_through-999.md)[992](NEXT_SESSION_HISTORY_through-992.md)[987](NEXT_SESSION_HISTORY_through-987.md)[981](NEXT_SESSION_HISTORY_through-981.md)[976](NEXT_SESSION_HISTORY_through-976.md)[971](NEXT_SESSION_HISTORY_through-971.md)[965](NEXT_SESSION_HISTORY_through-965.md)[959](NEXT_SESSION_HISTORY_through-959.md)[954](NEXT_SESSION_HISTORY_through-954.md)[947](NEXT_SESSION_HISTORY_through-947.md)[939](NEXT_SESSION_HISTORY_through-939.md)[929](NEXT_SESSION_HISTORY_through-929.md)[916](NEXT_SESSION_HISTORY_through-916.md)
 [M](METRICS.md)
 - Keep IDs/dates/originals/dupes/local data/sources/offline. No bottle/rate/allergen/flight inference.
-- 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 indep. refs.
+- 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
 [499](NEXT_SESSION_HISTORY_through-499.md)[635](NEXT_SESSION_HISTORY_through-635.md)[710](NEXT_SESSION_HISTORY_through-710.md)[813](NEXT_SESSION_HISTORY_through-813.md)[899](NEXT_SESSION_HISTORY_through-899.md)
-[1514–16](audits/price-tasting-1514.md).
+[1514](audits/price-tasting-1514.md).
 1956 [QA](audits/release-1956.md)
 Candidate 1957
 Candidate 1958
 Candidate 1959
 Candidate 1960
+Candidate 1961

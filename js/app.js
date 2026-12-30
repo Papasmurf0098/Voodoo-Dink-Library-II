@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1960;
+const APP_REVISION = 1961;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8275,6 +8275,10 @@ function pricedTastingEvidenceContext(entry,stage){
   const context=tastingSummary(entry);
   return TASTING_STAGES.includes(stage)?{...context,label:context.label.replace(/\b(?:palate|aroma)\b/i,stage.toLowerCase())}:context;
 }
+function pricedTastingMatchMarkup(entry,price,{profile=false}={}){
+  const rows=priceTastingRows(entry,price),context=pricedTastingEvidenceContext(entry,price.tastingStage);
+  return rows.length?`<div class="card-search-context" ${profile?'data-profile-price-tasting':'data-price-tasting'}><strong>${escapeHtml(context.label)} · exact ${escapeHtml(price.tastingStage)} phrase</strong>${context.scope?`<small>${escapeHtml(context.scope)}</small>`:''}<ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Separate recorded price and tasting references; not verified venue taste.</small></div>`:'';
+}
 function searchContextMarkup(entry) {
   if(activeRecordedIngredientPhraseQuery()||activeRecordedIngredientWordQuery())return ingredientCardMarkup(entry);
   const cross=activeCrossStageTastingQuery();
@@ -8285,10 +8289,7 @@ function searchContextMarkup(entry) {
   }
   const price=activeRegularDrinkPriceQuery();
   if(price?.ingredientWords)return ingredientCardMarkup(entry,ingredientEvidenceQuery(price));
-  if(price?.tastingStage){
-    const rows=priceTastingRows(entry,price),context=pricedTastingEvidenceContext(entry,price.tastingStage);
-    return rows.length?`<div class="card-search-context" data-price-tasting><strong>${escapeHtml(context.label)} · exact ${escapeHtml(price.tastingStage)} phrase</strong>${context.scope?`<small>${escapeHtml(context.scope)}</small>`:''}<ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Separate recorded price and tasting references; not verified venue taste.</small></div>`:'';
-  }
+  if(price?.tastingStage)return pricedTastingMatchMarkup(entry,price);
   const strength=activeExactStrengthQuery();
   if(strength?.stage){
     const rows=referenceStrengthTastingRows(entry,strength);
@@ -12361,6 +12362,7 @@ function profilePriceLookupMarkup(entry){
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
     ${!named&&!namedStudy&&query&&regularPriceSubjectNote(query)?'<p class="dish-lookup-note">'+escapeHtml(regularPriceSubjectNote(query))+'</p>':''}
     ${!named&&!namedStudy&&query?.ingredientWords?ingredientCardMarkup(entry,ingredientEvidenceQuery(query)):''}
+    ${!named&&!namedStudy&&query?.tastingStage?pricedTastingMatchMarkup(entry,query,{profile:true}):''}
     ${!named&&!namedStudy&&query?.ingredientPhrase&&profileIngredientPhraseContext(entry)?ingredientPhraseSourceJumpMarkup()+ingredientPhraseCompareJumpMarkup(entry):''}
     ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileBrunchDailyRate" aria-controls="profileBrunchDailyRate">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;
