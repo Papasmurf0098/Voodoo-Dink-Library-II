@@ -6937,11 +6937,16 @@ function separateOptionsCopySelection(prospect,coverage=null){
   // Use the same affirmative staged and explicit same-unit source checks
   // as shared copies. Price+stage/ingredient compounds need their own guard.
   if(state.ingredientsOnly&&!phrase||state.tastingOnly&&!selection.tasting||numeric&&!numeric.valid||budget&&(budget.ingredientWords||budget.tastingStage||budget.kind==='overview'||budget.valid===false))return null;
-  if(groups.some((rows,i)=>rows.length>5||shown[i].length!==rows.length)||groups.every(rows=>!rows.length))return null;
+  const complete=groups.map((rows,i)=>rows.length<=5&&shown[i].length===rows.length),whole=complete.every(Boolean);
+  // If only one dish has a complete small group, offer exactly that group,
+  // clearly labeled as one dish only, initially for ordinary/price scopes.
+  // Qualified groups keep their prior both-complete requirement.
+  const indices=whole?groups.map((_,i)=>i):numeric||tasting||phrase?[]:groups.flatMap((rows,i)=>complete[i]&&rows.length?[i]:[]);
+  if(!indices.length||indices.every(i=>!groups[i].length))return null;
   const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),rendered=[...document.querySelectorAll('#tableSeparateOptions section[data-separate-dish]')];
   if(detail.dataset.previewKey!==prospect.previewKey||rendered.length!==dishes.length||rendered.some((section,i)=>section.dataset.separateDish!==dishes[i].id||JSON.stringify([...section.querySelectorAll('li[data-separate-drink]')].map(row=>row.dataset.separateDrink))!==JSON.stringify(shown[i].map(row=>row.entry.id))))return null;
   const gaps={strength:0,taste:0,ingredient:0,price:0,pairing:0};
-  const rows=groups.map(group=>group.map(({entry,pair})=>{
+  const rows=indices.map(index=>groups[index].map(({entry,pair})=>{
     const pairingGap=entry.menu?.status!=='listed'||!pair?.reason||!safeUrl(pair.sourceUrl);
     const rates=budget?matchingRegularDrinkPriceRates(entry,budget,state.menuSection):[];
     const priceGap=budget&&(!rates.length||rates.some(rate=>!comparableRegularRate(rate)));
@@ -6955,28 +6960,29 @@ function separateOptionsCopySelection(prospect,coverage=null){
     return {entry,pair,rates,evidence};
   }));
   if(rows.some(group=>group.some(row=>!row))){
-    if(coverage)Object.assign(coverage,{gaps,total:groups.reduce((n,group)=>n+group.length,0),unit:numeric?.unit==='proof'?'proof':'ABV'});
+    if(coverage&&whole)Object.assign(coverage,{gaps,total:groups.reduce((n,group)=>n+group.length,0),unit:numeric?.unit==='proof'?'proof':'ABV'});
     return null;
   }
-  return {selection,dishes,rows,tasting,key:JSON.stringify([prospect.previewKey,rows.map(group=>group.map(({entry,pair,rates,evidence})=>[entry.id,pair.reason,rates.map(rate=>[rate.rate,rate.heading,rate.window,rate.checkedAt,rate.sourceUrl]),evidence]))])};
+  return {selection,dishes,rows,tasting,whole,indices,counts:groups.map(group=>group.length),key:JSON.stringify([prospect.previewKey,indices,groups.map(group=>group.length),rows.map(group=>group.map(({entry,pair,rates,evidence})=>[entry.id,pair.reason,rates.map(rate=>[rate.rate,rate.heading,rate.window,rate.checkedAt,rate.sourceUrl]),evidence]))])};
 }
 function separateOptionsCopyText(selected){
   if(!selected)return '';
-  const {selection,dishes,rows,tasting}=selected,budget=selection.budget,numeric=selection.numeric;
-  return ['Separate reviewed options · '+dishes.map(d=>d.name).join(' and '),
-    'No shared reviewed '+selection.label+' pairing in this selection. Evidence gap, not a claim no shared pairing works.',
-    'Complete matching menu-listed groups; not ranked. Confirm current recipe, bottle, service, stock, price and unit. Not a tested pairing, venue endorsement or dietary guarantee.',
+  const {selection,dishes,rows,tasting,whole,indices,counts}=selected,budget=selection.budget,numeric=selection.numeric;
+  const other=whole?-1:1-indices[0],chosen=whole?'':dishes[indices[0]].name;
+  return ['Separate reviewed options · '+(whole?dishes.map(d=>d.name).join(' and '):chosen+' only'),
+    'No shared reviewed '+selection.label+' pairing '+(whole?'in this selection':'for '+dishes.map(d=>d.name).join(' and ')+' in this selection')+'. Evidence gap, not a claim no shared pairing works.',
+    (whole?'Complete matching menu-listed groups; not ranked.':'Complete matching menu-listed group for '+chosen+' only. '+dishes[other].name+' ('+counts[other]+') not included; not ranked.')+' Confirm current recipe, bottle, service, stock, price and unit. Not a tested pairing, venue endorsement or dietary guarantee.',
     budget?'Recorded regular price constraint: '+pairingShortlistPriceConstraintLabel(budget)+'. Confirm current price and unit.':'No price filter applied; no drink prices included.',
     ...(selection.phrase?[regularPriceSubjectNote(selection.phrase),...(!selection.phrase.ingredientPhrase?['Word matches may occur on separate recorded lines; not an exact contiguous phrase.']:[]),'Recorded catalog lines only, not an original training sheet or inferred ingredient absence.']:[]),
     ...(numeric?[pairingShortlistStrengthLabel(numeric)]:[]),
     ...(tasting?[pairingShortlistTastingLabel(tasting),...(numeric?['Separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle.']:[])]:[]),
     ...(selection.nonalcoholic?[MENU_NONALCOHOLIC_SCOPE_TEXT]:[]),
     ...(state.menuSection?['Recorded menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]]:[]),
-    ...dishes.flatMap((dish,index)=>['',dish.name+' ('+rows[index].length+')',...(rows[index].length?rows[index].map(({entry,pair,rates,evidence})=>[
+    ...indices.flatMap((dishIndex,index)=>{const dish=dishes[dishIndex];return ['',dish.name+' ('+rows[index].length+')',...(rows[index].length?rows[index].map(({entry,pair,rates,evidence})=>[
       formatPairingReferenceText(entry,pair,{includeHistorical:false}),...evidence,
       ...(!pair.editorialReview?['Recorded catalog rationale; no separate item-specific editorial review.']:[]),
       ...rates.flatMap(rate=>['Recorded regular price: '+rate.rate+(comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,'Price source: '+safeUrl(rate.sourceUrl)])
-    ].join('\n')):['No reviewed menu-listed option in this selection; not evidence of absence.']),...dishHistoricalMenuCopyLines(dish)])].join('\n');
+    ].join('\n')):['No reviewed menu-listed option in this selection; not evidence of absence.']),...dishHistoricalMenuCopyLines(dish)];})].join('\n');
 }
 function renderSeparateOptionsCopy(prospect){
   const {host,button,fallback}=separateOptionsCopyControls(),coverage={},selected=separateOptionsCopySelection(prospect,coverage),key=selected?.key||'';
@@ -6988,7 +6994,7 @@ function renderSeparateOptionsCopy(prospect){
   const focused=host.contains(document.activeElement);
   if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});if(focused)(selected?button:document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
   host.hidden=button.hidden=button.disabled=!selected;
-  if(selected){const label='Copy separate reviewed options ('+selected.rows.map(rows=>rows.length).join(' + ')+')';if(button.textContent!==label)button.textContent=label;}
+  if(selected){const label=selected.whole?'Copy separate reviewed options ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(button.textContent!==label)button.textContent=label;}
 }
 async function copyReviewedSeparateOptions(actionTarget){
   const {host,button,fallback}=separateOptionsCopyControls();
