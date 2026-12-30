@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1950;
+const APP_REVISION = 1952;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3393,7 +3393,7 @@ function handleChange(event) {
   }
   state.visible = PAGE_STEP;
   syncUrl();
-  renderLibrary();
+  renderLibrary({allowExactResort:event.target===elements.sortSelect&&!searchTimer&&!searchComposing});
 }
 
 function applyDisplayPreferences(defaults) {
@@ -3616,7 +3616,7 @@ function nonalcoholicReturnDish(){
   return validNonalcoholicReturn(history.state?.voodoo?.nonalcoholicReturn,current);
 }
 
-function renderLibrary() {
+function renderLibrary({allowExactResort=false}={}) {
   settlePendingSearch();
   if(selectedDishPriceContext?.id!==(state.dish||state.pendingDish))selectedDishPriceContext=null;
   selectedGenericDayFoodContext=restoredGenericDayFoodContext(selectedGenericDayFoodContext);
@@ -3793,7 +3793,7 @@ function renderLibrary() {
     || Object.entries(FILTER_DEFAULTS).some(([key,value]) => key !== 'query' && key !== 'trainingOnly' && key !== 'trainingField' && key !== 'ingredientsOnly' && key !== 'tastingOnly' && key !== 'tastingStage' && state[key] !== value);
   searchScopeNotice.hidden = !normalizeText(state.query) || !narrowed;
   searchScopeNotice.querySelector('button').textContent = state.trainingOnly ? 'Search all training sheets' : state.ingredientsOnly ? 'Search all ingredient references' : state.tastingOnly ? (additionalTastingSelected()?(state.tastingStage===ADDITIONAL_TASTING_SCOPE?'Search all additional references':'Search all profiles in this review stage'):'Search all tasting notes') : 'Search all drinks';
-  renderResults({ results, navigationCounts });
+  renderResults({ results, navigationCounts, allowExactResort });
   syncStudySelection(results,navigationCounts);
   refreshCompareLibrarySelection(results);
   renderDensityControl();
@@ -4558,7 +4558,23 @@ function replaceCatalogCards(markup, sameDish) {
   }
   if(focused&&!restored&&!state.selectedId&&!deck.hidden)elements.resultCount.focus({preventScroll:true});
 }
-function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
+// If the exact visible membership and card-evidence context are
+// unchanged, a resort can move existing nodes instead of reparsing them.
+// Never take this path for new/removed cards, changed scope or stale DOM.
+function reorderExactCatalogCards(ids){
+  const deck=elements.catalogDeck,old=[...deck.children];
+  if(!renderedCardIds||old.length!==ids.length||old.length!==renderedCardIds.length||old.some((card,index)=>!card.classList.contains('catalog-card')||card.dataset.cardId!==renderedCardIds[index]))return false;
+  const nodes=new Map(old.map(card=>[card.dataset.cardId,card]));
+  if(nodes.size!==old.length||new Set(ids).size!==ids.length||ids.some(id=>!nodes.has(id)))return false;
+  const focused=deck.contains(document.activeElement)?document.activeElement:null;
+  for(const [index,id] of ids.entries()){
+    const card=nodes.get(id);if(deck.children[index]!==card)deck.insertBefore(card,deck.children[index]||null);
+    const order=String(index%8);if(card.style.getPropertyValue('--card-order')!==order)card.style.setProperty('--card-order',order);
+  }
+  if(focused&&focused.isConnected&&document.activeElement!==focused&&!state.selectedId&&!deck.hidden&&!focused.closest('[hidden],[inert]'))focused.focus({preventScroll:true});
+  return true;
+}
+function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts), allowExactResort=false } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
   const exactStrength=activeExactStrengthQuery(),exactPrice=activeRegularDrinkPriceQuery(),exactAvailability=activeMenuAvailabilityQuery();
@@ -4623,7 +4639,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   if (!sameCards) {
     if (appendFrom && samePrefix && renderedCardIds.length === appendFrom) {
       elements.catalogDeck.insertAdjacentHTML('beforeend', visible.slice(appendFrom).map((entry, index) => cardMarkup(entry, appendFrom + index)).join(''));
-    } else {
+    } else if(!allowExactResort||!sameContext||!reorderExactCatalogCards(ids)){
       replaceCatalogCards(visible.map((entry, index) => cardMarkup(entry, index)).join(''),renderedDeckDish===state.dish);
     }
   }
