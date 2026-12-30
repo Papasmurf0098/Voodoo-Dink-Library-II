@@ -5,4 +5,4 @@ Add a single contextual View N price matches near result count for an exact ordi
 
 Synthetic test-first three red missing shortcut then green; added dish-scoped negative case (4/4 UTC). Existing exact matched 2 Beer IDs, keyboard focus/scroll targets and source description, query/route preserved, pending stale disabled, zero/overview/ordinary hidden, practice exit recovery, matching dish existing jump retained. Actual new button geometry and price distance to be verified only after separate publication; no physical iPhone/VoiceOver/latency claim.
 
-Additional synthetic sort/stale first-card identity regression clears transient back and falls back to resultCount focus on changed context; final UTC5/5, final NY pending. Earlier related12 UTC/13 NY passed. Guide9/hash44/QA1957/parity/diff, docs41996.
+Additional synthetic sort/stale first-card identity regression clears transient back and falls back to resultCount focus on changed context; final UTC5/5, final NY5/5. Earlier related12 UTC/13 NY passed. Guide9/hash44/QA1957/parity/diff, docs41996.
