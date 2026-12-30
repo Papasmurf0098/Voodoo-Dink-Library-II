@@ -783,12 +783,12 @@ function renderShell() {
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
               <button id="tableSeparateFirstPriceJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-first-price" aria-describedby="tableSeparateRegularPriceScope" hidden disabled>First recorded price ↓</button>
-              <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
               <p id="tableSeparateCopyCoverage" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
               <div id="tableSeparateCopyHost" class="pairing-shortlist-copy" hidden>
                 <button id="tableSeparateCopy" type="button" class="text-button" data-action="copy-separate-options" aria-controls="tableSeparateCopyFallback" aria-describedby="tableSeparateScope" aria-expanded="false" hidden disabled>Copy separate reviewed options</button>
                 <div id="tableSeparateCopyFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateCopyText">Separate reviewed options · select to copy</label><textarea id="tableSeparateCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-separate-options-copy">Hide text</button></div>
               </div>
+              <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
               <div id="tableSeparateSearchControls" class="table-separate-search" hidden>
                 <label for="tableSeparateSearch">Find a separate drink by name</label>
                 <input id="tableSeparateSearch" type="search" class="select-control" maxlength="80" autocomplete="off" placeholder="Drink name" aria-describedby="tableSeparateSearchCount" disabled />
