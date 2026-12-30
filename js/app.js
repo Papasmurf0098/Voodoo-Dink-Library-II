@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1948;
+const APP_REVISION = 1950;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -972,8 +972,8 @@ function renderShell() {
           <div id="foodProgramQueryStatus" class="search-scope-notice" hidden><span role="status"></span><button type="button" id="foodProgramQueryRetry" class="text-button dish-kids-jump" data-action="retry-food-program-query" hidden disabled>Retry food menu</button></div>
           <div id="orderingReferenceAlternative" class="search-scope-notice" role="note" hidden><span>Separate menu ordering reference, not a drink pairing.</span><button type="button" class="text-button dish-kids-jump" data-action="open-menu-ordering-reference"></button></div>
           <button type="button" id="labelScopeShortcut" class="text-button service-label-check" data-action="label-scope-shortcut" hidden disabled>Identity checks only</button>
-          <button type="button" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
-          <button type="button" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
+          <button type="button" id="labelCandidateQueueJump" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
+          <button type="button" id="labelCandidateReturn" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
           <span id="labelChecklistCandidatesHome" hidden aria-hidden="true"></span>
           <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
           <button type="button" id="regularPriceScanToggle" class="text-button regular-price-scan-toggle" data-action="toggle-regular-price-scan" aria-pressed="false" hidden>Show regular prices</button>
@@ -1083,6 +1083,9 @@ function renderShell() {
     resultCount: document.querySelector('#resultCount'),
     activeFilters: document.querySelector('#activeFilters'),
     favoriteCount: document.querySelector('#favoriteCount'),
+    labelScopeShortcut:document.getElementById('labelScopeShortcut'),
+    labelCandidateQueueJump:document.getElementById('labelCandidateQueueJump'),
+    labelCandidateReturn:document.getElementById('labelCandidateReturn'),
     savedChipCount: document.querySelector('#savedChipCount'),
     stageKicker: document.querySelector('#stageKicker'),
     stageTitle: document.querySelector('#stageTitle'),
@@ -1830,12 +1833,12 @@ function handleClick(event) {
     if(action==='search-question-subtopic'){
       const index=Number(actionTarget.dataset.subtopic),sub=DRINK_QUESTION_SUBTOPICS[index],button=help.querySelectorAll('[data-action="search-question-subtopic"]')[index];
       if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.subtopic||!sub||actionTarget!==button||button.textContent!==sub[0])return;
-      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title');showQuestionGuideReturn(actionTarget,heading,true);heading.focus();heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title'),returnButton=showQuestionGuideReturn(actionTarget,heading,true);heading.focus({preventScroll:true});(returnButton||heading).scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
     }
     const index=Number(actionTarget.dataset.group),group=SEARCH_QUESTION_GROUPS[index];
     const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
     if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.group||!group||actionTarget!==button||button.textContent!==group.label)return;
-    const heading=help.querySelector('#searchQuestionGroup'+index+'Title');showQuestionGuideReturn(actionTarget,heading,false);heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+    const heading=help.querySelector('#searchQuestionGroup'+index+'Title'),returnButton=showQuestionGuideReturn(actionTarget,heading,false);heading.focus({preventScroll:true});(returnButton||heading).scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='discard-unavailable-ingredient-pauses'){
     const host=document.querySelector('#pausedIngredientPractice'),button=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
@@ -9146,12 +9149,14 @@ function updateFavoriteUI() {
   const count=String(state.favorites.size);
   if(elements.favoriteCount.textContent!==count)elements.favoriteCount.textContent=count;
   if(elements.savedChipCount.textContent!==count)elements.savedChipCount.textContent=count;
-  document.querySelectorAll('[data-favorite-id]').forEach((button) => {
+  // The catalog card and open reader toolbar are the only bookmark
+  // producers; do not rescan the entire guide/menu/source DOM on save.
+  for(const host of [elements.catalogDeck,elements.profilePanel])for(const button of host?.querySelectorAll('[data-favorite-id]')||[]){
     const saved=state.favorites.has(button.dataset.favoriteId),pressed=String(saved),title=saved?'Remove from saved':'Save profile';
-    button.classList.toggle('is-saved',saved);
+    if(button.classList.contains('is-saved')!==saved)button.classList.toggle('is-saved',saved);
     if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
     if(button.title!==title)button.title=title;
-  });
+  }
   renderProfileGroups();
 }
 
@@ -12064,14 +12069,18 @@ function labelScopeShortcutProspect(){
 }
 function refreshLabelScopeShortcut(counts){
   if(counts)labelScopeCounts=counts;
-  const button=document.querySelector('#labelScopeShortcut'),target=labelScopeShortcutProspect();
+  const button=elements.labelScopeShortcut,target=labelScopeShortcutProspect();if(!button)return;
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target;button.dataset.scope=target?.scope||'';button.dataset.count=target?String(target.count):'';
+  const show=Boolean(target),scope=target?.scope||'',count=target?String(target.count):'';
+  if(button.hidden===show)button.hidden=!show;
+  if(button.disabled===show)button.disabled=!show;
+  if(button.dataset.scope!==scope)button.dataset.scope=scope;
+  if(button.dataset.count!==count)button.dataset.count=count;
   if(target){const label=(target.scope==='label-identity-needed'?'Identity checks only':'All label checks')+' ('+target.count+')';if(button.textContent!==label)button.textContent=label;}
 }
 function refreshLabelCandidateActions(){
   refreshLabelScopeShortcut();
-  const jump=document.querySelector('[data-action="review-label-candidates-queue"]'),back=document.querySelector('[data-action="return-label-candidates"]');
+  const jump=elements.labelCandidateQueueJump,back=elements.labelCandidateReturn;
   if(!jump||!back)return;
   const count=labelCheckQueueCount();
   const showJump=!studyRound&&!state.selectedId&&isLabelQueueCandidateScope(state.strengthScope)&&count>0;
@@ -13320,14 +13329,16 @@ function clearQuestionGuideReturn(){
 function showQuestionGuideReturn(trigger,heading,subtopic,anchor=heading,allTopics=false){
   const button=document.querySelector('#searchQuestionReturn');
   if(!button||!heading||!anchor||!trigger?.id||!trigger.isConnected||!anchor.isConnected||trigger.getAttribute('aria-controls')!==heading.id)return;
-  clearQuestionGuideReturn();anchor.after(button);
-  questionGuideReturn={trigger,heading,anchor,subtopic,route:location.pathname+location.search};
+  // Put the return before a heading so its short scoped note, examples,
+  // and optional deeper explanation stay immediately following it.
+  const before=anchor===heading;clearQuestionGuideReturn();if(before)anchor.before(button);else anchor.after(button);
+  questionGuideReturn={trigger,heading,anchor,before,subtopic,route:location.pathname+location.search};
   const label=allTopics?'Back to all topics ↑':subtopic?'Back to drink topics ↑':'Back to topics ↑';
-  button.textContent=label;button.setAttribute('aria-label',label+' · '+trigger.textContent);button.setAttribute('aria-controls',trigger.id);button.hidden=button.disabled=false;
+  button.textContent=label;button.setAttribute('aria-label',label+' · '+trigger.textContent);button.setAttribute('aria-controls',trigger.id);button.hidden=button.disabled=false;return button;
 }
 function returnToQuestionGuideTopic(actionTarget){
   const help=document.querySelector('#searchQuestionHelp'),button=document.querySelector('#searchQuestionReturn'),marker=questionGuideReturn;
-  if(!marker||actionTarget!==button||button.hidden||button.disabled||!help.open||help.hidden||!programReferenceChooserAllowed()||button.closest('[hidden],[inert]')||marker.route!==location.pathname+location.search||!help.contains(marker.trigger)||!marker.trigger.isConnected||marker.trigger.disabled||marker.trigger.closest('[hidden],[inert]')||!help.contains(marker.heading)||!help.contains(marker.anchor)||button.previousElementSibling!==marker.anchor||button.getAttribute('aria-controls')!==marker.trigger.id||marker.trigger.getAttribute('aria-controls')!==marker.heading.id)return;
+  if(!marker||actionTarget!==button||button.hidden||button.disabled||!help.open||help.hidden||!programReferenceChooserAllowed()||button.closest('[hidden],[inert]')||marker.route!==location.pathname+location.search||!help.contains(marker.trigger)||!marker.trigger.isConnected||marker.trigger.disabled||marker.trigger.closest('[hidden],[inert]')||!help.contains(marker.heading)||!help.contains(marker.anchor)||(marker.before?button.nextElementSibling:button.previousElementSibling)!==marker.anchor||button.getAttribute('aria-controls')!==marker.trigger.id||marker.trigger.getAttribute('aria-controls')!==marker.heading.id)return;
   clearQuestionGuideReturn();
   // A nested return lands beside the original subtopic choice and offers
   // the next level there, instead of leaving the main topics far above.
