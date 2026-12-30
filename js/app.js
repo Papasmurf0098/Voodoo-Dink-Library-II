@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1956;
+const APP_REVISION = 1959;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -110,7 +110,7 @@ function searchQuestionGroupContent(group,index){
     DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>{
       // Put the runnable lookup first just as the menu/pairing groups do.
       // Keep the original full guidance intact in an optional disclosure.
-      const full=label==='Tasting notes'?'<p>Ask for a named primary recorded stage (palate, aroma, body or finish), or an independent stage from a separate sample, not a confirmed venue bottle. Missing stage or missing review? Read the exact gap; the library does not substitute another source. Open the answer to read the requested stage first, with the remaining recorded notes retained. What are the aroma and finish of Monkey Shoulder? asks for two named stages in the same recorded source. Independent aroma and finish use one separate sample; missing stage wording is not substituted. Compare aroma and finish of Monkey Shoulder and Black Magic Lemonade compares two drinks using separate references, not a ranking. Independent comparison keeps each reviewed sample separate. Which bourbons have vanilla in the aroma and pepper on the palate? searches both exact phrases in distinct stages. For independent notes, name independent in both stages to match the same independent review sample. Add and pair with a dish or two exact dishes to keep both tasting conditions. If there is no joint match, counted one-stage options are separate matches, not both. Restore both tasting stages keeps the original question. Study matched stages practices the exact source excerpts. Which whiskeys have a creamy body? searches exact recorded Body words; independent texture notes use the separate review corpus. If no exact words match the requested stage, counted alternatives in the same source corpus keep the words and other filters. Restore the original stage in one tap.</p>':label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Which beers cost under $8? and other explicit cost questions use recorded regular prices, not guaranteed current amounts. Which beers under $8 have citrus on the palate? combines an exact affirmative primary tasting phrase with published regular prices. Which beers have citrus on the palate under $8? uses the same exact stage and budget; the amount can follow the recorded tasting wording. Which beers under $8 taste like citrus? asks for exact recorded Palate wording, not a current venue tasting. Which beers are cheapest and have citrus on the palate? or Which beers are cheapest and taste like citrus? compare matching tasting references (recorded Palate only) within each comparable placement, not across placements; no budget is set. Each reference or recipe expectation is labeled; clear price keeps the exact phrase and stage. Which brunch cocktails cost under $20? matches regular prices in that exact menu section; separate specials are excluded. Non-alcoholic budget questions use menu designation, not verified alcohol content. Which brunch cocktails list champagne under $20? combines the section with recorded ingredient wording and regular prices; not allergen verification. Which cocktails list the exact phrase maple syrup? searches contiguous wording within one recorded line, not separate ingredient words; not allergen verification. Which cocktails list the exact phrases maple syrup and orange bitters? requires both exact phrases, each within one recorded line; not a current recipe or allergen confirmation. Which cocktails under $20 list the exact phrase maple syrup? combines the same phrase with regular prices; clearing price retains the exact phrase and any menu section. Clear price keeps the requested scope; Restore price search brings back the exact budget. Compare recorded amounts by placement, when available, shows only matching amounts from the same dated menu placement and unit, not an overall rank. Show regular or brunch prices also offers this comparison for the current selection. Ask cheapest or most expensive within a named drink family or menu section to open each comparable placement, not an overall rank; no budget is set. With two dishes selected and the table open, compare both reviewed dishes; library cards still match the first dish.</p>':label==='Strength & origin'?'<p>Strength questions compare the recorded reference, not the actual serving. Another market or reviewed sample may list a different ABV or proof. We show the separate reference when documented; we do not derive alternate proof if the source only gives ABV. Check the actual served bottle label. Combine separate recorded strength and primary tasting references in one question; they are not necessarily the same reviewed sample or venue bottle. If no profile matches, Show same tasting at any recorded proof or ABV removes only the numeric limit. Search same wording in another primary stage retains the numeric reference. Restore the original selection in one tap.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':'';
+      const full=label==='Tasting notes'?'<p>Ask for a named primary recorded stage (palate, aroma, body or finish), or an independent stage from a separate sample, not a confirmed venue bottle. Missing stage or missing review? Read the exact gap; the library does not substitute another source. Open the answer to read the requested stage first, with the remaining recorded notes retained. What are the aroma and finish of Monkey Shoulder? asks for two named stages in the same recorded source. Independent aroma and finish use one separate sample; missing stage wording is not substituted. Compare aroma and finish of Monkey Shoulder and Black Magic Lemonade compares two drinks using separate references, not a ranking. Independent comparison keeps each reviewed sample separate. Which bourbons have vanilla in the aroma and pepper on the palate? searches both exact phrases in distinct stages. For independent notes, name independent in both stages to match the same independent review sample. Add and pair with a dish or two exact dishes to keep both tasting conditions. If there is no joint match, counted one-stage options are separate matches, not both. Restore both tasting stages keeps the original question. Study matched stages practices the exact source excerpts. Which whiskeys have a creamy body? searches exact recorded Body words; independent texture notes use the separate review corpus. If no exact words match the requested stage, counted alternatives in the same source corpus keep the words and other filters. Restore the original stage in one tap.</p>':label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Which beers cost under $8? and other explicit cost questions use recorded regular prices, not guaranteed current amounts. Which beers under $8 have citrus on the palate? combines an exact affirmative primary tasting phrase with published regular prices. Which beers have citrus on the palate under $8? uses the same exact stage and budget; the amount can follow the recorded tasting wording. Which beers under $8 taste like citrus? asks for exact recorded Palate wording, not a current venue tasting. Which beers are cheapest and have citrus on the palate? or Which beers are cheapest and taste like citrus? compare matching tasting references (recorded Palate only) within each comparable placement, not across placements; no budget is set. Each reference or recipe expectation is labeled; clear price keeps the exact phrase and stage. Which brunch cocktails cost under $20? matches regular prices in that exact menu section; separate specials are excluded. Non-alcoholic budget questions use menu designation, not verified alcohol content. Which brunch cocktails list champagne under $20? combines the section with recorded ingredient wording and regular prices; not allergen verification. Which cocktails list the exact phrase maple syrup? searches contiguous wording within one recorded line, not separate ingredient words; not allergen verification. Which cocktails list the exact phrases maple syrup and orange bitters? requires both exact phrases, each within one recorded line; not a current recipe or allergen confirmation. Which cocktails under $20 list the exact phrase maple syrup? combines the same phrase with regular prices; clearing price retains the exact phrase and any menu section. Clear price keeps the requested scope; Restore price search brings back the exact budget. For collection budget matches, View price matches jumps to the first matching card; Back to price controls keeps the question and filters. Compare recorded amounts by placement, when available, shows only matching amounts from the same dated menu placement and unit, not an overall rank. Show regular or brunch prices also offers this comparison for the current selection. Ask cheapest or most expensive within a named drink family or menu section to open each comparable placement, not an overall rank; no budget is set. With two dishes selected and the table open, compare both reviewed dishes; library cards still match the first dish.</p>':label==='Strength & origin'?'<p>Strength questions compare the recorded reference, not the actual serving. Another market or reviewed sample may list a different ABV or proof. We show the separate reference when documented; we do not derive alternate proof if the source only gives ABV. Check the actual served bottle label. Combine separate recorded strength and primary tasting references in one question; they are not necessarily the same reviewed sample or venue bottle. If no profile matches, Show same tasting at any recorded proof or ABV removes only the numeric limit. Search same wording in another primary stage retains the numeric reference. Restore the original selection in one tap.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':'';
       const brief={
         'Tasting notes':'Exact recorded notes, not a confirmed venue bottle.',
         'Strength & origin':'Recorded reference strength, not the served bottle. Another market or reviewed sample may differ; do not derive alternate proof. Check the actual bottle label.',
@@ -368,6 +368,7 @@ let renderedDeckQuery = null;
 let regularPriceScanScope = '';
 let renderedEmptyMarkup = null;
 let renderedPriceNoticeSignature=null;
+let priceMatchesNavigation=null,priceMatchesReturnActive=false,renderedPriceMatchGlanceMarkup='';
 let renderedLoadMoreMarkup = null;
 
 boot();
@@ -919,6 +920,8 @@ function renderShell() {
 
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
+          <div id="priceMatchGlance" class="price-match-glance" hidden></div>
+          <button type="button" id="priceMatchesJump" class="text-button dish-kids-jump" data-action="jump-price-matches" aria-controls="catalogDeck" aria-describedby="drinkPriceLookupSummary" hidden disabled>View price matches ↓</button>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
             <h3 id="dailyDrinkReferenceTitle" tabindex="-1">Published beverage program reference</h3>
             <p id="dailyDrinkReferenceWindow" class="program-reference-window" hidden></p>
@@ -1044,6 +1047,7 @@ function renderShell() {
         <p id="drinkAvailabilityLookupScope" class="program-price-scope" role="note" hidden></p>
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
+        <button type="button" id="priceMatchesReturn" class="text-button dish-kids-jump" data-action="return-price-matches" aria-controls="priceMatchesJump" hidden disabled>Back to price controls ↑</button>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
         <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><button type="button" class="text-button" id="libraryUpdateCheck" aria-describedby="libraryUpdateCheckStatus" aria-disabled="false" hidden>Check for update</button><p id="libraryUpdateCheckStatus" role="status" hidden></p><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p><button type="button" class="text-button offline-pdf-pack" data-action="offline-pdf-pack" aria-describedby="offlinePdfPackStatus" hidden>Save missing originals offline (up to 14 MB)</button><button type="button" class="text-button offline-pdf-cancel" data-action="offline-pdf-cancel" aria-describedby="offlinePdfPackStatus" hidden>Stop saving originals</button><p id="offlinePdfPackStatus" role="status" hidden></p></footer>
@@ -1185,6 +1189,7 @@ function currentLibraryControl(target,key) {
 // input method is composing new text. Preserve the committed result deck,
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
+  priceMatchesNavigation=null;refreshPriceMatchesNavigation();
   const dishSourceCount=document.querySelector('#dishItemSourceCount');if(dishSourceCount)dishSourceCount.hidden=true;
   const tableSourceCount=document.querySelector('#tableItemSourceCount');tableSourceCount.hidden=true;tableSourceCount.textContent='';
   for(const count of document.querySelectorAll('.table-separate-source-count'))count.hidden=true;
@@ -2685,6 +2690,8 @@ function handleClick(event) {
       Object.assign(state,FILTER_DEFAULTS,{dish:state.dish,dishLegacy:state.dishLegacy,scope:'all',savedGroup:'',pendingDish:'',visible:PAGE_STEP});
       syncUrl(); renderAll(); elements.resultCount.focus({preventScroll:true});
     }
+  } else if(action==='jump-price-matches'||action==='return-price-matches'){
+    handlePriceMatchesNavigation(actionTarget,action);
   } else if (action === 'edit-search') {
     if (state.selectedId) return;
     // Reopen the existing search without clearing selection or committing
@@ -3418,6 +3425,7 @@ function persistPreferences(key) {
 // Discover controls are fixed shell nodes, not catalog-card actions.
 function libraryDiscoverButtons(){return [document.getElementById("mastheadDiscover"),document.getElementById("stageDiscover")].filter(Boolean);}
 function updateShortcutUI() {
+  refreshPriceMatchesNavigation();
   elements.shortcutToggle.checked = state.shortcuts;
   document.getElementById('librarySearch').querySelector('kbd').hidden = !state.shortcuts;
   libraryDiscoverButtons().forEach(button => {
@@ -4114,6 +4122,57 @@ function focusSearchResults() {
   elements.resultCount.scrollIntoView?.({block:'start',behavior:'instant'});
 }
 
+// Keep dated price-question context and controls discoverable at results,
+// while allowing explicit navigation to the first *actual* matching card.
+// The reciprocal shortcut is transient and never changes route, filters,
+// sorting, study keys, or price/source wording.
+function priceMatchesTarget(){
+  const nav=priceMatchesNavigation,price=activeRegularDrinkPriceQuery();
+  if(!nav||!price||price.kind==='overview'||price.valid===false||searchTimer||searchComposing||studyRound||state.selectedId||state.dish||state.pendingDish||
+     nav.route!==routeUrl(location.pathname,state)||nav.query!==state.query||renderedCardIds?.[0]!==nav.id)return null;
+  const card=elements.catalogDeck.firstElementChild,open=card?.querySelector('.card-open'),entry=state.entries.find(e=>e.id===nav.id);
+  if(!entry||card?.dataset.cardId!==nav.id||open?.dataset.drinkId!==nav.id||!card.querySelector('.drink-price-match')||open.closest('[hidden],[inert]')||
+     !matchingRegularDrinkPriceRates(entry,price,state.menuSection).length)return null;
+  return open;
+}
+function refreshPriceMatchesNavigation(){
+  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),glance=document.querySelector('#priceMatchGlance');if(!jump||!back||!glance)return;
+  const target=priceMatchesTarget(),show=Boolean(target);if(!show)priceMatchesReturnActive=false;
+  if(!show&&(document.activeElement===jump||document.activeElement===back)&&!state.selectedId&&!studyRound)elements.resultCount.focus({preventScroll:true});
+  if(jump.hidden===show)jump.hidden=!show;if(jump.disabled===show)jump.disabled=!show;
+  const glanceMarkup=show?priceMatchesNavigation.glanceMarkup:'';if(glance.hidden===Boolean(glanceMarkup))glance.hidden=!glanceMarkup;if(renderedPriceMatchGlanceMarkup!==glanceMarkup){glance.innerHTML=glanceMarkup;renderedPriceMatchGlanceMarkup=glanceMarkup;}
+  const showBack=show&&priceMatchesReturnActive;
+  if(show&&!showBack&&document.activeElement===back)jump.focus({preventScroll:true});
+  if(back.hidden===showBack)back.hidden=!showBack;if(back.disabled===showBack)back.disabled=!showBack;
+  if(show){const count=priceMatchesNavigation.count,label='View '+count+' price '+(count===1?'match':'matches')+' ↓';if(jump.textContent!==label)jump.textContent=label;}
+}
+// Give only a complete tiny answer: no omitted profiles, no choice of a
+// representative rate from multiple matching placements, no mixed dates.
+function priceMatchesGlanceMarkup(visible,count,price){
+  if(count<1||count>2||visible.length!==count)return '';
+  const rows=visible.map(entry=>({entry,rates:matchingRegularDrinkPriceRates(entry,price,state.menuSection)}));
+  if(rows.some(row=>row.rates.length!==1||!comparableRegularRate(row.rates[0])))return '';
+  const first=rows[0].rates[0];
+  if(rows.some(row=>row.rates[0].checkedAt!==first.checkedAt||row.rates[0].sourceUrl!==first.sourceUrl))return '';
+  const subject=regularPriceSubjectNote(price);
+  return '<ul>'+rows.map(({entry,rates:[rate]})=>'<li>'+escapeHtml(entry.name)+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular'+(rate.window?' · '+rate.window:''))+'</li>').join('')+'</ul><p>Recorded regular prices · checked '+escapeHtml(first.checkedAt)+'; confirm current price, unit and service.</p>'+(subject?'<p>'+escapeHtml(subject)+'</p>':'');
+}
+function syncPriceMatchesNavigation(visible,count,price){
+  const entry=visible[0],eligible=entry&&count&&!state.dish&&!state.pendingDish&&price&&price.kind!=='overview'&&price.valid!==false&&matchingRegularDrinkPriceRates(entry,price,state.menuSection).length;
+  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count,glanceMarkup:priceMatchesGlanceMarkup(visible,count,price)}:null;
+  if(!next||!priceMatchesNavigation||next.route!==priceMatchesNavigation.route||next.query!==priceMatchesNavigation.query||next.id!==priceMatchesNavigation.id)priceMatchesReturnActive=false;
+  priceMatchesNavigation=next;refreshPriceMatchesNavigation();
+}
+function handlePriceMatchesNavigation(button,action){
+  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),target=priceMatchesTarget();
+  if(!target||button.hidden||button.disabled||button.closest('[hidden],[inert]'))return;
+  if(action==='jump-price-matches'&&button===jump){
+    priceMatchesReturnActive=true;refreshPriceMatchesNavigation();target.focus({preventScroll:true});back.scrollIntoView?.({block:'start',behavior:'instant'});
+  }else if(action==='return-price-matches'&&button===back&&priceMatchesReturnActive){
+    jump.focus({preventScroll:true});priceMatchesReturnActive=false;refreshPriceMatchesNavigation();jump.scrollIntoView?.({block:'start',behavior:'instant'});
+  }
+}
+
 function setLoadMoreMarkup(markup) {
   if (markup === renderedLoadMoreMarkup) return;
   renderedLoadMoreMarkup = markup;
@@ -4631,6 +4690,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     renderedDeckDish = state.dish;
     renderedDeckQuery = searchContext;
     setLoadMoreMarkup('');
+    syncPriceMatchesNavigation([],0,null);
     return;
   }
   const sameContext = renderedDeckDish === state.dish && renderedDeckQuery === searchContext;
@@ -4647,6 +4707,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   renderedDeckDish = state.dish;
   renderedDeckQuery = searchContext;
   renderedEmptyMarkup = null;
+  syncPriceMatchesNavigation(visible,results.length,exactPrice);
   setLoadMoreMarkup(results.length > visible.length
     ? `<button class="load-more" data-action="load-more">Show ${Math.min(PAGE_STEP, results.length - visible.length)} more <span>${visible.length} / ${results.length}</span></button>`
     : '<div class="end-mark"><span>V</span><small>End of selection</small></div>');
