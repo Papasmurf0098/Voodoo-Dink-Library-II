@@ -1,6 +1,6 @@
 # Voodoo Drink Library II
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·iPhone-first.
-Verified1937: PR426,3952/zone; [QA and PR](audits/release-1937.md).
+Verified1941: PR427,3961/zone; [QA and PR](audits/release-1941.md).
 ## Quick guide
 - **Search:** name/taste stage/price/proof/build/family/dish/source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste/strength/recipe/pairings; confirm venue.
