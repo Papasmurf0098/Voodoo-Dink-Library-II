@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import{createHash}from'node:crypto';import{retainedCandidate}from'../scripts/verified-candidate-history.mjs';
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root)),sha=b=>createHash('sha256').update(b).digest('hex');
+test('verified 1926 handoff, exact public bytes and actual separate options geometry remain recoverable',()=>{
+ const b=read('CHECKPOINT_HANDOFF_through-1926.md'),m=JSON.parse(read('audits/checkpoint-handoff-through-1926.json')),e=read('audits/public-release-1926-bytes.json'),d=JSON.parse(e),n=read('RELEASE_NOTES_VERIFIED_through-1926.md'),nm=JSON.parse(read('audits/verified-release-notes-through-1926.json')),active=read('NEXT_SESSION.md').toString(),notes=read('RELEASE_NOTES.md').toString();
+ assert.equal(b.length,7459);assert.equal(sha(b),'643986a55320f0bc6e94ae8b18e003a644f5d83568e41423bca40abf36278597');assert.equal(m.sourceCommit,'6c36e68c97116ada78fe8397525e5050588bfab6');assert.equal(m.sourceTree,'8ad015d5b71a4221d6dbecc275963e76b83d6a0e');assert.equal(m.publicEvidenceSha256,sha(e));assert.equal(d.results.length,122);assert.ok(d.results.every(x=>x.ok&&x.expected===x.actual));
+ for(let id=1925;id<=1926;id++){assert.doesNotMatch(active,new RegExp('\\bCandidate '+id+'\\b'));assert.ok(retainedCandidate(active,id,root),String(id));}assert.ok(retainedCandidate(active,1929,root));
+ assert.equal(n.length,5532);assert.equal(sha(n),'2af1cd3a26f3fabfd1f678ceb15f1544a6e07ffb35af7521f34ed85ea821441b');assert.equal(nm.sha256,sha(n));for(const link of n.toString().matchAll(/\]\(([^)]+)\)/g))assert.ok(notes.includes(']('+link[1]+')'),link[1]);
+ const report=read('audits/release-1926.md').toString();assert.match(report,/3911 tests per zone.*122\/122 selected public files.*19\/19 core and food.*5\+35 cue top569\.7\/bottom673\.9.*3\+1 top646\.5\/bottom785\.8.*zero overflow/is);assert.match(report,/RELEASE_NOTES_VERIFIED_through-1926\.md/);
+ assert.ok(['README.md','NEXT_SESSION.md','BACKLOG.md','METRICS.md','RELEASE_NOTES.md'].reduce((n,p)=>n+read(p).length,0)<42000);
+});
