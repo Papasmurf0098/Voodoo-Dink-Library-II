@@ -672,7 +672,7 @@ body { background-color: var(--obsidian); }
 .service-brief-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
 .service-brief-heading h2 { font: 600 1.35rem var(--serif); color: var(--gold); margin: 0; }
 .service-menu-status { min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: .8rem; color: var(--green); padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; }
-.service-scope, .program-reference-window, .study-recovery-note, .label-checklist-scope { font-size: .85rem; color: var(--muted); margin: 6px 0 10px; overflow-wrap: anywhere; }
+.service-scope, .private-observation-scope, .program-reference-window, .study-recovery-note, .label-checklist-scope { font-size: .85rem; color: var(--muted); margin: 6px 0 10px; overflow-wrap: anywhere; }
 .service-brief-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 18px; }
 .service-brief-grid > div { border-top: 1px solid var(--line); padding-top: 9px; min-width: 0; overflow-wrap: anywhere; }
 .service-brief-grid h3 { font-size: .82rem; color: var(--green); margin: 0 0 4px; }
@@ -951,6 +951,13 @@ body { background-color: var(--obsidian); }
 .style-guide-topic dd { font-size: .9375rem; margin: 0 0 6px; }
 .style-guide-sources a { display: block; color: var(--green); padding: 6px 0; min-height: 44px; }
 @media (max-width: 560px) { .style-guide-topic dl { grid-template-columns: minmax(0,1fr); } }
+.style-guide-topic dl.style-category-comparison { grid-template-columns: minmax(0,1fr); gap: 12px; }
+.style-category-comparison-row { min-width: 0; padding-block: 6px; border-bottom: 1px solid var(--glass-line); }
+.style-category-comparison-row dd { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: .25rem 0 0; }
+.style-category-comparison-row dd p { min-width: 0; margin: 0; padding: .375rem; border: 1px solid var(--glass-line); border-radius: 8px; overflow-wrap: anywhere; }
+.style-category-comparison-row dd strong { display: block; color: var(--gold); }
+@media (max-width: 560px) { .style-category-comparison-row dd { grid-template-columns: minmax(0,1fr); } }
+
 
 .style-study-start { margin: 4px 0 12px; }
 
