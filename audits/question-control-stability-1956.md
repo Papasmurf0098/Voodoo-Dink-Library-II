@@ -1,0 +1,7 @@
+# 1956 · Keep exact question-choice controls stable
+
+1955 synthetic standard Beer name resort: 59 no-op attribute/text-child mutations on the three word-question action/return/alternative surfaces when no question is present; same active exact pairing question with two counted word groups produced 53 unchanged mutations. This is measured DOM churn, not actual elapsed speed. It affects stable public shell markup even when result cards are already reused.
+
+Guard reflected visibility/availability, exact dataset identity fields and label text in tasting, ingredient and pairing question actions, their return controls and six word alternative buttons. Preserve every exact computed field and clear stale hidden identity on actual query changes; direct-answer class changes only when necessary. All original parser, explicit scope, focus recovery and stale-action validation paths remain; no new caches, no source changes. Two new tests red at 59/53, green with zero records during both unchanged resorts; same two visible pairing groups vanilla4/pepper1 remain exact and clearing query hides/disables/clears both, stale click cannot navigate. Previous focused question and source tests remain intact; broader both-zone regression and full CI required. No physical device or overall latency claim.
+
+Focused 12/12 each UTC and America/New_York; 209-file related suite in progress. Guide9/hash44/QA1956/catalog parity/diff, docs41996 bytes.
