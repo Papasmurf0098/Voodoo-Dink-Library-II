@@ -53,11 +53,11 @@ import {
   saveFavorites,
   patchPreferences,
   VENUE_OBSERVATION_PREFIX, MAX_VENUE_OBSERVATIONS, MAX_VENUE_OBSERVATION_NOTE, createVenueObservation, readVenueObservationSnapshot,
-  appendVenueObservation, removeVenueObservation, projectVenueObservations, createVenueObservationBackup, readVenueObservationBackup, importVenueObservationBackup,
+  appendVenueObservation, removeVenueObservation, projectVenueObservations, summarizeVenueObservations, createVenueObservationBackup, readVenueObservationBackup, importVenueObservationBackup,
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1971;
+const APP_REVISION = 1972;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -671,6 +671,7 @@ function renderShell() {
               <button type="button" class="text-button service-label-check" data-action="hide-label-checklist">Hide checklist</button>
             </div>
           </div>
+          <details id="savedVenueObservations" class="saved-venue-observations" hidden><summary id="savedVenueObservationSummary">Private venue observations</summary><p class="service-scope">Personal observations on this device, independent of saved profiles and current search. Not verified library data.</p><div id="savedVenueObservationIndex"></div></details>
           <button class="text-button" data-action="backup-saved">Back up saved</button>
           <button class="text-button" data-action="restore-saved">Restore saved</button>
           <button class="text-button" data-action="clear-recent">Clear history</button>
@@ -1706,6 +1707,8 @@ function handleClick(event) {
     if(!target||!text||text!==pairingShortlistCopySignature||host.hidden||!host.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||!pairingShortlistInspectionRows(target,text).some(row=>row.id===actionTarget.dataset.drinkId))return;
     openProfile(actionTarget.dataset.drinkId,actionTarget,{drinkQuestion:'shortlist-pairing',drinkPairingDishId:target.dish.id});return;
   }
+
+  if(actionTarget?.dataset.action==='open-saved-venue-observation'){openSavedVenueObservation(actionTarget);return;}
 
   if (drinkTarget) {
     const current = currentLibraryControl(drinkTarget,'drinkId');
@@ -8505,7 +8508,7 @@ function matchingCrossStageTastingContext(entry,explicitOrigin=null){
   return filterCatalog([entry],scope,{members:group?new Set(group.ids):null}).length?{query,rows:crossStageTastingRows(entry,query)}:null;
 }
 
-function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId=''} = {}) {
+function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId='',privateObservationJump=false} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
   const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.table-separate-open,.dish-example-open,.regular-price-member-open');
   const ingredientJump=drinkQuestion==='recorded'||!state.selectedId&&(state.ingredientsOnly&&fromSelection||trigger?.dataset?.action==='study-open-profile'&&studyRound?.mode==='recorded-ingredients'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===id);
@@ -8522,6 +8525,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     state.scrollY = window.scrollY;
     returnId = id;
     returnOrigin = drinkQuestion==='shortlist-strength-gap' ? {kind:'strength-shortlist-gap',unit:drinkQuestionUnit,dish:drinkPairingDishId,second:drinkCompareId,route:routeUrl(location.pathname,state)} : drinkQuestion==='shortlist-pairing' ? {kind:'pairing-shortlist',dish:drinkPairingDishId,route:routeUrl(location.pathname,state)} : drinkQuestion ? {kind:'drink-question',mode:drinkQuestion,...(drinkQuestion==='compare'?{second:drinkCompareId}:drinkQuestion==='pairing-check'?{dish:drinkPairingDishId}:{})}
+      : trigger?.matches?.('[data-action="open-saved-venue-observation"]') ? {kind:'private-venue-observations',route:routeUrl(location.pathname,state),savedGroup:state.savedGroup}
       : trigger?.matches?.('.price-glance-open') ? {kind:'price-glance',route:routeUrl(location.pathname,state),savedGroup:state.savedGroup}
       : trigger?.matches?.('.regular-price-member-open') ? {kind:'regular-price-member',placement:trigger.dataset.pricePlacement,scope:activeRegularDrinkPriceQuery()?'':regularPriceScanKey(),...(regularPriceOverviewTableScope(activeRegularDrinkPriceQuery())?{overviewTable:regularPriceOverviewTableScope(activeRegularDrinkPriceQuery()).key}:{}),route:routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish}),savedGroup:state.savedGroup}
       : trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
@@ -8552,7 +8556,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   refreshPriceMatchesNavigation();
   if(drinkQuestion==='compare'&&drinkCompareId&&drinkCompareId!==id)state.sharedCompareId=drinkCompareId;
   syncUrl({ push: true, depth, parentProfileId, relatedPairing });
-  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId,selectedPriceMemberOpen:trigger?.matches?.('.regular-price-member-open')});
+  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId,selectedPriceMemberOpen:trigger?.matches?.('.regular-price-member-open'),privateObservationJump});
 }
 
 // Modal opening can defer focus. Retry only explicit source targets,
@@ -8604,6 +8608,7 @@ function shortlistGapProfileReference(entry){
 }
 function profileReturnCaption(entry,results=null){
   if(studyRound)return {label:'Back to practice',aria:'Back to practice'};
+  if(history.length>1&&privateVenueObservationOriginMatches(entry))return {label:'Observations',aria:'Back to private observations'};
   if(history.length>1&&priceGlanceOriginMatches(entry))return {label:'Price matches',aria:'Back to price matches'};
   if(history.length>1&&shortlistGapProfileReference(entry))return {label:'Strength gaps',aria:'Back to strength-copy gaps'};
   if(history.length>1&&shortlistProfilePairing(entry))return {label:'Shortlist',aria:'Back to reviewed shortlist'};
@@ -8618,7 +8623,7 @@ function refreshProfileReturnCaption(entry,results=null){
   if(label.textContent!==caption.label)label.textContent=caption.label;
   button.setAttribute('aria-label',caption.aria);
 }
-function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStudy=false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
+function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStudy=false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false, privateObservationJump=false } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -8911,6 +8916,8 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     rememberProfilePosition(fieldTarget);
     flushProfilePosition();
   }
+  const observationDetail=privateObservationJump?elements.profilePanel.querySelector('#privateVenueObservations'):null;
+  if(observationDetail)observationDetail.open=true;
   requestAnimationFrame(() => {
     // The close/back action takes priority even before browser traversal
     // updates selectedId. Do not focus a source in a departing dialog.
@@ -8936,7 +8943,8 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.namedBrunchFocus!==position.namedBrunchFocus&&latest.namedBrunchFocus&&namedBrunchFocusToken(document.activeElement)===latest.namedBrunchFocus)return;
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.relatedCopyFocus===true&&document.activeElement===elements.profilePanel.querySelector('#profileRelated [data-action="copy-reviewed-related"]'))return;
 
-    if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected||ingredientCompareTarget?.isConnected||pairingCompareTarget?.isConnected||independentCompareTarget?.isConnected){
+    if(observationDetail?.isConnected){focusProfileReadingTarget(observationDetail.querySelector('#venueObservationSummary'));}
+    else if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected||ingredientCompareTarget?.isConnected||pairingCompareTarget?.isConnected||independentCompareTarget?.isConnected){
       focusProfileSource(strengthCompareTarget||priceCompareTarget||tastingCompareTarget||buildCompareTarget||ingredientCompareTarget||pairingCompareTarget||independentCompareTarget,id,true);
       checkpointComparisonPosition();
     } else if(sharedComparisonHeading){
@@ -9032,6 +9040,11 @@ function closeProfile() {
 function collectionReturnTarget(origin,id) {
   const usable=node=>node?.isConnected && !node.disabled && !node.closest('[hidden],[inert],details:not([open])');
   const byId=(region,selector)=>[...region.querySelectorAll(selector)].find(node=>node.dataset.drinkId===id);
+  if(origin?.kind==='private-venue-observations'){
+    const panel=document.querySelector('#savedVenueObservations'),entry=state.entries.find(row=>row.id===id);
+    if(panel&&!panel.hidden&&privateVenueObservationOriginMatches(entry)){panel.open=true;const button=byId(panel,'[data-action="open-saved-venue-observation"]');return usable(button)?button:panel.querySelector('#savedVenueObservationSummary');}
+    return elements.resultCount;
+  }
   if(origin?.kind==='price-glance'){
     const entry=state.entries.find(row=>row.id===id),button=priceGlanceControl(id);
     return priceGlanceOriginMatches(entry)&&usable(button)?button:elements.resultCount;
@@ -12294,6 +12307,7 @@ function rememberVenueObservationDraft(target){
   else venueObservationDrafts.delete(entry.id);
 }
 function refreshPrivateVenueObservations(message=null){
+  renderSavedVenueObservationIndex();
   const context=currentVenueObservationPanel();if(!context)return null;
   const {entry,panel}=context,records=readVenueObservationSnapshot(),rows=venueObservationRows(records,entry);
   const list=panel.querySelector('#venueObservationList'),markup=venueObservationListMarkup(rows);
@@ -16136,11 +16150,36 @@ function clearRecentHistory() {
   });
 }
 
+function privateVenueObservationOriginMatches(entry){
+  const origin=returnOrigin;
+  return Boolean(entry&&returnId===entry.id&&origin?.kind==='private-venue-observations'&&state.scope==='favorites'&&origin.savedGroup===state.savedGroup&&origin.route===routeUrl(location.pathname,{...state,selectedId:'',sharedCompareId:''}));
+}
+function renderSavedVenueObservationIndex(){
+  const panel=document.querySelector('#savedVenueObservations');if(!panel)return;
+  const summary=panel.querySelector('#savedVenueObservationSummary'),list=panel.querySelector('#savedVenueObservationIndex');
+  panel.hidden=state.scope!=='favorites';
+  if(panel.hidden){panel.open=false;setGroupMarkup(list,'');summary.textContent='Private venue observations';return;}
+  const index=summarizeVenueObservations(readVenueObservationSnapshot(),state.entries);
+  const text=index?'Private venue observations ('+index.total+')':'Private venue observations · cannot read';
+  if(summary.textContent!==text)summary.textContent=text;
+  const focused=list.contains(document.activeElement),id=focused?document.activeElement.dataset.drinkId:'';
+  const markup=index?index.profiles.map(row=>'<button type="button" class="text-button saved-observation-open" data-action="open-saved-venue-observation" data-drink-id="'+escapeAttribute(row.id)+'"><strong>'+escapeHtml(row.name)+'</strong><small>'+row.count+' '+(row.count===1?'observation':'observations')+' · latest check '+escapeHtml(row.latestCheckedAt)+'</small></button>').join('')+(index.unavailableCount?'<p>'+index.unavailableCount+' unavailable profile '+(index.unavailableCount===1?'observation':'observations')+' retained in private backups.</p>':'')+(!index.total?'<p>No private observations yet. Open a label-check profile to record one.</p>':''):'<p role="status">Cannot read private observations; existing data unchanged.</p>';
+  const changed=list.dataset.renderedGroupMarkup!==markup;setGroupMarkup(list,markup);
+  if(changed&&focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.drinkId===id);(replacement||summary).focus({preventScroll:true});}
+}
+function openSavedVenueObservation(button){
+  const panel=document.querySelector('#savedVenueObservations');if(state.scope!=='favorites'||state.selectedId||studyRound||!panel?.open||panel.hidden||button.closest('[hidden],[inert]')||!panel.contains(button))return;
+  const entries=summarizeVenueObservations(readVenueObservationSnapshot(),state.entries),id=button.dataset.drinkId;
+  const exact=entries?.profiles.find(row=>row.id===id),current=[...panel.querySelectorAll('[data-action="open-saved-venue-observation"]')].find(node=>node.dataset.drinkId===id);
+  if(!exact||current!==button){renderSavedVenueObservationIndex();return;}
+  openProfile(id,button,{privateObservationJump:true});
+}
 function renderCollectionTools(results=null) {
   const panel = document.querySelector('#collectionTools');
   panel.hidden = state.scope === 'all';
   renderSavedGroupSelect();
   renderLabelChecklistExport(results);
+  renderSavedVenueObservationIndex();
   panel.querySelector('[data-action="backup-saved"]').hidden = state.scope !== 'favorites';
   panel.querySelector('[data-action="backup-saved"]').disabled = favoriteRaw.length === 0;
   const savedStatus=panel.querySelector('#savedAvailability');

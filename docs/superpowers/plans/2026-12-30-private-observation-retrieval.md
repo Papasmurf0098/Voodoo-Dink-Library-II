@@ -14,9 +14,9 @@
 - [x] Test both zones, existing observation storage, protected hashes and guide; checkpoint. No user-facing index before Task 2.
 
 ## Task 2 — visible only in Saved, grouped retrieval
-- [ ] Red: Saved (including no bookmarks) shows collapsed local-only observation index; counts active independent of query/group; All/Recent not visible; unreadable is not zero; note text/literal strings absent from collapsed index, regular cards/search/URLs/shares.
-- [ ] Green: render exact known profile summary as one button/row, most recent check date; explicitly chosen row opens existing reader at private disclosure; exact return restores row or safe summary if removed. No additional public query mode or stale private route.
-- [ ] Cross-tab updates preserve open state and exact focus; no changes on read failure. Test native controls and narrow layout. Checkpoint.
+- [x] Red: Saved (including no bookmarks) shows collapsed local-only observation index; counts active independent of query/group; All/Recent not visible; unreadable is not zero; note text/literal strings absent from collapsed index, regular cards/search/URLs/shares.
+- [x] Green: render exact known profile summary as one button/row, most recent check date; explicitly chosen row opens existing reader at private disclosure; exact return restores row or safe summary if removed. No additional public query mode or stale private route.
+- [x] Cross-tab updates preserve open state and exact focus; no changes on read failure. Test native controls and narrow layout. Checkpoint.
 
 ## Task 3 — backup entry and unavailable observation recovery
 - [ ] User can export/import explicitly from private Saved disclosure even when there are no favorites or label checks; reuse existing import parser and preview/merge/cancel state machine safely, no duplicate IDs. Verify existing per-profile path.
