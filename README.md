@@ -1,12 +1,12 @@
 # Voodoo Drink Library II
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·iPhone-first.
-Verified1966:[QA](audits/release-1966.md).
+Verified1970:[QA](audits/release-1970.md).
 ## Quick guide
 - **Search:** name/taste stage/price/proof/build/family/dish/source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste/strength/recipe/pairings; confirm venue.
 - **Food:** separate portions/prices/specials; no allergen clearance. Browse sourced examples ↓ opens shortlist; Back to selected dish ↑ without changing filters. Copy refs/sources. No shared match? Separate options keep budget/name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic; ABV untested. Clear/restore scope.
 - **Study:** Study action beside references; reveal/inspect/pause/resume/reload; no streaks.
-- **Training:** 25 originals; separate versions. [Guide](README_HISTORY_through-999.md).
+- **Training:** 25 originals; separate versions. [G](README_HISTORY_through-999.md).
 ## Offline
 No accounts/keys/telemetry/fees; local save/merge; keep unreadable `nightcap:v2:*`/backups.
 Offline repair;25 evictable PDFs(14MB); reopen to update. iPhone unverified.
@@ -20,10 +20,9 @@ npm run check
 git diff --check
 cmp data/drinks.json drinks.json
 ```
-
-CI22/NY,24/UTC;4 shards/zone. [Sim QA](tests/browser/layout.html)
+CI22/NY,24/UTC;4 shards/zone. [QA](tests/browser/layout.html)
 `data/`; PDFs `assets/build-sheets/`.
-No DOCX rebuilds; keep provenance/IDs/links/catalog parity; no invention.
+No DOCX rebuild; keep provenance/IDs/links/catalog.
 ## Index
 [P](audits/pairing-source-coverage-1703.md).
 [I](audits/docs-archive-index.json)·[S](audits/checkpoint-segments.json)

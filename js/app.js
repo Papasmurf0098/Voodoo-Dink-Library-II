@@ -53,11 +53,11 @@ import {
   saveFavorites,
   patchPreferences,
   VENUE_OBSERVATION_PREFIX, MAX_VENUE_OBSERVATIONS, MAX_VENUE_OBSERVATION_NOTE, createVenueObservation, readVenueObservationSnapshot,
-  appendVenueObservation, removeVenueObservation, projectVenueObservations, createVenueObservationBackup, readVenueObservationBackup, importVenueObservationBackup,
+  appendVenueObservation, removeVenueObservation, projectVenueObservations, summarizeVenueObservations, createVenueObservationBackup, readVenueObservationBackup, importVenueObservationBackup,
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1970;
+const APP_REVISION = 1979;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -112,7 +112,7 @@ function searchQuestionGroupContent(group,index){
     DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>{
       // Put the runnable lookup first just as the menu/pairing groups do.
       // Keep the original full guidance intact in an optional disclosure.
-      const full=label==='Tasting notes'?'<p>Ask for a named primary recorded stage (palate, aroma, body or finish), or an independent stage from a separate sample, not a confirmed venue bottle. Missing stage or missing review? Read the exact gap; the library does not substitute another source. Open the answer to read the requested stage first, with the remaining recorded notes retained. What are the aroma and finish of Monkey Shoulder? asks for two named stages in the same recorded source. Independent aroma and finish use one separate sample; missing stage wording is not substituted. Compare aroma and finish of Monkey Shoulder and Black Magic Lemonade compares two drinks using separate references, not a ranking. Independent comparison keeps each reviewed sample separate. Which bourbons have vanilla in the aroma and pepper on the palate? searches both exact phrases in distinct stages. For independent notes, name independent in both stages to match the same independent review sample. Add and pair with a dish or two exact dishes to keep both tasting conditions. If there is no joint match, counted one-stage options are separate matches, not both. Restore both tasting stages keeps the original question. Study matched stages practices the exact source excerpts. Which whiskeys have a creamy body? searches exact recorded Body words; independent texture notes use the separate review corpus. If no exact words match the requested stage, counted alternatives in the same source corpus keep the words and other filters. Restore the original stage in one tap.</p>':label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Which beers cost under $8? and other explicit cost questions use recorded regular prices, not guaranteed current amounts. Which beers under $8 have citrus on the palate? combines an exact affirmative primary tasting phrase with published regular prices. Which beers have citrus on the palate under $8? uses the same exact stage and budget; the amount can follow the recorded tasting wording. Which beers under $8 taste like citrus? asks for exact recorded Palate wording, not a current venue tasting. Which beers are cheapest and have citrus on the palate? or Which beers are cheapest and taste like citrus? compare matching tasting references (recorded Palate only) within each comparable placement, not across placements; no budget is set. Each reference or recipe expectation is labeled; clear price keeps the exact phrase and stage. Which brunch cocktails cost under $20? matches regular prices in that exact menu section; separate specials are excluded. Non-alcoholic budget questions use menu designation, not verified alcohol content. Which brunch cocktails list champagne under $20? combines the section with recorded ingredient wording and regular prices; not allergen verification. Which cocktails list the exact phrase maple syrup? searches contiguous wording within one recorded line, not separate ingredient words; not allergen verification. Which cocktails list the exact phrases maple syrup and orange bitters? requires both exact phrases, each within one recorded line; not a current recipe or allergen confirmation. Which cocktails under $20 list the exact phrase maple syrup? combines the same phrase with regular prices; clearing price retains the exact phrase and any menu section. Clear price keeps the requested scope; Restore price search brings back the exact budget. For collection budget matches, View price matches jumps to the first matching card; Back to price controls keeps the question and filters. Compare recorded amounts by placement, when available, shows only matching amounts from the same dated menu placement and unit, not an overall rank. Show regular or brunch prices also offers this comparison for the current selection. Ask cheapest or most expensive within a named drink family or menu section to open each comparable placement, not an overall rank; no budget is set. With two dishes selected and the table open, compare both reviewed dishes; library cards still match the first dish.</p>':label==='Strength & origin'?'<p>Strength questions compare the recorded reference, not the actual serving. Another market or reviewed sample may list a different ABV or proof. We show the separate reference when documented; we do not derive alternate proof if the source only gives ABV. Check the actual served bottle label. Combine separate recorded strength and primary tasting references in one question; they are not necessarily the same reviewed sample or venue bottle. If no profile matches, Show same tasting at any recorded proof or ABV removes only the numeric limit. Search same wording in another primary stage retains the numeric reference. Restore the original selection in one tap.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':'';
+      const full=label==='Tasting notes'?'<p>Ask for a named primary recorded stage (palate, aroma, body or finish), or an independent stage from a separate sample, not a confirmed venue bottle. Missing stage or missing review? Read the exact gap; the library does not substitute another source. Open the answer to read the requested stage first, with the remaining recorded notes retained. What are the aroma and finish of Monkey Shoulder? asks for two named stages in the same recorded source. Independent aroma and finish use one separate sample; missing stage wording is not substituted. Compare aroma and finish of Monkey Shoulder and Black Magic Lemonade compares two drinks using separate references, not a ranking. Independent comparison keeps each reviewed sample separate. Which bourbons have vanilla in the aroma and pepper on the palate? searches both exact phrases in distinct stages. For independent notes, name independent in both stages to match the same independent review sample. Add and pair with a dish or two exact dishes to keep both tasting conditions. If there is no joint match, counted one-stage options are separate matches, not both. Restore both tasting stages keeps the original question. Study matched stages practices the exact source excerpts. Which whiskeys have a creamy body? searches exact recorded Body words; independent texture notes use the separate review corpus. If no exact words match the requested stage, counted alternatives in the same source corpus keep the words and other filters. Restore the original stage in one tap.</p>':label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Which beers cost under $8? and other explicit cost questions use recorded regular prices, not guaranteed current amounts. Which beers under $8 have citrus on the palate? combines an exact affirmative primary tasting phrase with published regular prices. Which beers have citrus on the palate under $8? uses the same exact stage and budget; the amount can follow the recorded tasting wording. Which beers under $8 taste like citrus? asks for exact recorded Palate wording, not a current venue tasting. Which beers are cheapest and have citrus on the palate? or Which beers are cheapest and taste like citrus? compare matching tasting references (recorded Palate only) within each comparable placement, not across placements; no budget is set. Each reference or recipe expectation is labeled; clear price keeps the exact phrase and stage. Which brunch cocktails cost under $20? matches regular prices in that exact menu section; separate specials are excluded. Non-alcoholic budget questions use menu designation, not verified alcohol content. Which brunch cocktails list champagne under $20? combines the section with recorded ingredient wording and regular prices; not allergen verification. Which cocktails list the exact phrase maple syrup? searches contiguous wording within one recorded line, not separate ingredient words; not allergen verification. Which cocktails list the exact phrases maple syrup and orange bitters? requires both exact phrases, each within one recorded line; not a current recipe or allergen confirmation. Which cocktails under $20 list the exact phrase maple syrup? combines the same phrase with regular prices; clearing price retains the exact phrase and any menu section. Clear price keeps the requested scope; Restore price search brings back the exact budget. For collection budget matches, View price matches jumps to the first matching card; Back to price controls keeps the question and filters. Compare recorded amounts by placement, when available, shows only matching amounts from the same dated menu placement and unit, not an overall rank. Show regular or brunch prices also offers this comparison for the current selection. Ask cheapest or most expensive within a named drink family or menu section to open each comparable placement, not an overall rank; no budget is set. With two dishes selected and the table open, compare both reviewed dishes; library cards still match the first dish.</p>':label==='Strength & origin'?'<p>Strength questions compare the recorded reference, not the actual serving. Another market or reviewed sample may list a different ABV or proof. We show the separate reference when documented; we do not derive alternate proof if the source only gives ABV. Check the actual served bottle label. Combine separate recorded strength and primary tasting references in one question; they are not necessarily the same reviewed sample or venue bottle. If no profile matches, Show same tasting at any recorded proof or ABV removes only the numeric limit. Search same wording in another primary stage retains the numeric reference. Restore the original selection in one tap.</p><p>For general whiskey education, try Bourbon vs Scotch; Bourbon vs Irish whiskey; Scotch vs Irish whiskey; or American single malt vs single malt Scotch. These compare production location, grain and maturation standards, not a bottle-specific flavor or strength ranking.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':'';
       const brief={
         'Tasting notes':'Exact recorded notes, not a confirmed venue bottle.',
         'Strength & origin':'Recorded reference strength, not the served bottle. Another market or reviewed sample may differ; do not derive alternate proof. Check the actual bottle label.',
@@ -671,6 +671,7 @@ function renderShell() {
               <button type="button" class="text-button service-label-check" data-action="hide-label-checklist">Hide checklist</button>
             </div>
           </div>
+          <details id="savedVenueObservations" class="saved-venue-observations" hidden><summary id="savedVenueObservationSummary" aria-label="Private notes · venue observations">Private notes</summary><p class="private-observation-scope">Personal observations on this device, independent of saved profiles and current search. Not verified library data.</p><div id="savedVenueObservationIndex"></div><details id="savedUnavailableVenueObservations" class="saved-unavailable-venue-observations" hidden><summary id="savedUnavailableVenueObservationSummary" aria-label="Unavailable notes · profile observations">Unavailable notes</summary><p class="private-observation-scope">These private notes retain their original profile identifiers. The profiles are unavailable in this library version; notes are not verified reference data and are never reassigned.</p><div id="savedUnavailableVenueObservationList"></div><p id="savedUnavailableVenueObservationStatus" role="status" aria-live="polite"></p><button type="button" class="text-button" id="savedUnavailableVenueObservationUndo" data-action="undo-unavailable-venue-observation" hidden>Undo deletion</button></details>${privateVenueObservationBackupMarkup(null,'savedVenueObservation')}</details>
           <button class="text-button" data-action="backup-saved">Back up saved</button>
           <button class="text-button" data-action="restore-saved">Restore saved</button>
           <button class="text-button" data-action="clear-recent">Clear history</button>
@@ -1422,6 +1423,7 @@ function bindEvents() {
   viewport.addEventListener('pointerleave', () => { pointerStart = null; });
   document.addEventListener('click', handleClick);
   document.addEventListener('change', handleChange);
+  document.querySelector('#savedVenueObservations').addEventListener('toggle',event=>{const detail=event.target;if(!detail.isConnected)return;if(!detail.open&&(detail.id==='savedVenueObservations'||detail.id==='savedVenueObservationBackupDetails'))invalidateVenueObservationBackup(detail);if(detail.id==='savedVenueObservations'||detail.id==='savedUnavailableVenueObservations')renderSavedUnavailableVenueObservations();},true);
   document.addEventListener('keydown', handleKeydown);
   document.addEventListener('focusin',event=>ensureAdjacentStudyFocusVisible(event.target));
   elements.profilePanel.addEventListener('submit',event=>{
@@ -1429,7 +1431,7 @@ function bindEvents() {
     if (event.target.id === 'groupForm') { event.preventDefault(); addCurrentGroup(); }
   });
   elements.profilePanel.addEventListener('compositionstart',event=>{ if(event.target.id==='compareSearch'){compareComposing.add(event.target);syncComparePriceTastingContext();hideComparePriceStageRecovery(true);} });
-  elements.profilePanel.addEventListener('change',event=>{if(event.target.matches?.('#venueObservationDate,#venueObservationNote'))rememberVenueObservationDraft(event.target);if(event.target.id==='venueObservationImportFile')prepareVenueObservationImport(event.target);});
+  elements.profilePanel.addEventListener('change',event=>{if(event.target.matches?.('#venueObservationDate,#venueObservationNote'))rememberVenueObservationDraft(event.target);});
   elements.profilePanel.addEventListener('input', (event) => {
     if(event.target.matches?.('#venueObservationDate,#venueObservationNote'))rememberVenueObservationDraft(event.target);
     if (event.target.id === 'compareSearch' && !event.isComposing && !compareComposing.has(event.target)) { renderCompareResults(event.target.value); rememberProfilePosition(); }
@@ -1456,7 +1458,7 @@ function bindEvents() {
     // its summary should survive an immediate reload, not just a later scroll.
     const detail=event.target;
     if(detail.isConnected&&!detail.open&&(detail===elements.profilePanel.querySelector('#venueObservationBackupDetails')||detail===elements.profilePanel.querySelector('#privateVenueObservations'))){
-      clearPendingVenueObservationImport();const panel=detail.closest('#privateVenueObservations');if(panel)setVenueObservationImportControls(panel);
+      invalidateVenueObservationBackup(detail);
     }
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileCompare')&&!detail.open){if(['comparison','comparison-pairing'].includes(activeProfileCopyKind)){++serviceBriefCopySequence;activeProfileCopyKind='';}clearProfileCopyFallback(profileCopyControls('comparison'));clearProfileCopyFallback(comparisonPairingCopyControls());}
@@ -1706,6 +1708,8 @@ function handleClick(event) {
     if(!target||!text||text!==pairingShortlistCopySignature||host.hidden||!host.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||!pairingShortlistInspectionRows(target,text).some(row=>row.id===actionTarget.dataset.drinkId))return;
     openProfile(actionTarget.dataset.drinkId,actionTarget,{drinkQuestion:'shortlist-pairing',drinkPairingDishId:target.dish.id});return;
   }
+
+  if(actionTarget?.dataset.action==='open-saved-venue-observation'){openSavedVenueObservation(actionTarget);return;}
 
   if (drinkTarget) {
     const current = currentLibraryControl(drinkTarget,'drinkId');
@@ -2888,6 +2892,8 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if(['export-venue-observations','merge-venue-observations','cancel-venue-observation-import'].includes(action)){
     handleVenueObservationBackupAction(actionTarget,action);
+  } else if(['delete-unavailable-venue-observation','undo-unavailable-venue-observation'].includes(action)){
+    handleSavedUnavailableVenueObservationAction(actionTarget,action);
   } else if(['delete-venue-observation','undo-venue-observation','retry-venue-observations'].includes(action)){
     handlePrivateVenueObservationAction(actionTarget,action);
   } else if (action === 'retry-food') {
@@ -3300,6 +3306,7 @@ function handleClick(event) {
 }
 
 function handleChange(event) {
+  if(event.target.matches?.('[data-venue-backup-role="input"]')){prepareVenueObservationImport(event.target);return;}
   if(event.target.id==='relatedNameJumpSelect'){
     const controls=relatedNameJumpControls();
     if(controls&&event.target===controls.select){
@@ -3903,6 +3910,9 @@ function renderCategories(counts) {
 function styleQuestionProspect(){
   return programReferenceChooserAllowed()&&!exactDrinkQuestion()?exactStyleGuideQuestion(state.query):null;
 }
+function styleCategoryComparisonMarkup(comparison){
+  return `<dl class="style-category-comparison">${comparison.rows.map(row=>`<div class="style-category-comparison-row"><dt>${escapeHtml(row.label)}</dt><dd>${row.values.map((value,index)=>`<p><strong>${escapeHtml(comparison.labels[index])}</strong> ${escapeHtml(value)}</p>`).join('')}</dd></div>`).join('')}</dl><p class="style-guide-scope">These are distinct production and label standards, not a ranking of flavor, quality, strength or actual venue availability.</p>`;
+}
 function renderStyleGuide() {
   const details=document.querySelector('#styleGuide'),button=document.querySelector('#styleQuestionJump'),question=styleQuestionProspect();
   const guides=question?[question]:getStyleGuides(state.family,state.category);
@@ -3923,7 +3933,7 @@ function renderStyleGuide() {
   const content=document.querySelector('#styleGuideTopics');
   content.innerHTML=guides.length ? `<p class="style-guide-scope">General category education, not confirmation of any venue bottle or product compliance. For specific flavor and strength references, open an individual profile.</p>
     ${guides.map(guide=>`<section class="style-guide-topic"><h3${question?' id="styleGuideQuestionTitle" tabindex="-1"':''}>${escapeHtml(guide.title)}</h3>
-      <dl>${guide.points.map(([label,description])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(description)}</dd></div>`).join('')}</dl>
+      ${guide.comparison?styleCategoryComparisonMarkup(guide.comparison):`<dl>${guide.points.map(([label,description])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(description)}</dd></div>`).join('')}</dl>`}
       <p class="style-guide-sources">Sources checked ${guide.checkedAt||STYLE_GUIDES_CHECKED_AT}:${guide.sources.map(source=>` <a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a>`).join('')}</p>
     </section>`).join('')}` : '';
 }
@@ -5832,6 +5842,8 @@ function visibleStudyExamples(card){
   return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
 }
 function renderStudy() {
+  if(studyRound&&activeVenueObservationImportPanel)clearPendingVenueObservationImport();
+  if(studyRound)closeSavedUnavailableVenueObservations();
   renderCollectionPriceRecoveryReturn();
   renderStrengthTastingRecoveryReturn();
   renderVenueDayQuery();
@@ -8505,7 +8517,7 @@ function matchingCrossStageTastingContext(entry,explicitOrigin=null){
   return filterCatalog([entry],scope,{members:group?new Set(group.ids):null}).length?{query,rows:crossStageTastingRows(entry,query)}:null;
 }
 
-function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId=''} = {}) {
+function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId='',privateObservationJump=false} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
   const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.table-separate-open,.dish-example-open,.regular-price-member-open');
   const ingredientJump=drinkQuestion==='recorded'||!state.selectedId&&(state.ingredientsOnly&&fromSelection||trigger?.dataset?.action==='study-open-profile'&&studyRound?.mode==='recorded-ingredients'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===id);
@@ -8522,6 +8534,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     state.scrollY = window.scrollY;
     returnId = id;
     returnOrigin = drinkQuestion==='shortlist-strength-gap' ? {kind:'strength-shortlist-gap',unit:drinkQuestionUnit,dish:drinkPairingDishId,second:drinkCompareId,route:routeUrl(location.pathname,state)} : drinkQuestion==='shortlist-pairing' ? {kind:'pairing-shortlist',dish:drinkPairingDishId,route:routeUrl(location.pathname,state)} : drinkQuestion ? {kind:'drink-question',mode:drinkQuestion,...(drinkQuestion==='compare'?{second:drinkCompareId}:drinkQuestion==='pairing-check'?{dish:drinkPairingDishId}:{})}
+      : trigger?.matches?.('[data-action="open-saved-venue-observation"]') ? {kind:'private-venue-observations',route:routeUrl(location.pathname,state),savedGroup:state.savedGroup}
       : trigger?.matches?.('.price-glance-open') ? {kind:'price-glance',route:routeUrl(location.pathname,state),savedGroup:state.savedGroup}
       : trigger?.matches?.('.regular-price-member-open') ? {kind:'regular-price-member',placement:trigger.dataset.pricePlacement,scope:activeRegularDrinkPriceQuery()?'':regularPriceScanKey(),...(regularPriceOverviewTableScope(activeRegularDrinkPriceQuery())?{overviewTable:regularPriceOverviewTableScope(activeRegularDrinkPriceQuery()).key}:{}),route:routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish}),savedGroup:state.savedGroup}
       : trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
@@ -8552,7 +8565,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   refreshPriceMatchesNavigation();
   if(drinkQuestion==='compare'&&drinkCompareId&&drinkCompareId!==id)state.sharedCompareId=drinkCompareId;
   syncUrl({ push: true, depth, parentProfileId, relatedPairing });
-  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId,selectedPriceMemberOpen:trigger?.matches?.('.regular-price-member-open')});
+  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId,selectedPriceMemberOpen:trigger?.matches?.('.regular-price-member-open'),privateObservationJump});
 }
 
 // Modal opening can defer focus. Retry only explicit source targets,
@@ -8604,6 +8617,7 @@ function shortlistGapProfileReference(entry){
 }
 function profileReturnCaption(entry,results=null){
   if(studyRound)return {label:'Back to practice',aria:'Back to practice'};
+  if(history.length>1&&privateVenueObservationOriginMatches(entry))return {label:'Observations',aria:'Back to private observations'};
   if(history.length>1&&priceGlanceOriginMatches(entry))return {label:'Price matches',aria:'Back to price matches'};
   if(history.length>1&&shortlistGapProfileReference(entry))return {label:'Strength gaps',aria:'Back to strength-copy gaps'};
   if(history.length>1&&shortlistProfilePairing(entry))return {label:'Shortlist',aria:'Back to reviewed shortlist'};
@@ -8618,7 +8632,7 @@ function refreshProfileReturnCaption(entry,results=null){
   if(label.textContent!==caption.label)label.textContent=caption.label;
   button.setAttribute('aria-label',caption.aria);
 }
-function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStudy=false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
+function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStudy=false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false, privateObservationJump=false } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -8648,6 +8662,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
   // A modal's status/Undo must be inside the dialog, not an inert sibling.
   app.append(elements.toast);
   clearPendingVenueObservationImport();
+  closeSavedUnavailableVenueObservations();
   elements.profilePanel.innerHTML = `
     <header class="profile-toolbar">
       <button class="profile-back" data-action="close-profile" aria-label="${escapeAttribute(returnCaption.aria)}">${icon('arrow-left')} <span class="profile-back-label">${escapeHtml(returnCaption.label)}</span></button>
@@ -8911,6 +8926,8 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     rememberProfilePosition(fieldTarget);
     flushProfilePosition();
   }
+  const observationDetail=privateObservationJump?elements.profilePanel.querySelector('#privateVenueObservations'):null;
+  if(observationDetail)observationDetail.open=true;
   requestAnimationFrame(() => {
     // The close/back action takes priority even before browser traversal
     // updates selectedId. Do not focus a source in a departing dialog.
@@ -8936,7 +8953,8 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.namedBrunchFocus!==position.namedBrunchFocus&&latest.namedBrunchFocus&&namedBrunchFocusToken(document.activeElement)===latest.namedBrunchFocus)return;
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.relatedCopyFocus===true&&document.activeElement===elements.profilePanel.querySelector('#profileRelated [data-action="copy-reviewed-related"]'))return;
 
-    if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected||ingredientCompareTarget?.isConnected||pairingCompareTarget?.isConnected||independentCompareTarget?.isConnected){
+    if(observationDetail?.isConnected){focusProfileReadingTarget(observationDetail.querySelector('#venueObservationSummary'));}
+    else if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected||ingredientCompareTarget?.isConnected||pairingCompareTarget?.isConnected||independentCompareTarget?.isConnected){
       focusProfileSource(strengthCompareTarget||priceCompareTarget||tastingCompareTarget||buildCompareTarget||ingredientCompareTarget||pairingCompareTarget||independentCompareTarget,id,true);
       checkpointComparisonPosition();
     } else if(sharedComparisonHeading){
@@ -9032,6 +9050,11 @@ function closeProfile() {
 function collectionReturnTarget(origin,id) {
   const usable=node=>node?.isConnected && !node.disabled && !node.closest('[hidden],[inert],details:not([open])');
   const byId=(region,selector)=>[...region.querySelectorAll(selector)].find(node=>node.dataset.drinkId===id);
+  if(origin?.kind==='private-venue-observations'){
+    const panel=document.querySelector('#savedVenueObservations'),entry=state.entries.find(row=>row.id===id);
+    if(panel&&!panel.hidden&&privateVenueObservationOriginMatches(entry)){panel.open=true;const button=byId(panel,'[data-action="open-saved-venue-observation"]');return usable(button)?button:panel.querySelector('#savedVenueObservationSummary');}
+    return elements.resultCount;
+  }
   if(origin?.kind==='price-glance'){
     const entry=state.entries.find(row=>row.id===id),button=priceGlanceControl(id);
     return priceGlanceOriginMatches(entry)&&usable(button)?button:elements.resultCount;
@@ -12261,7 +12284,11 @@ function refreshLabelCandidateActions(){
   if(jump.textContent!==label)jump.textContent=label;
 }
 const venueObservationDrafts=new Map();
-let removedVenueObservations=[],venueObservationImportSequence=0,pendingVenueObservationImport=null;
+let removedVenueObservations=[],venueObservationImportSequence=0,pendingVenueObservationImport=null,activeVenueObservationImportPanel=null;
+function setPrivateObservationSummary(summary,label,scope){
+  if(summary.textContent!==label)summary.textContent=label;
+  const accessible=label+' · '+scope;if(summary.getAttribute('aria-label')!==accessible)summary.setAttribute('aria-label',accessible);
+}
 function venueObservationToday(){
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(({type,value})=>[type,value]));
   return parts.year+'-'+parts.month+'-'+parts.day;
@@ -12280,7 +12307,7 @@ function privateVenueObservationsMarkup(entry){
   const records=readVenueObservationSnapshot(),rows=venueObservationRows(records,entry),draft=venueObservationDrafts.get(entry.id);
   if(!needsLabelCheck(entry)&&!rows.length&&!draft&&!venueObservationUndoFor(entry))return '';
   const today=venueObservationToday(),checkedAt=draft?.date||today,note=draft?.note||'';
-  return '<details id="privateVenueObservations" class="private-venue-observations" data-profile-id="'+escapeAttribute(entry.id)+'"'+(draft?' open':'')+'><summary id="venueObservationSummary">Private venue observations'+(rows.length?' ('+rows.length+')':'')+'</summary><p class="service-scope">Personal notes on this device only; not verified library data and not included in public references or Saved-profile backup. Do not enter guest details.</p><div id="venueObservationList">'+venueObservationListMarkup(rows)+'</div><form id="venueObservationForm"><label for="venueObservationDate">Date checked</label><input type="date" id="venueObservationDate" required max="'+escapeAttribute(today)+'" value="'+escapeAttribute(checkedAt)+'"><label for="venueObservationNote">What did you observe?</label><textarea id="venueObservationNote" rows="3" maxlength="'+MAX_VENUE_OBSERVATION_NOTE+'" required placeholder="Exact bottle, keg or label wording">'+escapeHtml(note)+'</textarea><button type="submit" class="text-button" id="venueObservationSave"'+(records?'':' disabled')+'>Save personal observation</button></form><p id="venueObservationStatus" role="status" aria-live="polite">'+(!records?'Cannot read private observations; existing data unchanged.':draft?'Unsaved draft retained in this tab.':'')+'</p><button type="button" class="text-button" id="venueObservationUndo" data-action="undo-venue-observation"'+(venueObservationUndoFor(entry)?'':' hidden')+'>Undo deletion</button><button type="button" class="text-button" id="venueObservationRetry" data-action="retry-venue-observations"'+(records?' hidden':'')+'>Retry device observations</button>'+privateVenueObservationBackupMarkup(records)+'</details>';
+  return '<details id="privateVenueObservations" class="private-venue-observations" data-profile-id="'+escapeAttribute(entry.id)+'"'+(draft?' open':'')+'><summary id="venueObservationSummary" aria-label="Private notes'+(rows.length?' ('+rows.length+')':'')+' · venue observations">Private notes'+(rows.length?' ('+rows.length+')':'')+'</summary><p class="private-observation-scope">Personal notes on this device only; not verified library data and not included in public references or Saved-profile backup. Do not enter guest details.</p><div id="venueObservationList">'+venueObservationListMarkup(rows)+'</div><form id="venueObservationForm"><label for="venueObservationDate">Date checked</label><input type="date" id="venueObservationDate" required max="'+escapeAttribute(today)+'" value="'+escapeAttribute(checkedAt)+'"><label for="venueObservationNote">What did you observe?</label><textarea id="venueObservationNote" rows="3" maxlength="'+MAX_VENUE_OBSERVATION_NOTE+'" required placeholder="Exact bottle, keg or label wording">'+escapeHtml(note)+'</textarea><button type="submit" class="text-button" id="venueObservationSave"'+(records?'':' disabled')+'>Save personal observation</button></form><p id="venueObservationStatus" role="status" aria-live="polite">'+(!records?'Cannot read private observations; existing data unchanged.':draft?'Unsaved draft retained in this tab.':'')+'</p><button type="button" class="text-button" id="venueObservationUndo" data-action="undo-venue-observation"'+(venueObservationUndoFor(entry)?'':' hidden')+'>Undo deletion</button><button type="button" class="text-button" id="venueObservationRetry" data-action="retry-venue-observations"'+(records?' hidden':'')+'>Retry device observations</button>'+privateVenueObservationBackupMarkup(records)+'</details>';
 }
 function currentVenueObservationPanel(){
   const entry=state.entries.find(row=>row.id===state.selectedId),panel=elements.profilePanel?.querySelector('#privateVenueObservations');
@@ -12294,6 +12321,7 @@ function rememberVenueObservationDraft(target){
   else venueObservationDrafts.delete(entry.id);
 }
 function refreshPrivateVenueObservations(message=null){
+  renderSavedVenueObservationIndex();
   const context=currentVenueObservationPanel();if(!context)return null;
   const {entry,panel}=context,records=readVenueObservationSnapshot(),rows=venueObservationRows(records,entry);
   const list=panel.querySelector('#venueObservationList'),markup=venueObservationListMarkup(rows);
@@ -12302,8 +12330,8 @@ function refreshPrivateVenueObservations(message=null){
     list.innerHTML=markup;
     if(focused){const exact=[...list.querySelectorAll('[data-private-observation-id]')].find(node=>node.dataset.privateObservationId===id);(exact||panel.querySelector('#venueObservationSummary')).focus({preventScroll:true});}
   }
-  const summary=panel.querySelector('#venueObservationSummary'),label='Private venue observations'+(rows.length?' ('+rows.length+')':'');
-  if(summary.textContent!==label)summary.textContent=label;
+  const summary=panel.querySelector('#venueObservationSummary'),label='Private notes'+(rows.length?' ('+rows.length+')':'');
+  setPrivateObservationSummary(summary,label,'venue observations');
   panel.querySelector('#venueObservationSave').disabled=!records;
   panel.querySelector('#venueObservationRetry').hidden=Boolean(records);
   panel.querySelector('#venueObservationUndo').hidden=!venueObservationUndoFor(entry);
@@ -12346,16 +12374,32 @@ function handlePrivateVenueObservationAction(button,action){
     else refreshPrivateVenueObservations('Could not restore the observation. Undo is still available.');
   }
 }
-function privateVenueObservationBackupMarkup(records){
-  return '<details id="venueObservationBackupDetails" class="venue-observation-backup"><summary>Private observation backup</summary><p class="service-scope">This separate file contains your personal text. Keep it private; it is not part of the Saved-profile backup and is never uploaded.</p><button type="button" class="text-button" id="venueObservationExport" data-action="export-venue-observations"'+(records?.length?'':' disabled')+'>Export my private observations</button><label for="venueObservationImportFile">Choose a private observation backup to preview</label><input id="venueObservationImportFile" type="file" accept="application/json,.json"><p id="venueObservationImportStatus" role="status" aria-live="polite"></p><button type="button" class="text-button" id="venueObservationImportConfirm" data-action="merge-venue-observations" hidden disabled>Merge private observations</button><button type="button" class="text-button" id="venueObservationImportCancel" data-action="cancel-venue-observation-import" hidden>Cancel import</button></details>';
+function privateVenueObservationBackupMarkup(records,prefix='venueObservation'){
+  return `<details id="${prefix}BackupDetails" class="venue-observation-backup"><summary aria-label="Private backup · venue observations">Private backup</summary><p class="private-observation-scope">This separate file contains your personal text. Keep it private; it is not part of the Saved-profile backup and is never uploaded.</p><button type="button" class="text-button" id="${prefix}Export" data-venue-backup-role="export" data-action="export-venue-observations"${records?.length?'':' disabled'} aria-label="Export private notes · venue observation backup">Export private notes</button><label for="${prefix}ImportFile">Choose note backup to preview</label><input id="${prefix}ImportFile" data-venue-backup-role="input" type="file" accept="application/json,.json"><p id="${prefix}ImportStatus" data-venue-backup-role="status" role="status" aria-live="polite"></p><button type="button" class="text-button" id="${prefix}ImportConfirm" data-venue-backup-role="confirm" data-action="merge-venue-observations" hidden disabled>Merge private observations</button><button type="button" class="text-button" id="${prefix}ImportCancel" data-venue-backup-role="cancel" data-action="cancel-venue-observation-import" hidden>Cancel import</button></details>`;
+}
+const venueBackupControl=(panel,role)=>panel.querySelector('[data-venue-backup-role="'+role+'"]');
+function currentVenueObservationBackupPanel(){
+  if(studyRound||closingProfile||profileBackPending)return null;
+  const profile=currentVenueObservationPanel();
+  const outer=state.selectedId?profile?.panel:state.scope==='favorites'?document.querySelector('#savedVenueObservations'):null;
+  const panel=outer?.querySelector('.venue-observation-backup');
+  return outer?.isConnected&&outer.open&&!outer.hidden&&panel?.open&&!panel.closest('[hidden],[inert]')?panel:null;
 }
 function clearPendingVenueObservationImport(){
   venueObservationImportSequence++;pendingVenueObservationImport=null;
+  const previous=activeVenueObservationImportPanel;activeVenueObservationImportPanel=null;
+  if(previous?.isConnected)setVenueObservationImportControls(previous);
+}
+function invalidateVenueObservationBackup(detail){
+  const panel=detail.matches('.venue-observation-backup')?detail:detail.querySelector('.venue-observation-backup');
+  if(!panel)return;
+  if(activeVenueObservationImportPanel===panel)clearPendingVenueObservationImport();
+  else setVenueObservationImportControls(panel);
 }
 function setVenueObservationImportControls(panel,{message='',confirm=false,cancel=false,label='Merge private observations'}={}){
-  panel.querySelector('#venueObservationImportStatus').textContent=message;
-  const button=panel.querySelector('#venueObservationImportConfirm');button.hidden=!confirm;button.disabled=!confirm;button.textContent=label;
-  panel.querySelector('#venueObservationImportCancel').hidden=!cancel;
+  venueBackupControl(panel,'status').textContent=message;
+  const button=venueBackupControl(panel,'confirm');button.hidden=!confirm;button.disabled=!confirm;button.textContent=label;
+  venueBackupControl(panel,'cancel').hidden=!cancel;
 }
 function venueObservationImportSummary(incoming,records){
   if(!records)return {message:'Cannot read private observations; nothing was imported.',confirm:false};
@@ -12367,12 +12411,12 @@ function venueObservationImportSummary(incoming,records){
   return {message:newCount+' new · '+duplicates+' already present'+(unknown?' · '+unknown+' unavailable profile '+(unknown===1?'observation':'observations')+' retained':'')+'. Review and merge on this device only.',confirm:newCount>0,label:'Merge '+newCount+' private '+(newCount===1?'observation':'observations')};
 }
 async function prepareVenueObservationImport(input){
-  const context=currentVenueObservationPanel();if(!context||input!==context.panel.querySelector('#venueObservationImportFile')||!context.panel.open||!context.panel.querySelector('#venueObservationBackupDetails').open)return;
-  const {panel}=context,file=input.files?.[0];input.value='';
-  clearPendingVenueObservationImport();const sequence=venueObservationImportSequence;
+  const panel=currentVenueObservationBackupPanel();if(!panel||input!==venueBackupControl(panel,'input'))return;
+  const file=input.files?.[0];input.value='';
+  clearPendingVenueObservationImport();activeVenueObservationImportPanel=panel;const sequence=venueObservationImportSequence;
   setVenueObservationImportControls(panel,{message:file?'Reading private observation backup…':''});
   if(!file)return;
-  const current=()=>sequence===venueObservationImportSequence&&currentVenueObservationPanel()?.panel===panel&&panel.isConnected&&panel.open&&panel.querySelector('#venueObservationBackupDetails').open;
+  const current=()=>sequence===venueObservationImportSequence&&currentVenueObservationBackupPanel()===panel;
   try{
     if(file.size>262144)throw new Error('Choose a private observation backup smaller than 256 KB.');
     const text=await file.text();if(!current())return;
@@ -12382,7 +12426,7 @@ async function prepareVenueObservationImport(input){
   }catch(error){if(current())setVenueObservationImportControls(panel,{message:error.message||'Private observation backup could not be read. Nothing was imported.'});}
 }
 function exportPrivateVenueObservationBackup(panel){
-  const records=readVenueObservationSnapshot(),status=panel.querySelector('#venueObservationImportStatus');
+  const records=readVenueObservationSnapshot(),status=venueBackupControl(panel,'status');
   if(!records?.length){status.textContent='No readable personal observations to export.';return;}
   let url;
   try{
@@ -12393,15 +12437,14 @@ function exportPrivateVenueObservationBackup(panel){
   finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }
 function handleVenueObservationBackupAction(button,action){
-  const context=currentVenueObservationPanel();if(!context||!context.panel.open||!context.panel.querySelector('#venueObservationBackupDetails').open||button.hidden||button.disabled||!context.panel.contains(button)||button.closest('[hidden],[inert]'))return;
-  const {panel}=context;
-  if(action==='export-venue-observations'&&button===panel.querySelector('#venueObservationExport')){exportPrivateVenueObservationBackup(panel);return;}
-  if(action==='cancel-venue-observation-import'&&button===panel.querySelector('#venueObservationImportCancel')){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:'Import cancelled. Existing observations unchanged.'});panel.querySelector('#venueObservationImportFile').focus({preventScroll:true});return;}
-  if(action!=='merge-venue-observations'||button!==panel.querySelector('#venueObservationImportConfirm')||pendingVenueObservationImport?.panel!==panel)return;
+  const panel=currentVenueObservationBackupPanel();if(!panel||button.hidden||button.disabled||!panel.contains(button)||button.closest('[hidden],[inert]'))return;
+  if(action==='export-venue-observations'&&button===venueBackupControl(panel,'export')){exportPrivateVenueObservationBackup(panel);return;}
+  if(action==='cancel-venue-observation-import'&&button===venueBackupControl(panel,'cancel')){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:'Import cancelled. Existing observations unchanged.'});venueBackupControl(panel,'input').focus({preventScroll:true});return;}
+  if(action!=='merge-venue-observations'||button!==venueBackupControl(panel,'confirm')||pendingVenueObservationImport?.panel!==panel)return;
   let result;try{result=importVenueObservationBackup(pendingVenueObservationImport.text);}catch{clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:'Invalid private observation backup. Nothing was overwritten.'});return;}
   refreshPrivateVenueObservations();
   const summary=result.added+' added · '+result.duplicates+' already present';
-  if(result.status==='success'){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:summary+' · private observations merged on this device.'});panel.querySelector('#venueObservationExport').focus({preventScroll:true});}
+  if(result.status==='success'){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:summary+' · private observations merged on this device.'});venueBackupControl(panel,'export').focus({preventScroll:true});}
   else if(result.status==='write-failed'||result.status==='unreadable'){setVenueObservationImportControls(panel,{message:summary+' · '+result.remaining+' not imported. Existing notes unchanged; retry when storage is available.',confirm:true,cancel:true,label:'Retry private merge'});}
   else{clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:summary+' · '+result.remaining+' not imported due to '+(result.status==='conflict'?'conflicting IDs':'observation limit')+'. Nothing overwritten.'});}
 }
@@ -16136,11 +16179,88 @@ function clearRecentHistory() {
   });
 }
 
+function privateVenueObservationOriginMatches(entry){
+  const origin=returnOrigin;
+  return Boolean(entry&&returnId===entry.id&&origin?.kind==='private-venue-observations'&&state.scope==='favorites'&&origin.savedGroup===state.savedGroup&&origin.route===routeUrl(location.pathname,{...state,selectedId:'',sharedCompareId:''}));
+}
+function unavailableVenueObservationRows(records){
+  if(!records)return [];
+  const known=new Set(state.entries.flatMap(entry=>[entry.id,...(entry.legacyIds||[])]));
+  return records.filter(row=>!known.has(row.profileId));
+}
+function closeSavedUnavailableVenueObservations(){
+  const detail=document.querySelector('#savedUnavailableVenueObservations');if(!detail)return;
+  detail.open=false;setGroupMarkup(detail.querySelector('#savedUnavailableVenueObservationList'),'');
+  detail.querySelector('#savedUnavailableVenueObservationStatus').textContent='';
+}
+function renderSavedUnavailableVenueObservations(records=readVenueObservationSnapshot(),message=null){
+  const outer=document.querySelector('#savedVenueObservations'),detail=outer?.querySelector('#savedUnavailableVenueObservations');if(!detail)return;
+  const list=detail.querySelector('#savedUnavailableVenueObservationList'),summary=detail.querySelector('#savedUnavailableVenueObservationSummary'),status=detail.querySelector('#savedUnavailableVenueObservationStatus'),undo=detail.querySelector('#savedUnavailableVenueObservationUndo');
+  if(state.scope!=='favorites'||state.selectedId||studyRound||outer.hidden){closeSavedUnavailableVenueObservations();detail.hidden=true;return;}
+  const rows=unavailableVenueObservationRows(records),last=unavailableVenueObservationRows(removedVenueObservations).at(-1);
+  const retained=detail.open||!detail.hidden,focusedInside=detail.contains(document.activeElement);
+  detail.hidden=(!rows.length&&!last&&Boolean(records))||(!records&&!retained);
+  if(detail.hidden){closeSavedUnavailableVenueObservations();if(focusedInside&&outer.open)outer.querySelector('#savedVenueObservationSummary').focus({preventScroll:true});return;}
+  const label=records?'Unavailable notes ('+rows.length+')':'Unavailable notes · cannot read';
+  setPrivateObservationSummary(summary,label,'profile observations');
+  undo.hidden=!last;undo.disabled=!records;
+  if(!outer.open){closeSavedUnavailableVenueObservations();return;}
+  if(!detail.open){setGroupMarkup(list,'');status.textContent='';return;}
+  const focused=list.contains(document.activeElement),id=focused?document.activeElement.dataset.privateObservationId:'';
+  const markup=!records?'':rows.length?'<ul>'+rows.map(row=>'<li><p class="private-venue-date"><time datetime="'+escapeAttribute(row.checkedAt)+'">'+escapeHtml(row.checkedAt)+'</time> · Original profile ID: '+escapeHtml(row.profileId)+'</p><p class="private-venue-note">'+escapeHtml(row.note)+'</p><button type="button" class="text-button" data-action="delete-unavailable-venue-observation" data-private-observation-id="'+escapeAttribute(row.id)+'" aria-label="Delete private unavailable profile observation from '+escapeAttribute(row.checkedAt)+'">Delete observation</button></li>').join('')+'</ul>':'<p>No unavailable profile observations recorded.</p>';
+  const changed=list.dataset.renderedGroupMarkup!==markup;setGroupMarkup(list,markup);
+  if(changed&&focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.privateObservationId===id);(replacement||summary).focus({preventScroll:true});}
+  if(!records)status.textContent='Cannot read private observations; existing data unchanged.';
+  else if(message!==null)status.textContent=message;
+  else if(status.textContent.startsWith('Cannot read'))status.textContent='Private observations available on this device.';
+}
+function handleSavedUnavailableVenueObservationAction(button,action){
+  const outer=document.querySelector('#savedVenueObservations'),detail=outer?.querySelector('#savedUnavailableVenueObservations');
+  if(state.scope!=='favorites'||state.selectedId||studyRound||!outer?.open||!detail?.open||detail.hidden||button.hidden||button.disabled||button.closest('[hidden],[inert]')||!detail.contains(button))return;
+  const records=readVenueObservationSnapshot(),rows=unavailableVenueObservationRows(records),undo=detail.querySelector('#savedUnavailableVenueObservationUndo');
+  if(!records){renderSavedUnavailableVenueObservations(records);return;}
+  if(action==='delete-unavailable-venue-observation'){
+    const buttons=[...detail.querySelectorAll('#savedUnavailableVenueObservationList [data-action="delete-unavailable-venue-observation"]')],row=rows[buttons.indexOf(button)];
+    if(!row||row.id!==button.dataset.privateObservationId){renderSavedUnavailableVenueObservations(records,'Observation list changed. Review it before deleting.');return;}
+    const result=removeVenueObservation(row);
+    if(result.status==='removed'){removedVenueObservations=removedVenueObservations.filter(item=>item.id!==row.id);removedVenueObservations.push(row);renderSavedVenueObservationIndex();renderSavedUnavailableVenueObservations(undefined,'Private unavailable observation deleted. Undo is available in this tab.');undo.focus({preventScroll:true});}
+    else renderSavedUnavailableVenueObservations(undefined,result.status==='absent'?'Observation already removed.':'Could not delete the observation; existing data unchanged.');
+  }else if(action==='undo-unavailable-venue-observation'&&button===undo){
+    const row=unavailableVenueObservationRows(removedVenueObservations).at(-1);if(!row)return;
+    const result=appendVenueObservation(row);
+    if(result.status==='added'||result.status==='duplicate'){removedVenueObservations=removedVenueObservations.filter(item=>item.id!==row.id);renderSavedVenueObservationIndex();renderSavedUnavailableVenueObservations(undefined,'Private unavailable observation restored.');(undo.hidden?detail.querySelector('summary'):undo).focus({preventScroll:true});}
+    else renderSavedUnavailableVenueObservations(undefined,'Could not restore the observation. Undo is still available.');
+  }
+}
+function renderSavedVenueObservationIndex(){
+  const panel=document.querySelector('#savedVenueObservations');if(!panel)return;
+  const summary=panel.querySelector('#savedVenueObservationSummary'),list=panel.querySelector('#savedVenueObservationIndex');
+  panel.hidden=state.scope!=='favorites';
+  const savedBackup=panel.querySelector('.venue-observation-backup');
+  if(panel.hidden){invalidateVenueObservationBackup(panel);savedBackup.open=false;panel.open=false;setGroupMarkup(list,'');setPrivateObservationSummary(summary,'Private notes','venue observations');renderSavedUnavailableVenueObservations(null);return;}
+  const records=readVenueObservationSnapshot(),index=summarizeVenueObservations(records,state.entries);
+  venueBackupControl(savedBackup,'export').disabled=!records?.length;
+  renderSavedUnavailableVenueObservations(records);
+  const text=index?'Private notes ('+index.total+')':'Private notes · cannot read';
+  setPrivateObservationSummary(summary,text,'venue observations');
+  const focused=list.contains(document.activeElement),id=focused?document.activeElement.dataset.drinkId:'';
+  const markup=index?index.profiles.map(row=>'<button type="button" class="text-button saved-observation-open" data-action="open-saved-venue-observation" data-drink-id="'+escapeAttribute(row.id)+'"><strong>'+escapeHtml(row.name)+'</strong><small>'+row.count+' '+(row.count===1?'observation':'observations')+' · latest check '+escapeHtml(row.latestCheckedAt)+'</small></button>').join('')+(index.unavailableCount?'<p>'+index.unavailableCount+' unavailable profile '+(index.unavailableCount===1?'observation':'observations')+' retained in private backups.</p>':'')+(!index.total?'<p>No private observations yet. Open a label-check profile to record one.</p>':''):'<p role="status">Cannot read private observations; existing data unchanged.</p>';
+  const changed=list.dataset.renderedGroupMarkup!==markup;setGroupMarkup(list,markup);
+  if(changed&&focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.drinkId===id);(replacement||summary).focus({preventScroll:true});}
+}
+function openSavedVenueObservation(button){
+  const panel=document.querySelector('#savedVenueObservations');if(state.scope!=='favorites'||state.selectedId||studyRound||!panel?.open||panel.hidden||button.closest('[hidden],[inert]')||!panel.contains(button))return;
+  const entries=summarizeVenueObservations(readVenueObservationSnapshot(),state.entries),id=button.dataset.drinkId;
+  const exact=entries?.profiles.find(row=>row.id===id),current=[...panel.querySelectorAll('[data-action="open-saved-venue-observation"]')].find(node=>node.dataset.drinkId===id);
+  if(!exact||current!==button){renderSavedVenueObservationIndex();return;}
+  openProfile(id,button,{privateObservationJump:true});
+}
 function renderCollectionTools(results=null) {
   const panel = document.querySelector('#collectionTools');
   panel.hidden = state.scope === 'all';
   renderSavedGroupSelect();
   renderLabelChecklistExport(results);
+  renderSavedVenueObservationIndex();
   panel.querySelector('[data-action="backup-saved"]').hidden = state.scope !== 'favorites';
   panel.querySelector('[data-action="backup-saved"]').disabled = favoriteRaw.length === 0;
   const savedStatus=panel.querySelector('#savedAvailability');
