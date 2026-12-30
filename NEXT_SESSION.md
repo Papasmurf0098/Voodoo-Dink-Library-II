@@ -63,3 +63,4 @@ PR309:[1240](NEXT_SESSION_HISTORY_through-1240.md).
 Candidate 1957
 Candidate 1958
 Candidate 1959
+Candidate 1960
