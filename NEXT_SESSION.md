@@ -62,3 +62,5 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 Candidate 1946
 Candidate 1947
 Candidate 1948
+Candidate 1949
+Candidate 1950

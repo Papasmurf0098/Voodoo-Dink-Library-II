@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1948;
+const APP_REVISION = 1950;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1833,12 +1833,12 @@ function handleClick(event) {
     if(action==='search-question-subtopic'){
       const index=Number(actionTarget.dataset.subtopic),sub=DRINK_QUESTION_SUBTOPICS[index],button=help.querySelectorAll('[data-action="search-question-subtopic"]')[index];
       if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.subtopic||!sub||actionTarget!==button||button.textContent!==sub[0])return;
-      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title');showQuestionGuideReturn(actionTarget,heading,true);heading.focus();heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title'),returnButton=showQuestionGuideReturn(actionTarget,heading,true);heading.focus({preventScroll:true});(returnButton||heading).scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
     }
     const index=Number(actionTarget.dataset.group),group=SEARCH_QUESTION_GROUPS[index];
     const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
     if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.group||!group||actionTarget!==button||button.textContent!==group.label)return;
-    const heading=help.querySelector('#searchQuestionGroup'+index+'Title');showQuestionGuideReturn(actionTarget,heading,false);heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+    const heading=help.querySelector('#searchQuestionGroup'+index+'Title'),returnButton=showQuestionGuideReturn(actionTarget,heading,false);heading.focus({preventScroll:true});(returnButton||heading).scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='discard-unavailable-ingredient-pauses'){
     const host=document.querySelector('#pausedIngredientPractice'),button=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
@@ -13329,14 +13329,16 @@ function clearQuestionGuideReturn(){
 function showQuestionGuideReturn(trigger,heading,subtopic,anchor=heading,allTopics=false){
   const button=document.querySelector('#searchQuestionReturn');
   if(!button||!heading||!anchor||!trigger?.id||!trigger.isConnected||!anchor.isConnected||trigger.getAttribute('aria-controls')!==heading.id)return;
-  clearQuestionGuideReturn();anchor.after(button);
-  questionGuideReturn={trigger,heading,anchor,subtopic,route:location.pathname+location.search};
+  // Put the return before a heading so its short scoped note, examples,
+  // and optional deeper explanation stay immediately following it.
+  const before=anchor===heading;clearQuestionGuideReturn();if(before)anchor.before(button);else anchor.after(button);
+  questionGuideReturn={trigger,heading,anchor,before,subtopic,route:location.pathname+location.search};
   const label=allTopics?'Back to all topics ↑':subtopic?'Back to drink topics ↑':'Back to topics ↑';
-  button.textContent=label;button.setAttribute('aria-label',label+' · '+trigger.textContent);button.setAttribute('aria-controls',trigger.id);button.hidden=button.disabled=false;
+  button.textContent=label;button.setAttribute('aria-label',label+' · '+trigger.textContent);button.setAttribute('aria-controls',trigger.id);button.hidden=button.disabled=false;return button;
 }
 function returnToQuestionGuideTopic(actionTarget){
   const help=document.querySelector('#searchQuestionHelp'),button=document.querySelector('#searchQuestionReturn'),marker=questionGuideReturn;
-  if(!marker||actionTarget!==button||button.hidden||button.disabled||!help.open||help.hidden||!programReferenceChooserAllowed()||button.closest('[hidden],[inert]')||marker.route!==location.pathname+location.search||!help.contains(marker.trigger)||!marker.trigger.isConnected||marker.trigger.disabled||marker.trigger.closest('[hidden],[inert]')||!help.contains(marker.heading)||!help.contains(marker.anchor)||button.previousElementSibling!==marker.anchor||button.getAttribute('aria-controls')!==marker.trigger.id||marker.trigger.getAttribute('aria-controls')!==marker.heading.id)return;
+  if(!marker||actionTarget!==button||button.hidden||button.disabled||!help.open||help.hidden||!programReferenceChooserAllowed()||button.closest('[hidden],[inert]')||marker.route!==location.pathname+location.search||!help.contains(marker.trigger)||!marker.trigger.isConnected||marker.trigger.disabled||marker.trigger.closest('[hidden],[inert]')||!help.contains(marker.heading)||!help.contains(marker.anchor)||(marker.before?button.nextElementSibling:button.previousElementSibling)!==marker.anchor||button.getAttribute('aria-controls')!==marker.trigger.id||marker.trigger.getAttribute('aria-controls')!==marker.heading.id)return;
   clearQuestionGuideReturn();
   // A nested return lands beside the original subtopic choice and offers
   // the next level there, instead of leaving the main topics far above.
