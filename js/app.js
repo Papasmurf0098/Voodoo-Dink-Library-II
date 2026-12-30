@@ -2176,7 +2176,7 @@ function handleClick(event) {
     tablePairing.open=true;renderLocalTablePairing();syncUrl();
     field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});return;
   }
-  if(action==='table-separate-copy-gap-jump'){jumpSeparateCopyGap(actionTarget);return;}
+  if(action==='table-separate-copy-gap-jump'||action==='table-separate-copy-gap-return'){jumpSeparateCopyGap(actionTarget,action==='table-separate-copy-gap-return');return;}
   if(action==='table-separate-first-price'||action==='table-separate-price-return'){
     const returning=action==='table-separate-price-return',detail=document.querySelector('#tablePairingSeparateNonalcoholic'),button=document.querySelector(returning?'#tableSeparateFirstPriceReturn':'#tableSeparateFirstPriceJump'),scope=regularPriceScanKey();
     if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
@@ -6928,7 +6928,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
 // Offer complete small independent groups only. Do not export a truncated
 // preview, a private name search, or a compound evidence scope whose
 // exact source/unit constraints are not represented by this copy.
-let separateOptionsCopySignature='',separateOptionsCopySequence=0;
+let separateOptionsCopySignature='',separateOptionsCopySequence=0,separateCopyGapReturnKey='';
 function separateOptionsCopyControls(){
   return {host:document.querySelector('#tableSeparateCopyHost'),button:document.querySelector('#tableSeparateCopy'),fallback:document.querySelector('#tableSeparateCopyFallback')};
 }
@@ -6996,16 +6996,35 @@ function separateCopyGapInfo(coverage){
   const choice=coverage.first?.[missing[0]];if(!choice)return null;
   return {choice,key:JSON.stringify([coverage.previewKey,missing[0],choice.drink,choice.dish]),message:(coverage.total-gaps[missing[0]])+' of '+coverage.total+' matching options have '+missing[1]+'. Complete separate copy withheld; inspect the reviewed choices. Not evidence of venue availability.'};
 }
-function jumpSeparateCopyGap(actionTarget){
-  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),button=document.querySelector('#tableSeparateCopyGapJump');
-  if(actionTarget!==button||button.disabled||button.hidden||!button.isConnected||button.closest('[hidden],[inert],details:not([open])')||!tablePairing?.open)return;
+function separateCopyGapCard(gap){
+  return gap&&[...document.querySelectorAll('#tableSeparateOptions .table-separate-open')].find(node=>node.dataset.drinkId===gap.choice.drink&&node.dataset.separateDish===gap.choice.dish);
+}
+function refreshSeparateCopyGapReturn(gap){
+  const prior=document.querySelector('#tableSeparateCopyGapReturn'),target=separateCopyGapCard(gap);
+  if(!gap||gap.key!==separateCopyGapReturnKey||!target||target.closest('[hidden],[inert],details:not([open])')){
+    if(prior&&prior===document.activeElement){const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),fallback=document.querySelector('#tableSeparateCopyGapJump:not([hidden])')||(detail.hidden?elements.resultCount:detail.querySelector('summary'));fallback?.focus({preventScroll:true});}
+    prior?.remove();separateCopyGapReturnKey='';return;
+  }
+  if(prior?.nextElementSibling===target){prior.dataset.scopeKey=gap.key;return;}
+  prior?.remove();
+  const button=document.createElement('button');button.type='button';button.id='tableSeparateCopyGapReturn';button.className='text-button table-separate-navigation';button.dataset.action='table-separate-copy-gap-return';button.dataset.scopeKey=gap.key;button.setAttribute('aria-controls','tableSeparateCopyGapJump');button.textContent='Back to source gap ↑';target.before(button);
+}
+function jumpSeparateCopyGap(actionTarget,returning=false){
+  const jump=document.querySelector('#tableSeparateCopyGapJump'),button=returning?document.querySelector('#tableSeparateCopyGapReturn'):jump;
+  if(!button||actionTarget!==button||button.disabled||button.hidden||!button.isConnected||button.closest('[hidden],[inert],details:not([open])')||!tablePairing?.open)return;
   const prospect=separateTableProspect(tablePairing.primary,tablePairing.second),coverage={};
   if(separateOptionsCopySelection(prospect,coverage))return;
   const gap=separateCopyGapInfo(coverage);
-  if(!gap||gap.key!==button.dataset.scopeKey||gap.choice.drink!==button.dataset.gapDrink||gap.choice.dish!==button.dataset.gapDish)return;
-  const target=[...detail.querySelectorAll('#tableSeparateOptions .table-separate-open')].find(node=>node.dataset.drinkId===gap.choice.drink&&node.dataset.separateDish===gap.choice.dish);
+  if(!gap||gap.key!==button.dataset.scopeKey||gap.key!==jump.dataset.scopeKey||gap.choice.drink!==jump.dataset.gapDrink||gap.choice.dish!==jump.dataset.gapDish)return;
+  const target=separateCopyGapCard(gap);
   if(!target||target.disabled||target.closest('[hidden],[inert],details:not([open])'))return;
-  target.focus({preventScroll:true});target.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();
+  if(returning&&(separateCopyGapReturnKey!==gap.key||button.nextElementSibling!==target||jump.disabled||jump.closest('[hidden],[inert],details:not([open])')))return;
+  const destination=returning?jump:target;
+  separateCopyGapReturnKey=returning?'':gap.key;
+  if(!returning)refreshSeparateCopyGapReturn(gap);
+  destination.focus({preventScroll:true});destination.scrollIntoView?.({block:'center',behavior:'instant'});
+  if(returning)refreshSeparateCopyGapReturn(null);
+  checkpointCollectionPosition();
 }
 function renderSeparateOptionsCopy(prospect){
   const {host,button,fallback}=separateOptionsCopyControls(),coverage={},selected=separateOptionsCopySelection(prospect,coverage),key=selected?.key||'';
@@ -7014,6 +7033,7 @@ function renderSeparateOptionsCopy(prospect){
   if(!gap&&jump===document.activeElement)document.querySelector('#tablePairingSeparateNonalcoholic summary').focus({preventScroll:true});
   jump.hidden=jump.disabled=!gap;jump.dataset.scopeKey=gap?.key||'';jump.dataset.gapDrink=gap?.choice.drink||'';jump.dataset.gapDish=gap?.choice.dish||'';
   if(gap)jump.setAttribute('aria-label','Inspect first source gap · '+gap.choice.name+' for '+gap.choice.dishName+' ↓');else jump.removeAttribute('aria-label');
+  refreshSeparateCopyGapReturn(gap);
   const focused=host.contains(document.activeElement);
   if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});if(focused)(selected?button:document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
   host.hidden=button.hidden=button.disabled=!selected;
