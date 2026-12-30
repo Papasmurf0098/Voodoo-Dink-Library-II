@@ -563,6 +563,7 @@ function renderShell() {
         <input id="searchInput" type="search" enterkeyhint="search" placeholder="Drink, flavor, price, dish…" autocomplete="off" />
         <kbd ${state.shortcuts ? '' : 'hidden'}>/</kbd>
       </form>
+      <button id="questionGuideJump" type="button" class="text-button question-guide-jump" data-action="open-question-guide" aria-controls="searchQuestionHelp" aria-expanded="false" hidden disabled>Question examples ↓</button>
 
       <nav class="masthead__actions" aria-label="Library actions">
         <button class="icon-button hide-mobile" id="mastheadDiscover" data-action="random" title="Open a random profile" aria-label="Open a random profile">${icon('shuffle')}</button>
@@ -1318,7 +1319,7 @@ function bindEvents() {
   });
 
   const questionGuide=document.getElementById('searchQuestionHelp');
-  questionGuide.addEventListener('toggle',()=>{if(!questionGuide.open)clearQuestionGuideReturn();});
+  questionGuide.addEventListener('toggle',()=>{if(!questionGuide.open){clearQuestionGuideReturn();finishMastheadQuestionGuide(questionGuide.contains(document.activeElement));}syncMastheadQuestionGuide();});
   const examplePanel=document.getElementById('dishExamples');
   examplePanel.addEventListener('toggle',()=>{
     if(examplePanel.open)return;
@@ -1815,6 +1816,7 @@ function handleClick(event) {
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section,...(target.day?{day:target.day}:{})}});renderAll();focusSearchResults();return;
   }
+  if(action==='open-question-guide'){openMastheadQuestionGuide(actionTarget);return;}
   if(action==='search-question-return'){returnToQuestionGuideTopic(actionTarget);return;}
   if(action==='search-question-group'||action==='search-question-subtopic'||action==='search-question-close'){
     const help=document.querySelector('#searchQuestionHelp');
@@ -1822,7 +1824,8 @@ function handleClick(event) {
     if(action==='search-question-close'){
       if(actionTarget!==help.querySelector('[data-action="search-question-close"]'))return;
       clearQuestionGuideReturn();help.open=false;
-      const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+      if(finishMastheadQuestionGuide(true)){syncMastheadQuestionGuide();checkpointCollectionPosition();return;}
+      const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});syncMastheadQuestionGuide();checkpointCollectionPosition();return;
     }
     if(action==='search-question-subtopic'){
       const index=Number(actionTarget.dataset.subtopic),sub=DRINK_QUESTION_SUBTOPICS[index],button=help.querySelectorAll('[data-action="search-question-subtopic"]')[index];
@@ -1860,7 +1863,7 @@ function handleClick(event) {
   if(action==='search-question-example'){
     const help=document.querySelector('#searchQuestionHelp'),index=Number(actionTarget.dataset.example),words=SEARCH_QUESTION_EXAMPLES[index];
     if(!programReferenceChooserAllowed()||!help.open||help.hidden||!help.contains(actionTarget)||!actionTarget.isConnected||actionTarget.disabled||!Number.isInteger(index)||!words||actionTarget.textContent!==words)return;
-    clearQuestionGuideReturn();help.open=false;elements.searchInput.value=words;
+    clearQuestionGuideReturn();mastheadQuestionGuideRoute='';help.open=false;elements.searchInput.value=words;
     document.querySelector('#librarySearch').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));return;
   }
   if(action==='open-style-question'){
@@ -13331,6 +13334,31 @@ function returnToQuestionGuideTopic(actionTarget){
   if(marker.subtopic)showQuestionGuideReturn(help.querySelector('#searchQuestionGroup2Jump'),help.querySelector('#searchQuestionGroup2Title'),false,marker.trigger,true);
   marker.trigger.focus({preventScroll:true});marker.trigger.scrollIntoView?.({block:marker.subtopic?'center':'nearest',behavior:'instant'});checkpointCollectionPosition();
 }
+// Only the empty, public home gets a shortcut to the existing examples.
+// The search field keeps its full width and the guide still lives in place.
+let mastheadQuestionGuideRoute='';
+function mastheadQuestionGuideEligible(){
+  return programReferenceChooserAllowed()&&Object.entries(FILTER_DEFAULTS).every(([key,value])=>state[key]===value);
+}
+function syncMastheadQuestionGuide(){
+  const button=document.querySelector('#questionGuideJump'),help=document.querySelector('#searchQuestionHelp'),show=mastheadQuestionGuideEligible();
+  if(!show&&button===document.activeElement)elements.searchInput.focus({preventScroll:true});
+  if(!show||mastheadQuestionGuideRoute&&mastheadQuestionGuideRoute!==location.pathname+location.search)mastheadQuestionGuideRoute='';
+  button.hidden=button.disabled=!show;button.setAttribute('aria-expanded',String(show&&help.open));
+}
+function openMastheadQuestionGuide(actionTarget){
+  const button=document.querySelector('#questionGuideJump'),help=document.querySelector('#searchQuestionHelp');
+  if(actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||!mastheadQuestionGuideEligible()||help.hidden)return;
+  mastheadQuestionGuideRoute=location.pathname+location.search;help.open=true;syncMastheadQuestionGuide();
+  const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();
+}
+function finishMastheadQuestionGuide(returnFocus){
+  const route=mastheadQuestionGuideRoute; mastheadQuestionGuideRoute='';
+  if(!returnFocus||!route||route!==location.pathname+location.search||!mastheadQuestionGuideEligible())return false;
+  const button=document.querySelector('#questionGuideJump');
+  if(button.hidden||button.disabled)return false;
+  button.focus({preventScroll:true});button.scrollIntoView?.({block:'center',behavior:'instant'});return true;
+}
 function renderSearchQuestionHelp(){
   const help=document.querySelector('#searchQuestionHelp'),show=programReferenceChooserAllowed();
   if(!show&&help.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
@@ -13338,7 +13366,7 @@ function renderSearchQuestionHelp(){
     if(show&&help.open&&document.activeElement===document.querySelector('#searchQuestionReturn'))help.querySelector('summary').focus({preventScroll:true});
     clearQuestionGuideReturn();
   }
-  help.hidden=!show;if(!show)help.open=false;
+  help.hidden=!show;if(!show)help.open=false;syncMastheadQuestionGuide();
 }
 // Give a complete, dated single-rate answer at a glance rather than
 // requiring the source panel for every routine lookup. Multiple placements
