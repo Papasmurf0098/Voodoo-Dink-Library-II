@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1952;
+const APP_REVISION = 1953;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -5461,6 +5461,13 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
   if(migratedCheckpoint)saveStudyCheckpoints();
   return changedPracticeSources;
 }
+// Keep the same study controls and exact eligibility rules without writing
+// unchanged reflected attributes on every selection render.
+function setStudyControlState(button,{disabled,hidden,title}){
+  if(disabled!==undefined&&button.disabled!==disabled)button.disabled=disabled;
+  if(hidden!==undefined&&button.hidden!==hidden)button.hidden=hidden;
+  if(title!==undefined&&button.title!==title)button.title=title;
+}
 function updateLocalDishStudyButton(mode,pool){
   const dishPriceButton=studyLabelButton('study-start-'+mode);
   const disabled=!pool.length,hidden=disabled||Boolean(studyRound);
@@ -5493,9 +5500,8 @@ function showChangedStudySources(changedPracticeSources){
 function updateSourcedStrengthStudyButton(){
   const button=studyLabelButton('study-start-strength-source'),all=availableStudySelections.strength,source=availableStudySelections['strength-source'];
   const paused=source&&pausedStudyRounds.get(currentStudyCheckpointSlot('strength-source',source.key));
-  button.disabled=!(source?.count&&(namedStrengthStudyPair()||source.count<(all?.count||0)||paused?.key===source.key));
-  button.hidden=button.disabled||Boolean(studyRound);
-  button.title=namedStrengthStudyPair()?'Practice only the explicitly sourced unit for both exact products':'Recall only product references with explicitly matching numeric source support';
+  const disabled=!(source?.count&&(namedStrengthStudyPair()||source.count<(all?.count||0)||paused?.key===source.key));
+  setStudyControlState(button,{disabled,hidden:disabled||Boolean(studyRound),title:namedStrengthStudyPair()?'Practice only the explicitly sourced unit for both exact products':'Recall only product references with explicitly matching numeric source support'});
 }
 function syncStudySelection(results,navigationCounts) {
   const strengths=referenceStrengthStudyPool(results);
@@ -5507,30 +5513,24 @@ function syncStudySelection(results,navigationCounts) {
   const button = studyLabelButton('study-start');
   const buildButton = studyLabelButton('study-start-build');
   const pairingButton = studyLabelButton('study-start-pairing');
-  button.disabled = !(referencePracticeSelected()?pools.reference:pools.tasting).length;
-  pairingButton.disabled = !pools.pairing.length;
-  pairingButton.hidden = !pools.pairing.length || Boolean(studyRound);
-  pairingButton.title = namedPairingStudyPair()&&pools.pairing.length===2?'Practice both reviewed pairing reasons for the named dish':'Recall editorial pairing reasons and caveats for this dish';
-  buildButton.disabled = !pools.build.length;
-  buildButton.hidden = !pools.build.length || Boolean(studyRound);
+  const roundActive=Boolean(studyRound);
+  const availability=(control,disabled,title)=>setStudyControlState(control,{disabled,hidden:disabled||roundActive,title});
+  setStudyControlState(button,{disabled:!(referencePracticeSelected()?pools.reference:pools.tasting).length});
+  availability(pairingButton,!pools.pairing.length,namedPairingStudyPair()&&pools.pairing.length===2?'Practice both reviewed pairing reasons for the named dish':'Recall editorial pairing reasons and caveats for this dish');
+  availability(buildButton,!pools.build.length);
   const buildFieldButton=studyLabelButton('study-start-build-field');
-  buildFieldButton.disabled=!pools['build-field'].length;buildFieldButton.hidden=buildFieldButton.disabled||Boolean(studyRound);
-  buildFieldButton.title=namedOriginalFieldStudyPair()&&pools['build-field'].length===2?'Practice only the requested field from the two exact original sources':'Practice only the selected original training field; full builds remain separate';
-  const recordedButton=studyLabelButton('study-start-recorded-ingredients');recordedButton.disabled=!pools['recorded-ingredients'].length;recordedButton.hidden=recordedButton.disabled||Boolean(studyRound);recordedButton.title='Recall the recorded ingredient lists in this selection, not the current recipe or allergens';
+  availability(buildFieldButton,!pools['build-field'].length,namedOriginalFieldStudyPair()&&pools['build-field'].length===2?'Practice only the requested field from the two exact original sources':'Practice only the selected original training field; full builds remain separate');
+  const recordedButton=studyLabelButton('study-start-recorded-ingredients');
+  availability(recordedButton,!pools['recorded-ingredients'].length,'Recall the recorded ingredient lists in this selection, not the current recipe or allergens');
   const termsButton=studyLabelButton('study-start-terms');
   const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish||state.menuSection);
-  termsButton.disabled=!pools.terms.length||!termContext;
-  termsButton.hidden=termsButton.disabled||Boolean(studyRound);
-  termsButton.title='Recall sourced ingredient and technique terms in these profiles';
+  availability(termsButton,!pools.terms.length||!termContext,'Recall sourced ingredient and technique terms in these profiles');
   const productButton=studyLabelButton('study-start-products');
-  productButton.disabled=!pools.products.length||!termContext;
-  productButton.hidden=productButton.disabled||Boolean(studyRound);
-  productButton.title='Recall named ingredient product references in this selection';
+  availability(productButton,!pools.products.length||!termContext,'Recall named ingredient product references in this selection');
   const priceButton=studyLabelButton('study-start-price');
-  priceButton.disabled=!pools.price.length;priceButton.hidden=priceButton.disabled||Boolean(studyRound);
-  priceButton.title = namedPriceStudyPair()&&pools.price.length===2?'Practice the two exact prices for one shared regular placement':'Recall dated published menu price references within this exact selection';
-  const strengthButton=studyLabelButton('study-start-strength');strengthButton.disabled=!pools.strength.length;strengthButton.hidden=strengthButton.disabled||Boolean(studyRound);
-  strengthButton.title='Recall numeric product references only, not measured venue pours';
+  availability(priceButton,!pools.price.length,namedPriceStudyPair()&&pools.price.length===2?'Practice the two exact prices for one shared regular placement':'Recall dated published menu price references within this exact selection');
+  const strengthButton=studyLabelButton('study-start-strength');
+  availability(strengthButton,!pools.strength.length,'Recall numeric product references only, not measured venue pours');
   updateSourcedStrengthStudyButton();
   updateLocalDishStudyButton('dish-price',pools['dish-price']);
   updateLocalDishStudyButton('dish-details',pools['dish-details']);
@@ -5539,8 +5539,8 @@ function syncStudySelection(results,navigationCounts) {
   refreshStudyLabels();
   placeNamedStudyAction(pools);
   placeNamedMealPracticeActions(foodProgramQueryProspect());
-  button.title = referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
-  buildButton.title = 'Practice up to ten exact original training sheets from these results';
+  setStudyControlState(button,{title:referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results'});
+  setStudyControlState(buildButton,{title:'Practice up to ten exact original training sheets from these results'});
 }
 // A named round inspection is an explicit detour, not a new practice
 // request. After a same-tab reload, recover only the exact revealed card
@@ -7371,7 +7371,7 @@ function tablePairingCardMarkup(entry,first,second,primary,secondary){
 function refreshTableStudyControl(results,show=true){
   const button=document.getElementById('tablePairing').querySelector('[data-action="study-start-table-pairing"]');
   const hadFocus=document.activeElement===button;
-  if(studyRound){button.hidden=true;button.disabled=true;return;}
+  if(studyRound){setStudyControlState(button,{hidden:true,disabled:true});return;}
   const pool=show?tablePairingStudyPool(results):[];
   const key=studySelectionKey(pool,'table-pairing');
   availableStudySelections['table-pairing']={count:pool.length,key};
@@ -7386,7 +7386,7 @@ function refreshTableStudyControl(results,show=true){
       notice.hidden=false;
     }
   }
-  button.hidden=!pool.length;button.disabled=!pool.length;
+  setStudyControlState(button,{hidden:!pool.length,disabled:!pool.length});
   if(hadFocus&&button.hidden){
     const panel=document.querySelector('#tablePairing'),select=panel.querySelector('#tablePairingSelect');
     const target=panel.hidden?elements.resultCount:panel.open&&!select.disabled?select:panel.querySelector('summary');
