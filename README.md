@@ -20,7 +20,6 @@ npm run check
 git diff --check
 cmp data/drinks.json drinks.json
 ```
-
 CI22/NY,24/UTC;4 shards/zone. [QA](tests/browser/layout.html)
 `data/`; PDFs `assets/build-sheets/`.
 No DOCX rebuilds; keep provenance/IDs/links/catalog.
