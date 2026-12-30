@@ -783,8 +783,8 @@ function renderShell() {
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
               <button id="tableSeparateFirstPriceJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-first-price" aria-describedby="tableSeparateRegularPriceScope" hidden disabled>First recorded price ↓</button>
-              <p id="tableSeparateCopyCoverage" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
               <button id="tableSeparateCopyGapJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-copy-gap-jump" aria-describedby="tableSeparateCopyCoverage" hidden disabled>Inspect first source gap ↓</button>
+              <p id="tableSeparateCopyCoverage" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
               <div id="tableSeparateCopyHost" class="pairing-shortlist-copy" hidden>
                 <button id="tableSeparateCopy" type="button" class="text-button" data-action="copy-separate-options" aria-controls="tableSeparateCopyFallback" aria-describedby="tableSeparateScope" aria-expanded="false" hidden disabled>Copy separate reviewed options</button>
                 <div id="tableSeparateCopyFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateCopyText">Separate reviewed options · select to copy</label><textarea id="tableSeparateCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-separate-options-copy">Hide text</button></div>
@@ -6994,7 +6994,7 @@ function separateCopyGapInfo(coverage){
   ]:[],missing=fields.find(([kind])=>gaps[kind]);
   if(!missing)return null;
   const choice=coverage.first?.[missing[0]];if(!choice)return null;
-  return {choice,key:JSON.stringify([coverage.previewKey,missing[0],choice.drink,choice.dish]),message:(coverage.total-gaps[missing[0]])+' of '+coverage.total+' matching options have '+missing[1]+'. Complete separate copy withheld; inspect the reviewed choices. Not evidence of venue availability.'};
+  return {choice,count:gaps[missing[0]],key:JSON.stringify([coverage.previewKey,missing[0],choice.drink,choice.dish,gaps[missing[0]]]),message:(coverage.total-gaps[missing[0]])+' of '+coverage.total+' matching options have '+missing[1]+'. Complete separate copy withheld; inspect the reviewed choices. Not evidence of venue availability.'};
 }
 function separateCopyGapCard(gap){
   return gap&&[...document.querySelectorAll('#tableSeparateOptions .table-separate-open')].find(node=>node.dataset.drinkId===gap.choice.drink&&node.dataset.separateDish===gap.choice.dish);
@@ -7032,7 +7032,7 @@ function renderSeparateOptionsCopy(prospect){
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;
   if(!gap&&jump===document.activeElement)document.querySelector('#tablePairingSeparateNonalcoholic summary').focus({preventScroll:true});
   jump.hidden=jump.disabled=!gap;jump.dataset.scopeKey=gap?.key||'';jump.dataset.gapDrink=gap?.choice.drink||'';jump.dataset.gapDish=gap?.choice.dish||'';
-  if(gap)jump.setAttribute('aria-label','Inspect first source gap · '+gap.choice.name+' for '+gap.choice.dishName+' ↓');else jump.removeAttribute('aria-label');
+  if(gap){const label=gap.count===1?'Inspect source gap':'Inspect first of '+gap.count+' source gaps';if(jump.textContent!==label+' ↓')jump.textContent=label+' ↓';jump.setAttribute('aria-label',label+' · '+gap.choice.name+' for '+gap.choice.dishName+' ↓');}else jump.removeAttribute('aria-label');
   refreshSeparateCopyGapReturn(gap);
   const focused=host.contains(document.activeElement);
   if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});if(focused)(selected?button:document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
