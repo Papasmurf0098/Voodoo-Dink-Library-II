@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1958;
+const APP_REVISION = 1959;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -368,7 +368,7 @@ let renderedDeckQuery = null;
 let regularPriceScanScope = '';
 let renderedEmptyMarkup = null;
 let renderedPriceNoticeSignature=null;
-let priceMatchesNavigation=null,priceMatchesReturnActive=false;
+let priceMatchesNavigation=null,priceMatchesReturnActive=false,renderedPriceMatchGlanceMarkup='';
 let renderedLoadMoreMarkup = null;
 
 boot();
@@ -920,6 +920,7 @@ function renderShell() {
 
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
+          <div id="priceMatchGlance" class="price-match-glance" hidden></div>
           <button type="button" id="priceMatchesJump" class="text-button dish-kids-jump" data-action="jump-price-matches" aria-controls="catalogDeck" aria-describedby="drinkPriceLookupSummary" hidden disabled>View price matches ↓</button>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
             <h3 id="dailyDrinkReferenceTitle" tabindex="-1">Published beverage program reference</h3>
@@ -4135,18 +4136,30 @@ function priceMatchesTarget(){
   return open;
 }
 function refreshPriceMatchesNavigation(){
-  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn');if(!jump||!back)return;
+  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),glance=document.querySelector('#priceMatchGlance');if(!jump||!back||!glance)return;
   const target=priceMatchesTarget(),show=Boolean(target);if(!show)priceMatchesReturnActive=false;
   if(!show&&(document.activeElement===jump||document.activeElement===back)&&!state.selectedId&&!studyRound)elements.resultCount.focus({preventScroll:true});
   if(jump.hidden===show)jump.hidden=!show;if(jump.disabled===show)jump.disabled=!show;
+  const glanceMarkup=show?priceMatchesNavigation.glanceMarkup:'';if(glance.hidden===Boolean(glanceMarkup))glance.hidden=!glanceMarkup;if(renderedPriceMatchGlanceMarkup!==glanceMarkup){glance.innerHTML=glanceMarkup;renderedPriceMatchGlanceMarkup=glanceMarkup;}
   const showBack=show&&priceMatchesReturnActive;
   if(show&&!showBack&&document.activeElement===back)jump.focus({preventScroll:true});
   if(back.hidden===showBack)back.hidden=!showBack;if(back.disabled===showBack)back.disabled=!showBack;
   if(show){const count=priceMatchesNavigation.count,label='View '+count+' price '+(count===1?'match':'matches')+' ↓';if(jump.textContent!==label)jump.textContent=label;}
 }
+// Give only a complete tiny answer: no omitted profiles, no choice of a
+// representative rate from multiple matching placements, no mixed dates.
+function priceMatchesGlanceMarkup(visible,count,price){
+  if(count<1||count>2||visible.length!==count)return '';
+  const rows=visible.map(entry=>({entry,rates:matchingRegularDrinkPriceRates(entry,price,state.menuSection)}));
+  if(rows.some(row=>row.rates.length!==1||!comparableRegularRate(row.rates[0])))return '';
+  const first=rows[0].rates[0];
+  if(rows.some(row=>row.rates[0].checkedAt!==first.checkedAt||row.rates[0].sourceUrl!==first.sourceUrl))return '';
+  const subject=regularPriceSubjectNote(price);
+  return '<ul>'+rows.map(({entry,rates:[rate]})=>'<li>'+escapeHtml(entry.name)+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular'+(rate.window?' · '+rate.window:''))+'</li>').join('')+'</ul><p>Recorded regular prices · checked '+escapeHtml(first.checkedAt)+'; confirm current price, unit and service.</p>'+(subject?'<p>'+escapeHtml(subject)+'</p>':'');
+}
 function syncPriceMatchesNavigation(visible,count,price){
   const entry=visible[0],eligible=entry&&count&&!state.dish&&!state.pendingDish&&price&&price.kind!=='overview'&&price.valid!==false&&matchingRegularDrinkPriceRates(entry,price,state.menuSection).length;
-  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count}:null;
+  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count,glanceMarkup:priceMatchesGlanceMarkup(visible,count,price)}:null;
   if(!next||!priceMatchesNavigation||next.route!==priceMatchesNavigation.route||next.query!==priceMatchesNavigation.query||next.id!==priceMatchesNavigation.id)priceMatchesReturnActive=false;
   priceMatchesNavigation=next;refreshPriceMatchesNavigation();
 }
