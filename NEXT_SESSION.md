@@ -61,3 +61,4 @@ PR309:[1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1514](audits/price-tasting-1514.md).
 1966 [QA](audits/release-1966.md)
 Candidate 1967
+Candidate 1968
