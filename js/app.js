@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1961;
+const APP_REVISION = 1966;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -368,7 +368,7 @@ let renderedDeckQuery = null;
 let regularPriceScanScope = '';
 let renderedEmptyMarkup = null;
 let renderedPriceNoticeSignature=null;
-let priceMatchesNavigation=null,priceMatchesReturnActive=false,renderedPriceMatchGlanceMarkup='';
+let priceMatchesNavigation=null,priceMatchesReturnActive=false,renderedPriceMatchGlanceMarkup='',renderedPriceMatchGlanceNotesMarkup='';
 let renderedLoadMoreMarkup = null;
 
 boot();
@@ -922,6 +922,7 @@ function renderShell() {
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
           <div id="priceMatchGlance" class="price-match-glance" hidden></div>
           <button type="button" id="priceMatchesJump" class="text-button dish-kids-jump" data-action="jump-price-matches" aria-controls="catalogDeck" aria-describedby="drinkPriceLookupSummary" hidden disabled>View price matches ↓</button>
+          <div id="priceMatchGlanceNotes" class="price-match-glance-notes" hidden></div>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
             <h3 id="dailyDrinkReferenceTitle" tabindex="-1">Published beverage program reference</h3>
             <p id="dailyDrinkReferenceWindow" class="program-reference-window" hidden></p>
@@ -2879,10 +2880,10 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
-  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training','copy-comparison-reference','copy-profile-label-checklist'].includes(action)){
-    copyPublicProfileReference(actionTarget,action==='copy-profile-label-checklist'?'label':action==='copy-comparison-reference'?'comparison':action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
-  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy','close-comparison-reference-copy','close-profile-label-checklist'].includes(action)){
-    const kind=action==='close-profile-label-checklist'?'label':action==='close-comparison-reference-copy'?'comparison':action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
+  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training','copy-comparison-reference','copy-profile-label-checklist','copy-price-taste-reference'].includes(action)){
+    copyPublicProfileReference(actionTarget,action==='copy-price-taste-reference'?'price-taste':action==='copy-profile-label-checklist'?'label':action==='copy-comparison-reference'?'comparison':action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
+  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy','close-comparison-reference-copy','close-profile-label-checklist','close-price-taste-copy'].includes(action)){
+    const kind=action==='close-price-taste-copy'?'price-taste':action==='close-profile-label-checklist'?'label':action==='close-comparison-reference-copy'?'comparison':action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="'+action+'"]')||fallback.hidden||!button?.isConnected)return;
     ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if(action==='copy-pairing-reference'){
@@ -4141,11 +4142,14 @@ function priceMatchesTarget(){
   return open;
 }
 function refreshPriceMatchesNavigation(){
-  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),glance=document.querySelector('#priceMatchGlance');if(!jump||!back||!glance)return;
+  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),glance=document.querySelector('#priceMatchGlance'),notes=document.querySelector('#priceMatchGlanceNotes');if(!jump||!back||!glance||!notes)return;
   const target=priceMatchesTarget(),show=Boolean(target);if(!show)priceMatchesReturnActive=false;
   if(!show&&(document.activeElement===jump||document.activeElement===back)&&!state.selectedId&&!studyRound)elements.resultCount.focus({preventScroll:true});
   if(jump.hidden===show)jump.hidden=!show;if(jump.disabled===show)jump.disabled=!show;
-  const glanceMarkup=show?priceMatchesNavigation.glanceMarkup:'';if(glance.hidden===Boolean(glanceMarkup))glance.hidden=!glanceMarkup;if(renderedPriceMatchGlanceMarkup!==glanceMarkup){
+  const glanceMarkup=show?priceMatchesNavigation.glanceMarkup:'',notesMarkup=show?priceMatchesNavigation.glanceNotesMarkup:'';
+  if(notes.hidden===Boolean(notesMarkup))notes.hidden=!notesMarkup;
+  if(renderedPriceMatchGlanceNotesMarkup!==notesMarkup){notes.innerHTML=notesMarkup;renderedPriceMatchGlanceNotesMarkup=notesMarkup;}
+  if(glance.hidden===Boolean(glanceMarkup))glance.hidden=!glanceMarkup;if(renderedPriceMatchGlanceMarkup!==glanceMarkup){
     const focused=glance.contains(document.activeElement),id=focused?document.activeElement.dataset.drinkId:'';
     glance.innerHTML=glanceMarkup;renderedPriceMatchGlanceMarkup=glanceMarkup;
     if(focused&&!state.selectedId&&!studyRound){const next=priceGlanceControl(id);(next||elements.resultCount).focus({preventScroll:true});}
@@ -4167,16 +4171,24 @@ function priceMatchesGlanceRows(visible,count,price){
 }
 function priceMatchesGlanceMarkup(rows,price){
   if(!rows.length)return '';
-  const first=rows[0].rates[0],subject=regularPriceSubjectNote(price);
+  const subject=regularPriceSubjectNote(price);
   return '<ul>'+rows.map(({entry,rates:[rate]})=>{
     const tail=(comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular'+(rate.window?' · '+rate.window:'');
     return '<li><button type="button" class="text-button price-glance-open" data-action="open-price-glance-profile" data-drink-id="'+escapeAttribute(entry.id)+'" aria-label="'+escapeAttribute('Open '+entry.name+' · '+rate.rate+tail+' · price evidence')+'" aria-describedby="priceMatchGlanceScope'+(subject?' priceMatchGlanceSubject':'')+'"><span>'+escapeHtml(entry.name)+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml(tail)+'</span></button></li>';
-  }).join('')+'</ul><p id="priceMatchGlanceScope">Recorded regular prices · checked '+escapeHtml(first.checkedAt)+'; confirm current price, unit and service.</p>'+(subject?'<p id="priceMatchGlanceSubject">'+escapeHtml(subject)+'</p>':'');
+  }).join('')+'</ul>';
+}
+// Keep the optional full-card shortcut immediately after the complete
+// answer rows. The full, unchanged scope is still visible directly next
+// and described by each row, so large text does not strand that shortcut.
+function priceMatchesGlanceNotesMarkup(rows,price){
+  if(!rows.length)return '';
+  const first=rows[0].rates[0],subject=regularPriceSubjectNote(price);
+  return '<p id="priceMatchGlanceScope">Recorded regular prices · checked '+escapeHtml(first.checkedAt)+'; confirm current price, unit and service.</p>'+(subject?'<p id="priceMatchGlanceSubject">'+escapeHtml(subject)+'</p>':'');
 }
 function syncPriceMatchesNavigation(visible,count,price){
   const entry=visible[0],eligible=entry&&count&&!state.dish&&!state.pendingDish&&price&&price.kind!=='overview'&&price.valid!==false&&matchingRegularDrinkPriceRates(entry,price,state.menuSection).length;
   const glance=eligible?priceMatchesGlanceRows(visible,count,price):[];
-  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count,glanceMarkup:priceMatchesGlanceMarkup(glance,price),glanceIds:glance.map(row=>row.entry.id)}:null;
+  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count,glanceMarkup:priceMatchesGlanceMarkup(glance,price),glanceNotesMarkup:priceMatchesGlanceNotesMarkup(glance,price),glanceIds:glance.map(row=>row.entry.id)}:null;
   if(!next||!priceMatchesNavigation||next.route!==priceMatchesNavigation.route||next.query!==priceMatchesNavigation.query||next.id!==priceMatchesNavigation.id)priceMatchesReturnActive=false;
   priceMatchesNavigation=next;refreshPriceMatchesNavigation();
 }
@@ -4184,7 +4196,7 @@ function priceGlanceControl(id){
   const nav=priceMatchesNavigation,host=document.querySelector('#priceMatchGlance');
   if(!priceMatchesTarget()||!nav.glanceIds.includes(id)||host.hidden||nav.glanceIds.length!==renderedCardIds.length||nav.glanceIds.some((value,i)=>value!==renderedCardIds[i]))return null;
   const rows=priceMatchesGlanceRows(nav.glanceIds.map(value=>state.entries.find(entry=>entry.id===value)).filter(Boolean),nav.count,activeRegularDrinkPriceQuery());
-  if(priceMatchesGlanceMarkup(rows,activeRegularDrinkPriceQuery())!==nav.glanceMarkup)return null;
+  if(priceMatchesGlanceMarkup(rows,activeRegularDrinkPriceQuery())!==nav.glanceMarkup||priceMatchesGlanceNotesMarkup(rows,activeRegularDrinkPriceQuery())!==nav.glanceNotesMarkup)return null;
   const button=host.querySelectorAll('.price-glance-open')[nav.glanceIds.indexOf(id)];
   return button?.dataset.drinkId===id&&!button.disabled&&!button.closest('[hidden],[inert]')?button:null;
 }
@@ -8894,7 +8906,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
     if(elements.profilePanel.contains(document.activeElement)&&document.activeElement.closest?.('#profileAdditionalExplore'))return;
-    if((['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText','comparisonReferenceCopyText','comparisonPairingCopyText'].includes(document.activeElement?.id)||document.activeElement?.matches('.pairing-copy-fallback textarea'))&&!document.activeElement.closest('[hidden]'))return;
+    if((['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText','comparisonReferenceCopyText','comparisonPairingCopyText','priceTasteCopyText'].includes(document.activeElement?.id)||document.activeElement?.matches('.pairing-copy-fallback textarea'))&&!document.activeElement.closest('[hidden]'))return;
     // A fast explicit comparison action can happen before the first
     // animation frame. Never let the older landing target steal its focus
     // (or silently replace its freshly checkpointed reading position).
@@ -9794,9 +9806,29 @@ function formatOriginalTrainingText(entry,sheet){
     ...(sheet.note?['Training scope: '+sheet.note]:[]),...(contrast?['Separate menu context (checked '+contrast.checkedAt+'): '+contrast.menu,contrast.confirm]:[]),
     'Original source PDF: '+new URL(sheet.href,profile).href,'Profile reference: '+profile].join('\n');
 }
+// Export only the affirmative stage rows and exact matching regular
+// published placements from the current collection question. The current
+// search wording, dish choices, extras, promotions and study data stay local.
+function formatProfilePriceTasteReference(entry){
+  const price=activeRegularDrinkPriceQuery();
+  if(!entry||studyRound||state.dish||state.pendingDish||!price?.tastingStage||price.kind==='overview'||price.valid===false)return '';
+  const rates=matchingRegularDrinkPriceRates(entry,price,state.menuSection),rows=priceTastingRows(entry,price);
+  if(!rates.length||!rows.length||rates.some(rate=>!rate.checkedAt||!safeUrl(rate.sourceUrl)))return '';
+  const context=pricedTastingEvidenceContext(entry,price.tastingStage);
+  return [entry.name,'Matching recorded regular prices (not a current quote):',
+    ...rates.map(rate=>'• '+rate.rate+(/^\$[0-9]+(?:\.[0-9]+)?$/.test(rate.rate)?' (unit not stated)':'')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular'+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt),
+    ...[...new Set(rates.map(rate=>safeUrl(rate.sourceUrl)))].map(url=>'Menu price source: '+url),
+    context.label+' · exact '+price.tastingStage+' phrase'+(context.scope?' · '+context.scope:''),
+    ...rows.map(row=>'• '+row.field+': '+row.line),
+    'Separate recorded price and tasting references; not verified venue taste or ingredients. Confirm current price, unit, service, bottle or recipe.',
+    'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
+}
+function profilePriceTasteCopyMarkup(entry){
+  return formatProfilePriceTasteReference(entry)?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-price-taste-reference" aria-controls="priceTasteCopyFallback" aria-expanded="false">Copy matching price and tasting</button><div id="priceTasteCopyFallback" hidden><label for="priceTasteCopyText">Matching price and tasting · select to copy</label><textarea id="priceTasteCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-price-taste-copy">Hide text</button></div></div>':'';
+}
 function profileCopyControls(kind){
-  const ingredient=kind==='ingredients',training=kind==='training',comparison=kind==='comparison',labelCheck=kind==='label',prefix=labelCheck?'profileLabel':comparison?'comparisonReference':training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
-  return {button:elements.profilePanel.querySelector('[data-action="'+(labelCheck?'copy-profile-label-checklist':comparison?'copy-comparison-reference':training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:labelCheck?'Label checklist':comparison?'Comparison references':training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training,comparison,labelCheck};
+  const ingredient=kind==='ingredients',training=kind==='training',comparison=kind==='comparison',labelCheck=kind==='label',priceTaste=kind==='price-taste',prefix=priceTaste?'priceTaste':labelCheck?'profileLabel':comparison?'comparisonReference':training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
+  return {button:elements.profilePanel.querySelector('[data-action="'+(priceTaste?'copy-price-taste-reference':labelCheck?'copy-profile-label-checklist':comparison?'copy-comparison-reference':training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:priceTaste?'Matching price and tasting':labelCheck?'Label checklist':comparison?'Comparison references':training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training,comparison,labelCheck,priceTaste};
 }
 function clearProfileCopyFallback({button,fallback}){
   if(fallback){fallback.hidden=true;fallback.querySelector('textarea').value='';}
@@ -9806,7 +9838,7 @@ function pairingCopyControls(group){
   return {button:group?.querySelector('[data-action="copy-pairing-reference"]'),fallback:group?.querySelector('.pairing-copy-fallback')};
 }
 function clearAllProfileCopyFallbacks(){
-  for(const copyKind of ['service','ingredients','training','comparison','label'])clearProfileCopyFallback(profileCopyControls(copyKind));
+  for(const copyKind of ['service','ingredients','training','comparison','label','price-taste'])clearProfileCopyFallback(profileCopyControls(copyKind));
   clearProfileCopyFallback(comparisonPairingCopyControls());clearProfileCopyFallback(relatedPairingCopyControls());
   for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
 }
@@ -9934,14 +9966,15 @@ async function copyPublicPairingReference(actionTarget){
   catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the pairing reference');}
 }
 async function copyPublicProfileReference(actionTarget,kind){
-  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training,comparison,labelCheck}=controls,sheet=training&&entry?getBuildSheet(entry):null;
+  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training,comparison,labelCheck,priceTaste}=controls,sheet=training&&entry?getBuildSheet(entry):null;
   const output=comparison?elements.profilePanel.querySelector('#compareOutput'):null,right=comparison?state.entries.find(item=>item.id===output?.dataset.compareId):null;
   const validPair=()=>!comparison||Boolean(right&&right.id!==entry?.id&&output?.isConnected&&!output.hidden&&output.dataset.compareId===right.id);
   const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
-  if(!entry||studyRound||labelCheck&&!needsLabelCheck(entry)||!validPair()||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
-  const attempt=++serviceBriefCopySequence,text=labelCheck?formatLabelChecklist([entry],'profile'):comparison?formatComparisonServiceText(entry,right):training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
+  const matchedText=priceTaste&&entry?formatProfilePriceTasteReference(entry):'';
+  if(!entry||studyRound||priceTaste&&!matchedText||labelCheck&&!needsLabelCheck(entry)||!validPair()||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
+  const attempt=++serviceBriefCopySequence,text=priceTaste?matchedText:labelCheck?formatLabelChecklist([entry],'profile'):comparison?formatComparisonServiceText(entry,right):training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
   activeProfileCopyKind=kind;
-  const current=()=>attempt===serviceBriefCopySequence&&visible()&&validPair()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
+  const current=()=>attempt===serviceBriefCopySequence&&visible()&&validPair()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open')&&(!priceTaste||formatProfilePriceTasteReference(entry)===matchedText);
   clearAllProfileCopyFallbacks();
   try{
     await navigator.clipboard.writeText(text);
@@ -12360,9 +12393,9 @@ function profilePriceLookupMarkup(entry){
     ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}${rate.window?' · '+escapeHtml(rate.window):''}</p>`).join('')}
     <small>Checked ${escapeHtml(group.checkedAt)} · Confirm current price, unit and service.</small>
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
+    ${!named&&!namedStudy&&query?.tastingStage?pricedTastingMatchMarkup(entry,query,{profile:true})+profilePriceTasteCopyMarkup(entry):''}
     ${!named&&!namedStudy&&query&&regularPriceSubjectNote(query)?'<p class="dish-lookup-note">'+escapeHtml(regularPriceSubjectNote(query))+'</p>':''}
     ${!named&&!namedStudy&&query?.ingredientWords?ingredientCardMarkup(entry,ingredientEvidenceQuery(query)):''}
-    ${!named&&!namedStudy&&query?.tastingStage?pricedTastingMatchMarkup(entry,query,{profile:true}):''}
     ${!named&&!namedStudy&&query?.ingredientPhrase&&profileIngredientPhraseContext(entry)?ingredientPhraseSourceJumpMarkup()+ingredientPhraseCompareJumpMarkup(entry):''}
     ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileBrunchDailyRate" aria-controls="profileBrunchDailyRate">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;

@@ -1,0 +1,455 @@
+{
+  "revision": 1961,
+  "queries": 15,
+  "allMatched": true,
+  "results": [
+    {
+      "q": "Which beers under $8 have citrus on the palate?",
+      "extra": "",
+      "count": "2 profiles",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "funky-buddha-floridian",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "voodoo-ranger",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Beer family only. Exact recorded Palate phrase: citrus. Recipe or style expectations are labeled; separate price and tasting references, not verified venue taste or ingredients."
+    },
+    {
+      "q": "Which beers under $8?",
+      "extra": "",
+      "count": "13 profiles",
+      "visible": false,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "abita-andygator",
+          "rates": [
+            [
+              "$7 each",
+              "Bottles & Cans",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "abita-purple-haze",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "bud-light",
+          "rates": [
+            [
+              "$7 each",
+              "Bottles & Cans",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which beers under $7?",
+      "extra": "",
+      "count": "0 profiles",
+      "visible": false,
+      "jump": false,
+      "complete": true,
+      "priceFacts": [],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which beers are cheapest?",
+      "extra": "",
+      "count": "13 profiles",
+      "visible": false,
+      "jump": false,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "abita-andygator",
+          "rates": [
+            [
+              "$7 each",
+              "Bottles & Cans",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "abita-purple-haze",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "bud-light",
+          "rates": [
+            [
+              "$7 each",
+              "Bottles & Cans",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which brunch cocktails $18?",
+      "extra": "",
+      "count": "2 profiles",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "endless-bloody-mary",
+          "rates": [
+            [
+              "$18 per person",
+              "Bottomless",
+              "Sat–Sun open–3 PM; 2-hour limit",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "bottomless-mimosa",
+          "rates": [
+            [
+              "$18 per person",
+              "Bottomless",
+              "Sat–Sun open–3 PM; 2-hour limit",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Cocktail family only. Brunch cocktails and bubbles menu section only."
+    },
+    {
+      "q": "Which brunch cocktails at most $11?",
+      "extra": "",
+      "count": "1 profile",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "bellini",
+          "rates": [
+            [
+              "$11",
+              "Bubbles",
+              "Sat–Sun open–3 PM",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Cocktail family only. Brunch cocktails and bubbles menu section only."
+    },
+    {
+      "q": "Which brunch cocktails $80?",
+      "extra": "",
+      "count": "1 profile",
+      "visible": false,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "boujie-mimosa",
+          "rates": [
+            [
+              "$80 (unit not restated)",
+              "Bottomless",
+              "Sat–Sun open–3 PM; 2-hour limit",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which cocktails $16.99 list espresso?",
+      "extra": "",
+      "count": "1 profile",
+      "visible": false,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "turbo-lover-espresso-martini",
+          "rates": [
+            [
+              "$16.99",
+              "Cocktails",
+              "",
+              "2026-12-26"
+            ],
+            [
+              "$16.99",
+              "After-dinner drinks",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which cocktails $16.99 list espresso?",
+      "extra": "&menuSection=cocktails",
+      "count": "1 profile",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "turbo-lover-espresso-martini",
+          "rates": [
+            [
+              "$16.99",
+              "Cocktails",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Cocktail family only. Recorded ingredient words: espresso. Not allergen verification or confirmation of the current recipe."
+    },
+    {
+      "q": "Which non-alcoholic drinks under $7?",
+      "extra": "&family=Water",
+      "count": "2 profiles",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "aqua-panna",
+          "rates": [
+            [
+              "$6.50",
+              "Non-Alcoholic",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "san-pellegrino",
+          "rates": [
+            [
+              "$6.50",
+              "Non-Alcoholic",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe."
+    },
+    {
+      "q": "Which non-alcoholic drinks under $5?",
+      "extra": "",
+      "count": "2 profiles",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "iced-tea",
+          "rates": [
+            [
+              "$4.60",
+              "Non-Alcoholic",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "southern-sweet-tea",
+          "rates": [
+            [
+              "$4.60",
+              "Non-Alcoholic",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe."
+    },
+    {
+      "q": "Which non-alcoholic drinks under $7?",
+      "extra": "&family=Water&menu=not-found",
+      "count": "0 profiles",
+      "visible": false,
+      "jump": false,
+      "complete": true,
+      "priceFacts": [],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which beers under $8 have citrus on the palate?",
+      "extra": "&dish=cornbread",
+      "count": "1 profile",
+      "visible": false,
+      "jump": false,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "funky-buddha-floridian",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which cocktails under $15 have lime on the palate?",
+      "extra": "",
+      "count": "3 profiles",
+      "visible": false,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "blanche-devereaux-vol-3",
+          "rates": [
+            [
+              "$12.99",
+              "Cocktails",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "gris-gris-rita",
+          "rates": [
+            [
+              "$13.99",
+              "Cocktails",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "verdita",
+          "rates": [
+            [
+              "$14.99",
+              "Cocktails",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": null,
+      "subject": null
+    },
+    {
+      "q": "Which beers under $8 have citrus on the palate?",
+      "extra": "&sort=name-desc",
+      "count": "2 profiles",
+      "visible": true,
+      "jump": true,
+      "complete": true,
+      "priceFacts": [
+        {
+          "id": "voodoo-ranger",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "funky-buddha-floridian",
+          "rates": [
+            [
+              "$7 each",
+              "Drafts",
+              "",
+              "2026-12-26"
+            ]
+          ]
+        }
+      ],
+      "scope": "Recorded regular prices · checked 2026-12-26; confirm current price, unit and service.",
+      "subject": "Beer family only. Exact recorded Palate phrase: citrus. Recipe or style expectations are labeled; separate price and tasting references, not verified venue taste or ingredients."
+    }
+  ]
+}
