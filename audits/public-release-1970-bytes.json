@@ -1,0 +1,2002 @@
+{
+  "revision": 1970,
+  "sourceCommit": "cbcb13d9c151cd9d0d1a17dbf86ad43751f337d4",
+  "sourceTree": "8f6bb543db9f47763deb580c02148cbf53882521",
+  "results": [
+    {
+      "path": "BACKLOG.md",
+      "ok": true,
+      "expected": "2f15c6fa3e9819862872ee0b343382c8816ff81078415d6dd1519f58520ec78d",
+      "actual": "2f15c6fa3e9819862872ee0b343382c8816ff81078415d6dd1519f58520ec78d",
+      "bytes": 4110
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1908.md",
+      "ok": true,
+      "expected": "85218166d4f0881cceb3b3ef44ca4c9460390dd7534bec9214026a89afb9a238",
+      "actual": "85218166d4f0881cceb3b3ef44ca4c9460390dd7534bec9214026a89afb9a238",
+      "bytes": 7451
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1912.md",
+      "ok": true,
+      "expected": "97ce2144c404c167f52e546b892c63610514e77c5f11a315ccc4f411067f5b8e",
+      "actual": "97ce2144c404c167f52e546b892c63610514e77c5f11a315ccc4f411067f5b8e",
+      "bytes": 7429
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1918.md",
+      "ok": true,
+      "expected": "8638d55f69f38eec50201bee424c89347096d546ec87bcf6771dc27684526d01",
+      "actual": "8638d55f69f38eec50201bee424c89347096d546ec87bcf6771dc27684526d01",
+      "bytes": 7519
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1921.md",
+      "ok": true,
+      "expected": "9bb31ad1c35b1e92f0c16f591342112da45d574fcef31bcc73dcc10eea30d4b2",
+      "actual": "9bb31ad1c35b1e92f0c16f591342112da45d574fcef31bcc73dcc10eea30d4b2",
+      "bytes": 7428
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1923.md",
+      "ok": true,
+      "expected": "63c2ec76b28f22b8fe7a3a3da242602fcb9f8ef4ef13799197f010e6ff6ccaa0",
+      "actual": "63c2ec76b28f22b8fe7a3a3da242602fcb9f8ef4ef13799197f010e6ff6ccaa0",
+      "bytes": 7409
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1924.md",
+      "ok": true,
+      "expected": "84aa0972a9a26f572fe8dd35787d9ca42599c9d5ac809a6014ea2cec99566738",
+      "actual": "84aa0972a9a26f572fe8dd35787d9ca42599c9d5ac809a6014ea2cec99566738",
+      "bytes": 7429
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1926.md",
+      "ok": true,
+      "expected": "643986a55320f0bc6e94ae8b18e003a644f5d83568e41423bca40abf36278597",
+      "actual": "643986a55320f0bc6e94ae8b18e003a644f5d83568e41423bca40abf36278597",
+      "bytes": 7459
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1931.md",
+      "ok": true,
+      "expected": "aa8c4291f90e245807fcd89d8dae7f114878e2489f1c1a20f5bb07aa65e68482",
+      "actual": "aa8c4291f90e245807fcd89d8dae7f114878e2489f1c1a20f5bb07aa65e68482",
+      "bytes": 7505
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1934.md",
+      "ok": true,
+      "expected": "35b1d3173330342bdd0514d0589954fbf1f1f5d3122b9168beb37d005a3f3578",
+      "actual": "35b1d3173330342bdd0514d0589954fbf1f1f5d3122b9168beb37d005a3f3578",
+      "bytes": 7475
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1937.md",
+      "ok": true,
+      "expected": "1f2888ba2be941513a9e41f336ca4257c7eddff973b1c405ff32cb519de37377",
+      "actual": "1f2888ba2be941513a9e41f336ca4257c7eddff973b1c405ff32cb519de37377",
+      "bytes": 7475
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1941.md",
+      "ok": true,
+      "expected": "85f329bbcb25610c5c916ea97a78a31e06d070f4b99a27f0a43606f9c35b8a66",
+      "actual": "85f329bbcb25610c5c916ea97a78a31e06d070f4b99a27f0a43606f9c35b8a66",
+      "bytes": 7490
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1942.md",
+      "ok": true,
+      "expected": "d5b1222df71329b0c57d158768b6579c75b2b7678fc47203d3c894150156fabf",
+      "actual": "d5b1222df71329b0c57d158768b6579c75b2b7678fc47203d3c894150156fabf",
+      "bytes": 7445
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1945.md",
+      "ok": true,
+      "expected": "903e14f0cb4f799ee2647ec3bdf2387b68f131d59bcd269a83c7db62d8d4c195",
+      "actual": "903e14f0cb4f799ee2647ec3bdf2387b68f131d59bcd269a83c7db62d8d4c195",
+      "bytes": 7475
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1952.md",
+      "ok": true,
+      "expected": "7d76c119a1cbe033d80ed8565785e485adf1f89c6f80a160529f0bf95819cefe",
+      "actual": "7d76c119a1cbe033d80ed8565785e485adf1f89c6f80a160529f0bf95819cefe",
+      "bytes": 7501
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1956.md",
+      "ok": true,
+      "expected": "35331f1d21cedbb0fac03e7a2b859150942625fa8bba5595d01f546771ddcf86",
+      "actual": "35331f1d21cedbb0fac03e7a2b859150942625fa8bba5595d01f546771ddcf86",
+      "bytes": 7480
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1961.md",
+      "ok": true,
+      "expected": "cb9ce1f9ac1f4260b5b942cfdd3a861ab11c01accfd9b5a03e75858fd05d4b0b",
+      "actual": "cb9ce1f9ac1f4260b5b942cfdd3a861ab11c01accfd9b5a03e75858fd05d4b0b",
+      "bytes": 7483
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1966.md",
+      "ok": true,
+      "expected": "04813c5fb3adf6c70292446cf02f2fe1b61cdb7d5d17631f54d17f3bffe1f89a",
+      "actual": "04813c5fb3adf6c70292446cf02f2fe1b61cdb7d5d17631f54d17f3bffe1f89a",
+      "bytes": 7483
+    },
+    {
+      "path": "METRICS.md",
+      "ok": true,
+      "expected": "6531a56f17894eaedac3503cd31c2dfa39ce5a38acc3968ba4d4061afd1e603d",
+      "actual": "6531a56f17894eaedac3503cd31c2dfa39ce5a38acc3968ba4d4061afd1e603d",
+      "bytes": 4099
+    },
+    {
+      "path": "NEXT_SESSION.md",
+      "ok": true,
+      "expected": "1b535bc008efbc736265e11e8f351a6cdeb720b17ac84f555337d316b3622fe0",
+      "actual": "1b535bc008efbc736265e11e8f351a6cdeb720b17ac84f555337d316b3622fe0",
+      "bytes": 7468
+    },
+    {
+      "path": "README.md",
+      "ok": true,
+      "expected": "cbf4b99efd9ce275f4d2106d9e916d87209d5cadee0962536b0ed8e7810ba471",
+      "actual": "cbf4b99efd9ce275f4d2106d9e916d87209d5cadee0962536b0ed8e7810ba471",
+      "bytes": 20491
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "ok": true,
+      "expected": "4f29a6e9fc89418f454b30d9ef9d5c668fa8a5e981196fa0c90564db791c8107",
+      "actual": "4f29a6e9fc89418f454b30d9ef9d5c668fa8a5e981196fa0c90564db791c8107",
+      "bytes": 5831
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1908.md",
+      "ok": true,
+      "expected": "fa642fc253989d405d2b9d234554fd717586ca63111c24c3c12fc9b03c9cb3c8",
+      "actual": "fa642fc253989d405d2b9d234554fd717586ca63111c24c3c12fc9b03c9cb3c8",
+      "bytes": 5249
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1912.md",
+      "ok": true,
+      "expected": "fe777b0a15539e16b0723de27dedcc06894b7933552359b700887c2a6ed62662",
+      "actual": "fe777b0a15539e16b0723de27dedcc06894b7933552359b700887c2a6ed62662",
+      "bytes": 5328
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1918.md",
+      "ok": true,
+      "expected": "fe777b0a15539e16b0723de27dedcc06894b7933552359b700887c2a6ed62662",
+      "actual": "fe777b0a15539e16b0723de27dedcc06894b7933552359b700887c2a6ed62662",
+      "bytes": 5328
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1921.md",
+      "ok": true,
+      "expected": "05d59fafc769d2c8670d5c64d255f050c80d6209ed75530e680e5bb1af0ba374",
+      "actual": "05d59fafc769d2c8670d5c64d255f050c80d6209ed75530e680e5bb1af0ba374",
+      "bytes": 5476
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1923.md",
+      "ok": true,
+      "expected": "db369594a3f5fb3d3544cfc28306213d16529ed1055981a7996eb73e85ae30f5",
+      "actual": "db369594a3f5fb3d3544cfc28306213d16529ed1055981a7996eb73e85ae30f5",
+      "bytes": 5552
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1924.md",
+      "ok": true,
+      "expected": "2af1cd3a26f3fabfd1f678ceb15f1544a6e07ffb35af7521f34ed85ea821441b",
+      "actual": "2af1cd3a26f3fabfd1f678ceb15f1544a6e07ffb35af7521f34ed85ea821441b",
+      "bytes": 5532
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1926.md",
+      "ok": true,
+      "expected": "2af1cd3a26f3fabfd1f678ceb15f1544a6e07ffb35af7521f34ed85ea821441b",
+      "actual": "2af1cd3a26f3fabfd1f678ceb15f1544a6e07ffb35af7521f34ed85ea821441b",
+      "bytes": 5532
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1931.md",
+      "ok": true,
+      "expected": "106c6a9e81a4af17f18ba5f1485bf3233aa27b4884394ac9e74d51d466268252",
+      "actual": "106c6a9e81a4af17f18ba5f1485bf3233aa27b4884394ac9e74d51d466268252",
+      "bytes": 5548
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1934.md",
+      "ok": true,
+      "expected": "989a0f584e3516d270ee30bdc11b5aa82eacb6cd1eb99ef3edbf980e32ed7fe1",
+      "actual": "989a0f584e3516d270ee30bdc11b5aa82eacb6cd1eb99ef3edbf980e32ed7fe1",
+      "bytes": 5578
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1937.md",
+      "ok": true,
+      "expected": "d0ad1fcc13729e56504f43ec24fc3098b7199b96bab8d3ed7974ca5a007b9d1a",
+      "actual": "d0ad1fcc13729e56504f43ec24fc3098b7199b96bab8d3ed7974ca5a007b9d1a",
+      "bytes": 5599
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1941.md",
+      "ok": true,
+      "expected": "49ac1926dcf3d3d2731f609f427b2e11d72539eb266cd40b5e837a409d8bbf51",
+      "actual": "49ac1926dcf3d3d2731f609f427b2e11d72539eb266cd40b5e837a409d8bbf51",
+      "bytes": 5629
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1942.md",
+      "ok": true,
+      "expected": "a284c365ae37a0a27001e23a69994b55b91b5b8cc276d40be0cc5ca594f63adc",
+      "actual": "a284c365ae37a0a27001e23a69994b55b91b5b8cc276d40be0cc5ca594f63adc",
+      "bytes": 5659
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1945.md",
+      "ok": true,
+      "expected": "b755b7a16fbdfbc7e92d5ff109e894a87f78c035bb519f8e4d1c42e0d3cc47cf",
+      "actual": "b755b7a16fbdfbc7e92d5ff109e894a87f78c035bb519f8e4d1c42e0d3cc47cf",
+      "bytes": 5689
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1952.md",
+      "ok": true,
+      "expected": "5b3e0a0f867bbe9c9a1ad4644741da6eee919dcc4a23776e6545cac601a6a60e",
+      "actual": "5b3e0a0f867bbe9c9a1ad4644741da6eee919dcc4a23776e6545cac601a6a60e",
+      "bytes": 5719
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1956.md",
+      "ok": true,
+      "expected": "144338530066b690bcff83af090edd8a8d07c053894d86115ba3efd165878a39",
+      "actual": "144338530066b690bcff83af090edd8a8d07c053894d86115ba3efd165878a39",
+      "bytes": 5749
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1961.md",
+      "ok": true,
+      "expected": "ebd35f11a916922471ba6a72a89fb1503cac40e0c6fb3aca1680ff85a0b431c5",
+      "actual": "ebd35f11a916922471ba6a72a89fb1503cac40e0c6fb3aca1680ff85a0b431c5",
+      "bytes": 5779
+    },
+    {
+      "path": "RELEASE_NOTES_VERIFIED_through-1966.md",
+      "ok": true,
+      "expected": "1c4066744e9999f46e17a60ac3741068ac2a2d377d074c6bb4b64ac5889c5fd8",
+      "actual": "1c4066744e9999f46e17a60ac3741068ac2a2d377d074c6bb4b64ac5889c5fd8",
+      "bytes": 5807
+    },
+    {
+      "path": "assets/build-sheets/black-magic-lemonade.pdf",
+      "ok": true,
+      "expected": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
+      "actual": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
+      "bytes": 504293
+    },
+    {
+      "path": "assets/build-sheets/blanche-devereaux-vol-2.pdf",
+      "ok": true,
+      "expected": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
+      "actual": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
+      "bytes": 549874
+    },
+    {
+      "path": "assets/build-sheets/blanche-devereaux-vol-3.pdf",
+      "ok": true,
+      "expected": "ace00f9f977a9114f8f8bbe1a75cd85e59b29a5813cf90a11ddbc21b192ebe35",
+      "actual": "ace00f9f977a9114f8f8bbe1a75cd85e59b29a5813cf90a11ddbc21b192ebe35",
+      "bytes": 489548
+    },
+    {
+      "path": "assets/build-sheets/bourbon-peach-tea.pdf",
+      "ok": true,
+      "expected": "143909185eb488ff24022a7c32dbf0d77dc31d081dde43369bd2bdddc52407e9",
+      "actual": "143909185eb488ff24022a7c32dbf0d77dc31d081dde43369bd2bdddc52407e9",
+      "bytes": 540849
+    },
+    {
+      "path": "assets/build-sheets/breakfast-old-fashioned.pdf",
+      "ok": true,
+      "expected": "3373ca3482962703b7434aab6c9448e0e28a1652842a5f91a24b9c6d5d472756",
+      "actual": "3373ca3482962703b7434aab6c9448e0e28a1652842a5f91a24b9c6d5d472756",
+      "bytes": 672867
+    },
+    {
+      "path": "assets/build-sheets/depeache-mode.pdf",
+      "ok": true,
+      "expected": "3c6c00757a32d70ae87046ed57c42ef20362f205f4194768518b287c4f836cac",
+      "actual": "3c6c00757a32d70ae87046ed57c42ef20362f205f4194768518b287c4f836cac",
+      "bytes": 515211
+    },
+    {
+      "path": "assets/build-sheets/espresso-old-fashioned.pdf",
+      "ok": true,
+      "expected": "fa32f82e9e94997361c49d964a3772aa8ea46eb4f508c710cdd5cd9872214a0a",
+      "actual": "fa32f82e9e94997361c49d964a3772aa8ea46eb4f508c710cdd5cd9872214a0a",
+      "bytes": 523991
+    },
+    {
+      "path": "assets/build-sheets/fortunate-son.pdf",
+      "ok": true,
+      "expected": "b64cafae5eb57b37987d0dfbac506d4aa5523e3b89914158313799df21ea7e38",
+      "actual": "b64cafae5eb57b37987d0dfbac506d4aa5523e3b89914158313799df21ea7e38",
+      "bytes": 556490
+    },
+    {
+      "path": "assets/build-sheets/frozen-bourbon-milk-punch.pdf",
+      "ok": true,
+      "expected": "536536919d58e29962605609e45e419decbfd227c266d58ff3c351e827fe309e",
+      "actual": "536536919d58e29962605609e45e419decbfd227c266d58ff3c351e827fe309e",
+      "bytes": 521977
+    },
+    {
+      "path": "assets/build-sheets/frozen-hurricane.pdf",
+      "ok": true,
+      "expected": "6825b32ccb61d9f4de7e83bde44066686d078a7328e4fd4fe6f18e7eaea1770b",
+      "actual": "6825b32ccb61d9f4de7e83bde44066686d078a7328e4fd4fe6f18e7eaea1770b",
+      "bytes": 512194
+    },
+    {
+      "path": "assets/build-sheets/grasshopper.pdf",
+      "ok": true,
+      "expected": "47e6ea8b95642f400d4962283d3b82cf0ca65f55dcf5929f04de7a5944fe12f9",
+      "actual": "47e6ea8b95642f400d4962283d3b82cf0ca65f55dcf5929f04de7a5944fe12f9",
+      "bytes": 481175
+    },
+    {
+      "path": "assets/build-sheets/gris-gris-rita.pdf",
+      "ok": true,
+      "expected": "2ba7b71dd365482b6615583dde98047fbd641cc2d9b0abdf4dd9d1ba2f8102c6",
+      "actual": "2ba7b71dd365482b6615583dde98047fbd641cc2d9b0abdf4dd9d1ba2f8102c6",
+      "bytes": 545160
+    },
+    {
+      "path": "assets/build-sheets/hooo-lawd.pdf",
+      "ok": true,
+      "expected": "0e4c1900b149f88791e930b4584fa158c02d8ab07319089be106359f27ce46e3",
+      "actual": "0e4c1900b149f88791e930b4584fa158c02d8ab07319089be106359f27ce46e3",
+      "bytes": 534587
+    },
+    {
+      "path": "assets/build-sheets/jameoretto-sour.pdf",
+      "ok": true,
+      "expected": "f03eecf45a2635035a0d652eca37566ede4ddbe6251e1e760388d39a48e6851f",
+      "actual": "f03eecf45a2635035a0d652eca37566ede4ddbe6251e1e760388d39a48e6851f",
+      "bytes": 525048
+    },
+    {
+      "path": "assets/build-sheets/lavender-love.pdf",
+      "ok": true,
+      "expected": "a167d2527b076f634196abe6b9ebca94a52219cb6b12a524639bce58b0554e15",
+      "actual": "a167d2527b076f634196abe6b9ebca94a52219cb6b12a524639bce58b0554e15",
+      "bytes": 514200
+    },
+    {
+      "path": "assets/build-sheets/pimp-chalice.pdf",
+      "ok": true,
+      "expected": "6cb728a345f089ad559a591f84469e0b906f51e157569afc9db658b8e291c5ba",
+      "actual": "6cb728a345f089ad559a591f84469e0b906f51e157569afc9db658b8e291c5ba",
+      "bytes": 529944
+    },
+    {
+      "path": "assets/build-sheets/saint-vallencourt.pdf",
+      "ok": true,
+      "expected": "4d235fecaed356c9d1984e953e64a652f49bfed508163099c42194ce8441d803",
+      "actual": "4d235fecaed356c9d1984e953e64a652f49bfed508163099c42194ce8441d803",
+      "bytes": 465621
+    },
+    {
+      "path": "assets/build-sheets/shakeys-cajun-bloody-mary.pdf",
+      "ok": true,
+      "expected": "fa6cba5c9d1d98c2dbda00b67ce35c301d57961358ff794c9f7524f0ad485fab",
+      "actual": "fa6cba5c9d1d98c2dbda00b67ce35c301d57961358ff794c9f7524f0ad485fab",
+      "bytes": 794688
+    },
+    {
+      "path": "assets/build-sheets/snake-oil-saloon.pdf",
+      "ok": true,
+      "expected": "ffa0035830796cef7d0f351054c80d4be94310f691b1737c78baffefa9658655",
+      "actual": "ffa0035830796cef7d0f351054c80d4be94310f691b1737c78baffefa9658655",
+      "bytes": 534534
+    },
+    {
+      "path": "assets/build-sheets/the-big-lebowski.pdf",
+      "ok": true,
+      "expected": "bd8ee18d330cd57f78b3a84f9b55837f79ea6eb072135b196ffa0fb5797e9b58",
+      "actual": "bd8ee18d330cd57f78b3a84f9b55837f79ea6eb072135b196ffa0fb5797e9b58",
+      "bytes": 487814
+    },
+    {
+      "path": "assets/build-sheets/the-mixtress.pdf",
+      "ok": true,
+      "expected": "9d42e0b81b761435f2bdfa93376693f41e6e297127b3baa960a7464e24305ce8",
+      "actual": "9d42e0b81b761435f2bdfa93376693f41e6e297127b3baa960a7464e24305ce8",
+      "bytes": 521748
+    },
+    {
+      "path": "assets/build-sheets/turbo-lover-espresso-martini.pdf",
+      "ok": true,
+      "expected": "9c74836d988d77f84d90eb369700f760e0c364fe691223c06e05f3efab3c3c09",
+      "actual": "9c74836d988d77f84d90eb369700f760e0c364fe691223c06e05f3efab3c3c09",
+      "bytes": 642166
+    },
+    {
+      "path": "assets/build-sheets/verdita.pdf",
+      "ok": true,
+      "expected": "9dbd2cf964c94357a0ea975dfc0a215c2c7b19de48193ff5c71bcb17f6248bd9",
+      "actual": "9dbd2cf964c94357a0ea975dfc0a215c2c7b19de48193ff5c71bcb17f6248bd9",
+      "bytes": 500778
+    },
+    {
+      "path": "assets/build-sheets/voodoo-child.pdf",
+      "ok": true,
+      "expected": "7b028145a68261bf50544c9ca1efb51ecb8961143fea54496920b5d51683f852",
+      "actual": "7b028145a68261bf50544c9ca1efb51ecb8961143fea54496920b5d51683f852",
+      "bytes": 487667
+    },
+    {
+      "path": "assets/build-sheets/voodoo-smoked-old-fashioned.pdf",
+      "ok": true,
+      "expected": "51432d36bace719db80235b2c70fedeb136c312286e386679fc2216896d899c2",
+      "actual": "51432d36bace719db80235b2c70fedeb136c312286e386679fc2216896d899c2",
+      "bytes": 575669
+    },
+    {
+      "path": "assets/icons/voodoo-180.png",
+      "ok": true,
+      "expected": "9d44848330b3b5902a44090dfe8cdf928a4844a390103a71946d77e839e8e699",
+      "actual": "9d44848330b3b5902a44090dfe8cdf928a4844a390103a71946d77e839e8e699",
+      "bytes": 8345
+    },
+    {
+      "path": "assets/icons/voodoo-192.png",
+      "ok": true,
+      "expected": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
+      "actual": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
+      "bytes": 8999
+    },
+    {
+      "path": "assets/icons/voodoo-512.png",
+      "ok": true,
+      "expected": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
+      "actual": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
+      "bytes": 26901
+    },
+    {
+      "path": "assets/icons/voodoo.svg",
+      "ok": true,
+      "expected": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
+      "actual": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
+      "bytes": 503
+    },
+    {
+      "path": "audits/active-history-integrity-1912.md",
+      "ok": true,
+      "expected": "2c1c6c6cf348de2f8ebd95507f508438b294ec3211e9b451b46b8e0ac25ca813",
+      "actual": "2c1c6c6cf348de2f8ebd95507f508438b294ec3211e9b451b46b8e0ac25ca813",
+      "bytes": 1245
+    },
+    {
+      "path": "audits/bookmark-scan-contract-1952.md",
+      "ok": true,
+      "expected": "79f0e2338a313584c5f06e215a13f457e0aa07f470916d48078a2cc8d2a06ab6",
+      "actual": "79f0e2338a313584c5f06e215a13f457e0aa07f470916d48078a2cc8d2a06ab6",
+      "bytes": 1235
+    },
+    {
+      "path": "audits/card-open-hit-probe-1955.md",
+      "ok": true,
+      "expected": "d7e9889a002d708a93b4619b436fb635d886a617999e0fd2a4d63b15850aaf12",
+      "actual": "d7e9889a002d708a93b4619b436fb635d886a617999e0fd2a4d63b15850aaf12",
+      "bytes": 1747
+    },
+    {
+      "path": "audits/card-reorder-1951.md",
+      "ok": true,
+      "expected": "e43a810770b75996bd1569e5b188dcc329df87676ca7ce5f838896ba29b1f0ec",
+      "actual": "e43a810770b75996bd1569e5b188dcc329df87676ca7ce5f838896ba29b1f0ec",
+      "bytes": 1563
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1908.json",
+      "ok": true,
+      "expected": "abc796effccc26de917943a05e644eb541f493a17e250d593bfa7e62e1a98d33",
+      "actual": "abc796effccc26de917943a05e644eb541f493a17e250d593bfa7e62e1a98d33",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1912.json",
+      "ok": true,
+      "expected": "40ef3a8be6bf69590d7c4d069f24654eb31f323f54528f3cb0fa0b4ac016d369",
+      "actual": "40ef3a8be6bf69590d7c4d069f24654eb31f323f54528f3cb0fa0b4ac016d369",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1918.json",
+      "ok": true,
+      "expected": "422933382d8cff77c3c28a7c3b648d45205cb4c835c83b4e9d965f78358b9de6",
+      "actual": "422933382d8cff77c3c28a7c3b648d45205cb4c835c83b4e9d965f78358b9de6",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1921.json",
+      "ok": true,
+      "expected": "39d0e6f5cac3a4a8ef286d5ef223b03ad6fef762e8a69ec77f666604cc5a555c",
+      "actual": "39d0e6f5cac3a4a8ef286d5ef223b03ad6fef762e8a69ec77f666604cc5a555c",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1923.json",
+      "ok": true,
+      "expected": "d0164c8a6d62361c73951d8e5e2dddeea340296c90246d73667e43a8d610457b",
+      "actual": "d0164c8a6d62361c73951d8e5e2dddeea340296c90246d73667e43a8d610457b",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1924.json",
+      "ok": true,
+      "expected": "971a1a7f33131be67cc7efd41b0972e2aed52cf8f4f42c150e84033113a96671",
+      "actual": "971a1a7f33131be67cc7efd41b0972e2aed52cf8f4f42c150e84033113a96671",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1926.json",
+      "ok": true,
+      "expected": "5b54b60921fe3a48d267269a1c1ef4f1f1f412a61ecb80d6de547e493946a79b",
+      "actual": "5b54b60921fe3a48d267269a1c1ef4f1f1f412a61ecb80d6de547e493946a79b",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1931.json",
+      "ok": true,
+      "expected": "258b5dc57b47073a57f093a467e3909b7eaffc7594a852421cd8fbc06da20152",
+      "actual": "258b5dc57b47073a57f093a467e3909b7eaffc7594a852421cd8fbc06da20152",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1934.json",
+      "ok": true,
+      "expected": "b04bde3ae01f4715cc0911f3b6c766643e2722e5ba3e9cedfa66c045b44304d3",
+      "actual": "b04bde3ae01f4715cc0911f3b6c766643e2722e5ba3e9cedfa66c045b44304d3",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1937.json",
+      "ok": true,
+      "expected": "b78377a50e77f91781a6630f8b0e2266436c09564e8a81b2316681b09a61aa06",
+      "actual": "b78377a50e77f91781a6630f8b0e2266436c09564e8a81b2316681b09a61aa06",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1941.json",
+      "ok": true,
+      "expected": "8f5606ba159e1f9c66c5a693a2e766ba2327d3040fef89c7b81d48b71a468d9e",
+      "actual": "8f5606ba159e1f9c66c5a693a2e766ba2327d3040fef89c7b81d48b71a468d9e",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1942.json",
+      "ok": true,
+      "expected": "549f5e0b67e509e462d981961d419b7aca3ed1b749985296e2856101ee5ad5a0",
+      "actual": "549f5e0b67e509e462d981961d419b7aca3ed1b749985296e2856101ee5ad5a0",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1945.json",
+      "ok": true,
+      "expected": "efb01c21fc8e27935fc581c47d6db88fb8ada06b9d51cb96b06df5767c071ae1",
+      "actual": "efb01c21fc8e27935fc581c47d6db88fb8ada06b9d51cb96b06df5767c071ae1",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1952.json",
+      "ok": true,
+      "expected": "26f4244b2aababe587864b2ebe6ddc62d763d8cc260ec438ab7eef721f586db9",
+      "actual": "26f4244b2aababe587864b2ebe6ddc62d763d8cc260ec438ab7eef721f586db9",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1956.json",
+      "ok": true,
+      "expected": "bbdff3865dab6d212a1974b548650219a1c0eab5ff58689bc284dcd58e04a77a",
+      "actual": "bbdff3865dab6d212a1974b548650219a1c0eab5ff58689bc284dcd58e04a77a",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1961.json",
+      "ok": true,
+      "expected": "2352b665425d11737c48d724443023747018fdf7772678a0c78f828b79908898",
+      "actual": "2352b665425d11737c48d724443023747018fdf7772678a0c78f828b79908898",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1966.json",
+      "ok": true,
+      "expected": "ab52611d3815f7e34d64959cacb3a6d33f0b0e688e44457144f7e8959f1588e1",
+      "actual": "ab52611d3815f7e34d64959cacb3a6d33f0b0e688e44457144f7e8959f1588e1",
+      "bytes": 535
+    },
+    {
+      "path": "audits/checkpoint-segments.json",
+      "ok": true,
+      "expected": "331832538acb6254d60fc49f0afbce647bb74eca4ae0e440da611f341e5af4ea",
+      "actual": "331832538acb6254d60fc49f0afbce647bb74eca4ae0e440da611f341e5af4ea",
+      "bytes": 21357
+    },
+    {
+      "path": "audits/comparison-pairing-copy-near-heading-1922.md",
+      "ok": true,
+      "expected": "c378dfe12d7a1f9f5aa1112bffaeb6e7f75453aa83852482025c0cc77c5684a4",
+      "actual": "c378dfe12d7a1f9f5aa1112bffaeb6e7f75453aa83852482025c0cc77c5684a4",
+      "bytes": 1194
+    },
+    {
+      "path": "audits/copy-separate-price-qualified-scope-1937.md",
+      "ok": true,
+      "expected": "c0c91c76f1cf14504d481b8df1afe6859afb28973c8596c6a6bf83c416b0b7c7",
+      "actual": "c0c91c76f1cf14504d481b8df1afe6859afb28973c8596c6a6bf83c416b0b7c7",
+      "bytes": 1394
+    },
+    {
+      "path": "audits/copy-separate-qualified-scope-1932.md",
+      "ok": true,
+      "expected": "4921c677969206bc6c96239b335e003db2d72b7dc1117af4858867fbae3637ac",
+      "actual": "4921c677969206bc6c96239b335e003db2d72b7dc1117af4858867fbae3637ac",
+      "bytes": 1848
+    },
+    {
+      "path": "audits/copy-separate-reviewed-options-1930.md",
+      "ok": true,
+      "expected": "cdec5dc3515ec5121c355232d1c42bfb818881c28789937ee701224e564a1875",
+      "actual": "cdec5dc3515ec5121c355232d1c42bfb818881c28789937ee701224e564a1875",
+      "bytes": 2000
+    },
+    {
+      "path": "audits/copy-separate-strength-taste-scope-1933.md",
+      "ok": true,
+      "expected": "bc4a703b91a88acd64acb97671abd9c86a6975773919d6cef1df37c2e809404c",
+      "actual": "bc4a703b91a88acd64acb97671abd9c86a6975773919d6cef1df37c2e809404c",
+      "bytes": 1520
+    },
+    {
+      "path": "audits/copy-single-complete-separate-group-1936.md",
+      "ok": true,
+      "expected": "70a8ee8f63cacc4a3ce79e0fd4e821397fa713cd2f4affd578255b34f75cc536",
+      "actual": "70a8ee8f63cacc4a3ce79e0fd4e821397fa713cd2f4affd578255b34f75cc536",
+      "bytes": 1566
+    },
+    {
+      "path": "audits/direct-answer-return-probe-1911.md",
+      "ok": true,
+      "expected": "f133ca7bdaeba60c619580c7c903778448e77a03839feffdbed78a8119988bcb",
+      "actual": "f133ca7bdaeba60c619580c7c903778448e77a03839feffdbed78a8119988bcb",
+      "bytes": 1000
+    },
+    {
+      "path": "audits/favorite-render-phases-1949.json",
+      "ok": true,
+      "expected": "b9f3de88d35b16100e11374917ff209c6833b993556ee0fcfddd572f6b14bc02",
+      "actual": "b9f3de88d35b16100e11374917ff209c6833b993556ee0fcfddd572f6b14bc02",
+      "bytes": 16075
+    },
+    {
+      "path": "audits/favorite-render-phases-1949.md",
+      "ok": true,
+      "expected": "d763486a9bbb27529f7591a27ddfb7d5be7c8813da9437d6c94560f35336572b",
+      "actual": "d763486a9bbb27529f7591a27ddfb7d5be7c8813da9437d6c94560f35336572b",
+      "bytes": 1929
+    },
+    {
+      "path": "audits/masthead-question-guide-1948.md",
+      "ok": true,
+      "expected": "4dc0237d9a20d280ee7d25295450c0e74435889a61fd45a9c7b21d6bed6757f5",
+      "actual": "4dc0237d9a20d280ee7d25295450c0e74435889a61fd45a9c7b21d6bed6757f5",
+      "bytes": 1221
+    },
+    {
+      "path": "audits/named-pairing-single-scan-1926.md",
+      "ok": true,
+      "expected": "207da28403c0a1b63008c1598453ba36ead67bd6bdd59af9d00783ef3d53243d",
+      "actual": "207da28403c0a1b63008c1598453ba36ead67bd6bdd59af9d00783ef3d53243d",
+      "bytes": 1830
+    },
+    {
+      "path": "audits/price-answer-geometry-1966.md",
+      "ok": true,
+      "expected": "1b13aa06449cf0ce00988e9f38021f3563ef23319337062985f6cd7f36dcaf8f",
+      "actual": "1b13aa06449cf0ce00988e9f38021f3563ef23319337062985f6cd7f36dcaf8f",
+      "bytes": 2507
+    },
+    {
+      "path": "audits/price-baseline-1956.json",
+      "ok": true,
+      "expected": "3e7f4c977bd0b98c663445b0f48c50de28e26a6cf15df62a30a1b152608d2da6",
+      "actual": "3e7f4c977bd0b98c663445b0f48c50de28e26a6cf15df62a30a1b152608d2da6",
+      "bytes": 702
+    },
+    {
+      "path": "audits/price-glance-jump-order-1963.md",
+      "ok": true,
+      "expected": "41a10766c2becab74384e60d522c980612e9bc1f5aef1c50a28d156580ec9d27",
+      "actual": "41a10766c2becab74384e60d522c980612e9bc1f5aef1c50a28d156580ec9d27",
+      "bytes": 1488
+    },
+    {
+      "path": "audits/price-glance-profile-return-1960.md",
+      "ok": true,
+      "expected": "9f32a011c43fbe0973deff2712529b5e5a36e564dc4e025baf2db3a3e9b27ea8",
+      "actual": "9f32a011c43fbe0973deff2712529b5e5a36e564dc4e025baf2db3a3e9b27ea8",
+      "bytes": 2499
+    },
+    {
+      "path": "audits/price-match-glance-1959.md",
+      "ok": true,
+      "expected": "8c4a290d469a30423c40336b109e9d2951287c65d04c259bb3d8930b8504ace0",
+      "actual": "8c4a290d469a30423c40336b109e9d2951287c65d04c259bb3d8930b8504ace0",
+      "bytes": 3039
+    },
+    {
+      "path": "audits/price-match-result-jump-1957.md",
+      "ok": true,
+      "expected": "7ca8924ec4baae3bd5fe09d47bf044f64d4410abb1012e410672fbe8d95ed503",
+      "actual": "7ca8924ec4baae3bd5fe09d47bf044f64d4410abb1012e410672fbe8d95ed503",
+      "bytes": 2225
+    },
+    {
+      "path": "audits/price-quote-corpus-1961.json",
+      "ok": true,
+      "expected": "e2806a95ab256cfff02c056aa45bc80bb835b3a5b2f59fd4fa6600c670f21839",
+      "actual": "e2806a95ab256cfff02c056aa45bc80bb835b3a5b2f59fd4fa6600c670f21839",
+      "bytes": 10798
+    },
+    {
+      "path": "audits/private-venue-observation-storage-1968.md",
+      "ok": true,
+      "expected": "cbdebf28f082a7c7b5e7c953c302f3302a471cb356eca270baf409e18571672b",
+      "actual": "cbdebf28f082a7c7b5e7c953c302f3302a471cb356eca270baf409e18571672b",
+      "bytes": 1419
+    },
+    {
+      "path": "audits/private-venue-observation-ui-1969.md",
+      "ok": true,
+      "expected": "9de0dada14a4f85e9a489059f6f26421c0a47460340e9c9d72211438960353f3",
+      "actual": "9de0dada14a4f85e9a489059f6f26421c0a47460340e9c9d72211438960353f3",
+      "bytes": 1861
+    },
+    {
+      "path": "audits/profile-price-baseline-1961.json",
+      "ok": true,
+      "expected": "7bd639018db1ca4f6b0eb38f9fb26cdb950b086cadd91471fcb2049be1d653fa",
+      "actual": "7bd639018db1ca4f6b0eb38f9fb26cdb950b086cadd91471fcb2049be1d653fa",
+      "bytes": 759
+    },
+    {
+      "path": "audits/profile-price-taste-copy-1965.md",
+      "ok": true,
+      "expected": "250e3fbb148c57abf6c76311f3b004b2576c95cefeff542aa1533826e1fa219e",
+      "actual": "250e3fbb148c57abf6c76311f3b004b2576c95cefeff542aa1533826e1fa219e",
+      "bytes": 2098
+    },
+    {
+      "path": "audits/profile-price-tasting-evidence-1961.md",
+      "ok": true,
+      "expected": "a23d5dfd3cebfb4a6cc8b9ace7342d553479887a88c83a6dab583de86e47aff5",
+      "actual": "a23d5dfd3cebfb4a6cc8b9ace7342d553479887a88c83a6dab583de86e47aff5",
+      "bytes": 2412
+    },
+    {
+      "path": "audits/profile-price-tasting-order-1964.md",
+      "ok": true,
+      "expected": "0c5b8c6e04f420981e50e45ccc5b0e076e75511754cac20c8ef2e36989111803",
+      "actual": "0c5b8c6e04f420981e50e45ccc5b0e076e75511754cac20c8ef2e36989111803",
+      "bytes": 1537
+    },
+    {
+      "path": "audits/prospective-qualified-separate-count-1925.md",
+      "ok": true,
+      "expected": "f83fa6481ad63bbc7ee0be765777f26a5684cce06e3b55f7a22e42700c2f1de0",
+      "actual": "f83fa6481ad63bbc7ee0be765777f26a5684cce06e3b55f7a22e42700c2f1de0",
+      "bytes": 1338
+    },
+    {
+      "path": "audits/prospective-separate-option-count-1924.md",
+      "ok": true,
+      "expected": "f6129fa9973a1de08ba2c0dcb828ec3a4970a348f42af529f7078133ded9ded3",
+      "actual": "f6129fa9973a1de08ba2c0dcb828ec3a4970a348f42af529f7078133ded9ded3",
+      "bytes": 1531
+    },
+    {
+      "path": "audits/public-release-1908-bytes.json",
+      "ok": true,
+      "expected": "a1ac179e514611a4bcfe8ad0e503561c6a4dcaf1b28f1dc086ff220781d2a873",
+      "actual": "a1ac179e514611a4bcfe8ad0e503561c6a4dcaf1b28f1dc086ff220781d2a873",
+      "bytes": 18086
+    },
+    {
+      "path": "audits/public-release-1912-bytes.json",
+      "ok": true,
+      "expected": "67c288ecfbb35772bf3f2d0577118a8b5fbf782559768b1491bb2ecb5b811873",
+      "actual": "67c288ecfbb35772bf3f2d0577118a8b5fbf782559768b1491bb2ecb5b811873",
+      "bytes": 17786
+    },
+    {
+      "path": "audits/public-release-1918-bytes.json",
+      "ok": true,
+      "expected": "5060ce8bfca17dfdfe0c12338d2605d655d0c6cc98fb436edef87792474e1162",
+      "actual": "5060ce8bfca17dfdfe0c12338d2605d655d0c6cc98fb436edef87792474e1162",
+      "bytes": 21475
+    },
+    {
+      "path": "audits/public-release-1921-bytes.json",
+      "ok": true,
+      "expected": "eac37b60c4db39af2248c0aacc64528292061d3e5a2289d004176796a015964c",
+      "actual": "eac37b60c4db39af2248c0aacc64528292061d3e5a2289d004176796a015964c",
+      "bytes": 27054
+    },
+    {
+      "path": "audits/public-release-1923-bytes.json",
+      "ok": true,
+      "expected": "a3ec5339bea5fe6e7a64aded53bf19f916738f651410ce8b17963c49865fea44",
+      "actual": "a3ec5339bea5fe6e7a64aded53bf19f916738f651410ce8b17963c49865fea44",
+      "bytes": 30131
+    },
+    {
+      "path": "audits/public-release-1924-bytes.json",
+      "ok": true,
+      "expected": "1969deec634614c4e84ccee0f0cf494417501867981d0ba60cf55815fa468630",
+      "actual": "1969deec634614c4e84ccee0f0cf494417501867981d0ba60cf55815fa468630",
+      "bytes": 32653
+    },
+    {
+      "path": "audits/public-release-1926-bytes.json",
+      "ok": true,
+      "expected": "2cf9d543be30082610b5646be7557bff64d24d838483d89e3ca8b0de81992e9b",
+      "actual": "2cf9d543be30082610b5646be7557bff64d24d838483d89e3ca8b0de81992e9b",
+      "bytes": 33805
+    },
+    {
+      "path": "audits/public-release-1931-bytes.json",
+      "ok": true,
+      "expected": "bda5944f3a96b306d45e2796a48e8a823327e7c706f976c4064a295987627cdb",
+      "actual": "bda5944f3a96b306d45e2796a48e8a823327e7c706f976c4064a295987627cdb",
+      "bytes": 39105
+    },
+    {
+      "path": "audits/public-release-1934-bytes.json",
+      "ok": true,
+      "expected": "e3ab39e54027587cf58ff325a0c54f7ae608a91f0cbaa3bec3aa2098bfca8925",
+      "actual": "e3ab39e54027587cf58ff325a0c54f7ae608a91f0cbaa3bec3aa2098bfca8925",
+      "bytes": 42763
+    },
+    {
+      "path": "audits/public-release-1937-bytes.json",
+      "ok": true,
+      "expected": "cfb6b153c577adcbdcd53b206ae86c0962867b1ab6a4a3d1f09c4ce613a27ed0",
+      "actual": "cfb6b153c577adcbdcd53b206ae86c0962867b1ab6a4a3d1f09c4ce613a27ed0",
+      "bytes": 46439
+    },
+    {
+      "path": "audits/public-release-1941-bytes.json",
+      "ok": true,
+      "expected": "0b963eac0d79a83fe1fe917ebf349a2915229ac8e72f04832f07d70b819e7be9",
+      "actual": "0b963eac0d79a83fe1fe917ebf349a2915229ac8e72f04832f07d70b819e7be9",
+      "bytes": 50657
+    },
+    {
+      "path": "audits/public-release-1942-bytes.json",
+      "ok": true,
+      "expected": "ae6a7f06c3ad5fdc6450dedd00fccaed57e4d9585f59084ad7c3110ee17c8c02",
+      "actual": "ae6a7f06c3ad5fdc6450dedd00fccaed57e4d9585f59084ad7c3110ee17c8c02",
+      "bytes": 53151
+    },
+    {
+      "path": "audits/public-release-1945-bytes.json",
+      "ok": true,
+      "expected": "7dfb85fc8d04c3d0f7599b2c0fe8b818d35f89f7a1392a227231f17187174e25",
+      "actual": "7dfb85fc8d04c3d0f7599b2c0fe8b818d35f89f7a1392a227231f17187174e25",
+      "bytes": 56790
+    },
+    {
+      "path": "audits/public-release-1952-bytes.json",
+      "ok": true,
+      "expected": "f409dfd8a83ce948d05e533868aba3e0b275aa4c7c70057a3957f79c32dad7bb",
+      "actual": "f409dfd8a83ce948d05e533868aba3e0b275aa4c7c70057a3957f79c32dad7bb",
+      "bytes": 62646
+    },
+    {
+      "path": "audits/public-release-1956-bytes.json",
+      "ok": true,
+      "expected": "ae0af944e32c9a340d83274f560924f37d1292aebcc80b25951906d119e4723a",
+      "actual": "ae0af944e32c9a340d83274f560924f37d1292aebcc80b25951906d119e4723a",
+      "bytes": 66270
+    },
+    {
+      "path": "audits/public-release-1961-bytes.json",
+      "ok": true,
+      "expected": "da6781538810cc1a4c6022be515bae227132f4bee2f77e9068a913ac7fb1cd95",
+      "actual": "da6781538810cc1a4c6022be515bae227132f4bee2f77e9068a913ac7fb1cd95",
+      "bytes": 70473
+    },
+    {
+      "path": "audits/public-release-1966-bytes.json",
+      "ok": true,
+      "expected": "48882775734917ae6d782d0bae12eeee74119ff65c5b9f9a8a2837615f8ee91d",
+      "actual": "48882775734917ae6d782d0bae12eeee74119ff65c5b9f9a8a2837615f8ee91d",
+      "bytes": 75495
+    },
+    {
+      "path": "audits/qa-fixture-version-integrity-1918.md",
+      "ok": true,
+      "expected": "ab925abdfc634962086d0a2aae4b9b500db443884f12ce2fbedadb0a16b4b657",
+      "actual": "ab925abdfc634962086d0a2aae4b9b500db443884f12ce2fbedadb0a16b4b657",
+      "bytes": 1169
+    },
+    {
+      "path": "audits/qualified-separate-cue-priority-1928.md",
+      "ok": true,
+      "expected": "c566f6c8ab3c484e7c624cb086145d5d45a956769f46093f8e4d1b1d032f0fc7",
+      "actual": "c566f6c8ab3c484e7c624cb086145d5d45a956769f46093f8e4d1b1d032f0fc7",
+      "bytes": 1508
+    },
+    {
+      "path": "audits/question-control-stability-1956.md",
+      "ok": true,
+      "expected": "e1d292dd63be970527c40908c874e1a81a88c46d7267d0d16a350da272fa5478",
+      "actual": "e1d292dd63be970527c40908c874e1a81a88c46d7267d0d16a350da272fa5478",
+      "bytes": 1441
+    },
+    {
+      "path": "audits/question-guide-nested-return-1947.md",
+      "ok": true,
+      "expected": "2f9bf26e26fa5eef9446d2238494e476fc1692ee2a3bf3008080cac0cedd245c",
+      "actual": "2f9bf26e26fa5eef9446d2238494e476fc1692ee2a3bf3008080cac0cedd245c",
+      "bytes": 1227
+    },
+    {
+      "path": "audits/question-guide-order-fix-1950.md",
+      "ok": true,
+      "expected": "a0d90b521fc02dea463fe3c88f976a467ad942658a6f66cdfcfa794036c8f1e8",
+      "actual": "a0d90b521fc02dea463fe3c88f976a467ad942658a6f66cdfcfa794036c8f1e8",
+      "bytes": 2091
+    },
+    {
+      "path": "audits/question-guide-return-1946.md",
+      "ok": true,
+      "expected": "8b7936f6ed870178999fe7f42f29eea0a52193de4dd5e3e420994e86aeb729d3",
+      "actual": "8b7936f6ed870178999fe7f42f29eea0a52193de4dd5e3e420994e86aeb729d3",
+      "bytes": 1345
+    },
+    {
+      "path": "audits/release-1908.md",
+      "ok": true,
+      "expected": "8e526e6bf3afd135fac79d0b5c62049f413ca9e96d3619bcb98b901a1aa8f4a3",
+      "actual": "8e526e6bf3afd135fac79d0b5c62049f413ca9e96d3619bcb98b901a1aa8f4a3",
+      "bytes": 2514
+    },
+    {
+      "path": "audits/release-1912.md",
+      "ok": true,
+      "expected": "9fb7f317fe3e3eb9b5badf2f22df2f0b4f00ce22deac2dbff349b74b708f6ff2",
+      "actual": "9fb7f317fe3e3eb9b5badf2f22df2f0b4f00ce22deac2dbff349b74b708f6ff2",
+      "bytes": 2606
+    },
+    {
+      "path": "audits/release-1918.md",
+      "ok": true,
+      "expected": "88721d9d6a756c5314622ebd43f681afe6b1ae93430c0f9aa3959240650fb8ea",
+      "actual": "88721d9d6a756c5314622ebd43f681afe6b1ae93430c0f9aa3959240650fb8ea",
+      "bytes": 2293
+    },
+    {
+      "path": "audits/release-1921.md",
+      "ok": true,
+      "expected": "72b210c378dc9a6b8ff2a8d7e4684341825b3c1fb470913e43c70fdc1760652e",
+      "actual": "72b210c378dc9a6b8ff2a8d7e4684341825b3c1fb470913e43c70fdc1760652e",
+      "bytes": 2382
+    },
+    {
+      "path": "audits/release-1923.md",
+      "ok": true,
+      "expected": "4e7e4de5d384e5631c8c9fddf50367d2c62536e2ec68fbb60439fe4be43e0e02",
+      "actual": "4e7e4de5d384e5631c8c9fddf50367d2c62536e2ec68fbb60439fe4be43e0e02",
+      "bytes": 2152
+    },
+    {
+      "path": "audits/release-1924.md",
+      "ok": true,
+      "expected": "231abafa2a1538c10bf7cd1587ab9b19a45bef1dd9f68495a828f16e14c3d0e1",
+      "actual": "231abafa2a1538c10bf7cd1587ab9b19a45bef1dd9f68495a828f16e14c3d0e1",
+      "bytes": 1611
+    },
+    {
+      "path": "audits/release-1926.md",
+      "ok": true,
+      "expected": "a680c96b0baba5518c63ddeb2d4ed260afe9288681b698f2cb1ca092fa543601",
+      "actual": "a680c96b0baba5518c63ddeb2d4ed260afe9288681b698f2cb1ca092fa543601",
+      "bytes": 2427
+    },
+    {
+      "path": "audits/release-1931.md",
+      "ok": true,
+      "expected": "89948e1e1ff39dee49371b3d4fb0b4f24c5cda67089975720419c7c6ea55d5e8",
+      "actual": "89948e1e1ff39dee49371b3d4fb0b4f24c5cda67089975720419c7c6ea55d5e8",
+      "bytes": 2832
+    },
+    {
+      "path": "audits/release-1934.md",
+      "ok": true,
+      "expected": "bbbb6e419c011adae418dd2b497e7b6885082e65a0097d7c0c3c578a88355efa",
+      "actual": "bbbb6e419c011adae418dd2b497e7b6885082e65a0097d7c0c3c578a88355efa",
+      "bytes": 2202
+    },
+    {
+      "path": "audits/release-1937.md",
+      "ok": true,
+      "expected": "75a2cebf0a851af432d8960e2a748b1d180c582e46ca6490900e7ef1d1b8fa05",
+      "actual": "75a2cebf0a851af432d8960e2a748b1d180c582e46ca6490900e7ef1d1b8fa05",
+      "bytes": 2498
+    },
+    {
+      "path": "audits/release-1941.md",
+      "ok": true,
+      "expected": "a7ac3646fdb44791ee16fd21857f19520b16b50d2df2b7c37247774b60e71568",
+      "actual": "a7ac3646fdb44791ee16fd21857f19520b16b50d2df2b7c37247774b60e71568",
+      "bytes": 2232
+    },
+    {
+      "path": "audits/release-1942.md",
+      "ok": true,
+      "expected": "3244499382627439ab108d364c2975ac51fc90d0b78af57a590ede2df2e2fa6f",
+      "actual": "3244499382627439ab108d364c2975ac51fc90d0b78af57a590ede2df2e2fa6f",
+      "bytes": 2328
+    },
+    {
+      "path": "audits/release-1945.md",
+      "ok": true,
+      "expected": "1c00ea440e51769175805971cd5f8e04c2c18b6b8cf72afe7c8a15b98476eb0a",
+      "actual": "1c00ea440e51769175805971cd5f8e04c2c18b6b8cf72afe7c8a15b98476eb0a",
+      "bytes": 2675
+    },
+    {
+      "path": "audits/release-1952.md",
+      "ok": true,
+      "expected": "6e498f122359dcf3b17b3aa8b0135e1345310771ba8aa140794fa117236a9687",
+      "actual": "6e498f122359dcf3b17b3aa8b0135e1345310771ba8aa140794fa117236a9687",
+      "bytes": 3831
+    },
+    {
+      "path": "audits/release-1956.md",
+      "ok": true,
+      "expected": "23a2a26db485bf85514e815b43765af27661f4040b712e4eb40e26aec5462ebd",
+      "actual": "23a2a26db485bf85514e815b43765af27661f4040b712e4eb40e26aec5462ebd",
+      "bytes": 2713
+    },
+    {
+      "path": "audits/release-1961.md",
+      "ok": true,
+      "expected": "0797962b044a152dc517dde7e0cddd3f8a26285a2abb846e51d555f94aa5e07e",
+      "actual": "0797962b044a152dc517dde7e0cddd3f8a26285a2abb846e51d555f94aa5e07e",
+      "bytes": 4101
+    },
+    {
+      "path": "audits/release-1966.md",
+      "ok": true,
+      "expected": "681226cf4fbf320798183c5f7960d1a8cc9f99bf8120afbb89b57de0b9648eb2",
+      "actual": "681226cf4fbf320798183c5f7960d1a8cc9f99bf8120afbb89b57de0b9648eb2",
+      "bytes": 4071
+    },
+    {
+      "path": "audits/selected-copy-before-details-1920.md",
+      "ok": true,
+      "expected": "bc2010e92dc2f43d60e8be92e8339eca475b811c9cf11ce1eed64f07b4a93801",
+      "actual": "bc2010e92dc2f43d60e8be92e8339eca475b811c9cf11ce1eed64f07b4a93801",
+      "bytes": 1291
+    },
+    {
+      "path": "audits/selected-copy-geometry-1915.md",
+      "ok": true,
+      "expected": "a8f102d84440b9de0f88911a213efd8e01153f0bc2263b440c9bef82f889185d",
+      "actual": "a8f102d84440b9de0f88911a213efd8e01153f0bc2263b440c9bef82f889185d",
+      "bytes": 988
+    },
+    {
+      "path": "audits/selected-menu-copy-placement-1913.md",
+      "ok": true,
+      "expected": "3c44d6a06bcf719d6b2bc568c604e4074bd534413199418ac5a119cf91cdcc6d",
+      "actual": "3c44d6a06bcf719d6b2bc568c604e4074bd534413199418ac5a119cf91cdcc6d",
+      "bytes": 1490
+    },
+    {
+      "path": "audits/separate-brief-copy-1942.md",
+      "ok": true,
+      "expected": "e43835860dbe4d8abf70f056b9bfa3b464e32fd64f132777512b5657d36fd023",
+      "actual": "e43835860dbe4d8abf70f056b9bfa3b464e32fd64f132777512b5657d36fd023",
+      "bytes": 1699
+    },
+    {
+      "path": "audits/separate-budget-question-link-1944.md",
+      "ok": true,
+      "expected": "57f0635e2521fedcef4e584303c7fd7510c026ff3b99fa19a874870e18f67b40",
+      "actual": "57f0635e2521fedcef4e584303c7fd7510c026ff3b99fa19a874870e18f67b40",
+      "bytes": 1489
+    },
+    {
+      "path": "audits/separate-copy-action-placement-1935.md",
+      "ok": true,
+      "expected": "1bd6e9810c752925b501772298cdd4c37622428a1fb016d0a6c0cbc321c7d6ef",
+      "actual": "1bd6e9810c752925b501772298cdd4c37622428a1fb016d0a6c0cbc321c7d6ef",
+      "bytes": 951
+    },
+    {
+      "path": "audits/separate-copy-gap-action-priority-1940.md",
+      "ok": true,
+      "expected": "95af037f90dc768010f297214e5f00970687a95b5f53d9af80647649e558efc7",
+      "actual": "95af037f90dc768010f297214e5f00970687a95b5f53d9af80647649e558efc7",
+      "bytes": 882
+    },
+    {
+      "path": "audits/separate-copy-gap-next-1941.md",
+      "ok": true,
+      "expected": "910bf808065cbce9b67736521ff7bda2d830a3acfc7db3be428bd8496dffdf52",
+      "actual": "910bf808065cbce9b67736521ff7bda2d830a3acfc7db3be428bd8496dffdf52",
+      "bytes": 1035
+    },
+    {
+      "path": "audits/separate-copy-gap-reciprocal-return-1939.md",
+      "ok": true,
+      "expected": "5c9d71ea2376013b7cd09aa151a40b16c57f3273d69eda9abf4aa144b0ec820b",
+      "actual": "5c9d71ea2376013b7cd09aa151a40b16c57f3273d69eda9abf4aa144b0ec820b",
+      "bytes": 987
+    },
+    {
+      "path": "audits/separate-copy-mode-label-1945.md",
+      "ok": true,
+      "expected": "21daa5a936a9c264a86dcc0bf75c6ccdee0d9965df8acaead876194d692c4f46",
+      "actual": "21daa5a936a9c264a86dcc0bf75c6ccdee0d9965df8acaead876194d692c4f46",
+      "bytes": 915
+    },
+    {
+      "path": "audits/separate-copy-source-gap-1934.md",
+      "ok": true,
+      "expected": "f9f9172ab73ba93caff55c2fd548309c672b0e21d0a3b90d4ee3affca8ca3c85",
+      "actual": "f9f9172ab73ba93caff55c2fd548309c672b0e21d0a3b90d4ee3affca8ca3c85",
+      "bytes": 1356
+    },
+    {
+      "path": "audits/separate-copy-source-gap-jump-1938.md",
+      "ok": true,
+      "expected": "211d39d59e477a053d5771cec6c70e3554d4e6c4fe962099cbed04c8b7446d03",
+      "actual": "211d39d59e477a053d5771cec6c70e3554d4e6c4fe962099cbed04c8b7446d03",
+      "bytes": 1198
+    },
+    {
+      "path": "audits/separate-question-link-1943.md",
+      "ok": true,
+      "expected": "b38cd98d99d4a0f21df99414076c03eed2856e56904ba164093181566cd25001",
+      "actual": "b38cd98d99d4a0f21df99414076c03eed2856e56904ba164093181566cd25001",
+      "bytes": 1964
+    },
+    {
+      "path": "audits/service-copy-near-palate-1921.md",
+      "ok": true,
+      "expected": "e34bc347574e2cce4b4fce01889a416dd1901e11be5043ee8d19c5049525031f",
+      "actual": "e34bc347574e2cce4b4fce01889a416dd1901e11be5043ee8d19c5049525031f",
+      "bytes": 1466
+    },
+    {
+      "path": "audits/small-pairing-copy-placement-1914.md",
+      "ok": true,
+      "expected": "db71a7623e1f2a434111bd54a0b49eb5c6d18de1ebc3a6c53d6721934cb3ae89",
+      "actual": "db71a7623e1f2a434111bd54a0b49eb5c6d18de1ebc3a6c53d6721934cb3ae89",
+      "bytes": 1090
+    },
+    {
+      "path": "audits/study-control-attributes-1953.md",
+      "ok": true,
+      "expected": "c388d92a3285c41b114f6da45cfd03b4fe07bde1fc6cec56a387657fcda65144",
+      "actual": "c388d92a3285c41b114f6da45cfd03b4fe07bde1fc6cec56a387657fcda65144",
+      "bytes": 1783
+    },
+    {
+      "path": "audits/table-copy-geometry-1917.md",
+      "ok": true,
+      "expected": "10e5e8e4d1acbf907468d00cff2ec5f601bc162ce414c73662e9a67e55e4918d",
+      "actual": "10e5e8e4d1acbf907468d00cff2ec5f601bc162ce414c73662e9a67e55e4918d",
+      "bytes": 754
+    },
+    {
+      "path": "audits/table-menu-copy-placement-1916.md",
+      "ok": true,
+      "expected": "b7aca05454ced5a63578142b23a5e6d47c91041467da01accb2cb1e3e869b99c",
+      "actual": "b7aca05454ced5a63578142b23a5e6d47c91041467da01accb2cb1e3e869b99c",
+      "bytes": 1254
+    },
+    {
+      "path": "audits/tall-answer-checkpoint-1910.md",
+      "ok": true,
+      "expected": "c9efafe9e15aaeb6e5696539b52e35de5a83de918482299e0f42ca0cc4440fcd",
+      "actual": "c9efafe9e15aaeb6e5696539b52e35de5a83de918482299e0f42ca0cc4440fcd",
+      "bytes": 1002
+    },
+    {
+      "path": "audits/tall-answer-return-1909.md",
+      "ok": true,
+      "expected": "a073a0c405f4a9eb6d5f787648df5ad758934376fa50f8a996dfac6dad3b2fc2",
+      "actual": "a073a0c405f4a9eb6d5f787648df5ad758934376fa50f8a996dfac6dad3b2fc2",
+      "bytes": 2507
+    },
+    {
+      "path": "audits/verified-release-notes-through-1908.json",
+      "ok": true,
+      "expected": "ea2cbf714a9ab44e5188f523e94bf6ce956030fc5a7dd2f7e92d37e99078229f",
+      "actual": "ea2cbf714a9ab44e5188f523e94bf6ce956030fc5a7dd2f7e92d37e99078229f",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1912.json",
+      "ok": true,
+      "expected": "bd1e1b1eb0b96cd16914f7dad01ab5bcf8bf74e82b4a773796bf7b4728ad5595",
+      "actual": "bd1e1b1eb0b96cd16914f7dad01ab5bcf8bf74e82b4a773796bf7b4728ad5595",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1918.json",
+      "ok": true,
+      "expected": "070f2854e0355d1c3ca4806e4a5bde1797024a2561ad033b58185afaeb61224b",
+      "actual": "070f2854e0355d1c3ca4806e4a5bde1797024a2561ad033b58185afaeb61224b",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1921.json",
+      "ok": true,
+      "expected": "6e955ad7263e0199282b3c0267e0f9c823e2d6ce9547aa437cb1f5a57c5cde98",
+      "actual": "6e955ad7263e0199282b3c0267e0f9c823e2d6ce9547aa437cb1f5a57c5cde98",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1923.json",
+      "ok": true,
+      "expected": "590b13cbf978c44ddfff052e78741b996370ba6619260ff000dea0a5a631868c",
+      "actual": "590b13cbf978c44ddfff052e78741b996370ba6619260ff000dea0a5a631868c",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1924.json",
+      "ok": true,
+      "expected": "2ea5d2065f09d70fb8ebdac6ea83a467f8d7051e71ee4142b48e30b84bb841da",
+      "actual": "2ea5d2065f09d70fb8ebdac6ea83a467f8d7051e71ee4142b48e30b84bb841da",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1926.json",
+      "ok": true,
+      "expected": "bac985945d9cada41134b8991b0738aec7c843e0c408d9fb43b66ca94879051d",
+      "actual": "bac985945d9cada41134b8991b0738aec7c843e0c408d9fb43b66ca94879051d",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1931.json",
+      "ok": true,
+      "expected": "c536f3fe9f01ddc8b3a6ad6791e5377b3c18d09c98f999e0d0b31ce10b377c15",
+      "actual": "c536f3fe9f01ddc8b3a6ad6791e5377b3c18d09c98f999e0d0b31ce10b377c15",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1934.json",
+      "ok": true,
+      "expected": "2b2198356bfc934c1a65ed139defa935342d4c7996a49a06b159939b07a8ab4b",
+      "actual": "2b2198356bfc934c1a65ed139defa935342d4c7996a49a06b159939b07a8ab4b",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1937.json",
+      "ok": true,
+      "expected": "f6b82778aaef1f304e4fee561032a6f8074febc15fc90b7a2be262347a5f69df",
+      "actual": "f6b82778aaef1f304e4fee561032a6f8074febc15fc90b7a2be262347a5f69df",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1941.json",
+      "ok": true,
+      "expected": "3cc781105963b62d522cd7f0d2c4234989eee75c0de27768ace0a0104632c331",
+      "actual": "3cc781105963b62d522cd7f0d2c4234989eee75c0de27768ace0a0104632c331",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1942.json",
+      "ok": true,
+      "expected": "3f065b816334260337c1c1addd9a06691de1ce2d4ba860bf18cef18b059c9aa0",
+      "actual": "3f065b816334260337c1c1addd9a06691de1ce2d4ba860bf18cef18b059c9aa0",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1945.json",
+      "ok": true,
+      "expected": "d979e198762e2852ebbd6d4850edc510c83f546d9b515307d910b2f1a3860f8c",
+      "actual": "d979e198762e2852ebbd6d4850edc510c83f546d9b515307d910b2f1a3860f8c",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1952.json",
+      "ok": true,
+      "expected": "af0805cb8aeb76c69b530142b167af4d0a41dba26a1b2ff07b31d708fe7d808e",
+      "actual": "af0805cb8aeb76c69b530142b167af4d0a41dba26a1b2ff07b31d708fe7d808e",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1956.json",
+      "ok": true,
+      "expected": "d4cfb1bb4972cd84190deb5e0be5d2d59ba9b60ab2164131be6ba6371413201c",
+      "actual": "d4cfb1bb4972cd84190deb5e0be5d2d59ba9b60ab2164131be6ba6371413201c",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1961.json",
+      "ok": true,
+      "expected": "d1481b9c3fe17446397bb1c4c72525631f28d13862d79ef34ea9c0c37949cd1b",
+      "actual": "d1481b9c3fe17446397bb1c4c72525631f28d13862d79ef34ea9c0c37949cd1b",
+      "bytes": 294
+    },
+    {
+      "path": "audits/verified-release-notes-through-1966.json",
+      "ok": true,
+      "expected": "4f239e2c720c659ba3be3021d4973bb5b3cd46af2610b5271e26b13a881aa634",
+      "actual": "4f239e2c720c659ba3be3021d4973bb5b3cd46af2610b5271e26b13a881aa634",
+      "bytes": 294
+    },
+    {
+      "path": "audits/word-scope-cue-repair-1931.md",
+      "ok": true,
+      "expected": "5619be7ef783f4488bc9d2aa46185ddd31c97f1e596c0d60ef4bed0617352f2b",
+      "actual": "5619be7ef783f4488bc9d2aa46185ddd31c97f1e596c0d60ef4bed0617352f2b",
+      "bytes": 1048
+    },
+    {
+      "path": "data/drinks.json",
+      "ok": true,
+      "expected": "2f916b4f4dff2ef66a7b1db1297a653d10636a61247407e48477f0e7ab4e29f7",
+      "actual": "2f916b4f4dff2ef66a7b1db1297a653d10636a61247407e48477f0e7ab4e29f7",
+      "bytes": 3885207
+    },
+    {
+      "path": "data/food.json",
+      "ok": true,
+      "expected": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
+      "actual": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
+      "bytes": 62977
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-30-private-venue-observations-design.md",
+      "ok": true,
+      "expected": "9c0ab03314d534e9ed9f026aef232f0711b4142f37088aececd3b7563e24f101",
+      "actual": "9c0ab03314d534e9ed9f026aef232f0711b4142f37088aececd3b7563e24f101",
+      "bytes": 4478
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-30-private-venue-observations.md",
+      "ok": true,
+      "expected": "ed52868638680e726c9c72d03d7fe1b4d1ae2d7e22781a688943311499845702",
+      "actual": "ed52868638680e726c9c72d03d7fe1b4d1ae2d7e22781a688943311499845702",
+      "bytes": 4912
+    },
+    {
+      "path": "index.html",
+      "ok": true,
+      "expected": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
+      "actual": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
+      "bytes": 2907
+    },
+    {
+      "path": "js/app.js",
+      "ok": true,
+      "expected": "58e55b51a423f4487067f5d92e98c8be72ca660b91d84c4061ff381a92523d60",
+      "actual": "58e55b51a423f4487067f5d92e98c8be72ca660b91d84c4061ff381a92523d60",
+      "bytes": 1523936
+    },
+    {
+      "path": "js/build-sheets.js",
+      "ok": true,
+      "expected": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
+      "actual": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
+      "bytes": 45110
+    },
+    {
+      "path": "js/catalog.js",
+      "ok": true,
+      "expected": "5b7cdfe87c074ec7d068e682e3ced46260da8914321aa36cec6a4c46dcbd2904",
+      "actual": "5b7cdfe87c074ec7d068e682e3ced46260da8914321aa36cec6a4c46dcbd2904",
+      "bytes": 183696
+    },
+    {
+      "path": "js/data-schema.js",
+      "ok": true,
+      "expected": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",
+      "actual": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",
+      "bytes": 7772
+    },
+    {
+      "path": "js/data.js",
+      "ok": true,
+      "expected": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
+      "actual": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
+      "bytes": 1596
+    },
+    {
+      "path": "js/pairing-guidance.js",
+      "ok": true,
+      "expected": "8c246f33c086bf6eec54b5c2cf7fd3762807c32fd1ae321942bb12812711970f",
+      "actual": "8c246f33c086bf6eec54b5c2cf7fd3762807c32fd1ae321942bb12812711970f",
+      "bytes": 6372
+    },
+    {
+      "path": "js/provenance.js",
+      "ok": true,
+      "expected": "fae31120a864377b9ea57ca4610dbbe53e8cdeeb570fe19e45b3a664319b310e",
+      "actual": "fae31120a864377b9ea57ca4610dbbe53e8cdeeb570fe19e45b3a664319b310e",
+      "bytes": 433199
+    },
+    {
+      "path": "js/route.js",
+      "ok": true,
+      "expected": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
+      "actual": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
+      "bytes": 5052
+    },
+    {
+      "path": "js/storage.js",
+      "ok": true,
+      "expected": "6ea4a81eded5bfc160d41673c584c6a1b48e195300dafbe324a75453134ff5e6",
+      "actual": "6ea4a81eded5bfc160d41673c584c6a1b48e195300dafbe324a75453134ff5e6",
+      "bytes": 17845
+    },
+    {
+      "path": "js/style-guides.js",
+      "ok": true,
+      "expected": "4004b97daba8e57ee676f35986b9adc7f104415bd0841c70774013df7b4185f3",
+      "actual": "4004b97daba8e57ee676f35986b9adc7f104415bd0841c70774013df7b4185f3",
+      "bytes": 22411
+    },
+    {
+      "path": "manifest.webmanifest",
+      "ok": true,
+      "expected": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
+      "actual": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
+      "bytes": 565
+    },
+    {
+      "path": "scripts/update-release-hashes.mjs",
+      "ok": true,
+      "expected": "9569da2bb824159b10dbccc1c26b5f2dc098d083b7b5ccde48f2409bdd7ca3ab",
+      "actual": "9569da2bb824159b10dbccc1c26b5f2dc098d083b7b5ccde48f2409bdd7ca3ab",
+      "bytes": 4246
+    },
+    {
+      "path": "styles.css",
+      "ok": true,
+      "expected": "2bb22eeffebd56d2eb4738ddd721490084d3d2d9e1dbb7188e2a95840c2343e2",
+      "actual": "2bb22eeffebd56d2eb4738ddd721490084d3d2d9e1dbb7188e2a95840c2343e2",
+      "bytes": 134123
+    },
+    {
+      "path": "sw.js",
+      "ok": true,
+      "expected": "d93236a5d0ee63414eff10456bde3db8b60f13e1e06263ec8e200787ee4a28ba",
+      "actual": "d93236a5d0ee63414eff10456bde3db8b60f13e1e06263ec8e200787ee4a28ba",
+      "bytes": 20028
+    },
+    {
+      "path": "tests/app-bookmark-render-cost-1257.test.mjs",
+      "ok": true,
+      "expected": "371cb687f059fa807afbd5737d4ba26efa18196dcbf595f3988dd754603a1635",
+      "actual": "371cb687f059fa807afbd5737d4ba26efa18196dcbf595f3988dd754603a1635",
+      "bytes": 1998
+    },
+    {
+      "path": "tests/app-card-reorder-1951.test.mjs",
+      "ok": true,
+      "expected": "02fe8708da51dee72b0e88506b8ad562ab1851081d20dc06860d420be5ba075a",
+      "actual": "02fe8708da51dee72b0e88506b8ad562ab1851081d20dc06860d420be5ba075a",
+      "bytes": 3415
+    },
+    {
+      "path": "tests/app-comparison-pairing-copy-near-heading-1922.test.mjs",
+      "ok": true,
+      "expected": "6ef6ba4626381f8e3b140d35de68d09fe69d90238fe6c610005dd53c2f2f9925",
+      "actual": "6ef6ba4626381f8e3b140d35de68d09fe69d90238fe6c610005dd53c2f2f9925",
+      "bytes": 2769
+    },
+    {
+      "path": "tests/app-copy-separate-brief-1942.test.mjs",
+      "ok": true,
+      "expected": "9392901ede3ddc9058264aa9cbedae7eed6041c914236bf034614ed1f2d25ec5",
+      "actual": "9392901ede3ddc9058264aa9cbedae7eed6041c914236bf034614ed1f2d25ec5",
+      "bytes": 5172
+    },
+    {
+      "path": "tests/app-copy-separate-options-1930.test.mjs",
+      "ok": true,
+      "expected": "dd5b3c905617e40182c7c49c7499a56e6a5bd0952583b81104b9857c5d8596fa",
+      "actual": "dd5b3c905617e40182c7c49c7499a56e6a5bd0952583b81104b9857c5d8596fa",
+      "bytes": 5662
+    },
+    {
+      "path": "tests/app-copy-separate-placement-1935.test.mjs",
+      "ok": true,
+      "expected": "045f3dc5ad0faa6674072f0220ad92040a4a1adbdc0e6977e65e1f0f1b2993ae",
+      "actual": "045f3dc5ad0faa6674072f0220ad92040a4a1adbdc0e6977e65e1f0f1b2993ae",
+      "bytes": 2315
+    },
+    {
+      "path": "tests/app-copy-separate-price-qualified-1937.test.mjs",
+      "ok": true,
+      "expected": "017f3d51aea87d9776f617545d001873ec6bef987b578b2f8879e95805f4fad4",
+      "actual": "017f3d51aea87d9776f617545d001873ec6bef987b578b2f8879e95805f4fad4",
+      "bytes": 5108
+    },
+    {
+      "path": "tests/app-copy-separate-qualified-scope-1932.test.mjs",
+      "ok": true,
+      "expected": "959a6a72f149e283f9697b5ef80e9cf054fea6e84b42455ab4f834ae396e780d",
+      "actual": "959a6a72f149e283f9697b5ef80e9cf054fea6e84b42455ab4f834ae396e780d",
+      "bytes": 5726
+    },
+    {
+      "path": "tests/app-copy-separate-source-gap-1934.test.mjs",
+      "ok": true,
+      "expected": "0af63a57aa05ffa8c2c80aec6398f18da07c1a8ff2582f3805d274a95db7fa93",
+      "actual": "0af63a57aa05ffa8c2c80aec6398f18da07c1a8ff2582f3805d274a95db7fa93",
+      "bytes": 2836
+    },
+    {
+      "path": "tests/app-copy-separate-strength-taste-1933.test.mjs",
+      "ok": true,
+      "expected": "30ba79dd05eb9ed35f9666e3250c52fdffb771f00aedbabb2cff8346d7d95a2f",
+      "actual": "30ba79dd05eb9ed35f9666e3250c52fdffb771f00aedbabb2cff8346d7d95a2f",
+      "bytes": 4613
+    },
+    {
+      "path": "tests/app-copy-single-complete-separate-group-1936.test.mjs",
+      "ok": true,
+      "expected": "914cc7b3bddb848098a6dd163f8a193d22ac68c2866ad0fdcb56677c363df5c7",
+      "actual": "914cc7b3bddb848098a6dd163f8a193d22ac68c2866ad0fdcb56677c363df5c7",
+      "bytes": 2981
+    },
+    {
+      "path": "tests/app-dual-menu-copy-near-table-choice-1916.test.mjs",
+      "ok": true,
+      "expected": "e50625c878ddcd541c8cda947eed1fae426b5d5fedd44244d9d9e4f547b2b860",
+      "actual": "e50625c878ddcd541c8cda947eed1fae426b5d5fedd44244d9d9e4f547b2b860",
+      "bytes": 1576
+    },
+    {
+      "path": "tests/app-favorite-control-stability-1949.test.mjs",
+      "ok": true,
+      "expected": "9b122bd7b5c30feb42d654fea973b7e06d46eebf3ea3a7ea7a3c463205df0747",
+      "actual": "9b122bd7b5c30feb42d654fea973b7e06d46eebf3ea3a7ea7a3c463205df0747",
+      "bytes": 3212
+    },
+    {
+      "path": "tests/app-masthead-question-guide-1948.test.mjs",
+      "ok": true,
+      "expected": "12287b70b28f730b9e4687eb80199d4bf667b2524e3d7e598478a07b63564fbd",
+      "actual": "12287b70b28f730b9e4687eb80199d4bf667b2524e3d7e598478a07b63564fbd",
+      "bytes": 2784
+    },
+    {
+      "path": "tests/app-price-answer-layout-probe-1966.test.mjs",
+      "ok": true,
+      "expected": "c223a96a2a20d2da24b3ae9661c1e233c72aa20ed3af48a5be864cdf23fd6d8f",
+      "actual": "c223a96a2a20d2da24b3ae9661c1e233c72aa20ed3af48a5be864cdf23fd6d8f",
+      "bytes": 3034
+    },
+    {
+      "path": "tests/app-price-glance-jump-order-1963.test.mjs",
+      "ok": true,
+      "expected": "368a900f863a8561a4ae2cba351314ea5101e3b235e1c4f4e83c16370a7b9144",
+      "actual": "368a900f863a8561a4ae2cba351314ea5101e3b235e1c4f4e83c16370a7b9144",
+      "bytes": 2263
+    },
+    {
+      "path": "tests/app-price-glance-profile-return-1960.test.mjs",
+      "ok": true,
+      "expected": "8cae41570c2481b54e31697a835f7e410a23ca923f4715c016d85e1f111fef22",
+      "actual": "8cae41570c2481b54e31697a835f7e410a23ca923f4715c016d85e1f111fef22",
+      "bytes": 3785
+    },
+    {
+      "path": "tests/app-price-match-glance-1959.test.mjs",
+      "ok": true,
+      "expected": "0623a4e9195f1c5f4c00b1dd9722a0caa3c2ac5ca9e7562fcc91de3ba41dff50",
+      "actual": "0623a4e9195f1c5f4c00b1dd9722a0caa3c2ac5ca9e7562fcc91de3ba41dff50",
+      "bytes": 4935
+    },
+    {
+      "path": "tests/app-price-match-result-jump-1957.test.mjs",
+      "ok": true,
+      "expected": "2d77b8eb80beb9c0b39e47df3cdbcf7a0012a8f6e9e2c44b8006d9ca26873021",
+      "actual": "2d77b8eb80beb9c0b39e47df3cdbcf7a0012a8f6e9e2c44b8006d9ca26873021",
+      "bytes": 4152
+    },
+    {
+      "path": "tests/app-private-venue-observation-backup.test.mjs",
+      "ok": true,
+      "expected": "90f00faae6d3d700fd90235e9849d454341f465dccc1bd516fa456b64f93a4ae",
+      "actual": "90f00faae6d3d700fd90235e9849d454341f465dccc1bd516fa456b64f93a4ae",
+      "bytes": 5932
+    },
+    {
+      "path": "tests/app-private-venue-observations.test.mjs",
+      "ok": true,
+      "expected": "f70915713442943b9b8d81e33da51d2de02ecd7667dff2566df494ab0e9273fb",
+      "actual": "f70915713442943b9b8d81e33da51d2de02ecd7667dff2566df494ab0e9273fb",
+      "bytes": 7618
+    },
+    {
+      "path": "tests/app-profile-price-taste-copy-1965.test.mjs",
+      "ok": true,
+      "expected": "c2382d9c290b3ca2435c330dc8117073311aed7592e26e5db5189049658898b5",
+      "actual": "c2382d9c290b3ca2435c330dc8117073311aed7592e26e5db5189049658898b5",
+      "bytes": 5309
+    },
+    {
+      "path": "tests/app-profile-price-tasting-evidence-1961.test.mjs",
+      "ok": true,
+      "expected": "a5e2b9dae722d9d181ccbd9dd7d4d86de1f2780f81fe1abe022c7dd157943671",
+      "actual": "a5e2b9dae722d9d181ccbd9dd7d4d86de1f2780f81fe1abe022c7dd157943671",
+      "bytes": 2039
+    },
+    {
+      "path": "tests/app-profile-price-tasting-order-1964.test.mjs",
+      "ok": true,
+      "expected": "0a19cd1fd075f2433051f3c4e4af065903c4dae829199a37ee086febce891514",
+      "actual": "0a19cd1fd075f2433051f3c4e4af065903c4dae829199a37ee086febce891514",
+      "bytes": 2042
+    },
+    {
+      "path": "tests/app-prospective-qualified-separate-count-1925.test.mjs",
+      "ok": true,
+      "expected": "af75e8c329484b9c03737d91592fad13a22834da0e777b03c899660dbc448743",
+      "actual": "af75e8c329484b9c03737d91592fad13a22834da0e777b03c899660dbc448743",
+      "bytes": 2116
+    },
+    {
+      "path": "tests/app-prospective-separate-option-count-1924.test.mjs",
+      "ok": true,
+      "expected": "7f1ee8081f669397fd55d277d94b0874994296b1657e2fed650baaa3dc920967",
+      "actual": "7f1ee8081f669397fd55d277d94b0874994296b1657e2fed650baaa3dc920967",
+      "bytes": 3282
+    },
+    {
+      "path": "tests/app-qualified-separate-cue-priority-1928.test.mjs",
+      "ok": true,
+      "expected": "597703f05c61706203167909dedffbeb63b9d272da549d500d94f62e40d25c78",
+      "actual": "597703f05c61706203167909dedffbeb63b9d272da549d500d94f62e40d25c78",
+      "bytes": 2431
+    },
+    {
+      "path": "tests/app-question-control-stability-1956.test.mjs",
+      "ok": true,
+      "expected": "6b3ad7e8662caabbe0bdcb8963b795c679b0a269f32f6353e2a9a3cba8a585a5",
+      "actual": "6b3ad7e8662caabbe0bdcb8963b795c679b0a269f32f6353e2a9a3cba8a585a5",
+      "bytes": 2754
+    },
+    {
+      "path": "tests/app-question-guide-nested-return-1947.test.mjs",
+      "ok": true,
+      "expected": "e933a5567a24519ad8e2ebfce0b4a07d4013c5311c714874f771631fe3554917",
+      "actual": "e933a5567a24519ad8e2ebfce0b4a07d4013c5311c714874f771631fe3554917",
+      "bytes": 1366
+    },
+    {
+      "path": "tests/app-question-guide-return-1946.test.mjs",
+      "ok": true,
+      "expected": "0b8d7d4e60a9c12bf6879f50899ef719f0123f15ed6e30354cad588e04df02f2",
+      "actual": "0b8d7d4e60a9c12bf6879f50899ef719f0123f15ed6e30354cad588e04df02f2",
+      "bytes": 3892
+    },
+    {
+      "path": "tests/app-selected-copy-before-dish-detail-1920.test.mjs",
+      "ok": true,
+      "expected": "668de60b0d590db13920f4830415d399923ccb7e23a7b6cf95536554223e3184",
+      "actual": "668de60b0d590db13920f4830415d399923ccb7e23a7b6cf95536554223e3184",
+      "bytes": 1784
+    },
+    {
+      "path": "tests/app-selected-menu-copy-near-summary-1913.test.mjs",
+      "ok": true,
+      "expected": "1cb8b94da2baf622f6b9766c10c6de3eb0c80c8db32e4ec612883fd02b9ea1a3",
+      "actual": "1cb8b94da2baf622f6b9766c10c6de3eb0c80c8db32e4ec612883fd02b9ea1a3",
+      "bytes": 2576
+    },
+    {
+      "path": "tests/app-separate-budget-question-link-1944.test.mjs",
+      "ok": true,
+      "expected": "ce468fb9c1da7ab14ea8f050f093ed3eba1978b29af48424d900014625e9e75a",
+      "actual": "ce468fb9c1da7ab14ea8f050f093ed3eba1978b29af48424d900014625e9e75a",
+      "bytes": 2679
+    },
+    {
+      "path": "tests/app-separate-copy-gap-jump-1938.test.mjs",
+      "ok": true,
+      "expected": "68015352fc92183c54ffbbcb54349394ffda625c53999fec8d31c5ce11884150",
+      "actual": "68015352fc92183c54ffbbcb54349394ffda625c53999fec8d31c5ce11884150",
+      "bytes": 2934
+    },
+    {
+      "path": "tests/app-separate-copy-gap-next-1941.test.mjs",
+      "ok": true,
+      "expected": "ca4ac7162f147871715f52ea137a66362fb6d665325f6edc6b07b45d44e24f62",
+      "actual": "ca4ac7162f147871715f52ea137a66362fb6d665325f6edc6b07b45d44e24f62",
+      "bytes": 2589
+    },
+    {
+      "path": "tests/app-separate-copy-gap-priority-1940.test.mjs",
+      "ok": true,
+      "expected": "6a971922f41e62c994ef59aac7bd3d16ccd57a583f4aaaf7ecc2a35b80eb2d04",
+      "actual": "6a971922f41e62c994ef59aac7bd3d16ccd57a583f4aaaf7ecc2a35b80eb2d04",
+      "bytes": 2149
+    },
+    {
+      "path": "tests/app-separate-copy-gap-return-1939.test.mjs",
+      "ok": true,
+      "expected": "31c29ae012e75f9cb7cf64c80d774f01288a7fa97f65f6b05381d504bdb48349",
+      "actual": "31c29ae012e75f9cb7cf64c80d774f01288a7fa97f65f6b05381d504bdb48349",
+      "bytes": 1952
+    },
+    {
+      "path": "tests/app-separate-copy-mode-label-1945.test.mjs",
+      "ok": true,
+      "expected": "a9457e0bca852df8fa50ebe7607e2d022be8424acd8d7785335ce730c8c80037",
+      "actual": "a9457e0bca852df8fa50ebe7607e2d022be8424acd8d7785335ce730c8c80037",
+      "bytes": 1880
+    },
+    {
+      "path": "tests/app-separate-question-link-1943.test.mjs",
+      "ok": true,
+      "expected": "6649e491e58174d79100139c15bebe7e58efe692a27e1be605ef404cdc212074",
+      "actual": "6649e491e58174d79100139c15bebe7e58efe692a27e1be605ef404cdc212074",
+      "bytes": 6451
+    },
+    {
+      "path": "tests/app-service-copy-near-taste-1921.test.mjs",
+      "ok": true,
+      "expected": "d1a6444e87e7b6c89fc8bd4498147b19500ad331fec907d2132636e49a23c64e",
+      "actual": "d1a6444e87e7b6c89fc8bd4498147b19500ad331fec907d2132636e49a23c64e",
+      "bytes": 2331
+    },
+    {
+      "path": "tests/app-small-pairing-copy-near-results-1914.test.mjs",
+      "ok": true,
+      "expected": "d9fa11768a847cdd61e88233ec585f532a151ec6db6a4e2afb8c880b813776df",
+      "actual": "d9fa11768a847cdd61e88233ec585f532a151ec6db6a4e2afb8c880b813776df",
+      "bytes": 2261
+    },
+    {
+      "path": "tests/app-study-control-attributes-1953.test.mjs",
+      "ok": true,
+      "expected": "d86ef790810633adb1741f6d3b1cd958bc3fbdaf5eced61aa4694dbbc4f45378",
+      "actual": "d86ef790810633adb1741f6d3b1cd958bc3fbdaf5eced61aa4694dbbc4f45378",
+      "bytes": 2419
+    },
+    {
+      "path": "tests/app-tall-answer-checkpoint-1910.test.mjs",
+      "ok": true,
+      "expected": "96cc2ed6b006e5808cc582292999c77c56b596c937a8f23f4dee06b5db88b2db",
+      "actual": "96cc2ed6b006e5808cc582292999c77c56b596c937a8f23f4dee06b5db88b2db",
+      "bytes": 1204
+    },
+    {
+      "path": "tests/app-tall-answer-return-1909.test.mjs",
+      "ok": true,
+      "expected": "14e75dcb9e6b2f8ff73f7bc794ad3233f29bf19845a6d62a1bd4d71fa4068a92",
+      "actual": "14e75dcb9e6b2f8ff73f7bc794ad3233f29bf19845a6d62a1bd4d71fa4068a92",
+      "bytes": 1938
+    },
+    {
+      "path": "tests/browser-comparison-pairing-copy-placement-1922.test.mjs",
+      "ok": true,
+      "expected": "049ebb72beb90923ae1fdcc6de850d17d35086f1312150a20c9a49530f0ae882",
+      "actual": "049ebb72beb90923ae1fdcc6de850d17d35086f1312150a20c9a49530f0ae882",
+      "bytes": 2094
+    },
+    {
+      "path": "tests/browser-dish-copy-placement-1915.test.mjs",
+      "ok": true,
+      "expected": "ebd2417db773ef52c161f515300f5c8c2ae71c5bc5512d250c13823913a8c3a1",
+      "actual": "ebd2417db773ef52c161f515300f5c8c2ae71c5bc5512d250c13823913a8c3a1",
+      "bytes": 2644
+    },
+    {
+      "path": "tests/browser-service-copy-placement-1921.test.mjs",
+      "ok": true,
+      "expected": "7176d603fa41e183809e8da035efa16bc74b5853b85c456f58460573f7ef4958",
+      "actual": "7176d603fa41e183809e8da035efa16bc74b5853b85c456f58460573f7ef4958",
+      "bytes": 2255
+    },
+    {
+      "path": "tests/browser-table-menu-copy-placement-1917.test.mjs",
+      "ok": true,
+      "expected": "651dbed95c76076773a2c2251026a065664fb3ae8aadd6d4ece94f8884f34401",
+      "actual": "651dbed95c76076773a2c2251026a065664fb3ae8aadd6d4ece94f8884f34401",
+      "bytes": 2095
+    },
+    {
+      "path": "tests/browser-tall-answer-return-geometry-1911.test.mjs",
+      "ok": true,
+      "expected": "a1be19a2048575fdbffb4f9b6793fe478da3e3f606053ea3d08478a2f6c74fcc",
+      "actual": "a1be19a2048575fdbffb4f9b6793fe478da3e3f606053ea3d08478a2f6c74fcc",
+      "bytes": 2089
+    },
+    {
+      "path": "tests/browser/layout-probe.mjs",
+      "ok": true,
+      "expected": "a6ba4e174a5e6eab70ce952af89e22c9ac1a351f8ce440a2dea5c2521845ba36",
+      "actual": "a6ba4e174a5e6eab70ce952af89e22c9ac1a351f8ce440a2dea5c2521845ba36",
+      "bytes": 77011
+    },
+    {
+      "path": "tests/browser/layout.html",
+      "ok": true,
+      "expected": "d42d6fe37a597536f5318a5292f5958a184aba8a06e348ab7ef3e33f10a7ed10",
+      "actual": "d42d6fe37a597536f5318a5292f5958a184aba8a06e348ab7ef3e33f10a7ed10",
+      "bytes": 16351
+    },
+    {
+      "path": "tests/card-open-hit-probe-1955.test.mjs",
+      "ok": true,
+      "expected": "f0b47bf46efb7e289f4c2ffe0e531788b65eda4f2ff59d10e8962d1dbec629a8",
+      "actual": "f0b47bf46efb7e289f4c2ffe0e531788b65eda4f2ff59d10e8962d1dbec629a8",
+      "bytes": 2591
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1911.test.mjs",
+      "ok": true,
+      "expected": "31288774702fc415b26255f851b8756f9396015ee6e2c5b93a345d4e46666abe",
+      "actual": "31288774702fc415b26255f851b8756f9396015ee6e2c5b93a345d4e46666abe",
+      "bytes": 2071
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1919.test.mjs",
+      "ok": true,
+      "expected": "60e1748f1d3e088049204876bb7940f4fad6fd708ea79a422bc7b2a8da68461a",
+      "actual": "60e1748f1d3e088049204876bb7940f4fad6fd708ea79a422bc7b2a8da68461a",
+      "bytes": 2306
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1920.test.mjs",
+      "ok": true,
+      "expected": "55cbbfa866ab647491d7a14fa95937751f714746f8406db7f0eb4dac54715a3a",
+      "actual": "55cbbfa866ab647491d7a14fa95937751f714746f8406db7f0eb4dac54715a3a",
+      "bytes": 2071
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1923.test.mjs",
+      "ok": true,
+      "expected": "984a67e5e93618cfa514238493ea770b67b3097ddd20e1ac1b44a071af1a8d42",
+      "actual": "984a67e5e93618cfa514238493ea770b67b3097ddd20e1ac1b44a071af1a8d42",
+      "bytes": 2109
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1924.test.mjs",
+      "ok": true,
+      "expected": "9f4a4a143a488c246fe67d78f4a430c8ad0db61dfeac55ff39ea004760a3943b",
+      "actual": "9f4a4a143a488c246fe67d78f4a430c8ad0db61dfeac55ff39ea004760a3943b",
+      "bytes": 2133
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1927.test.mjs",
+      "ok": true,
+      "expected": "881249a3a47532ba6b2d57c6caea0ff951ef7780ab9a3616972c3183a12bf5c0",
+      "actual": "881249a3a47532ba6b2d57c6caea0ff951ef7780ab9a3616972c3183a12bf5c0",
+      "bytes": 2104
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1929.test.mjs",
+      "ok": true,
+      "expected": "f8a0b59ff74eda225cd9787e33406220dbc9cdc071e5c08b57902148ac5dfc9e",
+      "actual": "f8a0b59ff74eda225cd9787e33406220dbc9cdc071e5c08b57902148ac5dfc9e",
+      "bytes": 2136
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1934.test.mjs",
+      "ok": true,
+      "expected": "004a456decd09890e8a7cf8cb0fcfd461aae9c5a58b92b632a1ae78853fff2e3",
+      "actual": "004a456decd09890e8a7cf8cb0fcfd461aae9c5a58b92b632a1ae78853fff2e3",
+      "bytes": 2366
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1937.test.mjs",
+      "ok": true,
+      "expected": "ff5892e7c65644c9b6d8571edeeed7a98003e095646d1cfc21b6f47a94027721",
+      "actual": "ff5892e7c65644c9b6d8571edeeed7a98003e095646d1cfc21b6f47a94027721",
+      "bytes": 2302
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1941.test.mjs",
+      "ok": true,
+      "expected": "550eaecd7b98256423f10d15343a0529a3380720e0d4ed2f70d2a1c613f7d5b4",
+      "actual": "550eaecd7b98256423f10d15343a0529a3380720e0d4ed2f70d2a1c613f7d5b4",
+      "bytes": 2330
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1942.test.mjs",
+      "ok": true,
+      "expected": "d290f14fb282e172ee28b5feab5948d51961cf0b13e56bf3dae0a6d7f099489a",
+      "actual": "d290f14fb282e172ee28b5feab5948d51961cf0b13e56bf3dae0a6d7f099489a",
+      "bytes": 2319
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1945.test.mjs",
+      "ok": true,
+      "expected": "6fdc770f66d37d3d2c5996564221f8890a6acc5675783a3464ba52296d8474d4",
+      "actual": "6fdc770f66d37d3d2c5996564221f8890a6acc5675783a3464ba52296d8474d4",
+      "bytes": 2292
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1948.test.mjs",
+      "ok": true,
+      "expected": "d254f0cad6b6f1fd6bffa88ab10a88243352278d5b739c5d6180e033a2e30fb7",
+      "actual": "d254f0cad6b6f1fd6bffa88ab10a88243352278d5b739c5d6180e033a2e30fb7",
+      "bytes": 2351
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1954.test.mjs",
+      "ok": true,
+      "expected": "71abcffc26d9768e030fc3efb8d2fa34a74e6d4ef7af801c9fec8e6342747180",
+      "actual": "71abcffc26d9768e030fc3efb8d2fa34a74e6d4ef7af801c9fec8e6342747180",
+      "bytes": 2430
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1958.test.mjs",
+      "ok": true,
+      "expected": "f45811df2665d8127585286010e886ece184da9e4b1e0d443a99d7ed4cf36c10",
+      "actual": "f45811df2665d8127585286010e886ece184da9e4b1e0d443a99d7ed4cf36c10",
+      "bytes": 2361
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1962.test.mjs",
+      "ok": true,
+      "expected": "ccb771d85effc862544e92e10b07d4b943ba515a720bf92540de5a9c0851211f",
+      "actual": "ccb771d85effc862544e92e10b07d4b943ba515a720bf92540de5a9c0851211f",
+      "bytes": 2352
+    },
+    {
+      "path": "tests/checkpoint-segment-history-1967.test.mjs",
+      "ok": true,
+      "expected": "d7e35c6cf3dd517fff4ae79ed9fde2cc760d30c8a165ddb9ff97e842580b85ef",
+      "actual": "d7e35c6cf3dd517fff4ae79ed9fde2cc760d30c8a165ddb9ff97e842580b85ef",
+      "bytes": 2337
+    },
+    {
+      "path": "tests/named-pairing-single-scan-1926.test.mjs",
+      "ok": true,
+      "expected": "d0ea0ae27f736c190ade42dbadbd681d05a27917e71e47c27b12c2e0b0600758",
+      "actual": "d0ea0ae27f736c190ade42dbadbd681d05a27917e71e47c27b12c2e0b0600758",
+      "bytes": 3140
+    },
+    {
+      "path": "tests/qa-fixture-release-version-1918.test.mjs",
+      "ok": true,
+      "expected": "ef3685308f55ecbd69c4bf66824b1930161aa3e5338bc3069feec0ed978d5e0f",
+      "actual": "ef3685308f55ecbd69c4bf66824b1930161aa3e5338bc3069feec0ed978d5e0f",
+      "bytes": 884
+    },
+    {
+      "path": "tests/venue-observation-storage.test.mjs",
+      "ok": true,
+      "expected": "b4d2fc629b7d6851275500b8c7d958ad5bf10ee1044ec4957e81867d995c1b56",
+      "actual": "b4d2fc629b7d6851275500b8c7d958ad5bf10ee1044ec4957e81867d995c1b56",
+      "bytes": 6523
+    }
+  ]
+}
