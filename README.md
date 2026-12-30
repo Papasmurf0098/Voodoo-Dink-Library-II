@@ -21,9 +21,9 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-CI22/NY,24/UTC;4 shards/zone. [Sim QA](tests/browser/layout.html)
+CI22/NY,24/UTC;4 shards/zone. [QA](tests/browser/layout.html)
 `data/`; PDFs `assets/build-sheets/`.
-No DOCX rebuilds; preserve provenance/IDs/links/catalog; no invention.
+No DOCX rebuilds; preserve provenance/IDs/links/catalog.
 ## Index
 [P](audits/pairing-source-coverage-1703.md).
 [I](audits/docs-archive-index.json)·[S](audits/checkpoint-segments.json)
