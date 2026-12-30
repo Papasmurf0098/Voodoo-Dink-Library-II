@@ -409,6 +409,29 @@ export function measureShortlistEvidenceGeometry(doc,visible){
   }
   return {count:blocks.length,overflowCount:blocks.filter(b=>b.overflow).length,outsidePairingCount:blocks.filter(b=>b.outsidePairing).length,shortControlCount:blocks.reduce((n,b)=>n+b.shortControlCount,0),blocks};
 }
+// A card opener has a pseudo-element spanning its card, while its native
+// title box may be short. Retain the raw short-target metrics and separately
+// sample a 44px patch in the visible card. Nine exact hit tests are evidence
+// of that sampled patch, not full coverage, physical touch or WCAG compliance.
+// Never count offscreen, clipped or unavailable hit tests as successes.
+function measureCardOpenHitPatches(doc,win,measured){
+  const size=44,half=size/2,offsets=[-21,0,21];
+  const result={shortTitleCount:0,sampledCount:0,passedCount:0,blockedOrPartialCount:0,unmeasuredCount:0,pointsPerSample:9,sampleSize:size};
+  for(const {el,info} of measured){
+    if(!el.matches('.card-open')||el.disabled||info.height<=0||info.width<=0||(info.height>=size&&info.width>=size))continue;
+    const card=el.closest('.catalog-card');if(!card)continue;
+    result.shortTitleCount++;
+    if(typeof doc.elementFromPoint!=='function'){result.unmeasuredCount++;continue;}
+    const c=card.getBoundingClientRect(),r=el.getBoundingClientRect();
+    const left=Math.max(0,c.left),right=Math.min(win.innerWidth,c.right),top=Math.max(0,c.top),bottom=Math.min(win.innerHeight,c.bottom);
+    if(![left,right,top,bottom,r.left,r.top,r.width,r.height].every(Number.isFinite)||right-left<size||bottom-top<size){result.unmeasuredCount++;continue;}
+    const x=Math.max(left+half,Math.min(right-half,r.left+r.width/2)),y=Math.max(top+half,Math.min(bottom-half,r.top+r.height/2));
+    let passed=true;
+    for(const dy of offsets)for(const dx of offsets){const hit=doc.elementFromPoint(x+dx,y+dy);if(hit!==el&&!el.contains(hit))passed=false;}
+    result.sampledCount++;if(passed)result.passedCount++;else result.blockedOrPartialCount++;
+  }
+  return result;
+}
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
   if(!doc?.querySelector('#catalogDeck')||!win)return {ready:false};
@@ -670,5 +693,6 @@ export function measureLayout(frame){
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
     effectiveShortTargetCount:effectiveShortTargets.length,effectiveShortTargets:effectiveShortTargets.slice(0,15),
+    cardOpenHitProbe:measureCardOpenHitPatches(doc,win,measured),
     cardActionHitSampleCount,blockedCardActionCount:blockedCardActions.length,blockedCardActions:blockedCardActions.slice(0,15),boxes,relatedMatchGeometry,relatedHeaderGeometry,relatedCompactGeometry,relatedCompactAccess,relatedNameJumpAccess,relatedNameJumpOptionCount,vintageStrengthSourceAccess,nonVintageStrengthSourceAccess};
 }
