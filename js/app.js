@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1992;
+const APP_REVISION = 1993;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3937,8 +3937,12 @@ function renderFamilyTabs(counts) {
 }
 
 function renderCategories(counts) {
-  const key = state.family;
-  document.querySelector('.category-browser').hidden = state.family === 'All' && state.category === 'All';
+  const key = state.family,hidden=state.family==='All'&&state.category==='All',browser=document.querySelector('.category-browser');
+  if(browser.hidden!==hidden)browser.hidden=hidden;
+  // The default all-family rack is not visible or actionable. Do not build
+  // or update its category controls until a category scope is actually shown.
+  // Keep the last visible rack in place; revalidate all counts on reopening.
+  if(hidden)return;
   if (renderedCategories !== key) {
     renderedCategories = key;
     const categories = getCategories(state.entries, state.family);
