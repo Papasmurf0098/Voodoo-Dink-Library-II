@@ -1427,6 +1427,9 @@ body { background-color: var(--obsidian); }
 .pairing-shortlist-strength { display: block; margin-block-start: 2px; font-size: .875em; color: var(--muted); overflow-wrap: anywhere; }
 #dishScopedPriceCopyHome:not([hidden]) { margin-block-end: 8px; }
 .service-brief-copy button, .food-price-reference-copy button, .pairing-shortlist-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
+/* Two explicit copy modes remain separated even at enlarged phone text. */
+#tableSeparateCopyHost.has-brief { display: grid; gap: 6px; }
+#tableSeparateCopyHost.has-brief > button { text-align: start; }
 #serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback, #pairingShortlistCopyFallback { padding: 8px 0; }
 #serviceBriefCopyFallback label, #recordedIngredientCopyFallback label, #originalTrainingCopyFallback label, #comparisonReferenceCopyFallback label, .pairing-copy-fallback label, #dishNamedPriceCopyFallback label, #pairingShortlistCopyFallback label { display: block; color: var(--muted); }
 #serviceBriefCopyText, #recordedIngredientCopyText, #originalTrainingCopyText, #comparisonReferenceCopyText, .pairing-copy-fallback textarea, #dishNamedPriceCopyText, #pairingShortlistCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
