@@ -6932,11 +6932,11 @@ function separateOptionsCopyControls(){
 }
 function separateOptionsCopySelection(prospect,coverage=null){
   if(!prospect||studyRound||searchTimer||searchComposing||state.selectedId||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.foodUnavailable||prospect.query.trim())return null;
-  const {selection,groups,shown,dishes}=prospect,budget=selection.budget,phrase=selection.phrase,numeric=selection.numeric;
-  const tasting=selection.cross||(selection.tasting?{stages:[{stage:selection.tasting.stage,words:selection.tasting.words}],independent:isAdditionalTastingScope(selection.tasting.stage)}:numeric?.stage?{stages:numeric.tastingGroups.map(words=>({stage:numeric.stage,words})),independent:false}:null);
-  // Use the same affirmative staged and explicit same-unit source checks
-  // as shared copies. Price+stage/ingredient compounds need their own guard.
-  if(state.ingredientsOnly&&!phrase||state.tastingOnly&&!selection.tasting||numeric&&!numeric.valid||budget&&(budget.ingredientWords||budget.tastingStage||budget.kind==='overview'||budget.valid===false))return null;
+  const {selection,groups,shown,dishes}=prospect,budget=selection.budget,phrase=selection.phrase||(budget?.ingredientWords?budget:null),numeric=selection.numeric;
+  const tasting=selection.cross||(selection.tasting?{stages:[{stage:selection.tasting.stage,words:selection.tasting.words}],independent:isAdditionalTastingScope(selection.tasting.stage)}:numeric?.stage?{stages:numeric.tastingGroups.map(words=>({stage:numeric.stage,words})),independent:false}:budget?.tastingStage?{stages:[{stage:budget.tastingStage,words:budget.tastingPhrase}],independent:false}:null);
+  // Price compounds use the same individually sourced line/stage guards
+  // and every matching dated regular amount, not a merged sample or recipe.
+  if(state.ingredientsOnly&&!phrase||state.tastingOnly&&!selection.tasting||numeric&&!numeric.valid||budget&&(budget.kind==='overview'||budget.valid===false))return null;
   const complete=groups.map((rows,i)=>rows.length<=5&&shown[i].length===rows.length),whole=complete.every(Boolean);
   // If only one dish has a complete small group, offer exactly that group,
   // clearly labeled as one dish only, initially for ordinary/price scopes.
@@ -6963,19 +6963,19 @@ function separateOptionsCopySelection(prospect,coverage=null){
     if(coverage&&whole)Object.assign(coverage,{gaps,total:groups.reduce((n,group)=>n+group.length,0),unit:numeric?.unit==='proof'?'proof':'ABV'});
     return null;
   }
-  return {selection,dishes,rows,tasting,whole,indices,counts:groups.map(group=>group.length),key:JSON.stringify([prospect.previewKey,indices,groups.map(group=>group.length),rows.map(group=>group.map(({entry,pair,rates,evidence})=>[entry.id,pair.reason,rates.map(rate=>[rate.rate,rate.heading,rate.window,rate.checkedAt,rate.sourceUrl]),evidence]))])};
+  return {selection,dishes,rows,tasting,phrase,whole,indices,counts:groups.map(group=>group.length),key:JSON.stringify([prospect.previewKey,indices,groups.map(group=>group.length),rows.map(group=>group.map(({entry,pair,rates,evidence})=>[entry.id,pair.reason,rates.map(rate=>[rate.rate,rate.heading,rate.window,rate.checkedAt,rate.sourceUrl]),evidence]))])};
 }
 function separateOptionsCopyText(selected){
   if(!selected)return '';
-  const {selection,dishes,rows,tasting,whole,indices,counts}=selected,budget=selection.budget,numeric=selection.numeric;
+  const {selection,dishes,rows,tasting,phrase,whole,indices,counts}=selected,budget=selection.budget,numeric=selection.numeric;
   const other=whole?-1:1-indices[0],chosen=whole?'':dishes[indices[0]].name;
   return ['Separate reviewed options · '+(whole?dishes.map(d=>d.name).join(' and '):chosen+' only'),
     'No shared reviewed '+selection.label+' pairing '+(whole?'in this selection':'for '+dishes.map(d=>d.name).join(' and ')+' in this selection')+'. Evidence gap, not a claim no shared pairing works.',
     (whole?'Complete matching menu-listed groups; not ranked.':'Complete matching menu-listed group for '+chosen+' only. '+dishes[other].name+' ('+counts[other]+') not included; not ranked.')+' Confirm current recipe, bottle, service, stock, price and unit. Not a tested pairing, venue endorsement or dietary guarantee.',
     budget?'Recorded regular price constraint: '+pairingShortlistPriceConstraintLabel(budget)+'. Confirm current price and unit.':'No price filter applied; no drink prices included.',
-    ...(selection.phrase?[regularPriceSubjectNote(selection.phrase),...(!selection.phrase.ingredientPhrase?['Word matches may occur on separate recorded lines; not an exact contiguous phrase.']:[]),'Recorded catalog lines only, not an original training sheet or inferred ingredient absence.']:[]),
+    ...(phrase?[regularPriceSubjectNote(phrase),...(!phrase.ingredientPhrase?['Word matches may occur on separate recorded lines; not an exact contiguous phrase.']:[]),'Recorded catalog lines only, not an original training sheet or inferred ingredient absence.',...(budget?['Recorded regular price placements and ingredient reference lines are separate evidence; verify current recipe, price and unit.']:[])]:[]),
     ...(numeric?[pairingShortlistStrengthLabel(numeric)]:[]),
-    ...(tasting?[pairingShortlistTastingLabel(tasting),...(numeric?['Separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle.']:[])]:[]),
+    ...(tasting?[pairingShortlistTastingLabel(tasting),...(numeric?['Separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle.']:budget?['Separate recorded price and tasting references, not necessarily the same reviewed sample or venue bottle.']:[])]:[]),
     ...(selection.nonalcoholic?[MENU_NONALCOHOLIC_SCOPE_TEXT]:[]),
     ...(state.menuSection?['Recorded menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]]:[]),
     ...indices.flatMap((dishIndex,index)=>{const dish=dishes[dishIndex];return ['',dish.name+' ('+rows[index].length+')',...(rows[index].length?rows[index].map(({entry,pair,rates,evidence})=>[
