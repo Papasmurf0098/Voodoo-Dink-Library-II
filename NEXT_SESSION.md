@@ -36,7 +36,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 1ed043b70e9fafd757309c982d395969a30253be
 7cafc82dda0377b188ad101b10a730d422dacc0c
 16430f7d451809c36976b7e96fe5c2443203f915
-[Archives](README.md)·[Verified index](audits/docs-archive-index.json)·[Checkpoint segments](audits/checkpoint-segments.json).
+[Docs](README.md)·[Index](audits/docs-archive-index.json)·[Segs](audits/checkpoint-segments.json).
 [1056](NEXT_SESSION_HISTORY_through-1056.md)[1051](NEXT_SESSION_HISTORY_through-1051.md)[1046](NEXT_SESSION_HISTORY_through-1046.md)[1061](NEXT_SESSION_HISTORY_through-1061.md)[1066](NEXT_SESSION_HISTORY_through-1066.md)[1071](NEXT_SESSION_HISTORY_through-1071.md)[1076](NEXT_SESSION_HISTORY_through-1076.md)[1082](NEXT_SESSION_HISTORY_through-1082.md)[1087](NEXT_SESSION_HISTORY_through-1087.md)[1092](NEXT_SESSION_HISTORY_through-1092.md)[1097](NEXT_SESSION_HISTORY_through-1097.md)[1102](NEXT_SESSION_HISTORY_through-1102.md)[1107](NEXT_SESSION_HISTORY_through-1107.md)[1112](NEXT_SESSION_HISTORY_through-1112.md)[1117](NEXT_SESSION_HISTORY_through-1117.md)[1122](NEXT_SESSION_HISTORY_through-1122.md)[1127](NEXT_SESSION_HISTORY_through-1127.md)[1133](NEXT_SESSION_HISTORY_through-1133.md)[1138](NEXT_SESSION_HISTORY_through-1138.md)[1146](NEXT_SESSION_HISTORY_through-1146.md)[1158](NEXT_SESSION_HISTORY_through-1158.md)[1166](NEXT_SESSION_HISTORY_through-1166.md)[1175](NEXT_SESSION_HISTORY_through-1175.md)
 ## Verified
 [1926](audits/release-1926.md)[1924](audits/release-1924.md)[1923](audits/release-1923.md)[1921](audits/release-1921.md)[1918](audits/release-1918.md)[1912](audits/release-1912.md)[1908](audits/release-1908.md)[1903](audits/release-1903.md)[1846](audits/release-1846.md)
@@ -54,11 +54,15 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1232](NEXT_SESSION_HISTORY_through-1232.md)[1225](NEXT_SESSION_HISTORY_through-1225.md)[1217](NEXT_SESSION_HISTORY_through-1217.md)[1209](NEXT_SESSION_HISTORY_through-1209.md)[1200](NEXT_SESSION_HISTORY_through-1200.md)[1194](NEXT_SESSION_HISTORY_through-1194.md)[1183](NEXT_SESSION_HISTORY_through-1183.md)[1152](NEXT_SESSION_HISTORY_through-1152.md)
 [1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 qualifiers,7 unresolved.
 [1041](NEXT_SESSION_HISTORY_through-1041.md)[1035](NEXT_SESSION_HISTORY_through-1035.md)[1030](NEXT_SESSION_HISTORY_through-1030.md)[1024](NEXT_SESSION_HISTORY_through-1024.md)[1018](NEXT_SESSION_HISTORY_through-1018.md)[1012](NEXT_SESSION_HISTORY_through-1012.md)[1006](NEXT_SESSION_HISTORY_through-1006.md)[999](NEXT_SESSION_HISTORY_through-999.md)[992](NEXT_SESSION_HISTORY_through-992.md)[987](NEXT_SESSION_HISTORY_through-987.md)[981](NEXT_SESSION_HISTORY_through-981.md)[976](NEXT_SESSION_HISTORY_through-976.md)[971](NEXT_SESSION_HISTORY_through-971.md)[965](NEXT_SESSION_HISTORY_through-965.md)[959](NEXT_SESSION_HISTORY_through-959.md)[954](NEXT_SESSION_HISTORY_through-954.md)[947](NEXT_SESSION_HISTORY_through-947.md)[939](NEXT_SESSION_HISTORY_through-939.md)[929](NEXT_SESSION_HISTORY_through-929.md)[916](NEXT_SESSION_HISTORY_through-916.md)
-[Metrics](METRICS.md)
+[M](METRICS.md)
 - Keep IDs/dates/originals/dupes/local data/sources/offline. No bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
 [499](NEXT_SESSION_HISTORY_through-499.md)[635](NEXT_SESSION_HISTORY_through-635.md)[710](NEXT_SESSION_HISTORY_through-710.md)[813](NEXT_SESSION_HISTORY_through-813.md)[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
-Candidate 1943
-Candidate 1944
-Candidate 1945
+Candidate 1946
+Candidate 1947
+Candidate 1948
+Candidate 1949
+Candidate 1950
+Candidate 1951
+Candidate 1952

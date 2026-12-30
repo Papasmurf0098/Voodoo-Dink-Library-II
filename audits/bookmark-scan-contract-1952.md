@@ -1,0 +1,6 @@
+# 1952 · Strengthen the previous bookmark-scan regression contract
+During a broader 1951 audit, the unchanged 1257 regression tests failed: they explicitly required exactly one whole-document bookmark scan. The 1949 optimization correctly eliminates that one scan; initial narrower local regression selection missed the older filename. This is an obsolete exact implementation assertion, not a UI regression. Do not merge the current frozen candidate if any CI job fails.
+
+Strengthen both existing tests to require exactly zero whole-document scans, keeping all existing scopes, external-storage correctness, Saved removal/Undo correctness assertions and scan instrumentation. No test deleted, skipped, or relaxed; the prior implementation with one scan cannot satisfy the new zero-scan requirement. The original 1599 guide-order correction remains intact. Both time zones and fresh full CI required before deployment. Candidate 1951 is an independent exact-sort improvement included only after related checks pass.
+
+Direct focused set: 9/9 passed in UTC and America/New_York, including original bookmark behavior and 4 exact-resort tests. Fast guide/hash/QA/parity checks passed on candidate1952. Expanded related tests in progress.

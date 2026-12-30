@@ -1,0 +1,502 @@
+{
+  "scope": "JSDOM synthetic same catalog, no actual phone or observed user latency; phase durations inclusive and overlap; alternating processes, seven trials per run, warming as benchmark-library.mjs",
+  "baseline": "e3c0ba4f93d9a48166e86c2f74df0f7606dd7db4",
+  "runs": [
+    {
+      "file": "profile1948.json",
+      "version": "before",
+      "changedSelection": {
+        "medians": {
+          "totalMs": 1702.77,
+          "updateFavoriteUIMs": 175.86,
+          "renderProfileGroupsMs": 109.05,
+          "deckMutations": 12,
+          "filterCalls": 13
+        },
+        "samples": [
+          {
+            "totalMs": 1740.119049,
+            "updateFavoriteUIMs": 180.8375810000025,
+            "renderProfileGroupsMs": 104.85285199999998,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1773.189864,
+            "updateFavoriteUIMs": 175.86121399999683,
+            "renderProfileGroupsMs": 109.04754000000048,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1829.7203539999991,
+            "updateFavoriteUIMs": 217.64662399999725,
+            "renderProfileGroupsMs": 153.02276500000335,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1577.534948999999,
+            "updateFavoriteUIMs": 170.52460799999972,
+            "renderProfileGroupsMs": 111.68204300000434,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1574.8988769999996,
+            "updateFavoriteUIMs": 172.0335230000037,
+            "renderProfileGroupsMs": 94.33330900000146,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1702.7671259999988,
+            "updateFavoriteUIMs": 202.66239900000255,
+            "renderProfileGroupsMs": 132.1816310000031,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1634.8538279999993,
+            "updateFavoriteUIMs": 168.96610699999292,
+            "renderProfileGroupsMs": 107.65337100000397,
+            "deckMutations": 12,
+            "filterCalls": 13
+          }
+        ]
+      },
+      "stableSelection": {
+        "medians": {
+          "totalMs": 75.32,
+          "updateFavoriteUIMs": 49.16,
+          "renderProfileGroupsMs": 31.06,
+          "deckMutations": 0,
+          "filterCalls": 0
+        },
+        "samples": [
+          {
+            "totalMs": 93.86327799999708,
+            "updateFavoriteUIMs": 63.927283000004536,
+            "renderProfileGroupsMs": 36.83511599999838,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 82.05367299999853,
+            "updateFavoriteUIMs": 53.164968000000954,
+            "renderProfileGroupsMs": 31.06377700000303,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 68.74961299999995,
+            "updateFavoriteUIMs": 47.12087900000188,
+            "renderProfileGroupsMs": 27.611353000003874,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 77.32129299999724,
+            "updateFavoriteUIMs": 54.495826999998826,
+            "renderProfileGroupsMs": 34.03768299999501,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 75.32190600000104,
+            "updateFavoriteUIMs": 49.15670100000352,
+            "renderProfileGroupsMs": 32.12014799999815,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 61.7042709999987,
+            "updateFavoriteUIMs": 40.2305310000047,
+            "renderProfileGroupsMs": 26.399955000000773,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 71.56126799999765,
+            "updateFavoriteUIMs": 46.384061000000656,
+            "renderProfileGroupsMs": 26.65643899999486,
+            "deckMutations": 0,
+            "filterCalls": 0
+          }
+        ]
+      }
+    },
+    {
+      "file": "bench1949-after1.json",
+      "version": "after",
+      "changedSelection": {
+        "medians": {
+          "totalMs": 1601.09,
+          "updateFavoriteUIMs": 67.92,
+          "renderProfileGroupsMs": 25.2,
+          "deckMutations": 12,
+          "filterCalls": 13
+        },
+        "samples": [
+          {
+            "totalMs": 1918.84051,
+            "updateFavoriteUIMs": 67.91618699999708,
+            "renderProfileGroupsMs": 25.203084000000672,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1457.8822550000004,
+            "updateFavoriteUIMs": 80.73827000000347,
+            "renderProfileGroupsMs": 47.37581900000441,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 2354.60283,
+            "updateFavoriteUIMs": 105.27014899999995,
+            "renderProfileGroupsMs": 48.00207800000135,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1680.6578379999992,
+            "updateFavoriteUIMs": 91.75172900000507,
+            "renderProfileGroupsMs": 45.0528940000022,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1601.0865489999996,
+            "updateFavoriteUIMs": 44.96054799999911,
+            "renderProfileGroupsMs": 17.074766000005184,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1434.2751299999982,
+            "updateFavoriteUIMs": 46.22000399999524,
+            "renderProfileGroupsMs": 17.65599500000826,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1492.3998329999995,
+            "updateFavoriteUIMs": 57.363028000003396,
+            "renderProfileGroupsMs": 21.573940999995102,
+            "deckMutations": 12,
+            "filterCalls": 13
+          }
+        ]
+      },
+      "stableSelection": {
+        "medians": {
+          "totalMs": 40.78,
+          "updateFavoriteUIMs": 16.28,
+          "renderProfileGroupsMs": 5.69,
+          "deckMutations": 0,
+          "filterCalls": 0
+        },
+        "samples": [
+          {
+            "totalMs": 41.188147999997454,
+            "updateFavoriteUIMs": 15.995929999997315,
+            "renderProfileGroupsMs": 5.6891690000011295,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 35.72568200000023,
+            "updateFavoriteUIMs": 14.893019999995886,
+            "renderProfileGroupsMs": 5.184421999994811,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 37.77765400000135,
+            "updateFavoriteUIMs": 16.94957500000237,
+            "renderProfileGroupsMs": 7.2941439999958675,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 40.78101500000048,
+            "updateFavoriteUIMs": 17.57812300000296,
+            "renderProfileGroupsMs": 5.687721999995119,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 42.15448699999979,
+            "updateFavoriteUIMs": 16.275296000003436,
+            "renderProfileGroupsMs": 6.121278999999049,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 51.33393099999739,
+            "updateFavoriteUIMs": 27.48427300000185,
+            "renderProfileGroupsMs": 5.444524000005913,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 33.24706900000092,
+            "updateFavoriteUIMs": 13.44203700000071,
+            "renderProfileGroupsMs": 5.367121999996016,
+            "deckMutations": 0,
+            "filterCalls": 0
+          }
+        ]
+      }
+    },
+    {
+      "file": "bench1949-before2.json",
+      "version": "before",
+      "changedSelection": {
+        "medians": {
+          "totalMs": 1832.12,
+          "updateFavoriteUIMs": 227.12,
+          "renderProfileGroupsMs": 160.89,
+          "deckMutations": 12,
+          "filterCalls": 13
+        },
+        "samples": [
+          {
+            "totalMs": 1710.392997,
+            "updateFavoriteUIMs": 162.2263210000001,
+            "renderProfileGroupsMs": 96.7672049999992,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1792.3865489999998,
+            "updateFavoriteUIMs": 196.21506599999884,
+            "renderProfileGroupsMs": 122.98274199999742,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1712.7517210000005,
+            "updateFavoriteUIMs": 227.1180560000057,
+            "renderProfileGroupsMs": 160.89391799999885,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1832.1159000000007,
+            "updateFavoriteUIMs": 195.20213500000136,
+            "renderProfileGroupsMs": 125.5398529999984,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 2730.6637570000003,
+            "updateFavoriteUIMs": 274.9076750000004,
+            "renderProfileGroupsMs": 173.45273399999496,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 2224.8794209999996,
+            "updateFavoriteUIMs": 294.0598919999993,
+            "renderProfileGroupsMs": 189.0189599999976,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 3018.7088829999993,
+            "updateFavoriteUIMs": 370.3866790000029,
+            "renderProfileGroupsMs": 229.96866800000134,
+            "deckMutations": 12,
+            "filterCalls": 13
+          }
+        ]
+      },
+      "stableSelection": {
+        "medians": {
+          "totalMs": 143.71,
+          "updateFavoriteUIMs": 90.79,
+          "renderProfileGroupsMs": 51.06,
+          "deckMutations": 0,
+          "filterCalls": 0
+        },
+        "samples": [
+          {
+            "totalMs": 117.48007700000016,
+            "updateFavoriteUIMs": 83.51582299999791,
+            "renderProfileGroupsMs": 47.627519999998185,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 112.12137100000109,
+            "updateFavoriteUIMs": 76.2260239999996,
+            "renderProfileGroupsMs": 45.45895200000086,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 164.8272739999993,
+            "updateFavoriteUIMs": 120.36980200000107,
+            "renderProfileGroupsMs": 72.54879800000708,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 143.71226599999864,
+            "updateFavoriteUIMs": 90.58453799999916,
+            "renderProfileGroupsMs": 50.043155999999726,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 141.67517700000099,
+            "updateFavoriteUIMs": 90.79111599999669,
+            "renderProfileGroupsMs": 51.05846900000324,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 145.0353359999972,
+            "updateFavoriteUIMs": 97.49389099999826,
+            "renderProfileGroupsMs": 57.26614099999642,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 205.83241999999882,
+            "updateFavoriteUIMs": 149.90057800000795,
+            "renderProfileGroupsMs": 75.55367399999886,
+            "deckMutations": 0,
+            "filterCalls": 0
+          }
+        ]
+      }
+    },
+    {
+      "file": "bench1949-after2.json",
+      "version": "after",
+      "changedSelection": {
+        "medians": {
+          "totalMs": 2394.3,
+          "updateFavoriteUIMs": 91.94,
+          "renderProfileGroupsMs": 35.82,
+          "deckMutations": 12,
+          "filterCalls": 13
+        },
+        "samples": [
+          {
+            "totalMs": 2018.9341970000005,
+            "updateFavoriteUIMs": 66.26239800000167,
+            "renderProfileGroupsMs": 26.812026000001424,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 1805.663079,
+            "updateFavoriteUIMs": 66.49165399999947,
+            "renderProfileGroupsMs": 28.63974699999926,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 2394.3046429999995,
+            "updateFavoriteUIMs": 91.93518999999469,
+            "renderProfileGroupsMs": 35.81686200000149,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 3815.1087229999994,
+            "updateFavoriteUIMs": 118.58746000000247,
+            "renderProfileGroupsMs": 52.74365399999988,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 3660.389441000001,
+            "updateFavoriteUIMs": 139.55395499999577,
+            "renderProfileGroupsMs": 54.27025700000013,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 4034.8036949999987,
+            "updateFavoriteUIMs": 118.62888600001315,
+            "renderProfileGroupsMs": 53.3967399999965,
+            "deckMutations": 12,
+            "filterCalls": 13
+          },
+          {
+            "totalMs": 2358.861291999998,
+            "updateFavoriteUIMs": 80.21039200000087,
+            "renderProfileGroupsMs": 31.808677000004536,
+            "deckMutations": 12,
+            "filterCalls": 13
+          }
+        ]
+      },
+      "stableSelection": {
+        "medians": {
+          "totalMs": 80.3,
+          "updateFavoriteUIMs": 26.47,
+          "renderProfileGroupsMs": 8.45,
+          "deckMutations": 0,
+          "filterCalls": 0
+        },
+        "samples": [
+          {
+            "totalMs": 192.48581099999865,
+            "updateFavoriteUIMs": 136.90853600000264,
+            "renderProfileGroupsMs": 30.581029999997554,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 92.10277499999938,
+            "updateFavoriteUIMs": 41.64949899999556,
+            "renderProfileGroupsMs": 14.174122000000352,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 80.30449900000167,
+            "updateFavoriteUIMs": 22.261923000001843,
+            "renderProfileGroupsMs": 7.913230999998632,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 66.0052399999986,
+            "updateFavoriteUIMs": 28.39973700000337,
+            "renderProfileGroupsMs": 8.450254999999743,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 56.80916700000307,
+            "updateFavoriteUIMs": 23.249766000004456,
+            "renderProfileGroupsMs": 9.302694999998494,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 99.03603300000032,
+            "updateFavoriteUIMs": 26.470002999994904,
+            "renderProfileGroupsMs": 7.986716999999771,
+            "deckMutations": 0,
+            "filterCalls": 0
+          },
+          {
+            "totalMs": 44.63344400000278,
+            "updateFavoriteUIMs": 14.81825899999967,
+            "renderProfileGroupsMs": 6.0389910000048985,
+            "deckMutations": 0,
+            "filterCalls": 0
+          }
+        ]
+      }
+    }
+  ]
+}
