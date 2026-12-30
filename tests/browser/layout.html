@@ -18,6 +18,7 @@
 <body>
   <h1>Voodoo responsive QA fixture</h1>
   <p>Desktop browser rendering at fixed CSS viewport widths and heights. Not a physical phone, touch, VoiceOver or offline test. Interact with the public library inside the frame, then measure the current layout. Root text scale is a CSS simulation, not Dynamic Type or browser zoom. Optional focus trace records only fixed element kinds and modal state, never text, IDs, or private entries. No personal data is collected or transmitted by this fixture.</p>
+  <p id="qaRevisionStatus" role="status">Waiting for probe and rendered library revisions.</p>
   <div class="toolbar">
     <label for="viewportWidth">CSS viewport width</label>
     <select id="viewportWidth"><option>320</option><option selected>390</option><option>768</option></select>
@@ -36,11 +37,17 @@
   </div>
   <pre id="focusTraceResult" role="status" aria-live="polite" hidden></pre>
   <script type="module">
-    import {VIEWPORTS,HEIGHTS,SCENARIOS,applyRootFontScale,startFocusTrace,measureLayout} from './layout-probe.mjs?v=81&revision=1989';
+    import {VIEWPORTS,HEIGHTS,SCENARIOS,applyRootFontScale,startFocusTrace,measureLayout,readQaRevisions} from './layout-probe.mjs?v=81&revision=1992';
     const width=document.querySelector('#viewportWidth'),height=document.querySelector('#viewportHeight'),scenario=document.querySelector('#scenario'),
       frame=document.querySelector('#libraryFrame'),result=document.querySelector('#layoutResult'),
       scale=document.querySelector('#rootFontScale'),traceButton=document.querySelector('#toggleFocusTrace'),
       traceResult=document.querySelector('#focusTraceResult');
+    const revisionStatus=document.querySelector('#qaRevisionStatus');
+    function renderQaRevision(){
+      const r=readQaRevisions(frame),message=r.revisionMatch?'Probe key and library revision '+r.probeRevision+' match; byte verification is separate.':r.probeRevision&&r.libraryRevision?'Revision mismatch: probe '+r.probeRevision+' · library '+r.libraryRevision+'. Do not use this measurement as release proof.':'Waiting for exact probe and rendered library revisions.';
+      if(revisionStatus.textContent!==message)revisionStatus.textContent=message;
+      return r;
+    }
     let trace=null;
     function stopTrace(){
       if(!trace)return;
@@ -49,7 +56,7 @@
       traceResult.hidden=false;trace=null;traceButton.textContent='Start focus trace';
     }
     frame.addEventListener('load',()=>{
-      stopTrace();applyRootFontScale(frame,Number(scale.value));
+      stopTrace();applyRootFontScale(frame,Number(scale.value));renderQaRevision();
     });
     scale.addEventListener('change',()=>{
       if(applyRootFontScale(frame,Number(scale.value)))result.textContent='Text scale changed. Measure current layout.';
@@ -73,7 +80,7 @@
       if(Object.hasOwn(SCENARIOS,scenario.value)){frame.src=SCENARIOS[scenario.value];result.textContent='Loading scenario…';}
     });
     document.querySelector('#measureLayout').addEventListener('click',()=>{
-      try{result.textContent=JSON.stringify(measureLayout(frame),null,2);}catch{result.textContent='Layout unavailable; check that the same-origin library has opened.';}
+      try{result.textContent=JSON.stringify({...measureLayout(frame),fixtureRevision:renderQaRevision()},null,2);}catch{result.textContent='Layout unavailable; check that the same-origin library has opened.';}
     });
   </script>
 </body>
