@@ -1319,6 +1319,12 @@ body { background-color: var(--obsidian); }
 .profile-price-lookup a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 .dish-kids-jump { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.price-match-glance { flex: 0 0 100%; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+.price-match-glance ul { margin: 0; padding: 0; list-style: none; }
+.price-glance-open { display: block; width: 100%; min-height: 44px; padding: 4px 8px; text-align: start; white-space: normal; }
+.price-match-glance li + li { margin-top: .125rem; }
+.price-match-glance p { margin: .25rem 0 0; font-size: .8125rem; color: var(--muted); }
+#priceMatchesReturn:not([hidden]) { display: inline-flex; align-items: center; margin: 0 0 .5rem; }
 /* Direct lookup answers use the existing type size and natural wrapping.
    A compact leading tightens long labels without clipping text or reducing the
    target, and user text-spacing styles may freely override it. */
