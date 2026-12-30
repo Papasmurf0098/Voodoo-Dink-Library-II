@@ -59,11 +59,6 @@ PR309:[1240](NEXT_SESSION_HISTORY_through-1240.md).
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
 [499](NEXT_SESSION_HISTORY_through-499.md)[635](NEXT_SESSION_HISTORY_through-635.md)[710](NEXT_SESSION_HISTORY_through-710.md)[813](NEXT_SESSION_HISTORY_through-813.md)[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
-Candidate 1946
-Candidate 1947
-Candidate 1948
-Candidate 1949
-Candidate 1950
-Candidate 1951
-Candidate 1952
+1952 [QA](audits/release-1952.md)
 Candidate 1953
+Candidate 1954
