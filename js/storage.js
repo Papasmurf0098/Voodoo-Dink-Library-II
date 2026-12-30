@@ -1,4 +1,4 @@
-import { DEFAULT_SORT, SORT_OPTIONS } from './catalog.js';
+import { DEFAULT_SORT, SORT_OPTIONS, normalizeText } from './catalog.js';
 
 export const STORAGE_KEYS = Object.freeze({
   favorites: 'nightcap:v2:favorites',
@@ -329,6 +329,21 @@ export function summarizeVenueObservations(records,entries){
   }
   const profiles=[...grouped.values()].sort((a,b)=>b.latestCheckedAt.localeCompare(a.latestCheckedAt)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
   return {total:records.length,profiles,unavailableCount};
+}
+// Search private known observations in memory only. Return summary rows, never
+// the matched note bodies or raw historical record IDs. Unavailable notes have
+// a separate recovery disclosure and are not assigned to a known profile.
+export function venueObservationSearchMatcher(query){
+  const words=normalizeText(query).split(' ').filter(Boolean);
+  return (row,entry)=>{if(!entry||!words.length)return false;const searchable=normalizeText([entry.name,row.checkedAt,row.note].join(' '));return words.every(word=>searchable.includes(word));};
+}
+export function searchVenueObservationIndex(records,entries,query){
+  if(records===null)return null;
+  const words=normalizeText(query).split(' ').filter(Boolean);
+  if(!words.length)return summarizeVenueObservations(records,entries);
+  const index=new Map(entries.flatMap(entry=>[[entry.id,entry],...(entry.legacyIds||[]).map(id=>[id,entry])]));
+  const match=venueObservationSearchMatcher(query);
+  return summarizeVenueObservations(records.filter(row=>match(row,index.get(row.profileId))),entries);
 }
 export function createVenueObservationBackup(records,now=new Date()){
   const observations=normalizedVenueObservationList(records);

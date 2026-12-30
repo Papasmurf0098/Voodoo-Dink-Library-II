@@ -59,9 +59,7 @@ PR309:[1240](NEXT_SESSION_HISTORY_through-1240.md).
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
 [499](NEXT_SESSION_HISTORY_through-499.md)[635](NEXT_SESSION_HISTORY_through-635.md)[710](NEXT_SESSION_HISTORY_through-710.md)[813](NEXT_SESSION_HISTORY_through-813.md)[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514](audits/price-tasting-1514.md).
-1979 [QA](audits/release-1979.md)
-1983 [QA](audits/release-1983.md)
-
-Candidate 1984
-Candidate 1985
-Candidate 1986
+1986 [QA](audits/release-1986.md)
+Candidate 1987
+Candidate 1988
+Candidate 1989
