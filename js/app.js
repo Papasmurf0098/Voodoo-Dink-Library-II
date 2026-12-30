@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1990;
+const APP_REVISION = 1991;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1805,6 +1805,12 @@ function handleClick(event) {
     field.value=action==='dish-kids-menu'?'Kids Menu':action==='dish-allergen-guides'?'Allergen guides':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));
     focusOrderingReference(action==='dish-kids-menu'?'kids':action==='dish-allergen-guides'?'allergen':'brunch');
     return;
+  }
+  if(action==='jump-to-linked-plates'){
+    const dish=state.food.find(row=>row.id===state.dish),rows=unpairedLinkedPlates(dish),details=document.querySelector('#selectedDish .dish-menu-links');
+    if(!rows.length||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       actionTarget!==elements.catalogDeck.querySelector('[data-action="jump-to-linked-plates"]')||actionTarget.dataset.dish!==dish.id||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]')||!details||details.closest('[hidden],[inert]'))return;
+    details.open=true;const summary=details.querySelector(':scope > summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='browse-menu-linked-dish'){
     if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
@@ -6410,6 +6416,10 @@ function legacyDishNotice(dish) {
 }
 
 // Existing dish context is provenance, not another ingredient or special.
+function unpairedLinkedPlates(dish){
+  if(!dish||dish.status!=='listed'||state.foodUnavailable||state.pendingDish||facets.dishCounts.get(dish.id))return [];
+  return getDishMenuLinks(state.food,dish.id).filter(row=>row.kind==='plate'&&(facets.dishCounts.get(row.dish.id)||0)>0);
+}
 function dishMenuLinksMarkup(dish){
   const rows=getDishMenuLinks(state.food,dish.id);
   if(!rows.length)return '';
@@ -15848,10 +15858,11 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   if(sourceOnlyReferenceLabel())return '';
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0)){
-    const withoutDishCount=!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
+    const withoutDishCount=!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0,linkedPlates=unpairedLinkedPlates(selectedDish);
     return `<div class="empty-state">
     <span>${icon('search')}</span><h2>No reviewed pairings for ${escapeHtml(selectedDish.name)}</h2>
     <p>This dish is listed in the menu, but the library has no reviewed drink suggestions for it yet.</p>
+    ${linkedPlates.length?`<p>Menu-linked main plates have their own plate-specific suggestions, not reviewed pairings for the standalone side. Choose a plate explicitly.</p><button type="button" class="text-button dish-results-jump" data-action="jump-to-linked-plates" data-dish="${escapeAttribute(selectedDish.id)}">See plates that include this side (${linkedPlates.length})</button>`:''}
     ${orderingShortcut}
     ${withoutDishCount?`<button class="button" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:'<button class="button" data-action="remove-filter" data-filter="dish">Clear dish filter</button>'}
   </div>`;
