@@ -2,7 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·iPhone-first.
 
-Verified1921: [PR419](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/419),3893/zone; [QA](audits/release-1921.md).
+Verified1923: [PR420](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/420),3897/zone; [QA](audits/release-1923.md).
 
 ## Quick guide
 - **Search:** name, taste stage, price, proof, build, family, dish, source. Compare recorded amounts by placement: same date/unit.
