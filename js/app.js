@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1955;
+const APP_REVISION = 1956;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13710,12 +13710,12 @@ function renderDirectAnswer(button,label,compact,values=[],outcome='',blocks=[])
   const structured=blocks.length===4&&blocks.join(' · ')===label&&label.length>180?blocks:[];
   const signature=JSON.stringify([label,selected,outcomes,structured]);
   if(!compact){
-    button.classList.remove('direct-answer');
-    delete button.dataset.answerLayout;
+    if(button.classList.contains('direct-answer'))button.classList.remove('direct-answer');
+    if(Object.hasOwn(button.dataset,'answerLayout'))delete button.dataset.answerLayout;
     if(button.textContent!==label||button.firstElementChild)button.textContent=label;
     return;
   }
-  button.classList.add('direct-answer');
+  if(!button.classList.contains('direct-answer'))button.classList.add('direct-answer');
   if(button.dataset.answerLayout===signature&&button.firstElementChild?.classList.contains('direct-answer-copy'))return;
   button.dataset.answerLayout=signature;
   const copy=document.createElement('span');copy.className='direct-answer-copy';
@@ -13784,20 +13784,30 @@ function validWordQuestionTarget(intent,marker){
   }
   return (marker.alternative===undefined||marker.alternative===false)&&intent.words===marker.words;
 }
+// Question actions are stable shell nodes. Always refresh exact scope and
+// identity when it changes, including clearing stale hidden fields, without
+// emitting identical attributes or replacing unchanged label text.
+function syncQuestionAction(button,{hidden,disabled,data={},label}){
+  const hide=Boolean(hidden),disable=Boolean(disabled);
+  if(button.hidden!==hide)button.hidden=hide;
+  if(button.disabled!==disable)button.disabled=disable;
+  for(const [key,value] of Object.entries(data))if(button.dataset[key]!==value)button.dataset[key]=value;
+  if(label!==undefined&&button.textContent!==label)button.textContent=label;
+}
 function renderWordAlternatives(kind,target){
   const group=document.querySelector('#'+kind+'WordAlternatives'),rows=target?.alternatives||[];
   const buttons=[...group.querySelectorAll('button')];
   if(buttons.some((button,index)=>button===document.activeElement&&!rows[index]))elements.resultCount.focus({preventScroll:true});
-  group.hidden=!rows.length;
+  const hideGroup=!rows.length;if(group.hidden!==hideGroup)group.hidden=hideGroup;
   if(rows.length&&kind!=='pairing'){
     const independent=kind==='tasting'&&isAdditionalTastingScope(target.stage);
     const scope=kind==='ingredient'?(target.corpus==='training'?'Original training ingredients; not confirmed current recipe or allergen verification.':'Recorded ingredients; not allergen verification.'):(independent?'Separate independent review sample; not verified venue taste.':'Recorded '+target.stage.toLowerCase()+'; not verified venue taste.');
     const hint=group.querySelector('span');const label='Separate matches, not both. Choose one exact word group. '+scope;if(hint.textContent!==label)hint.textContent=label;
   }
   buttons.forEach((button,index)=>{
-    const row=rows[index];button.hidden=!row;button.disabled=!row;button.dataset.words=row?.words||'';button.dataset.count=row?String(row.count):'';
+    const row=rows[index];
     const label=row?'Search '+row.words+' only ('+row.count+(kind==='pairing'?(target.second?' shared':' reviewed'):'')+')'+(kind==='pairing'?(row.expectation?' · includes recipe or style expectations':row.independent?' · separate review samples':''):''):'';
-    if(button.textContent!==label)button.textContent=label;
+    syncQuestionAction(button,{hidden:!row,disabled:!row,data:{words:row?.words||'',count:row?String(row.count):''},label});
   });
 }
 function computeTastingQuestionProspect(){
@@ -13837,9 +13847,9 @@ function wordQuestionFilterNote(target){
 function renderTastingQuestion(){
   const button=document.querySelector('#tastingQuestionJump'),back=document.querySelector('#tastingQuestionReturn'),target=tastingQuestionProspect(),marker=availableTastingQuestionReturn();
   if((!target||target.blocked)&&button===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  back.hidden=!marker;back.disabled=!marker;back.textContent=marker?.alternative?'Restore both tasting word groups ↑':'Restore previous tasting question ↑';
+  syncQuestionAction(back,{hidden:!marker,disabled:!marker,label:marker?.alternative?'Restore both tasting word groups ↑':'Restore previous tasting question ↑'});
   renderWordAlternatives('tasting',target);
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.tastingCategory=target?.category||'';button.dataset.stage=target?.stage||'';button.dataset.count=target?String(target.count):'';
+  syncQuestionAction(button,{hidden:!target,disabled:!target||target.blocked,data:{words:target?.words||'',family:target?.family||'',tastingCategory:target?.category||'',stage:target?.stage||'',count:target?String(target.count):''}});
   if(target){
     const count=target.count+(isAdditionalTastingScope(target.stage)?' exact independent '+target.stage.slice('Additional '.length):' exact recorded '+target.stage)+' word match'+(target.count===1?'':'es'),scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
     const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(changes.length?' · select '+changes.join(' and '):'')+wordQuestionFilterNote(target)+(target.shortlist.length?' · '+target.shortlist.map(entry=>entry.name+(!isAdditionalTastingScope(target.stage)&&tastingSummary(entry).label.startsWith('Expected ')?' (recipe expectation)':'')).join('; '):'')+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not verified venue taste or ingredients';
@@ -13892,9 +13902,9 @@ function availableIngredientQuestionReturn(){
 function renderIngredientQuestion(){
   const button=document.querySelector('#ingredientQuestionJump'),back=document.querySelector('#ingredientQuestionReturn'),target=ingredientQuestionProspect(),marker=availableIngredientQuestionReturn();
   if((!target||target.blocked)&&button===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  back.hidden=!marker;back.disabled=!marker;back.textContent=marker?.alternative?'Restore both ingredient word groups ↑':'Restore previous ingredient question ↑';
+  syncQuestionAction(back,{hidden:!marker,disabled:!marker,label:marker?.alternative?'Restore both ingredient word groups ↑':'Restore previous ingredient question ↑'});
   renderWordAlternatives('ingredient',target);
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
+  syncQuestionAction(button,{hidden:!target,disabled:!target||target.blocked,data:{words:target?.words||'',family:target?.family||'',corpus:target?.corpus||'',count:target?String(target.count):''}});
   if(target){
     const count=target.count+(target.corpus==='training'?' exact original training ingredient word match':' exact recorded ingredient word match')+(target.count===1?'':'es');
     const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(target.shortlist.length?' · '+target.shortlist.map(entry=>entry.name).join('; '):'')+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
@@ -14433,8 +14443,8 @@ function renderPairingQuestion(){
   const button=document.querySelector('#pairingQuestionJump'),back=document.querySelector('#pairingQuestionReturn'),target=pairingQuestionProspect(),marker=availablePairingQuestionReturn();
   renderPairingShortlistCopy(target);
   if((!target&&button===document.activeElement)||(!marker&&back===document.activeElement))elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.dish=target?.dish.id||'';button.dataset.second=target?.second?.id||'';button.dataset.family=target?.family||'';button.dataset.pairingCategory=target?.category||'';button.dataset.menuSection=target?.menuSection||'';button.dataset.nonalcoholic=String(Boolean(target?.nonalcoholic));button.dataset.budget=target?.budget||'';button.dataset.tastingStage=target?.tastingStage||'';button.dataset.count=target?String(target.count):'';
-  back.hidden=!marker;back.disabled=!marker;
+  syncQuestionAction(button,{hidden:!target,disabled:!target||target.blocked,data:{dish:target?.dish.id||'',second:target?.second?.id||'',family:target?.family||'',pairingCategory:target?.category||'',menuSection:target?.menuSection||'',nonalcoholic:String(Boolean(target?.nonalcoholic)),budget:target?.budget||'',tastingStage:target?.tastingStage||'',count:target?String(target.count):''}});
+  syncQuestionAction(back,{hidden:!marker,disabled:!marker});
   renderWordAlternatives('pairing',target);
   const backLabel=marker?.foodMeal?'Back to dish price comparison ↑':marker?.alternative?'Restore both tasting word groups ↑':'Restore previous pairing search ↑';if(back.textContent!==backLabel)back.textContent=backLabel;
   positionFoodPairingReturn(marker);
