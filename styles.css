@@ -1438,9 +1438,9 @@ body { background-color: var(--obsidian); }
 /* Two explicit copy modes remain separated even at enlarged phone text. */
 #tableSeparateCopyHost.has-brief { display: grid; gap: 6px; }
 #tableSeparateCopyHost.has-brief > button { text-align: start; }
-#serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback, #pairingShortlistCopyFallback { padding: 8px 0; }
-#serviceBriefCopyFallback label, #recordedIngredientCopyFallback label, #originalTrainingCopyFallback label, #comparisonReferenceCopyFallback label, .pairing-copy-fallback label, #dishNamedPriceCopyFallback label, #pairingShortlistCopyFallback label { display: block; color: var(--muted); }
-#serviceBriefCopyText, #recordedIngredientCopyText, #originalTrainingCopyText, #comparisonReferenceCopyText, .pairing-copy-fallback textarea, #dishNamedPriceCopyText, #pairingShortlistCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+#serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, #priceTasteCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback, #pairingShortlistCopyFallback { padding: 8px 0; }
+#serviceBriefCopyFallback label, #recordedIngredientCopyFallback label, #originalTrainingCopyFallback label, #comparisonReferenceCopyFallback label, #priceTasteCopyFallback label, .pairing-copy-fallback label, #dishNamedPriceCopyFallback label, #pairingShortlistCopyFallback label { display: block; color: var(--muted); }
+#serviceBriefCopyText, #recordedIngredientCopyText, #originalTrainingCopyText, #comparisonReferenceCopyText, #priceTasteCopyText, .pairing-copy-fallback textarea, #dishNamedPriceCopyText, #pairingShortlistCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
 
 /* The hero flavor jump lands on the qualified reading group, not tall service chrome. */
 #profileServiceTaste:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
