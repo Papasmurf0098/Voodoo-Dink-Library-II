@@ -788,6 +788,8 @@ function renderShell() {
               <div id="tableSeparateCopyHost" class="pairing-shortlist-copy" hidden>
                 <button id="tableSeparateCopy" type="button" class="text-button" data-action="copy-separate-options" aria-controls="tableSeparateCopyFallback" aria-describedby="tableSeparateScope" aria-expanded="false" hidden disabled>Copy separate reviewed options</button>
                 <div id="tableSeparateCopyFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateCopyText">Separate reviewed options · select to copy</label><textarea id="tableSeparateCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-separate-options-copy">Hide text</button></div>
+                <button id="tableSeparateBriefCopy" type="button" class="text-button" data-action="copy-separate-brief" aria-controls="tableSeparateBriefCopyFallback" aria-describedby="tableSeparateScope" aria-expanded="false" hidden disabled>Copy brief list</button>
+                <div id="tableSeparateBriefCopyFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateBriefCopyText">Brief separate reviewed choices · select to copy</label><textarea id="tableSeparateBriefCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-separate-brief-copy">Hide text</button></div>
               </div>
               <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
               <div id="tableSeparateSearchControls" class="table-separate-search" hidden>
@@ -1966,10 +1968,10 @@ function handleClick(event) {
     if(host.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-dish-examples-copy"]'))return;
     ++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
   }
-  if(action==='copy-separate-options'){copyReviewedSeparateOptions(actionTarget);return;}
-  if(action==='close-separate-options-copy'){
-    const {host,button,fallback}=separateOptionsCopyControls();
-    if(host.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-separate-options-copy"]'))return;
+  if(action==='copy-separate-options'||action==='copy-separate-brief'){copyReviewedSeparateOptions(actionTarget,action==='copy-separate-brief');return;}
+  if(action==='close-separate-options-copy'||action==='close-separate-brief-copy'){
+    const {host,button,fallback}=separateOptionsCopyControls(action==='close-separate-brief-copy');
+    if(host.hidden||button.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="'+action+'"]'))return;
     ++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
   }
   if(action==='copy-pairing-shortlist'){copyReviewedPairingShortlist(actionTarget);return;}
@@ -6929,8 +6931,22 @@ function renderSeparateTableOptions(primary,second,hasShared){
 // preview, a private name search, or a compound evidence scope whose
 // exact source/unit constraints are not represented by this copy.
 let separateOptionsCopySignature='',separateOptionsCopySequence=0,separateCopyGapReturnKey='',separateCopyGapPosition=0;
-function separateOptionsCopyControls(){
-  return {host:document.querySelector('#tableSeparateCopyHost'),button:document.querySelector('#tableSeparateCopy'),fallback:document.querySelector('#tableSeparateCopyFallback')};
+function separateOptionsCopyControls(brief=false){
+  return {host:document.querySelector('#tableSeparateCopyHost'),button:document.querySelector(brief?'#tableSeparateBriefCopy':'#tableSeparateCopy'),fallback:document.querySelector(brief?'#tableSeparateBriefCopyFallback':'#tableSeparateCopyFallback')};
+}
+function clearSeparateCopyFallbacks(){
+  clearProfileCopyFallback(separateOptionsCopyControls());clearProfileCopyFallback(separateOptionsCopyControls(true));
+}
+function separateBriefEligible(selected){return Boolean(selected&&selected.rows.reduce((n,group)=>n+group.length,0)>1);}
+function briefSeparatePairingReference(entry,pair,sourceIndex){
+  const review=pair.editorialReview,links=new Map();
+  for(const [label,raw] of [['Pairing source',pair.sourceUrl],['Menu components source',review?.foodSourceUrl],['Drink reference source',review?.drinkSourceUrl],['General pairing guidance source',review?.principleSourceUrl]]){const url=safeUrl(raw);if(!url)continue;const labels=links.get(url)||[];labels.push(label);links.set(url,labels);}
+  // Keep every scoped qualifier, only remove an exact repeated disclaimer
+  // already stated once in the brief header. Number identical sources once.
+  const sharedPrefix=/^Conditional editorial suggestion(?: using the exact beverage reference and recorded dish\. This is|; this is) not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee\.\s*/;
+  const scope=review?.scope?.replace(sharedPrefix,'Conditional: ');
+  const references=[...links].map(([url,labels])=>{if(!sourceIndex.has(url))sourceIndex.set(url,sourceIndex.size+1);return labels.join(' · ')+' ['+sourceIndex.get(url)+']';});
+  return [entry.name+' with '+pair.name,...formatMenuNoticeLines(entry),'Reason: '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),...(review?[...(review.checkedAt?['Pairing reviewed '+review.checkedAt]:[]),'Scope: '+scope]:[]),...(references.length?['Sources: '+references.join('; ')]:[])].join('\n');
 }
 function separateOptionsCopySelection(prospect,coverage=null){
   if(!prospect||studyRound||searchTimer||searchComposing||state.selectedId||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.foodUnavailable||prospect.query.trim())return null;
@@ -6946,7 +6962,7 @@ function separateOptionsCopySelection(prospect,coverage=null){
   const indices=whole?groups.map((_,i)=>i):numeric||tasting||phrase?[]:groups.flatMap((rows,i)=>complete[i]&&rows.length?[i]:[]);
   if(!indices.length||indices.every(i=>!groups[i].length))return null;
   const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),rendered=[...document.querySelectorAll('#tableSeparateOptions section[data-separate-dish]')];
-  if(detail.dataset.previewKey!==prospect.previewKey||rendered.length!==dishes.length||rendered.some((section,i)=>section.dataset.separateDish!==dishes[i].id||JSON.stringify([...section.querySelectorAll('li[data-separate-drink]')].map(row=>row.dataset.separateDrink))!==JSON.stringify(shown[i].map(row=>row.entry.id))))return null;
+  if(!detail||detail.dataset.previewKey!==prospect.previewKey||rendered.length!==dishes.length||rendered.some((section,i)=>section.dataset.separateDish!==dishes[i].id||JSON.stringify([...section.querySelectorAll('li[data-separate-drink]')].map(row=>row.dataset.separateDrink))!==JSON.stringify(shown[i].map(row=>row.entry.id))))return null;
   const gaps={strength:0,taste:0,ingredient:0,price:0,pairing:0},targets={strength:[],taste:[],ingredient:[],price:[],pairing:[]};
   const rows=indices.map(index=>groups[index].map(({entry,pair})=>{
     const pairingGap=entry.menu?.status!=='listed'||!pair?.reason||!safeUrl(pair.sourceUrl);
@@ -6969,11 +6985,11 @@ function separateOptionsCopySelection(prospect,coverage=null){
   }
   return {selection,dishes,rows,tasting,phrase,whole,indices,counts:groups.map(group=>group.length),key:JSON.stringify([prospect.previewKey,indices,groups.map(group=>group.length),rows.map(group=>group.map(({entry,pair,rates,evidence})=>[entry.id,pair.reason,rates.map(rate=>[rate.rate,rate.heading,rate.window,rate.checkedAt,rate.sourceUrl]),evidence]))])};
 }
-function separateOptionsCopyText(selected){
+function separateOptionsCopyText(selected,brief=false){
   if(!selected)return '';
   const {selection,dishes,rows,tasting,phrase,whole,indices,counts}=selected,budget=selection.budget,numeric=selection.numeric;
-  const other=whole?-1:1-indices[0],chosen=whole?'':dishes[indices[0]].name;
-  return ['Separate reviewed options · '+(whole?dishes.map(d=>d.name).join(' and '):chosen+' only'),
+  const other=whole?-1:1-indices[0],chosen=whole?'':dishes[indices[0]].name,sourceIndex=new Map();
+  return [(brief?'Brief separate reviewed options · ':'Separate reviewed options · ')+(whole?dishes.map(d=>d.name).join(' and '):chosen+' only'),
     'No shared reviewed '+selection.label+' pairing '+(whole?'in this selection':'for '+dishes.map(d=>d.name).join(' and ')+' in this selection')+'. Evidence gap, not a claim no shared pairing works.',
     (whole?'Complete matching menu-listed groups; not ranked.':'Complete matching menu-listed group for '+chosen+' only. '+dishes[other].name+' ('+counts[other]+') not included; not ranked.')+' Confirm current recipe, bottle, service, stock, price and unit. Not a tested pairing, venue endorsement or dietary guarantee.',
     budget?'Recorded regular price constraint: '+pairingShortlistPriceConstraintLabel(budget)+'. Confirm current price and unit.':'No price filter applied; no drink prices included.',
@@ -6982,11 +6998,11 @@ function separateOptionsCopyText(selected){
     ...(tasting?[pairingShortlistTastingLabel(tasting),...(numeric?['Separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle.']:budget?['Separate recorded price and tasting references, not necessarily the same reviewed sample or venue bottle.']:[])]:[]),
     ...(selection.nonalcoholic?[MENU_NONALCOHOLIC_SCOPE_TEXT]:[]),
     ...(state.menuSection?['Recorded menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]]:[]),
-    ...indices.flatMap((dishIndex,index)=>{const dish=dishes[dishIndex];return ['',dish.name+' ('+rows[index].length+')',...(rows[index].length?rows[index].map(({entry,pair,rates,evidence})=>[
-      formatPairingReferenceText(entry,pair,{includeHistorical:false}),...evidence,
+    ...indices.flatMap((dishIndex,index)=>{const dish=dishes[dishIndex];return ['',dish.name+' ('+rows[index].length+')',...(brief&&dish.service?['Recorded menu service: '+dish.service+(dish.checkedAt?' · checked '+dish.checkedAt:'')+'. Confirm current service.']:[]),...(rows[index].length?rows[index].map(({entry,pair,rates,evidence})=>[
+      brief?briefSeparatePairingReference(entry,pair,sourceIndex):formatPairingReferenceText(entry,pair,{includeHistorical:false}),...evidence,
       ...(!pair.editorialReview?['Recorded catalog rationale; no separate item-specific editorial review.']:[]),
       ...rates.flatMap(rate=>['Recorded regular price: '+rate.rate+(comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,'Price source: '+safeUrl(rate.sourceUrl)])
-    ].join('\n')):['No reviewed menu-listed option in this selection; not evidence of absence.']),...dishHistoricalMenuCopyLines(dish)];})].join('\n');
+    ].join('\n')):['No reviewed menu-listed option in this selection; not evidence of absence.']),...(brief?[]:dishHistoricalMenuCopyLines(dish))];}),...(brief&&sourceIndex.size?['','Pairing reference sources',...[...sourceIndex].map(([url,index])=>'['+index+'] '+url)]:[])].join('\n');
 }
 function separateCopyGapInfo(coverage){
   const gaps=coverage.gaps,fields=gaps?[
@@ -7034,27 +7050,28 @@ function jumpSeparateCopyGap(actionTarget,action){
   checkpointCollectionPosition();
 }
 function renderSeparateOptionsCopy(prospect){
-  const {host,button,fallback}=separateOptionsCopyControls(),coverage={},selected=separateOptionsCopySelection(prospect,coverage),key=selected?.key||'';
+  const {host,button}=separateOptionsCopyControls(),brief=separateOptionsCopyControls(true),coverage={},selected=separateOptionsCopySelection(prospect,coverage),key=selected?.key||'',briefEligible=separateBriefEligible(selected);
   const notice=document.querySelector('#tableSeparateCopyCoverage'),jump=document.querySelector('#tableSeparateCopyGapJump'),gap=separateCopyGapInfo(coverage),message=gap?.message||'';
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;
   if(!gap&&jump===document.activeElement)document.querySelector('#tablePairingSeparateNonalcoholic summary').focus({preventScroll:true});
   jump.hidden=jump.disabled=!gap;jump.dataset.scopeKey=gap?.key||'';jump.dataset.gapDrink=gap?.choice.drink||'';jump.dataset.gapDish=gap?.choice.dish||'';
   if(gap){const label=gap.count===1?'Inspect source gap':'Inspect first of '+gap.count+' source gaps';if(jump.textContent!==label+' ↓')jump.textContent=label+' ↓';jump.setAttribute('aria-label',label+' · '+gap.choice.name+' for '+gap.choice.dishName+' ↓');}else jump.removeAttribute('aria-label');
   refreshSeparateCopyGapReturn(gap);
-  const focused=host.contains(document.activeElement);
-  if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});if(focused)(selected?button:document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
-  host.hidden=button.hidden=button.disabled=!selected;
+  const focused=host.contains(document.activeElement),focusedBrief=document.activeElement===brief.button||brief.fallback.contains(document.activeElement);
+  if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearSeparateCopyFallbacks();if(focused)(selected?(focusedBrief&&briefEligible?brief.button:button):document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
+  host.hidden=button.hidden=button.disabled=!selected;brief.button.hidden=brief.button.disabled=!briefEligible;
   if(selected){const label=selected.whole?'Copy separate reviewed options ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(button.textContent!==label)button.textContent=label;}
+  if(briefEligible){const label=selected.whole?'Copy brief list ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy brief · '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(brief.button.textContent!==label)brief.button.textContent=label;}
 }
-async function copyReviewedSeparateOptions(actionTarget){
-  const {host,button,fallback}=separateOptionsCopyControls();
-  const visible=()=>!host.hidden&&!button.disabled&&button.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
-  const selected=separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second)),text=separateOptionsCopyText(selected);
-  if(actionTarget!==button||!text||selected.key!==separateOptionsCopySignature||!visible())return;
-  const seq=++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});
+async function copyReviewedSeparateOptions(actionTarget,brief=false){
+  const {host,button,fallback}=separateOptionsCopyControls(brief);
+  const visible=()=>button.ownerDocument===document&&!host.hidden&&!button.disabled&&button.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
+  const selected=separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second)),text=separateOptionsCopyText(selected,brief);
+  if(actionTarget!==button||!text||brief&&!separateBriefEligible(selected)||selected.key!==separateOptionsCopySignature||!visible())return;
+  const seq=++separateOptionsCopySequence;clearSeparateCopyFallbacks();
   const current=()=>seq===separateOptionsCopySequence&&visible()&&separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second))?.key===selected.key;
-  try{await navigator.clipboard.writeText(text);if(current())showToast('Separate reviewed options copied');}
-  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy separate reviewed options');}
+  try{await navigator.clipboard.writeText(text);if(current())showToast(brief?'Brief separate choices copied':'Separate reviewed options copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast(brief?'Select and copy brief separate choices':'Select and copy separate reviewed options');}
 }
 function exactSharedSelection(current,target){
   if(current.length!==target.length)return false;
