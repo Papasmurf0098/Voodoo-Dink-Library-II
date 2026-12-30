@@ -1,6 +1,6 @@
 # Voodoo Drink Library II
-[Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·iPhone-first.
-Verified1970:[QA](audits/release-1970.md).
+[Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·iPhone-first
+Verified1979:[QA](audits/release-1979.md).
 ## Quick guide
 - **Search:** name/taste stage/price/proof/build/family/dish/source. Compare recorded amounts by placement: same date/unit.
 - **Profiles/compare:** taste/strength/recipe/pairings; confirm venue.
@@ -22,9 +22,9 @@ cmp data/drinks.json drinks.json
 ```
 CI22/NY,24/UTC;4 shards/zone. [QA](tests/browser/layout.html)
 `data/`; PDFs `assets/build-sheets/`.
-No DOCX rebuild; keep provenance/IDs/links/catalog.
+No DOCX rebuild; keep provenance/IDs/links/catalog
 ## Index
-[P](audits/pairing-source-coverage-1703.md).
+[P](audits/pairing-source-coverage-1703.md)
 [I](audits/docs-archive-index.json)·[S](audits/checkpoint-segments.json)
 [H](NEXT_SESSION.md)·[Verified1931:](RELEASE_NOTES.md)·[R](RESEARCH_AUDIT.md)·[M](METRICS.md)·[B](BACKLOG.md)·[A](architecture.md)·[O](README_HISTORY_2026-12-24.md)·[121](CHECKPOINT_HISTORY_001-121.md).
 H=handoff B=backlog M=metrics N=notes
