@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1952;
+const APP_REVISION = 1956;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -5461,6 +5461,13 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
   if(migratedCheckpoint)saveStudyCheckpoints();
   return changedPracticeSources;
 }
+// Keep the same study controls and exact eligibility rules without writing
+// unchanged reflected attributes on every selection render.
+function setStudyControlState(button,{disabled,hidden,title}){
+  if(disabled!==undefined&&button.disabled!==disabled)button.disabled=disabled;
+  if(hidden!==undefined&&button.hidden!==hidden)button.hidden=hidden;
+  if(title!==undefined&&button.title!==title)button.title=title;
+}
 function updateLocalDishStudyButton(mode,pool){
   const dishPriceButton=studyLabelButton('study-start-'+mode);
   const disabled=!pool.length,hidden=disabled||Boolean(studyRound);
@@ -5493,9 +5500,8 @@ function showChangedStudySources(changedPracticeSources){
 function updateSourcedStrengthStudyButton(){
   const button=studyLabelButton('study-start-strength-source'),all=availableStudySelections.strength,source=availableStudySelections['strength-source'];
   const paused=source&&pausedStudyRounds.get(currentStudyCheckpointSlot('strength-source',source.key));
-  button.disabled=!(source?.count&&(namedStrengthStudyPair()||source.count<(all?.count||0)||paused?.key===source.key));
-  button.hidden=button.disabled||Boolean(studyRound);
-  button.title=namedStrengthStudyPair()?'Practice only the explicitly sourced unit for both exact products':'Recall only product references with explicitly matching numeric source support';
+  const disabled=!(source?.count&&(namedStrengthStudyPair()||source.count<(all?.count||0)||paused?.key===source.key));
+  setStudyControlState(button,{disabled,hidden:disabled||Boolean(studyRound),title:namedStrengthStudyPair()?'Practice only the explicitly sourced unit for both exact products':'Recall only product references with explicitly matching numeric source support'});
 }
 function syncStudySelection(results,navigationCounts) {
   const strengths=referenceStrengthStudyPool(results);
@@ -5507,30 +5513,24 @@ function syncStudySelection(results,navigationCounts) {
   const button = studyLabelButton('study-start');
   const buildButton = studyLabelButton('study-start-build');
   const pairingButton = studyLabelButton('study-start-pairing');
-  button.disabled = !(referencePracticeSelected()?pools.reference:pools.tasting).length;
-  pairingButton.disabled = !pools.pairing.length;
-  pairingButton.hidden = !pools.pairing.length || Boolean(studyRound);
-  pairingButton.title = namedPairingStudyPair()&&pools.pairing.length===2?'Practice both reviewed pairing reasons for the named dish':'Recall editorial pairing reasons and caveats for this dish';
-  buildButton.disabled = !pools.build.length;
-  buildButton.hidden = !pools.build.length || Boolean(studyRound);
+  const roundActive=Boolean(studyRound);
+  const availability=(control,disabled,title)=>setStudyControlState(control,{disabled,hidden:disabled||roundActive,title});
+  setStudyControlState(button,{disabled:!(referencePracticeSelected()?pools.reference:pools.tasting).length});
+  availability(pairingButton,!pools.pairing.length,namedPairingStudyPair()&&pools.pairing.length===2?'Practice both reviewed pairing reasons for the named dish':'Recall editorial pairing reasons and caveats for this dish');
+  availability(buildButton,!pools.build.length);
   const buildFieldButton=studyLabelButton('study-start-build-field');
-  buildFieldButton.disabled=!pools['build-field'].length;buildFieldButton.hidden=buildFieldButton.disabled||Boolean(studyRound);
-  buildFieldButton.title=namedOriginalFieldStudyPair()&&pools['build-field'].length===2?'Practice only the requested field from the two exact original sources':'Practice only the selected original training field; full builds remain separate';
-  const recordedButton=studyLabelButton('study-start-recorded-ingredients');recordedButton.disabled=!pools['recorded-ingredients'].length;recordedButton.hidden=recordedButton.disabled||Boolean(studyRound);recordedButton.title='Recall the recorded ingredient lists in this selection, not the current recipe or allergens';
+  availability(buildFieldButton,!pools['build-field'].length,namedOriginalFieldStudyPair()&&pools['build-field'].length===2?'Practice only the requested field from the two exact original sources':'Practice only the selected original training field; full builds remain separate');
+  const recordedButton=studyLabelButton('study-start-recorded-ingredients');
+  availability(recordedButton,!pools['recorded-ingredients'].length,'Recall the recorded ingredient lists in this selection, not the current recipe or allergens');
   const termsButton=studyLabelButton('study-start-terms');
   const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish||state.menuSection);
-  termsButton.disabled=!pools.terms.length||!termContext;
-  termsButton.hidden=termsButton.disabled||Boolean(studyRound);
-  termsButton.title='Recall sourced ingredient and technique terms in these profiles';
+  availability(termsButton,!pools.terms.length||!termContext,'Recall sourced ingredient and technique terms in these profiles');
   const productButton=studyLabelButton('study-start-products');
-  productButton.disabled=!pools.products.length||!termContext;
-  productButton.hidden=productButton.disabled||Boolean(studyRound);
-  productButton.title='Recall named ingredient product references in this selection';
+  availability(productButton,!pools.products.length||!termContext,'Recall named ingredient product references in this selection');
   const priceButton=studyLabelButton('study-start-price');
-  priceButton.disabled=!pools.price.length;priceButton.hidden=priceButton.disabled||Boolean(studyRound);
-  priceButton.title = namedPriceStudyPair()&&pools.price.length===2?'Practice the two exact prices for one shared regular placement':'Recall dated published menu price references within this exact selection';
-  const strengthButton=studyLabelButton('study-start-strength');strengthButton.disabled=!pools.strength.length;strengthButton.hidden=strengthButton.disabled||Boolean(studyRound);
-  strengthButton.title='Recall numeric product references only, not measured venue pours';
+  availability(priceButton,!pools.price.length,namedPriceStudyPair()&&pools.price.length===2?'Practice the two exact prices for one shared regular placement':'Recall dated published menu price references within this exact selection');
+  const strengthButton=studyLabelButton('study-start-strength');
+  availability(strengthButton,!pools.strength.length,'Recall numeric product references only, not measured venue pours');
   updateSourcedStrengthStudyButton();
   updateLocalDishStudyButton('dish-price',pools['dish-price']);
   updateLocalDishStudyButton('dish-details',pools['dish-details']);
@@ -5539,8 +5539,8 @@ function syncStudySelection(results,navigationCounts) {
   refreshStudyLabels();
   placeNamedStudyAction(pools);
   placeNamedMealPracticeActions(foodProgramQueryProspect());
-  button.title = referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
-  buildButton.title = 'Practice up to ten exact original training sheets from these results';
+  setStudyControlState(button,{title:referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results'});
+  setStudyControlState(buildButton,{title:'Practice up to ten exact original training sheets from these results'});
 }
 // A named round inspection is an explicit detour, not a new practice
 // request. After a same-tab reload, recover only the exact revealed card
@@ -7371,7 +7371,7 @@ function tablePairingCardMarkup(entry,first,second,primary,secondary){
 function refreshTableStudyControl(results,show=true){
   const button=document.getElementById('tablePairing').querySelector('[data-action="study-start-table-pairing"]');
   const hadFocus=document.activeElement===button;
-  if(studyRound){button.hidden=true;button.disabled=true;return;}
+  if(studyRound){setStudyControlState(button,{hidden:true,disabled:true});return;}
   const pool=show?tablePairingStudyPool(results):[];
   const key=studySelectionKey(pool,'table-pairing');
   availableStudySelections['table-pairing']={count:pool.length,key};
@@ -7386,7 +7386,7 @@ function refreshTableStudyControl(results,show=true){
       notice.hidden=false;
     }
   }
-  button.hidden=!pool.length;button.disabled=!pool.length;
+  setStudyControlState(button,{hidden:!pool.length,disabled:!pool.length});
   if(hadFocus&&button.hidden){
     const panel=document.querySelector('#tablePairing'),select=panel.querySelector('#tablePairingSelect');
     const target=panel.hidden?elements.resultCount:panel.open&&!select.disabled?select:panel.querySelector('summary');
@@ -13710,12 +13710,12 @@ function renderDirectAnswer(button,label,compact,values=[],outcome='',blocks=[])
   const structured=blocks.length===4&&blocks.join(' · ')===label&&label.length>180?blocks:[];
   const signature=JSON.stringify([label,selected,outcomes,structured]);
   if(!compact){
-    button.classList.remove('direct-answer');
-    delete button.dataset.answerLayout;
+    if(button.classList.contains('direct-answer'))button.classList.remove('direct-answer');
+    if(Object.hasOwn(button.dataset,'answerLayout'))delete button.dataset.answerLayout;
     if(button.textContent!==label||button.firstElementChild)button.textContent=label;
     return;
   }
-  button.classList.add('direct-answer');
+  if(!button.classList.contains('direct-answer'))button.classList.add('direct-answer');
   if(button.dataset.answerLayout===signature&&button.firstElementChild?.classList.contains('direct-answer-copy'))return;
   button.dataset.answerLayout=signature;
   const copy=document.createElement('span');copy.className='direct-answer-copy';
@@ -13784,20 +13784,30 @@ function validWordQuestionTarget(intent,marker){
   }
   return (marker.alternative===undefined||marker.alternative===false)&&intent.words===marker.words;
 }
+// Question actions are stable shell nodes. Always refresh exact scope and
+// identity when it changes, including clearing stale hidden fields, without
+// emitting identical attributes or replacing unchanged label text.
+function syncQuestionAction(button,{hidden,disabled,data={},label}){
+  const hide=Boolean(hidden),disable=Boolean(disabled);
+  if(button.hidden!==hide)button.hidden=hide;
+  if(button.disabled!==disable)button.disabled=disable;
+  for(const [key,value] of Object.entries(data))if(button.dataset[key]!==value)button.dataset[key]=value;
+  if(label!==undefined&&button.textContent!==label)button.textContent=label;
+}
 function renderWordAlternatives(kind,target){
   const group=document.querySelector('#'+kind+'WordAlternatives'),rows=target?.alternatives||[];
   const buttons=[...group.querySelectorAll('button')];
   if(buttons.some((button,index)=>button===document.activeElement&&!rows[index]))elements.resultCount.focus({preventScroll:true});
-  group.hidden=!rows.length;
+  const hideGroup=!rows.length;if(group.hidden!==hideGroup)group.hidden=hideGroup;
   if(rows.length&&kind!=='pairing'){
     const independent=kind==='tasting'&&isAdditionalTastingScope(target.stage);
     const scope=kind==='ingredient'?(target.corpus==='training'?'Original training ingredients; not confirmed current recipe or allergen verification.':'Recorded ingredients; not allergen verification.'):(independent?'Separate independent review sample; not verified venue taste.':'Recorded '+target.stage.toLowerCase()+'; not verified venue taste.');
     const hint=group.querySelector('span');const label='Separate matches, not both. Choose one exact word group. '+scope;if(hint.textContent!==label)hint.textContent=label;
   }
   buttons.forEach((button,index)=>{
-    const row=rows[index];button.hidden=!row;button.disabled=!row;button.dataset.words=row?.words||'';button.dataset.count=row?String(row.count):'';
+    const row=rows[index];
     const label=row?'Search '+row.words+' only ('+row.count+(kind==='pairing'?(target.second?' shared':' reviewed'):'')+')'+(kind==='pairing'?(row.expectation?' · includes recipe or style expectations':row.independent?' · separate review samples':''):''):'';
-    if(button.textContent!==label)button.textContent=label;
+    syncQuestionAction(button,{hidden:!row,disabled:!row,data:{words:row?.words||'',count:row?String(row.count):''},label});
   });
 }
 function computeTastingQuestionProspect(){
@@ -13837,9 +13847,9 @@ function wordQuestionFilterNote(target){
 function renderTastingQuestion(){
   const button=document.querySelector('#tastingQuestionJump'),back=document.querySelector('#tastingQuestionReturn'),target=tastingQuestionProspect(),marker=availableTastingQuestionReturn();
   if((!target||target.blocked)&&button===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  back.hidden=!marker;back.disabled=!marker;back.textContent=marker?.alternative?'Restore both tasting word groups ↑':'Restore previous tasting question ↑';
+  syncQuestionAction(back,{hidden:!marker,disabled:!marker,label:marker?.alternative?'Restore both tasting word groups ↑':'Restore previous tasting question ↑'});
   renderWordAlternatives('tasting',target);
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.tastingCategory=target?.category||'';button.dataset.stage=target?.stage||'';button.dataset.count=target?String(target.count):'';
+  syncQuestionAction(button,{hidden:!target,disabled:!target||target.blocked,data:{words:target?.words||'',family:target?.family||'',tastingCategory:target?.category||'',stage:target?.stage||'',count:target?String(target.count):''}});
   if(target){
     const count=target.count+(isAdditionalTastingScope(target.stage)?' exact independent '+target.stage.slice('Additional '.length):' exact recorded '+target.stage)+' word match'+(target.count===1?'':'es'),scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
     const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(changes.length?' · select '+changes.join(' and '):'')+wordQuestionFilterNote(target)+(target.shortlist.length?' · '+target.shortlist.map(entry=>entry.name+(!isAdditionalTastingScope(target.stage)&&tastingSummary(entry).label.startsWith('Expected ')?' (recipe expectation)':'')).join('; '):'')+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not verified venue taste or ingredients';
@@ -13892,9 +13902,9 @@ function availableIngredientQuestionReturn(){
 function renderIngredientQuestion(){
   const button=document.querySelector('#ingredientQuestionJump'),back=document.querySelector('#ingredientQuestionReturn'),target=ingredientQuestionProspect(),marker=availableIngredientQuestionReturn();
   if((!target||target.blocked)&&button===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  back.hidden=!marker;back.disabled=!marker;back.textContent=marker?.alternative?'Restore both ingredient word groups ↑':'Restore previous ingredient question ↑';
+  syncQuestionAction(back,{hidden:!marker,disabled:!marker,label:marker?.alternative?'Restore both ingredient word groups ↑':'Restore previous ingredient question ↑'});
   renderWordAlternatives('ingredient',target);
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
+  syncQuestionAction(button,{hidden:!target,disabled:!target||target.blocked,data:{words:target?.words||'',family:target?.family||'',corpus:target?.corpus||'',count:target?String(target.count):''}});
   if(target){
     const count=target.count+(target.corpus==='training'?' exact original training ingredient word match':' exact recorded ingredient word match')+(target.count===1?'':'es');
     const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(target.shortlist.length?' · '+target.shortlist.map(entry=>entry.name).join('; '):'')+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
@@ -14433,8 +14443,8 @@ function renderPairingQuestion(){
   const button=document.querySelector('#pairingQuestionJump'),back=document.querySelector('#pairingQuestionReturn'),target=pairingQuestionProspect(),marker=availablePairingQuestionReturn();
   renderPairingShortlistCopy(target);
   if((!target&&button===document.activeElement)||(!marker&&back===document.activeElement))elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.dish=target?.dish.id||'';button.dataset.second=target?.second?.id||'';button.dataset.family=target?.family||'';button.dataset.pairingCategory=target?.category||'';button.dataset.menuSection=target?.menuSection||'';button.dataset.nonalcoholic=String(Boolean(target?.nonalcoholic));button.dataset.budget=target?.budget||'';button.dataset.tastingStage=target?.tastingStage||'';button.dataset.count=target?String(target.count):'';
-  back.hidden=!marker;back.disabled=!marker;
+  syncQuestionAction(button,{hidden:!target,disabled:!target||target.blocked,data:{dish:target?.dish.id||'',second:target?.second?.id||'',family:target?.family||'',pairingCategory:target?.category||'',menuSection:target?.menuSection||'',nonalcoholic:String(Boolean(target?.nonalcoholic)),budget:target?.budget||'',tastingStage:target?.tastingStage||'',count:target?String(target.count):''}});
+  syncQuestionAction(back,{hidden:!marker,disabled:!marker});
   renderWordAlternatives('pairing',target);
   const backLabel=marker?.foodMeal?'Back to dish price comparison ↑':marker?.alternative?'Restore both tasting word groups ↑':'Restore previous pairing search ↑';if(back.textContent!==backLabel)back.textContent=backLabel;
   positionFoodPairingReturn(marker);
