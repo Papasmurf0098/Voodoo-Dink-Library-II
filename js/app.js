@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1929;
+const APP_REVISION = 1930;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -784,6 +784,10 @@ function renderShell() {
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
               <button id="tableSeparateFirstPriceJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-first-price" aria-describedby="tableSeparateRegularPriceScope" hidden disabled>First recorded price ↓</button>
               <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
+              <div id="tableSeparateCopyHost" class="pairing-shortlist-copy" hidden>
+                <button id="tableSeparateCopy" type="button" class="text-button" data-action="copy-separate-options" aria-controls="tableSeparateCopyFallback" aria-describedby="tableSeparateScope" aria-expanded="false" hidden disabled>Copy separate reviewed options</button>
+                <div id="tableSeparateCopyFallback" class="pairing-copy-fallback" hidden><label for="tableSeparateCopyText">Separate reviewed options · select to copy</label><textarea id="tableSeparateCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-separate-options-copy">Hide text</button></div>
+              </div>
               <div id="tableSeparateSearchControls" class="table-separate-search" hidden>
                 <label for="tableSeparateSearch">Find a separate drink by name</label>
                 <input id="tableSeparateSearch" type="search" class="select-control" maxlength="80" autocomplete="off" placeholder="Drink name" aria-describedby="tableSeparateSearchCount" disabled />
@@ -1959,6 +1963,12 @@ function handleClick(event) {
     const {host,button,fallback}=dishExampleCopyControls();
     if(host.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-dish-examples-copy"]'))return;
     ++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
+  }
+  if(action==='copy-separate-options'){copyReviewedSeparateOptions(actionTarget);return;}
+  if(action==='close-separate-options-copy'){
+    const {host,button,fallback}=separateOptionsCopyControls();
+    if(host.hidden||fallback.hidden||actionTarget!==fallback.querySelector('[data-action="close-separate-options-copy"]'))return;
+    ++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});button.focus({preventScroll:true});return;
   }
   if(action==='copy-pairing-shortlist'){copyReviewedPairingShortlist(actionTarget);return;}
   if(action==='close-pairing-shortlist-copy'){
@@ -6614,6 +6624,7 @@ function clearSeparateTableOptions(){
   renderedSeparateOptionsMarkup='';
   renderProgramPriceScope('tableSeparateRegularPriceScope',null,false);
   refreshSeparateFirstPriceJump(null,'');
+  renderSeparateOptionsCopy(null);
   if(content.innerHTML)content.replaceChildren();
 }
 function exactMenuNonalcoholicScope(current=state){
@@ -6909,6 +6920,62 @@ function renderSeparateTableOptions(primary,second,hasShared){
   for(const count of content.querySelectorAll('.table-separate-source-count'))count.hidden=!Number(count.dataset.sourceMatches)||Boolean(searchTimer||searchComposing);
   detail.hidden=false;
   refreshSeparateFirstPriceJump(prospect,scanScope);
+  renderSeparateOptionsCopy(prospect);
+}
+// Offer complete small independent groups only. Do not export a truncated
+// preview, a private name search, or a compound evidence scope whose
+// exact source/unit constraints are not represented by this copy.
+let separateOptionsCopySignature='',separateOptionsCopySequence=0;
+function separateOptionsCopyControls(){
+  return {host:document.querySelector('#tableSeparateCopyHost'),button:document.querySelector('#tableSeparateCopy'),fallback:document.querySelector('#tableSeparateCopyFallback')};
+}
+function separateOptionsCopySelection(prospect){
+  if(!prospect||!programReferenceChooserAllowed()||state.foodUnavailable||prospect.query.trim())return null;
+  const {selection,groups,shown,dishes}=prospect,budget=selection.budget;
+  if(selection.numeric||selection.tasting||selection.cross||selection.phrase||budget&&(budget.ingredientWords||budget.tastingStage||budget.kind==='overview'||budget.valid===false))return null;
+  if(groups.some((rows,i)=>rows.length>5||shown[i].length!==rows.length)||groups.every(rows=>!rows.length))return null;
+  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),rendered=[...document.querySelectorAll('#tableSeparateOptions section[data-separate-dish]')];
+  if(detail.dataset.previewKey!==prospect.previewKey||rendered.length!==dishes.length||rendered.some((section,i)=>section.dataset.separateDish!==dishes[i].id||JSON.stringify([...section.querySelectorAll('li[data-separate-drink]')].map(row=>row.dataset.separateDrink))!==JSON.stringify(shown[i].map(row=>row.entry.id))))return null;
+  const rows=groups.map(group=>group.map(({entry,pair})=>{
+    if(entry.menu?.status!=='listed'||!pair?.reason||!safeUrl(pair.sourceUrl))return null;
+    const rates=budget?matchingRegularDrinkPriceRates(entry,budget,state.menuSection):[];
+    if(budget&&(!rates.length||rates.some(rate=>!comparableRegularRate(rate))))return null;
+    return {entry,pair,rates};
+  }));
+  if(rows.some(group=>group.some(row=>!row)))return null;
+  return {selection,dishes,rows,key:JSON.stringify([prospect.previewKey,rows.map(group=>group.map(({entry,pair,rates})=>[entry.id,pair.reason,rates.map(rate=>[rate.rate,rate.heading,rate.window,rate.checkedAt,rate.sourceUrl])]))])};
+}
+function separateOptionsCopyText(selected){
+  if(!selected)return '';
+  const {selection,dishes,rows}=selected,budget=selection.budget;
+  return ['Separate reviewed options · '+dishes.map(d=>d.name).join(' and '),
+    'No shared reviewed '+selection.label+' pairing in this selection. Evidence gap, not a claim no shared pairing works.',
+    'Complete matching menu-listed groups; not ranked. Confirm current recipe, bottle, service, stock, price and unit. Not a tested pairing, venue endorsement or dietary guarantee.',
+    budget?'Recorded regular price constraint: '+pairingShortlistPriceConstraintLabel(budget)+'. Confirm current price and unit.':'No price filter applied; no drink prices included.',
+    ...(selection.nonalcoholic?[MENU_NONALCOHOLIC_SCOPE_TEXT]:[]),
+    ...(state.menuSection?['Recorded menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]]:[]),
+    ...dishes.flatMap((dish,index)=>['',dish.name+' ('+rows[index].length+')',...(rows[index].length?rows[index].map(({entry,pair,rates})=>[
+      formatPairingReferenceText(entry,pair,{includeHistorical:false}),
+      ...(!pair.editorialReview?['Recorded catalog rationale; no separate item-specific editorial review.']:[]),
+      ...rates.flatMap(rate=>['Recorded regular price: '+rate.rate+(comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,'Price source: '+safeUrl(rate.sourceUrl)])
+    ].join('\n')):['No reviewed menu-listed option in this selection; not evidence of absence.']),...dishHistoricalMenuCopyLines(dish)])].join('\n');
+}
+function renderSeparateOptionsCopy(prospect){
+  const {host,button,fallback}=separateOptionsCopyControls(),selected=separateOptionsCopySelection(prospect),key=selected?.key||'';
+  const focused=host.contains(document.activeElement);
+  if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});if(focused)(selected?button:document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
+  host.hidden=button.hidden=button.disabled=!selected;
+  if(selected){const label='Copy separate reviewed options ('+selected.rows.map(rows=>rows.length).join(' + ')+')';if(button.textContent!==label)button.textContent=label;}
+}
+async function copyReviewedSeparateOptions(actionTarget){
+  const {host,button,fallback}=separateOptionsCopyControls();
+  const visible=()=>!host.hidden&&!button.disabled&&button.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
+  const selected=separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second)),text=separateOptionsCopyText(selected);
+  if(actionTarget!==button||!text||selected.key!==separateOptionsCopySignature||!visible())return;
+  const seq=++separateOptionsCopySequence;clearProfileCopyFallback({button,fallback});
+  const current=()=>seq===separateOptionsCopySequence&&visible()&&separateOptionsCopySelection(separateTableProspect(tablePairing?.primary,tablePairing?.second))?.key===selected.key;
+  try{await navigator.clipboard.writeText(text);if(current())showToast('Separate reviewed options copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy separate reviewed options');}
 }
 function exactSharedSelection(current,target){
   if(current.length!==target.length)return false;
