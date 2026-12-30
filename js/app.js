@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1945;
+const APP_REVISION = 1948;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -106,7 +106,7 @@ function searchQuestionGroupContent(group,index){
   if(index===1)return '<p class="search-question-brief">Reviewed pairings, not venue confirmation; wording is not allergen verification.</p>'+searchQuestionExamplesMarkup([...SERVICE_RECOMMENDATION_EXAMPLES,...group.questions,NONALCOHOLIC_PAIRING_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE,STRENGTH_PAIRING_EXAMPLE,PRICED_TASTING_PAIRING_EXAMPLE])+'<details class="search-question-explanation"><summary>How pairing answers are scoped</summary><p>Non-alcoholic questions select menu-listed choices by menu designation, not verified alcohol content. Existing drink filters stay in place. Named regular menu section questions preserve that section; budget prices exclude separate specials. Which brunch cocktails list champagne under $20 pair with Crabcake Benedict? uses recorded ingredient words, not allergen verification. Recorded words may occur on separate ingredient lines; an exact phrase must occur in one recorded line. Which brunch cocktails list the exact phrase Champagne Brut and pair with Crabcake Benedict and Chicken and Waffles? keeps that contiguous phrase and both dishes; optional price stays separate, not allergen verification. Partial names retain the exact phrase in each choice. For two exact ingredient phrases with no joint match, a counted one-phrase choice shows one, not both, and retains the original price condition and both dishes. Restore both ingredient phrases returns to the full question. A proof or ABV pairing question selects recorded numeric product references, not verified venue strength or alcohol per serving. If no shared reviewed match, separate options when available keep the same numeric limit. When counted alternatives exist, Show same dish at any recorded proof or ABV and Show shared at any recorded proof or ABV remove only the numeric limit. Restore strength limit returns to the exact prior scope.</p><p>Which bourbons under 100 proof have vanilla on the palate and pair with Filet? combines separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle. Separate options retain both criteria. For two dishes, Show shared at any recorded strength · keep tasting wording changes only the numeric limit. Show shared in another stage · keep strength changes only the tasting stage. Restore the original scope to return to both dishes and the prior question.</p><p>Which bourbons have vanilla on the palate and pair with Filet? uses exact primary recorded words without a strength limit. Ask in independent aroma notes for separate review samples. If nothing matches both dishes, separate options preserve the exact words and stage where available. The return to the original question stays beside the current table. With two dishes, a counted shared result in another stage keeps the same words, source corpus and both dishes. A broader collection search is labeled first dish only. A regular price plus one exact tasting phrase can name one or two dishes. A partial dish name asks you to choose the exact dish or both exact dishes while retaining the same price and tasting question. When shared matches are missing, a counted choice keeps the same budget and same exact phrase in another recorded stage. Restore the original stage before returning to the complete pairing question. If both word groups have no joint match, choose one counted group only; the same stage, source, drink filters and both dishes (if requested) remain. Restore both tasting word groups to return to the full question.</p></details>';
   if(index===0)return '<p class="search-question-brief">Dated menu references, not current availability or allergen verification.</p>'+searchQuestionExamplesMarkup([...group.questions,...MEAL_DIRECT_EXAMPLES])+'<details class="search-question-explanation"><summary>How menu answers are scoped</summary><p>Which dinner dishes cost under $12? searches regular prices for that meal. Which dinner dishes list shrimp? looks at exact recorded description wording, not allergen verification. Which lunch dishes under $20 list shrimp? combines both. When no amount matches, Remove price only keeps the wording and meal; Restore price search returns to the exact original. Compare lunch and dinner prices for Gumbo Ya Ya or ask Which dishes cost more at dinner than lunch? Both compare the same dish’s matched printed amounts, not equal serving sizes.</p><p>Which lunch dishes list shrimp and chicken under $20? requires both exact recorded phrases, not allergen verification. Compare dinner prices for Gumbo Ya Ya and Raw Oysters, then open their reviewed pairings; keep drink filters and remember the food price is not a drink budget.</p><p>How many ounces is Cajun Ribeye? or How many pieces come with Chicken and Biscuit? opens the recorded regular-menu portion, not confirmation of the actual served amount. Special and combination portions stay separate. How many ounces is Thursday Tomahawk? shows that the published special size was not restated. Compare portion sizes of Cajun Tomahawk and Thursday Tomahawk shows separate recorded scopes, no serving equivalence.</p><p>How many oysters in Raw Oysters? keeps the half dozen or dozen choices. How many wings in You Pick 2 wings? identifies the four-wing combination choice, not the eight-wing regular plate or a special minimum. How many eggs in Avocado Toast? opens regular Brunch, including the existing price and detail practice. Add at lunch, at dinner or at brunch to a named portion question (How many ounces is Filet at dinner?) to check only that ordinary meal, without borrowing another meal or special. Compare portion sizes of Filet at lunch and Filet at dinner keeps the two ordinary meal references separate. How much is Raw Oysters at lunch? reads only that recorded regular price and its printed choices. Compare prices of Filet at dinner and Avocado Toast at brunch keeps separate meal prices, not a value ranking. Is Avocado Toast on the brunch menu? reads the dated meal listing, not confirmed current stock. Does Avocado Toast list bacon at brunch? checks the exact recorded meal wording, including options; not allergen verification. For an exact ordinary meal price or detail with one eligible card, its existing Study action appears beside the source. For two exact ordinary meal prices, study either named meal as its own card; both recorded prices are required. Ask Study price of Raw Oysters at lunch, Study details of Avocado Toast at brunch or Study prices of Raw Oysters at lunch and Raw Oysters at dinner. Practice directly without showing the recorded answer, or explicitly read the source first. No round starts until you choose practice. Up to eight recent exact meal pairs can stay paused in this tab; older pairs start anew. Open Paused meal price pairs to find unchanged references.</p></details>';
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
-  return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
+  return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" id="searchQuestionSubtopic${i}Jump" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
     DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>{
       // Put the runnable lookup first just as the menu/pairing groups do.
       // Keep the original full guidance intact in an optional disclosure.
@@ -563,6 +563,7 @@ function renderShell() {
         <input id="searchInput" type="search" enterkeyhint="search" placeholder="Drink, flavor, price, dish…" autocomplete="off" />
         <kbd ${state.shortcuts ? '' : 'hidden'}>/</kbd>
       </form>
+      <button id="questionGuideJump" type="button" class="text-button question-guide-jump" data-action="open-question-guide" aria-controls="searchQuestionHelp" aria-expanded="false" hidden disabled>Question examples ↓</button>
 
       <nav class="masthead__actions" aria-label="Library actions">
         <button class="icon-button hide-mobile" id="mastheadDiscover" data-action="random" title="Open a random profile" aria-label="Open a random profile">${icon('shuffle')}</button>
@@ -996,7 +997,8 @@ function renderShell() {
           </details>
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
-            <nav class="search-question-topic-nav" aria-label="Jump to question examples">${SEARCH_QUESTION_GROUPS.map((group,index)=>`<button type="button" class="text-button" data-action="search-question-group" data-group="${index}" aria-controls="searchQuestionGroup${index}Title">${escapeHtml(group.label)}</button>`).join('')}</nav>
+            <nav class="search-question-topic-nav" aria-label="Jump to question examples">${SEARCH_QUESTION_GROUPS.map((group,index)=>`<button type="button" class="text-button" id="searchQuestionGroup${index}Jump" data-action="search-question-group" data-group="${index}" aria-controls="searchQuestionGroup${index}Title">${escapeHtml(group.label)}</button>`).join('')}</nav>
+            <button id="searchQuestionReturn" type="button" class="text-button search-question-return" data-action="search-question-return" hidden disabled>Back to topics ↑</button>
             <p>These examples keep filters. Some short names let you choose an exact item; no guessing. Component checks show recorded wording, not allergen verification. Two-drink Study examples prepare exact recall without starting practice or revealing answers.</p>
             ${SEARCH_QUESTION_GROUPS.map((group,index)=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3 id="searchQuestionGroup${index}Title" tabindex="-1">${escapeHtml(group.label)}</h3>${searchQuestionGroupContent(group,index)}</section>`).join('')}
             <button type="button" class="text-button search-question-close" data-action="search-question-close">Close examples ↑</button>
@@ -1316,6 +1318,8 @@ function bindEvents() {
     focusSubmittedSearch();
   });
 
+  const questionGuide=document.getElementById('searchQuestionHelp');
+  questionGuide.addEventListener('toggle',()=>{if(!questionGuide.open){clearQuestionGuideReturn();finishMastheadQuestionGuide(questionGuide.contains(document.activeElement));}syncMastheadQuestionGuide();});
   const examplePanel=document.getElementById('dishExamples');
   examplePanel.addEventListener('toggle',()=>{
     if(examplePanel.open)return;
@@ -1812,23 +1816,26 @@ function handleClick(event) {
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section,...(target.day?{day:target.day}:{})}});renderAll();focusSearchResults();return;
   }
+  if(action==='open-question-guide'){openMastheadQuestionGuide(actionTarget);return;}
+  if(action==='search-question-return'){returnToQuestionGuideTopic(actionTarget);return;}
   if(action==='search-question-group'||action==='search-question-subtopic'||action==='search-question-close'){
     const help=document.querySelector('#searchQuestionHelp');
     if(!programReferenceChooserAllowed()||!help.open||help.hidden||!help.contains(actionTarget)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]'))return;
     if(action==='search-question-close'){
       if(actionTarget!==help.querySelector('[data-action="search-question-close"]'))return;
-      help.open=false;
-      const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+      clearQuestionGuideReturn();help.open=false;
+      if(finishMastheadQuestionGuide(true)){syncMastheadQuestionGuide();checkpointCollectionPosition();return;}
+      const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});syncMastheadQuestionGuide();checkpointCollectionPosition();return;
     }
     if(action==='search-question-subtopic'){
       const index=Number(actionTarget.dataset.subtopic),sub=DRINK_QUESTION_SUBTOPICS[index],button=help.querySelectorAll('[data-action="search-question-subtopic"]')[index];
       if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.subtopic||!sub||actionTarget!==button||button.textContent!==sub[0])return;
-      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title');heading.focus();heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title');showQuestionGuideReturn(actionTarget,heading,true);heading.focus();heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
     }
     const index=Number(actionTarget.dataset.group),group=SEARCH_QUESTION_GROUPS[index];
     const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
     if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.group||!group||actionTarget!==button||button.textContent!==group.label)return;
-    const heading=help.querySelector('#searchQuestionGroup'+index+'Title');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+    const heading=help.querySelector('#searchQuestionGroup'+index+'Title');showQuestionGuideReturn(actionTarget,heading,false);heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='discard-unavailable-ingredient-pauses'){
     const host=document.querySelector('#pausedIngredientPractice'),button=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
@@ -1856,7 +1863,7 @@ function handleClick(event) {
   if(action==='search-question-example'){
     const help=document.querySelector('#searchQuestionHelp'),index=Number(actionTarget.dataset.example),words=SEARCH_QUESTION_EXAMPLES[index];
     if(!programReferenceChooserAllowed()||!help.open||help.hidden||!help.contains(actionTarget)||!actionTarget.isConnected||actionTarget.disabled||!Number.isInteger(index)||!words||actionTarget.textContent!==words)return;
-    help.open=false;elements.searchInput.value=words;
+    clearQuestionGuideReturn();mastheadQuestionGuideRoute='';help.open=false;elements.searchInput.value=words;
     document.querySelector('#librarySearch').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));return;
   }
   if(action==='open-style-question'){
@@ -13302,10 +13309,64 @@ function availableDrinkMultiRecoveryReturn(){
   return routeUrl(location.pathname,state)===route?validDrinkMultiRecoveryReturn(history.state?.voodoo?.drinkMultiRecoveryReturn,route):null;
 }
 function drinkQuestionProspect(){return classifyDrinkQuestion().target;}
+// One transient reciprocal action beside the chosen heading; never store
+// a navigation marker or change the user's search/filter route.
+let questionGuideReturn=null;
+function clearQuestionGuideReturn(){
+  const button=document.querySelector('#searchQuestionReturn');
+  questionGuideReturn=null;if(!button)return;
+  button.hidden=button.disabled=true;button.removeAttribute('aria-controls');button.removeAttribute('aria-label');
+}
+function showQuestionGuideReturn(trigger,heading,subtopic,anchor=heading,allTopics=false){
+  const button=document.querySelector('#searchQuestionReturn');
+  if(!button||!heading||!anchor||!trigger?.id||!trigger.isConnected||!anchor.isConnected||trigger.getAttribute('aria-controls')!==heading.id)return;
+  clearQuestionGuideReturn();anchor.after(button);
+  questionGuideReturn={trigger,heading,anchor,subtopic,route:location.pathname+location.search};
+  const label=allTopics?'Back to all topics ↑':subtopic?'Back to drink topics ↑':'Back to topics ↑';
+  button.textContent=label;button.setAttribute('aria-label',label+' · '+trigger.textContent);button.setAttribute('aria-controls',trigger.id);button.hidden=button.disabled=false;
+}
+function returnToQuestionGuideTopic(actionTarget){
+  const help=document.querySelector('#searchQuestionHelp'),button=document.querySelector('#searchQuestionReturn'),marker=questionGuideReturn;
+  if(!marker||actionTarget!==button||button.hidden||button.disabled||!help.open||help.hidden||!programReferenceChooserAllowed()||button.closest('[hidden],[inert]')||marker.route!==location.pathname+location.search||!help.contains(marker.trigger)||!marker.trigger.isConnected||marker.trigger.disabled||marker.trigger.closest('[hidden],[inert]')||!help.contains(marker.heading)||!help.contains(marker.anchor)||button.previousElementSibling!==marker.anchor||button.getAttribute('aria-controls')!==marker.trigger.id||marker.trigger.getAttribute('aria-controls')!==marker.heading.id)return;
+  clearQuestionGuideReturn();
+  // A nested return lands beside the original subtopic choice and offers
+  // the next level there, instead of leaving the main topics far above.
+  if(marker.subtopic)showQuestionGuideReturn(help.querySelector('#searchQuestionGroup2Jump'),help.querySelector('#searchQuestionGroup2Title'),false,marker.trigger,true);
+  marker.trigger.focus({preventScroll:true});marker.trigger.scrollIntoView?.({block:marker.subtopic?'center':'nearest',behavior:'instant'});checkpointCollectionPosition();
+}
+// Only the empty, public home gets a shortcut to the existing examples.
+// The search field keeps its full width and the guide still lives in place.
+let mastheadQuestionGuideRoute='';
+function mastheadQuestionGuideEligible(){
+  return programReferenceChooserAllowed()&&Object.entries(FILTER_DEFAULTS).every(([key,value])=>state[key]===value);
+}
+function syncMastheadQuestionGuide(){
+  const button=document.querySelector('#questionGuideJump'),help=document.querySelector('#searchQuestionHelp'),show=mastheadQuestionGuideEligible();
+  if(!show&&button===document.activeElement)elements.searchInput.focus({preventScroll:true});
+  if(!show||mastheadQuestionGuideRoute&&mastheadQuestionGuideRoute!==location.pathname+location.search)mastheadQuestionGuideRoute='';
+  button.hidden=button.disabled=!show;button.setAttribute('aria-expanded',String(show&&help.open));
+}
+function openMastheadQuestionGuide(actionTarget){
+  const button=document.querySelector('#questionGuideJump'),help=document.querySelector('#searchQuestionHelp');
+  if(actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||!mastheadQuestionGuideEligible()||help.hidden)return;
+  mastheadQuestionGuideRoute=location.pathname+location.search;help.open=true;syncMastheadQuestionGuide();
+  const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();
+}
+function finishMastheadQuestionGuide(returnFocus){
+  const route=mastheadQuestionGuideRoute; mastheadQuestionGuideRoute='';
+  if(!returnFocus||!route||route!==location.pathname+location.search||!mastheadQuestionGuideEligible())return false;
+  const button=document.querySelector('#questionGuideJump');
+  if(button.hidden||button.disabled)return false;
+  button.focus({preventScroll:true});button.scrollIntoView?.({block:'center',behavior:'instant'});return true;
+}
 function renderSearchQuestionHelp(){
   const help=document.querySelector('#searchQuestionHelp'),show=programReferenceChooserAllowed();
   if(!show&&help.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
-  help.hidden=!show;if(!show)help.open=false;
+  if(!show||!help.open||questionGuideReturn&&questionGuideReturn.route!==location.pathname+location.search){
+    if(show&&help.open&&document.activeElement===document.querySelector('#searchQuestionReturn'))help.querySelector('summary').focus({preventScroll:true});
+    clearQuestionGuideReturn();
+  }
+  help.hidden=!show;if(!show)help.open=false;syncMastheadQuestionGuide();
 }
 // Give a complete, dated single-rate answer at a glance rather than
 // requiring the source panel for every routine lookup. Multiple placements

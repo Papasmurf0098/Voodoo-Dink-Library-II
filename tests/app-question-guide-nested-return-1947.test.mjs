@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount}from'./app-fixture.mjs';
+const help='#searchQuestionHelp',ret='#searchQuestionReturn';
+for(const viaGroup of [true,false])test('a drink subtopic returns to its exact choice then all main topics without a long manual scroll ('+(viaGroup?'via group':'manual guide')+')',async()=>{
+ const scroll=[];const u=await mount('?family=Wine&dish=gumbo&q=Meiomi',{onScrollIntoView:(id,settings)=>scroll.push({id,settings})});try{const route=u.win.location.href;u.click(help+' summary');const group=u.$('#searchQuestionGroup2Jump'),sub=u.$('#searchQuestionSubtopic7Jump');if(viaGroup)group.click();sub.click();const r=u.$(ret);assert.equal(r.previousElementSibling.id,'searchQuestionSubtopic7Title');r.click();assert.equal(u.win.document.activeElement,sub);assert.ok(!r.hidden);assert.equal(r.previousElementSibling,sub);assert.equal(r.textContent,'Back to all topics ↑');assert.equal(r.getAttribute('aria-controls'),group.id);assert.equal(scroll.at(-1).id,sub.id);assert.equal(scroll.at(-1).settings.block,'center');r.click();assert.equal(u.win.document.activeElement,group);assert.ok(r.hidden);assert.equal(scroll.at(-1).id,group.id);assert.equal(u.win.location.href,route);assert.equal(u.$('#searchInput').value,'Meiomi');assert.equal(u.$('#dishSelect').value,'gumbo');
+ }finally{u.close();}
+});
