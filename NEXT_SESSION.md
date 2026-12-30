@@ -67,3 +67,4 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1514–16](audits/price-tasting-1514.md).
 Candidate 1924
 Candidate 1925
+Candidate 1926

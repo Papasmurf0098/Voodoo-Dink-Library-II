@@ -35,7 +35,7 @@ import {
   deriveFacets,
   buildIngredientReferences,
   findSupplementalProductMatches,
-  filterCatalog, countTastingStageOptions,
+  filterCatalog, planNamedPairingRows, countTastingStageOptions,
   getCategories,
   getRelated, getRelatedForReviewedDishes, createRelatedSelectionReader,
   relatedReasons,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1925;
+const APP_REVISION = 1926;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13845,8 +13845,7 @@ function pairingQuestionProspect(){
     family&&!category&&state.family==='All'&&state.category!=='All'||pairingNonalcoholicBlocked(nonalcoholic)||menuSection&&state.menuSection&&state.menuSection!==menuSection);
   const selectedSection=menuSection||state.menuSection;
   const prospective={...state,family:family||state.family,category:category||state.category,menuSection:selectedSection,query:budget,dish:'',dishLegacy:'',...(tastingStage?{tastingOnly:true,tastingStage}:{}),...(nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
-  const available=scopeBlocked?[]:filterCatalog(state.entries,{...prospective,dish:dish.id});
-  const matches=second?available.filter(entry=>hasExactTablePairing(entry,dish.id,second.id)):available;
+  const {matches,eligible}=scopeBlocked?{matches:[],eligible:[]}:planNamedPairingRows(state.entries,prospective,dish.id,second?.id);
   const count=matches.length;
   const blocked=scopeBlocked||Boolean(second&&!facets.dishCounts.get(dish.id));
   // A small fully scoped shortlist saves a detour during service. Do not
@@ -13867,7 +13866,7 @@ function pairingQuestionProspect(){
   // unnecessary alphabetical sort; the reader still sorts actual choices.
   const qualifiedSeparate=Boolean(numeric?.valid||tastingStage||cross||phrase);
   const separateSelection=second&&!count&&!blocked&&(qualifiedSeparate||!budget||price)&&[dish,second].every(d=>d.status==='listed')?separateTableSelectionFor(prospective,price,numeric):null;
-  const separateGroups=separateSelection&&!separateSelection.legacy?separateMenuListedGroups(filterCatalog(state.entries,prospective),[dish,second],{sort:false}):[];
+  const separateGroups=separateSelection&&!separateSelection.legacy?separateMenuListedGroups(eligible,[dish,second],{sort:false}):[];
   const separateCounts=separateGroups.some(rows=>rows.length)?separateGroups.map(rows=>rows.length):null;
   const separateAvailable=Boolean(qualifiedSeparate&&separateCounts);
   const separateNumeric=Boolean(numeric?.valid&&separateAvailable),separateTasting=Boolean(tastingStage&&separateAvailable),separateCross=Boolean(cross&&separateAvailable),separatePhrase=Boolean(phrase&&separateAvailable);
