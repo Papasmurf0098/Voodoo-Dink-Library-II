@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1962;
+const APP_REVISION = 1963;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -368,7 +368,7 @@ let renderedDeckQuery = null;
 let regularPriceScanScope = '';
 let renderedEmptyMarkup = null;
 let renderedPriceNoticeSignature=null;
-let priceMatchesNavigation=null,priceMatchesReturnActive=false,renderedPriceMatchGlanceMarkup='';
+let priceMatchesNavigation=null,priceMatchesReturnActive=false,renderedPriceMatchGlanceMarkup='',renderedPriceMatchGlanceNotesMarkup='';
 let renderedLoadMoreMarkup = null;
 
 boot();
@@ -922,6 +922,7 @@ function renderShell() {
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
           <div id="priceMatchGlance" class="price-match-glance" hidden></div>
           <button type="button" id="priceMatchesJump" class="text-button dish-kids-jump" data-action="jump-price-matches" aria-controls="catalogDeck" aria-describedby="drinkPriceLookupSummary" hidden disabled>View price matches ↓</button>
+          <div id="priceMatchGlanceNotes" class="price-match-glance-notes" hidden></div>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
             <h3 id="dailyDrinkReferenceTitle" tabindex="-1">Published beverage program reference</h3>
             <p id="dailyDrinkReferenceWindow" class="program-reference-window" hidden></p>
@@ -4141,11 +4142,14 @@ function priceMatchesTarget(){
   return open;
 }
 function refreshPriceMatchesNavigation(){
-  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),glance=document.querySelector('#priceMatchGlance');if(!jump||!back||!glance)return;
+  const jump=document.querySelector('#priceMatchesJump'),back=document.querySelector('#priceMatchesReturn'),glance=document.querySelector('#priceMatchGlance'),notes=document.querySelector('#priceMatchGlanceNotes');if(!jump||!back||!glance||!notes)return;
   const target=priceMatchesTarget(),show=Boolean(target);if(!show)priceMatchesReturnActive=false;
   if(!show&&(document.activeElement===jump||document.activeElement===back)&&!state.selectedId&&!studyRound)elements.resultCount.focus({preventScroll:true});
   if(jump.hidden===show)jump.hidden=!show;if(jump.disabled===show)jump.disabled=!show;
-  const glanceMarkup=show?priceMatchesNavigation.glanceMarkup:'';if(glance.hidden===Boolean(glanceMarkup))glance.hidden=!glanceMarkup;if(renderedPriceMatchGlanceMarkup!==glanceMarkup){
+  const glanceMarkup=show?priceMatchesNavigation.glanceMarkup:'',notesMarkup=show?priceMatchesNavigation.glanceNotesMarkup:'';
+  if(notes.hidden===Boolean(notesMarkup))notes.hidden=!notesMarkup;
+  if(renderedPriceMatchGlanceNotesMarkup!==notesMarkup){notes.innerHTML=notesMarkup;renderedPriceMatchGlanceNotesMarkup=notesMarkup;}
+  if(glance.hidden===Boolean(glanceMarkup))glance.hidden=!glanceMarkup;if(renderedPriceMatchGlanceMarkup!==glanceMarkup){
     const focused=glance.contains(document.activeElement),id=focused?document.activeElement.dataset.drinkId:'';
     glance.innerHTML=glanceMarkup;renderedPriceMatchGlanceMarkup=glanceMarkup;
     if(focused&&!state.selectedId&&!studyRound){const next=priceGlanceControl(id);(next||elements.resultCount).focus({preventScroll:true});}
@@ -4167,16 +4171,24 @@ function priceMatchesGlanceRows(visible,count,price){
 }
 function priceMatchesGlanceMarkup(rows,price){
   if(!rows.length)return '';
-  const first=rows[0].rates[0],subject=regularPriceSubjectNote(price);
+  const subject=regularPriceSubjectNote(price);
   return '<ul>'+rows.map(({entry,rates:[rate]})=>{
     const tail=(comparableRegularRate(rate).unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular'+(rate.window?' · '+rate.window:'');
     return '<li><button type="button" class="text-button price-glance-open" data-action="open-price-glance-profile" data-drink-id="'+escapeAttribute(entry.id)+'" aria-label="'+escapeAttribute('Open '+entry.name+' · '+rate.rate+tail+' · price evidence')+'" aria-describedby="priceMatchGlanceScope'+(subject?' priceMatchGlanceSubject':'')+'"><span>'+escapeHtml(entry.name)+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml(tail)+'</span></button></li>';
-  }).join('')+'</ul><p id="priceMatchGlanceScope">Recorded regular prices · checked '+escapeHtml(first.checkedAt)+'; confirm current price, unit and service.</p>'+(subject?'<p id="priceMatchGlanceSubject">'+escapeHtml(subject)+'</p>':'');
+  }).join('')+'</ul>';
+}
+// Keep the optional full-card shortcut immediately after the complete
+// answer rows. The full, unchanged scope is still visible directly next
+// and described by each row, so large text does not strand that shortcut.
+function priceMatchesGlanceNotesMarkup(rows,price){
+  if(!rows.length)return '';
+  const first=rows[0].rates[0],subject=regularPriceSubjectNote(price);
+  return '<p id="priceMatchGlanceScope">Recorded regular prices · checked '+escapeHtml(first.checkedAt)+'; confirm current price, unit and service.</p>'+(subject?'<p id="priceMatchGlanceSubject">'+escapeHtml(subject)+'</p>':'');
 }
 function syncPriceMatchesNavigation(visible,count,price){
   const entry=visible[0],eligible=entry&&count&&!state.dish&&!state.pendingDish&&price&&price.kind!=='overview'&&price.valid!==false&&matchingRegularDrinkPriceRates(entry,price,state.menuSection).length;
   const glance=eligible?priceMatchesGlanceRows(visible,count,price):[];
-  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count,glanceMarkup:priceMatchesGlanceMarkup(glance,price),glanceIds:glance.map(row=>row.entry.id)}:null;
+  const next=eligible?{route:routeUrl(location.pathname,state),query:state.query,id:entry.id,count,glanceMarkup:priceMatchesGlanceMarkup(glance,price),glanceNotesMarkup:priceMatchesGlanceNotesMarkup(glance,price),glanceIds:glance.map(row=>row.entry.id)}:null;
   if(!next||!priceMatchesNavigation||next.route!==priceMatchesNavigation.route||next.query!==priceMatchesNavigation.query||next.id!==priceMatchesNavigation.id)priceMatchesReturnActive=false;
   priceMatchesNavigation=next;refreshPriceMatchesNavigation();
 }
@@ -4184,7 +4196,7 @@ function priceGlanceControl(id){
   const nav=priceMatchesNavigation,host=document.querySelector('#priceMatchGlance');
   if(!priceMatchesTarget()||!nav.glanceIds.includes(id)||host.hidden||nav.glanceIds.length!==renderedCardIds.length||nav.glanceIds.some((value,i)=>value!==renderedCardIds[i]))return null;
   const rows=priceMatchesGlanceRows(nav.glanceIds.map(value=>state.entries.find(entry=>entry.id===value)).filter(Boolean),nav.count,activeRegularDrinkPriceQuery());
-  if(priceMatchesGlanceMarkup(rows,activeRegularDrinkPriceQuery())!==nav.glanceMarkup)return null;
+  if(priceMatchesGlanceMarkup(rows,activeRegularDrinkPriceQuery())!==nav.glanceMarkup||priceMatchesGlanceNotesMarkup(rows,activeRegularDrinkPriceQuery())!==nav.glanceNotesMarkup)return null;
   const button=host.querySelectorAll('.price-glance-open')[nav.glanceIds.indexOf(id)];
   return button?.dataset.drinkId===id&&!button.disabled&&!button.closest('[hidden],[inert]')?button:null;
 }
