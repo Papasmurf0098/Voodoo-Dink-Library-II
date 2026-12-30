@@ -188,6 +188,18 @@ export function exactStyleGuideQuestion(query){
   const named=/^what is (.+)$/.exec(text)?.[1];return named?byCategory(named):null;
 }
 
+// Project a tiny exact recall round from an authored pair. Ordinary style
+// cards, their identifiers and their source material are unchanged.
+export function getWhiskeyComparisonStudyCards(query){
+  const guide=exactStyleGuideQuestion(query),comparison=guide?.comparison;
+  if(!comparison)return [];
+  const prompts=['Where must each designation be produced?','What grain and production distinctions separate them?','What maturation and cask rules distinguish them?'];
+  const keys=['location','grain','maturation'];
+  return comparison.rows.map((row,i)=>({id:guide.id+':'+keys[i],title:guide.title,label:row.label,
+    question:comparison.labels.join(' and ')+' — '+prompts[i],
+    answer:row.values.map((value,index)=>comparison.labels[index]+': '+value).join('\n'),comparisonLabels:[...comparison.labels],comparisonValues:[...row.values],sources:guide.sources.map(source=>({...source})),checkedAt:guide.checkedAt}));
+}
+
 // Authored recall prompts correspond one-to-one with the guide points above.
 // Keep the answer and evidence in the original guide, avoiding a second copy.
 const questions = {
