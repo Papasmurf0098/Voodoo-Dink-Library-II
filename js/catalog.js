@@ -2313,6 +2313,20 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   });
 }
 
+// Named pairing questions need both shared and separate evidence. Restrict to
+// the exact dish union before expensive text/strength/price filters, then
+// partition the same ordered result. No counts or filters are widened.
+export function planNamedPairingRows(entries,state,primary,secondary='',{scan=filterCatalog}={}){
+  if(!secondary){
+    const matches=scan(entries,{...state,dish:primary});
+    return {matches,eligible:matches};
+  }
+  const belongs=(entry,id)=>Boolean(entry.pairings?.restaurant?.some(pair=>pair.dishId===id));
+  const union=entries.filter(entry=>belongs(entry,primary)||belongs(entry,secondary));
+  const eligible=scan(union,{...state,dish:''});
+  const matches=eligible.filter(entry=>!entry.duplicateOf&&primary!==secondary&&belongs(entry,primary)&&belongs(entry,secondary));
+  return {matches,eligible};
+}
 // Predict exact alternate stages in one traversal of the applicable
 // candidate set. The same filter engine guards all other active filters
 // and membership; the caller may pre-restrict to an exact reviewed pair.
