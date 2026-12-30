@@ -1,6 +1,6 @@
 import { loadCatalog, loadFood } from './data.js';
 import { BUILD_SHEET_SOURCE, COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
-import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
+import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyComparisonStudyCards, WHISKEY_COMPARISON_STUDY_PAIRS, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getVintageStrengthReference, getNonVintageStrengthReference, getAlternateNonVintageStrengthReference, getWhiskeyMenuAvailabilityQualifier, getBeverageListingRecheck, getBeverageListingDiscrepancy } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1981;
+const APP_REVISION = 1982;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -340,7 +340,24 @@ const REFERENCE_STAGE_SLOTS=Object.freeze({'Cross-stage review':'reference:cross
 const REFERENCE_STAGE_CHECKPOINTS=['reference:legacy',...Object.values(REFERENCE_STAGE_SLOTS).filter(slot=>slot!=='reference')];
 // Keep one bounded round per explicitly chosen non-palate stage. The original
 // general/Palate key remains in the legacy tasting slot.
+const WHISKEY_COMPARISON_SLOT_PREFIX='style-comparison:',WHISKEY_COMPARISON_SLOTS=WHISKEY_COMPARISON_STUDY_PAIRS.map(pair=>WHISKEY_COMPARISON_SLOT_PREFIX+pair);
+function whiskeyComparisonStudySlot(key){
+  if(typeof key!=='string')return '';
+  const match=/^style-comparison:([a-zA-Z]+\|[a-zA-Z]+):([0-9a-f]+)$/.exec(key);
+  return match&&WHISKEY_COMPARISON_STUDY_PAIRS.includes(match[1])?WHISKEY_COMPARISON_SLOT_PREFIX+match[1]:'';
+}
+function whiskeyComparisonPoolPair(pool){
+  if(pool.length!==3||!pool.every(card=>Array.isArray(card.comparisonLabels)&&Array.isArray(card.comparisonValues)))return '';
+  const pair=/^whiskey-comparison:([a-zA-Z]+\|[a-zA-Z]+):location$/.exec(pool.find(card=>card.id?.endsWith(':location'))?.id||'')?.[1];
+  return pair&&WHISKEY_COMPARISON_STUDY_PAIRS.includes(pair)&&['location','grain','maturation'].every(dimension=>pool.some(card=>card.id==='whiskey-comparison:'+pair+':'+dimension))?pair:'';
+}
+function validWhiskeyComparisonSnapshot(value,slot){
+  if(!WHISKEY_COMPARISON_SLOTS.includes(slot)||!validStudyCheckpoint(value)||whiskeyComparisonStudySlot(value.key)!==slot||value.sourceFingerprint!==value.key.slice(value.key.lastIndexOf(':')+1))return false;
+  const pair=slot.slice(WHISKEY_COMPARISON_SLOT_PREFIX.length),ids=new Set(['location','grain','maturation'].map(d=>'whiskey-comparison:'+pair+':'+d));
+  return [...value.cards,...value.remaining,...value.revisit].every(id=>ids.has(id));
+}
 function studyCheckpointSlot(mode,key,referenceStage){
+  if(mode==='style'&&typeof key==='string'&&key.startsWith(WHISKEY_COMPARISON_SLOT_PREFIX))return whiskeyComparisonStudySlot(key)||'style:invalid';
   if(mode==='recorded-ingredients')return recordedIngredientCheckpointSlot(key)||'recorded-ingredients:!invalid';
   if(mode==='build-field'){const field=/^build-field:(named:)?(ingredients|build|ice|presentation):/.exec(key||'');return field?'build-field:'+(field[1]||'')+field[2]:'build-field:invalid';}
   if(mode==='dish-price'){if(typeof key==='string'&&key.startsWith(NAMED_MEAL_PAIR_PREFIX))return namedMealPairCheckpointSlot(key)||'dish-price:invalid';const service=DISH_PRICE_STUDY_SERVICES.find(s=>typeof key==='string'&&key.startsWith('dish-price:'+s+':'));return service?'dish-price:'+service:'dish-price:invalid';}
@@ -2795,7 +2812,7 @@ function handleClick(event) {
     if(actionTarget!==document.querySelector('[data-action="study-start-build-field"]')||actionTarget.hidden||actionTarget.disabled)return;
     startStudy('build-field');
   } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style' || action === 'study-start-terms' || action==='study-start-products') {
-    if(action==='study-start-style'&&(styleQuestionProspect()||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]')))return;
+    if(action==='study-start-style'){const detail=document.querySelector('#styleGuide'),question=styleQuestionProspect();if(actionTarget!==detail.querySelector('[data-action="study-start-style"]')||!detail.open||detail.hidden||searchTimer||searchComposing||(question&&!question.comparison)||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]'))return;}
     startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : action==='study-start-terms'?'terms':action==='study-start-products'?'products':referencePracticeSelected()?'reference':'tasting');
   } else if (action === 'study-reveal') {
     if (currentStudyAction(actionTarget) && studyRound.cards[studyRound.index]) {
@@ -3915,6 +3932,14 @@ function renderCategories(counts) {
 function styleQuestionProspect(){
   return programReferenceChooserAllowed()&&!exactDrinkQuestion()?exactStyleGuideQuestion(state.query):null;
 }
+function activeStyleStudyPool(){
+  // The ordinary prospective UI is suppressed while practicing. Keep a
+  // live exact comparison eligible through unrelated renders, but never
+  // retain it after a changed query, private scope or incompatible filter.
+  const active=studyRound?.mode==='style'&&whiskeyComparisonStudySlot(studyRound.key)&&!searchTimer&&!searchComposing&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly;
+  if(active){const cards=getWhiskeyComparisonStudyCards(state.query);if(cards.length)return cards;}
+  return styleQuestionProspect()?.comparison?getWhiskeyComparisonStudyCards(state.query):getStyleStudyCards(state.family,state.category);
+}
 let styleCategoryCopySequence=0,styleCategoryCopyOrigin='';
 function clearStyleCategoryCopy(){
   styleCategoryCopySequence++;styleCategoryCopyOrigin='';
@@ -3955,16 +3980,16 @@ function renderStyleGuide() {
   const label=question?'General style guide · '+question.title+' · keep drink filters':'';
   if(button.textContent!==label)button.textContent=label;
   details.hidden=!guides.length;details.dataset.questionGuide=question?.id||'';
-  const styleStart=details.querySelector('[data-action="study-start-style"]');styleStart.hidden=Boolean(question);
+  const styleStart=details.querySelector('[data-action="study-start-style"]');styleStart.hidden=Boolean(question&&!question.comparison);
   const heading=document.querySelector('#styleGuideSummary');const title=question?'General style guide · '+question.title:'Style guide';
   if(heading.textContent!==title)heading.textContent=title;
   if (details.dataset.selection===key) return;
   clearStyleCategoryCopy();
   details.dataset.selection=key;
   details.open=false;
-  const count=getStyleStudyCards(state.family,state.category).length;
-  styleStart.textContent=`Practice styles (${count})`;
-  styleStart.disabled=Boolean(question)||!count||Boolean(studyRound);
+  const count=activeStyleStudyPool().length;
+  styleStart.textContent=question?.comparison?`Practice comparison (${count})`:`Practice styles (${count})`;
+  styleStart.disabled=Boolean(question&&!question.comparison)||!count||Boolean(studyRound);
   const content=document.querySelector('#styleGuideTopics');
   content.innerHTML=guides.length ? `<p class="style-guide-scope">General category education, not confirmation of any venue bottle or product compliance. For specific flavor and strength references, open an individual profile.</p>
     ${guides.map(guide=>`<section class="style-guide-topic"><h3${question?' id="styleGuideQuestionTitle" tabindex="-1"':''}>${escapeHtml(guide.title)}</h3>
@@ -5006,6 +5031,7 @@ function dishPricePracticeFingerprint(pool,service){
   return studyFingerprint(JSON.stringify(['dish-price',service,pool.map(dish=>[dish.id,dish.name,scopedDishPriceStudyRate(dish,service)]).sort((a,b)=>a[0].localeCompare(b[0]))]));
 }
 function practiceSourceFingerprint(mode,pool){
+  if(mode==='style'&&whiskeyComparisonPoolPair(pool))return studyFingerprint(JSON.stringify(pool.map(card=>[card.id,card.title,card.label,card.question,card.comparisonLabels,card.comparisonValues,card.sources.map(source=>[source.url,source.title]),card.checkedAt]).sort((a,b)=>a[0].localeCompare(b[0]))));
   if(mode==='recorded-ingredients'){
     const refs=pool.map(entry=>[entry.id,entry.name,entry.menu?.status,entry.menu?.checkedAt,entry.ingredients,entry.research?.profileLevel,entry.research?.ambiguityStatus,studyEvidence(entry).map(source=>[source.url,source.title,source.accessed,source.supports])]).sort((a,b)=>a[0].localeCompare(b[0]));
     return studyFingerprint(JSON.stringify([mode,refs]));
@@ -5056,6 +5082,8 @@ function practiceSourceFingerprint(mode,pool){
   return studyFingerprint(JSON.stringify([mode,tableDishes?[...tableDishes.map(d=>[d.id,d.name,d.service,d.checkedAt,d.components,d.serviceEvidence]),exactLunchTablePair(...tableDishes)]:dish?[dish.id,dish.name,dish.checkedAt]:null,refs],canonical));
 }
 function studySelectionKey(pool,mode) {
+  const whiskeyPair=mode==='style'?whiskeyComparisonPoolPair(pool):'';
+  if(whiskeyPair)return WHISKEY_COMPARISON_SLOT_PREFIX+whiskeyPair+':'+practiceSourceFingerprint(mode,pool);
   if(mode==='recorded-ingredients')return mode+':'+pool.map(entry=>entry.id).sort().join('|');
   const cross=crossStageStudyQuery(mode);
   if(cross){
@@ -5193,8 +5221,9 @@ function readStudyCheckpoints(){
       const snapshot=value.rounds[mode];
       // 208–209 stored a focused primary stage in the tasting slot. Move
       // that exact key into its own slot without discarding old palate data.
-      if(validStudyCheckpoint(snapshot))rounds.set(studyCheckpointSlot(mode,snapshot.key,snapshot.referenceStage),snapshot);
+      if(validStudyCheckpoint(snapshot)&&!(mode==='style'&&snapshot.key.startsWith(WHISKEY_COMPARISON_SLOT_PREFIX)))rounds.set(studyCheckpointSlot(mode,snapshot.key,snapshot.referenceStage),snapshot);
     }
+    for(const slot of WHISKEY_COMPARISON_SLOTS){const snapshot=value.rounds[slot];if(validWhiskeyComparisonSnapshot(snapshot,slot))rounds.set(slot,snapshot);}
     const legacyIngredients=value.rounds['recorded-ingredients'],legacyIngredientSlot=recordedIngredientCheckpointSlot(legacyIngredients?.key);
     if(legacyIngredientSlot&&validRecordedIngredientSnapshot(legacyIngredients,legacyIngredientSlot))rounds.set(legacyIngredientSlot,legacyIngredients);
     for(const [slot,snapshot] of Object.entries(value.rounds)){
@@ -5251,7 +5280,7 @@ function studyCheckpoint(round){
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
   const sourceFingerprint=practiceSourceFingerprint(mode,pool);
-  if((['table-pairing','build-field','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)||mode==='pairing'&&key.startsWith('named-pairing:'))&&value.sourceFingerprint!==sourceFingerprint)return null;
+  if((['table-pairing','build-field','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)||mode==='pairing'&&key.startsWith('named-pairing:')||mode==='style'&&whiskeyComparisonPoolPair(pool))&&value.sourceFingerprint!==sourceFingerprint)return null;
   if(sourceFingerprint!==undefined&&value.sourceFingerprint!==undefined&&value.sourceFingerprint!==sourceFingerprint)return null;
   const byId=new Map(pool.map(entry=>[entry.id,entry]));
   const listed=[...value.cards,...value.remaining,...value.revisit];
@@ -5543,7 +5572,7 @@ function refreshStudyLabels(onlyMode=null) {
     const namedStrength=mode==='strength-source'&&available.count===2?namedStrengthStudyPair():null;
     const namedReferenceSuffix=namedReference&&namedReference.stage!==ADDITIONAL_TASTING_SCOPE?' · '+namedReference.stage.slice('Additional '.length).toLowerCase():'';
     const cross=mode==='tasting'||mode==='reference'?crossStageStudyQuery(mode):null;
-    const label=cross?(matching?`Resume ${crossStageStudyLabel(cross)} (${position})`:`Study ${crossStageStudyLabel(cross)} (${available.count})`):namedStrength?(matching?`Resume named ${namedStrengthUnitLabel(namedStrength.unit)} (${position})`:`Study named ${namedStrengthUnitLabel(namedStrength.unit)} (${available.count})`):namedPrice?(matching?`Resume named prices (${position})`:`Study named prices (${available.count})`):namedPairing?(matching?`Resume named pairings (${position})`:`Study named pairings (${available.count})`):namedReference?(matching?`Resume named independent pair${namedReferenceSuffix} (${position})`:`Study named independent pair${namedReferenceSuffix} (${available.count})`):namedBuild?(matching?`Resume named builds · ${focusStage} (${position})`:`Study named builds · ${focusStage} (${available.count})`):named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):namedMealPrice?(matching?`Resume named meal prices (${position})`:`Study named meal prices (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
+    const label=mode==='style'&&whiskeyComparisonStudySlot(available.key)?(matching?`Resume comparison (${position})`:`Practice comparison (${available.count})`):cross?(matching?`Resume ${crossStageStudyLabel(cross)} (${position})`:`Study ${crossStageStudyLabel(cross)} (${available.count})`):namedStrength?(matching?`Resume named ${namedStrengthUnitLabel(namedStrength.unit)} (${position})`:`Study named ${namedStrengthUnitLabel(namedStrength.unit)} (${available.count})`):namedPrice?(matching?`Resume named prices (${position})`:`Study named prices (${available.count})`):namedPairing?(matching?`Resume named pairings (${position})`:`Study named pairings (${available.count})`):namedReference?(matching?`Resume named independent pair${namedReferenceSuffix} (${position})`:`Study named independent pair${namedReferenceSuffix} (${available.count})`):namedBuild?(matching?`Resume named builds · ${focusStage} (${position})`:`Study named builds · ${focusStage} (${available.count})`):named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):namedMealPrice?(matching?`Resume named meal prices (${position})`:`Study named meal prices (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
     if(button.hasAttribute('data-named-study-adjacent')){
       const pair=exactNamedDrinkComparison(state.query);
@@ -5608,7 +5637,7 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
     }else if(mode==='products'){
       const migrated=migrateAdditiveProductCheckpoint(paused,pools[mode],key);
       if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
-    }else if(mode==='style'){
+    }else if(mode==='style'&&!whiskeyComparisonStudySlot(key)){
       const migrated=migrateAdditiveStyleCheckpoint(paused,pools[mode],key);
       if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
     }else if(mode==='reference'){
@@ -5668,7 +5697,7 @@ function syncStudySelection(results,navigationCounts) {
   const strengths=referenceStrengthStudyPool(results);
   const pools={
     tasting:referencePracticeSelected()?[]:studyPool(results),reference:referenceStudyPool(results),build:buildStudyPool(results),'build-field':buildFieldStudyPool(results),'recorded-ingredients':recordedIngredientStudyPool(results),pairing:pairingStudyPool(results),'table-pairing':tablePairingStudyPool(results),
-    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),strength:strengths,'strength-source':referenceStrengthStudyPool(results,true),'dish-price':dishPriceStudyPool(),'dish-details':dishDetailStudyPool(),
+    style:activeStyleStudyPool(),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),strength:strengths,'strength-source':referenceStrengthStudyPool(results,true),'dish-price':dishPriceStudyPool(),'dish-details':dishDetailStudyPool(),
   };
   const changedPracticeSources=updateStudyCheckpointSelections(pools,{replace:true});
   const button = studyLabelButton('study-start');
@@ -5767,7 +5796,7 @@ function startStudy(mode = 'tasting') {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
   if(['terms','products','build-field','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
-  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode==='build-field'?buildFieldStudyPool():mode==='recorded-ingredients'?recordedIngredientStudyPool(): mode === 'pairing' ? pairingStudyPool() : mode==='table-pairing'?tablePairingStudyPool():mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():mode==='price'?publishedPriceStudyPool():referenceStrengthStudyMode(mode)?referenceStrengthStudyPool(null,mode==='strength-source'):mode==='dish-price'?dishPriceStudyPool():mode==='dish-details'?dishDetailStudyPool():mode==='reference'?referenceStudyPool():referencePracticeSelected()?[]:studyPool();
+  const pool = mode === 'style' ? activeStyleStudyPool() : mode === 'build' ? buildStudyPool() : mode==='build-field'?buildFieldStudyPool():mode==='recorded-ingredients'?recordedIngredientStudyPool(): mode === 'pairing' ? pairingStudyPool() : mode==='table-pairing'?tablePairingStudyPool():mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():mode==='price'?publishedPriceStudyPool():referenceStrengthStudyMode(mode)?referenceStrengthStudyPool(null,mode==='strength-source'):mode==='dish-price'?dishPriceStudyPool():mode==='dish-details'?dishDetailStudyPool():mode==='reference'?referenceStudyPool():referencePracticeSelected()?[]:studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
   const key=studySelectionKey(pool,mode);
   // A visible Resume belongs to that exact old selection. Settling a
@@ -5777,7 +5806,7 @@ function startStudy(mode = 'tasting') {
   }
   const slot=currentStudyCheckpointSlot(mode,key);
   const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
-  if(requestedResume&&!paused&&['build','build-field','pairing','table-pairing','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)){
+  if(requestedResume&&!paused&&(['build','build-field','pairing','table-pairing','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)||mode==='style'&&whiskeyComparisonPoolPair(pool))){
     // The selected IDs can still match after a source correction. Never
     // reinterpret an explicit Resume click as consent to a new round.
     renderLibrary();elements.resultCount.focus({preventScroll:true});return;
@@ -5794,7 +5823,7 @@ function startStudy(mode = 'tasting') {
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
-      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','build-field','pairing','table-pairing','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}),...(mode==='strength-source'?strengthSourceCheckpointMeta():{}) };
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...((['build','build-field','pairing','table-pairing','price','strength','strength-source','dish-price','dish-details','recorded-ingredients'].includes(mode)||mode==='style'&&whiskeyComparisonPoolPair(pool))?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}),...(mode==='strength-source'?strengthSourceCheckpointMeta():{}) };
   }
   pausedStudyRounds.delete(slot);
   refreshStudyLabels();
@@ -5924,7 +5953,7 @@ function renderStudy() {
   const guide=document.querySelector('#styleGuide');
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
   styleStart.disabled=true;
-  if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
+  if (studyRound.mode==='style') { clearStyleCategoryCopy();guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
   else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode==='recorded-ingredients'?recordedButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:studyRound.mode==='price'?priceButton:studyRound.mode==='strength'?strengthButton:studyRound.mode==='strength-source'?sourcedStrengthButton:studyRound.mode==='dish-price'?dishPriceButton:studyRound.mode==='dish-details'?dishDetailsButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   document.querySelector('#drinkRegularPriceComparison').hidden=true;
@@ -6083,11 +6112,12 @@ function renderStudy() {
     return;
   }
   if (mode==='style') {
+    const comparison=Array.isArray(entry.comparisonValues)&&entry.comparisonValues.length===2;
     panel.innerHTML=`${header}
-      <p id="studyProgress" role="status">${index+1} of ${cards.length} · General style education</p>
+      <p id="studyProgress" role="status">${index+1} of ${cards.length} · ${comparison?'Category comparison':'General style education'}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.question)}</h3>
-      <p>Recall the category distinction, not a particular drink. Guide topics follow the selected collection, not drink search filters.</p>
-      ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.label)} · ${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.answer)}</p>
+      <p>${comparison?'Recall the two exact category standards, not a particular drink or venue bottle.':'Recall the category distinction, not a particular drink. Guide topics follow the selected collection, not drink search filters.'}</p>
+      ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.label)} · ${escapeHtml(entry.title)}</h4>${comparison?entry.comparisonValues.map((value,i)=>`<p><strong>${escapeHtml(entry.comparisonLabels[i])}</strong> ${escapeHtml(value)}</p>`).join('')+'<p class="service-scope">General production standards, not confirmation of a venue bottle or actual flavor/strength.</p>':`<p>${escapeHtml(entry.answer)}</p>`}
         <small class="source-meta">Guide sources checked ${entry.checkedAt||STYLE_GUIDES_CHECKED_AT} · General education, not a venue bottle claim.</small>
         ${studyActionsMarkup()}<ul class="source-links">${entry.sources.map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a></li>`).join('')}</ul></div>` : ''}
       ${revealed?'':studyActionsMarkup()}`;
@@ -6293,8 +6323,9 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   pairingButton.setAttribute('aria-expanded', 'false');
   const tableStudyButton=document.querySelector('[data-action="study-start-table-pairing"]');tableStudyButton.setAttribute('aria-expanded','false');
   const guide=document.querySelector('#styleGuide');
+  if(mode==='style'&&whiskeyComparisonStudySlot(previous?.key))renderStyleGuide();
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
-  const stylePool=getStyleStudyCards(state.family,state.category);
+  const stylePool=activeStyleStudyPool();
   const sameGuide=mode==='style' && previous.key===studySelectionKey(stylePool,'style');
   styleStart.disabled=!stylePool.length;
   styleStart.setAttribute('aria-expanded','false');

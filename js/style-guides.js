@@ -167,6 +167,7 @@ const whiskeyComparisonAliases=new Map([
   ['bourbon','bourbon'],['bourbon whisky','bourbon'],['bourbon whiskey','bourbon'],['scotch','scotch'],['scotch whisky','scotch'],['scotch whiskey','scotch'],['irish whiskey','irish'],['irish whisky','irish'],['irish','irish'],['american single malt','americanSingleMalt'],['american single malt whisky','americanSingleMalt'],['american single malt whiskey','americanSingleMalt'],['single malt scotch','scotchSingleMalt'],['single malt scotch whisky','scotchSingleMalt'],['single malt scotch whiskey','scotchSingleMalt']
 ]);
 const supportedWhiskeyComparisons=new Set(['bourbon|scotch','bourbon|irish','irish|scotch','americanSingleMalt|scotchSingleMalt']);
+export const WHISKEY_COMPARISON_STUDY_PAIRS=Object.freeze([...supportedWhiskeyComparisons].flatMap(pair=>[pair,pair.split('|').reverse().join('|')]));
 function exactCrossWhiskeyComparison(left,right){
   const canonical=word=>whiskeyComparisonAliases.get(word.replace(/^(?:a|an|the) /,'')),a=canonical(left),b=canonical(right);
   if(!a||!b||a===b||!supportedWhiskeyComparisons.has([a,b].sort().join('|')))return null;
