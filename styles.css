@@ -1499,6 +1499,10 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 .private-venue-observations textarea { min-height: 88px; resize: vertical; }
 #venueObservationList ul { list-style: none; padding: 0; margin: 0; }
 #venueObservationList li { border-top: 1px solid var(--glass-line); margin-block: .25rem; padding-block: .5rem; }
+#venueObservationList li[data-private-note-match] { border-inline-start: 3px solid var(--gold); padding-inline-start: .35rem; overflow-wrap: anywhere; }
+.private-note-match-label { display: block; color: var(--gold); font-size: .875rem; }
+#venueObservationList [data-action="next-private-note-match"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
 .private-venue-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 .private-venue-date,#venueObservationStatus { color: var(--muted); font-size: .875rem; }
 

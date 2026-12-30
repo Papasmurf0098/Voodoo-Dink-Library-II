@@ -333,17 +333,17 @@ export function summarizeVenueObservations(records,entries){
 // Search private known observations in memory only. Return summary rows, never
 // the matched note bodies or raw historical record IDs. Unavailable notes have
 // a separate recovery disclosure and are not assigned to a known profile.
+export function venueObservationSearchMatcher(query){
+  const words=normalizeText(query).split(' ').filter(Boolean);
+  return (row,entry)=>{if(!entry||!words.length)return false;const searchable=normalizeText([entry.name,row.checkedAt,row.note].join(' '));return words.every(word=>searchable.includes(word));};
+}
 export function searchVenueObservationIndex(records,entries,query){
   if(records===null)return null;
   const words=normalizeText(query).split(' ').filter(Boolean);
   if(!words.length)return summarizeVenueObservations(records,entries);
   const index=new Map(entries.flatMap(entry=>[[entry.id,entry],...(entry.legacyIds||[]).map(id=>[id,entry])]));
-  const matching=records.filter(row=>{
-    const entry=index.get(row.profileId);if(!entry)return false;
-    const searchable=normalizeText([entry.name,row.checkedAt,row.note].join(' '));
-    return words.every(word=>searchable.includes(word));
-  });
-  return summarizeVenueObservations(matching,entries);
+  const match=venueObservationSearchMatcher(query);
+  return summarizeVenueObservations(records.filter(row=>match(row,index.get(row.profileId))),entries);
 }
 export function createVenueObservationBackup(records,now=new Date()){
   const observations=normalizedVenueObservationList(records);
