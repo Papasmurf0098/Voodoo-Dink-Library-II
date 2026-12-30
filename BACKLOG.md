@@ -1,5 +1,5 @@
 # Backlog
-[Index](README.md)
+[Idx](README.md)
 1. [A](audits/service-workflow-priorities-1709.md):838 sourced pairs; ABV17 alt/22 conditional, no venue inference.
 2. 301 refs
 3. No allergen/stock claims

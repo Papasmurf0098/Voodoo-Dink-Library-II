@@ -64,3 +64,4 @@ Candidate 1962
 Candidate 1963
 Candidate 1964
 Candidate 1965
+Candidate 1966
