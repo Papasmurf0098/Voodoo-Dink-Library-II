@@ -1505,3 +1505,8 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 .saved-observation-open small { color: var(--muted); }
 .saved-venue-observations .venue-observation-backup label { display: block; color: var(--muted); }
 .saved-venue-observations .venue-observation-backup button,.saved-venue-observations .venue-observation-backup input { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.saved-unavailable-venue-observations { margin-block: .5rem; border-top: 1px solid var(--glass-line); min-width: 0; overflow-wrap: anywhere; }
+.saved-unavailable-venue-observations > summary { min-height: 44px; cursor: pointer; }
+.saved-unavailable-venue-observations ul { padding: 0; list-style: none; display: grid; gap: .5rem; }
+.saved-unavailable-venue-observations li { border-bottom: 1px solid var(--glass-line); min-width: 0; }
+.saved-unavailable-venue-observations button { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

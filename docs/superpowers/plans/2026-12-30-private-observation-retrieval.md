@@ -20,5 +20,5 @@
 
 ## Task 3 — backup entry and unavailable observation recovery
 - [x] User can export/import explicitly from private Saved disclosure even when there are no favorites or label checks; reuse existing import parser and preview/merge/cancel state machine safely, no duplicate IDs. Verify existing per-profile path.
-- [ ] Unknown profile records retained, visible only in explicitly opened private section, scope label and exact note delete/Undo; no silent reassignment. Test stale identity, unreadable, malformed, duplicate, partial retry, late reads after closing/navigating, no external sharing.
+- [x] Unknown profile records retained, visible only in explicitly opened private section, scope label and exact note delete/Undo; no silent reassignment. Test stale identity, unreadable, malformed, duplicate, partial retry, late reads after closing/navigating, no external sharing.
 - [ ] Both zones, actual Chrome synthetic phone-width geometry and offline cache, full CI + exact deployment, document limitations. No real private data.
