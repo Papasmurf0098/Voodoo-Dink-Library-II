@@ -2,8 +2,8 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = 'e1d261edc099982432a0eb32';
-const RELEASE_REVISION = 1982;
+const RELEASE_ID = '399f2141ffb53745460f103d';
+const RELEASE_REVISION = 1983;
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -37,7 +37,7 @@ const RELEASE_HASHES = {
   "data/drinks.json": "2f916b4f4dff2ef66a7b1db1297a653d10636a61247407e48477f0e7ab4e29f7",
   "data/food.json": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
   "index.html": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
-  "js/app.js": "8862cb98044a186c227d8748d89ae66938fde29faded1b696197f3eb268e13bc",
+  "js/app.js": "6fc9de9cbb3da13e968fadb012ddd7ff2cbdeda2903c4f7e2fc91b4fdbdbce6b",
   "js/build-sheets.js": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
   "js/catalog.js": "5b7cdfe87c074ec7d068e682e3ced46260da8914321aa36cec6a4c46dcbd2904",
   "js/data-schema.js": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",
@@ -46,9 +46,9 @@ const RELEASE_HASHES = {
   "js/provenance.js": "fae31120a864377b9ea57ca4610dbbe53e8cdeeb570fe19e45b3a664319b310e",
   "js/route.js": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
   "js/storage.js": "e319f837203836df27175084d1cbcc84dcb29a74e7998f14629858973cd88e2e",
-  "js/style-guides.js": "041f6ef399612ab1be1828e20eb9c9e7a8a12f9ae1701f0b183c6ab4a3b538d6",
+  "js/style-guides.js": "82f7f9b3ecd03db5b8f2d44e2744943c9cf77cc0f7e97c58e0c9f3198a2c48fc",
   "manifest.webmanifest": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
-  "styles.css": "058c099f1f9fa76a99faf2eb55cff6b5b39653a1cd09a160b3edbfb90649b649"
+  "styles.css": "d3f5c668a937a756141c9bcf215783ffb0cddbf3fa2a6b39617eec5c03fc0139"
 };
 // END GENERATED RELEASE
 const CACHE = `${PREFIX}${RELEASE_ID}`;

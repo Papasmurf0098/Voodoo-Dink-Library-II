@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1982;
+const APP_REVISION = 1983;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3970,15 +3970,16 @@ async function handleStyleCategoryCopy(button,action){
   catch{if(current()){showStyleCategoryCopyText(text,action);showToast('Select and copy the general comparison');}}
 }
 function styleCategoryComparisonMarkup(comparison){
-  return `<dl class="style-category-comparison">${comparison.rows.map(row=>`<div class="style-category-comparison-row"><dt>${escapeHtml(row.label)}</dt><dd>${row.values.map((value,index)=>`<p><strong>${escapeHtml(comparison.labels[index])}</strong> ${escapeHtml(value)}</p>`).join('')}</dd></div>`).join('')}</dl><p class="style-guide-scope">These are distinct production and label standards, not a ranking of flavor, quality, strength or actual venue availability.</p><div class="style-category-comparison-copy"><button type="button" class="text-button" id="styleCategoryComparisonCopy" data-action="copy-style-category-comparison" aria-controls="styleCategoryComparisonFallback">Copy category comparison</button><button type="button" class="text-button" id="styleCategoryComparisonShow" data-action="show-style-category-comparison" aria-controls="styleCategoryComparisonFallback" aria-expanded="false">Show text</button><div id="styleCategoryComparisonFallback" class="pairing-copy-fallback" hidden><label for="styleCategoryComparisonText">General comparison · select to copy</label><textarea rows="6" id="styleCategoryComparisonText" readonly></textarea><button type="button" class="text-button" id="styleCategoryComparisonHide" data-action="hide-style-category-comparison">Hide text</button></div></div>`;
+  return `<div id="styleCategoryQuickAnswer" class="style-category-quick-answer"><h4>At a glance</h4>${comparison.briefs.map((brief,i)=>`<p><strong>${escapeHtml(comparison.labels[i])}</strong> ${escapeHtml(brief)}</p>`).join('')}</div><details id="styleCategoryFullStandards" class="style-category-full-standards"><summary>Full production standards</summary><dl class="style-category-comparison">${comparison.rows.map(row=>`<div class="style-category-comparison-row"><dt>${escapeHtml(row.label)}</dt><dd>${row.values.map((value,index)=>`<p><strong>${escapeHtml(comparison.labels[index])}</strong> ${escapeHtml(value)}</p>`).join('')}</dd></div>`).join('')}</dl></details><p class="style-guide-scope">These are distinct production and label standards, not a ranking of flavor, quality, strength or actual venue availability.</p><div class="style-category-comparison-copy"><button type="button" class="text-button" id="styleCategoryComparisonCopy" data-action="copy-style-category-comparison" aria-controls="styleCategoryComparisonFallback">Copy category comparison</button><button type="button" class="text-button" id="styleCategoryComparisonShow" data-action="show-style-category-comparison" aria-controls="styleCategoryComparisonFallback" aria-expanded="false">Show text</button><div id="styleCategoryComparisonFallback" class="pairing-copy-fallback" hidden><label for="styleCategoryComparisonText">General comparison · select to copy</label><textarea rows="6" id="styleCategoryComparisonText" readonly></textarea><button type="button" class="text-button" id="styleCategoryComparisonHide" data-action="hide-style-category-comparison">Hide text</button></div></div>`;
 }
 function renderStyleGuide() {
   const details=document.querySelector('#styleGuide'),button=document.querySelector('#styleQuestionJump'),question=styleQuestionProspect();
   const guides=question?[question]:getStyleGuides(state.family,state.category);
   const key=JSON.stringify([state.family,state.category,question?.id||'']);
   button.hidden=!question;button.disabled=!question;button.dataset.guide=question?.id||'';button.dataset.query=question?state.query:'';
-  const label=question?'General style guide · '+question.title+' · keep drink filters':'';
+  const fullLabel=question?'General style guide · '+question.title+' · keep drink filters':'',label=question?.comparison?question.title+' · category guide':fullLabel;
   if(button.textContent!==label)button.textContent=label;
+  if(question?.comparison)button.setAttribute('aria-label',label+' · keep drink filters');else button.removeAttribute('aria-label');
   details.hidden=!guides.length;details.dataset.questionGuide=question?.id||'';
   const styleStart=details.querySelector('[data-action="study-start-style"]');styleStart.hidden=Boolean(question&&!question.comparison);
   const heading=document.querySelector('#styleGuideSummary');const title=question?'General style guide · '+question.title:'Style guide';
