@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1973;
+const APP_REVISION = 1974;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -671,7 +671,7 @@ function renderShell() {
               <button type="button" class="text-button service-label-check" data-action="hide-label-checklist">Hide checklist</button>
             </div>
           </div>
-          <details id="savedVenueObservations" class="saved-venue-observations" hidden><summary id="savedVenueObservationSummary">Private venue observations</summary><p class="service-scope">Personal observations on this device, independent of saved profiles and current search. Not verified library data.</p><div id="savedVenueObservationIndex"></div></details>
+          <details id="savedVenueObservations" class="saved-venue-observations" hidden><summary id="savedVenueObservationSummary">Private venue observations</summary><p class="service-scope">Personal observations on this device, independent of saved profiles and current search. Not verified library data.</p><div id="savedVenueObservationIndex"></div>${privateVenueObservationBackupMarkup(null,'savedVenueObservation')}</details>
           <button class="text-button" data-action="backup-saved">Back up saved</button>
           <button class="text-button" data-action="restore-saved">Restore saved</button>
           <button class="text-button" data-action="clear-recent">Clear history</button>
@@ -1423,6 +1423,7 @@ function bindEvents() {
   viewport.addEventListener('pointerleave', () => { pointerStart = null; });
   document.addEventListener('click', handleClick);
   document.addEventListener('change', handleChange);
+  document.querySelector('#savedVenueObservations').addEventListener('toggle',event=>{const detail=event.target;if(detail.isConnected&&!detail.open&&(detail.id==='savedVenueObservations'||detail.id==='savedVenueObservationBackupDetails'))invalidateVenueObservationBackup(detail);},true);
   document.addEventListener('keydown', handleKeydown);
   document.addEventListener('focusin',event=>ensureAdjacentStudyFocusVisible(event.target));
   elements.profilePanel.addEventListener('submit',event=>{
@@ -1430,7 +1431,7 @@ function bindEvents() {
     if (event.target.id === 'groupForm') { event.preventDefault(); addCurrentGroup(); }
   });
   elements.profilePanel.addEventListener('compositionstart',event=>{ if(event.target.id==='compareSearch'){compareComposing.add(event.target);syncComparePriceTastingContext();hideComparePriceStageRecovery(true);} });
-  elements.profilePanel.addEventListener('change',event=>{if(event.target.matches?.('#venueObservationDate,#venueObservationNote'))rememberVenueObservationDraft(event.target);if(event.target.id==='venueObservationImportFile')prepareVenueObservationImport(event.target);});
+  elements.profilePanel.addEventListener('change',event=>{if(event.target.matches?.('#venueObservationDate,#venueObservationNote'))rememberVenueObservationDraft(event.target);});
   elements.profilePanel.addEventListener('input', (event) => {
     if(event.target.matches?.('#venueObservationDate,#venueObservationNote'))rememberVenueObservationDraft(event.target);
     if (event.target.id === 'compareSearch' && !event.isComposing && !compareComposing.has(event.target)) { renderCompareResults(event.target.value); rememberProfilePosition(); }
@@ -1457,7 +1458,7 @@ function bindEvents() {
     // its summary should survive an immediate reload, not just a later scroll.
     const detail=event.target;
     if(detail.isConnected&&!detail.open&&(detail===elements.profilePanel.querySelector('#venueObservationBackupDetails')||detail===elements.profilePanel.querySelector('#privateVenueObservations'))){
-      clearPendingVenueObservationImport();const panel=detail.closest('#privateVenueObservations');if(panel)setVenueObservationImportControls(panel);
+      invalidateVenueObservationBackup(detail);
     }
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileCompare')&&!detail.open){if(['comparison','comparison-pairing'].includes(activeProfileCopyKind)){++serviceBriefCopySequence;activeProfileCopyKind='';}clearProfileCopyFallback(profileCopyControls('comparison'));clearProfileCopyFallback(comparisonPairingCopyControls());}
@@ -3303,6 +3304,7 @@ function handleClick(event) {
 }
 
 function handleChange(event) {
+  if(event.target.matches?.('[data-venue-backup-role="input"]')){prepareVenueObservationImport(event.target);return;}
   if(event.target.id==='relatedNameJumpSelect'){
     const controls=relatedNameJumpControls();
     if(controls&&event.target===controls.select){
@@ -5835,6 +5837,7 @@ function visibleStudyExamples(card){
   return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
 }
 function renderStudy() {
+  if(studyRound&&activeVenueObservationImportPanel)clearPendingVenueObservationImport();
   renderCollectionPriceRecoveryReturn();
   renderStrengthTastingRecoveryReturn();
   renderVenueDayQuery();
@@ -12274,7 +12277,7 @@ function refreshLabelCandidateActions(){
   if(jump.textContent!==label)jump.textContent=label;
 }
 const venueObservationDrafts=new Map();
-let removedVenueObservations=[],venueObservationImportSequence=0,pendingVenueObservationImport=null;
+let removedVenueObservations=[],venueObservationImportSequence=0,pendingVenueObservationImport=null,activeVenueObservationImportPanel=null;
 function venueObservationToday(){
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(({type,value})=>[type,value]));
   return parts.year+'-'+parts.month+'-'+parts.day;
@@ -12360,16 +12363,32 @@ function handlePrivateVenueObservationAction(button,action){
     else refreshPrivateVenueObservations('Could not restore the observation. Undo is still available.');
   }
 }
-function privateVenueObservationBackupMarkup(records){
-  return '<details id="venueObservationBackupDetails" class="venue-observation-backup"><summary>Private observation backup</summary><p class="service-scope">This separate file contains your personal text. Keep it private; it is not part of the Saved-profile backup and is never uploaded.</p><button type="button" class="text-button" id="venueObservationExport" data-action="export-venue-observations"'+(records?.length?'':' disabled')+'>Export my private observations</button><label for="venueObservationImportFile">Choose a private observation backup to preview</label><input id="venueObservationImportFile" type="file" accept="application/json,.json"><p id="venueObservationImportStatus" role="status" aria-live="polite"></p><button type="button" class="text-button" id="venueObservationImportConfirm" data-action="merge-venue-observations" hidden disabled>Merge private observations</button><button type="button" class="text-button" id="venueObservationImportCancel" data-action="cancel-venue-observation-import" hidden>Cancel import</button></details>';
+function privateVenueObservationBackupMarkup(records,prefix='venueObservation'){
+  return `<details id="${prefix}BackupDetails" class="venue-observation-backup"><summary>Private observation backup</summary><p class="service-scope">This separate file contains your personal text. Keep it private; it is not part of the Saved-profile backup and is never uploaded.</p><button type="button" class="text-button" id="${prefix}Export" data-venue-backup-role="export" data-action="export-venue-observations"${records?.length?'':' disabled'}>Export my private observations</button><label for="${prefix}ImportFile">Choose a private observation backup to preview</label><input id="${prefix}ImportFile" data-venue-backup-role="input" type="file" accept="application/json,.json"><p id="${prefix}ImportStatus" data-venue-backup-role="status" role="status" aria-live="polite"></p><button type="button" class="text-button" id="${prefix}ImportConfirm" data-venue-backup-role="confirm" data-action="merge-venue-observations" hidden disabled>Merge private observations</button><button type="button" class="text-button" id="${prefix}ImportCancel" data-venue-backup-role="cancel" data-action="cancel-venue-observation-import" hidden>Cancel import</button></details>`;
+}
+const venueBackupControl=(panel,role)=>panel.querySelector('[data-venue-backup-role="'+role+'"]');
+function currentVenueObservationBackupPanel(){
+  if(studyRound||closingProfile||profileBackPending)return null;
+  const profile=currentVenueObservationPanel();
+  const outer=state.selectedId?profile?.panel:state.scope==='favorites'?document.querySelector('#savedVenueObservations'):null;
+  const panel=outer?.querySelector('.venue-observation-backup');
+  return outer?.isConnected&&outer.open&&!outer.hidden&&panel?.open&&!panel.closest('[hidden],[inert]')?panel:null;
 }
 function clearPendingVenueObservationImport(){
   venueObservationImportSequence++;pendingVenueObservationImport=null;
+  const previous=activeVenueObservationImportPanel;activeVenueObservationImportPanel=null;
+  if(previous?.isConnected)setVenueObservationImportControls(previous);
+}
+function invalidateVenueObservationBackup(detail){
+  const panel=detail.matches('.venue-observation-backup')?detail:detail.querySelector('.venue-observation-backup');
+  if(!panel)return;
+  if(activeVenueObservationImportPanel===panel)clearPendingVenueObservationImport();
+  else setVenueObservationImportControls(panel);
 }
 function setVenueObservationImportControls(panel,{message='',confirm=false,cancel=false,label='Merge private observations'}={}){
-  panel.querySelector('#venueObservationImportStatus').textContent=message;
-  const button=panel.querySelector('#venueObservationImportConfirm');button.hidden=!confirm;button.disabled=!confirm;button.textContent=label;
-  panel.querySelector('#venueObservationImportCancel').hidden=!cancel;
+  venueBackupControl(panel,'status').textContent=message;
+  const button=venueBackupControl(panel,'confirm');button.hidden=!confirm;button.disabled=!confirm;button.textContent=label;
+  venueBackupControl(panel,'cancel').hidden=!cancel;
 }
 function venueObservationImportSummary(incoming,records){
   if(!records)return {message:'Cannot read private observations; nothing was imported.',confirm:false};
@@ -12381,12 +12400,12 @@ function venueObservationImportSummary(incoming,records){
   return {message:newCount+' new · '+duplicates+' already present'+(unknown?' · '+unknown+' unavailable profile '+(unknown===1?'observation':'observations')+' retained':'')+'. Review and merge on this device only.',confirm:newCount>0,label:'Merge '+newCount+' private '+(newCount===1?'observation':'observations')};
 }
 async function prepareVenueObservationImport(input){
-  const context=currentVenueObservationPanel();if(!context||input!==context.panel.querySelector('#venueObservationImportFile')||!context.panel.open||!context.panel.querySelector('#venueObservationBackupDetails').open)return;
-  const {panel}=context,file=input.files?.[0];input.value='';
-  clearPendingVenueObservationImport();const sequence=venueObservationImportSequence;
+  const panel=currentVenueObservationBackupPanel();if(!panel||input!==venueBackupControl(panel,'input'))return;
+  const file=input.files?.[0];input.value='';
+  clearPendingVenueObservationImport();activeVenueObservationImportPanel=panel;const sequence=venueObservationImportSequence;
   setVenueObservationImportControls(panel,{message:file?'Reading private observation backup…':''});
   if(!file)return;
-  const current=()=>sequence===venueObservationImportSequence&&currentVenueObservationPanel()?.panel===panel&&panel.isConnected&&panel.open&&panel.querySelector('#venueObservationBackupDetails').open;
+  const current=()=>sequence===venueObservationImportSequence&&currentVenueObservationBackupPanel()===panel;
   try{
     if(file.size>262144)throw new Error('Choose a private observation backup smaller than 256 KB.');
     const text=await file.text();if(!current())return;
@@ -12396,7 +12415,7 @@ async function prepareVenueObservationImport(input){
   }catch(error){if(current())setVenueObservationImportControls(panel,{message:error.message||'Private observation backup could not be read. Nothing was imported.'});}
 }
 function exportPrivateVenueObservationBackup(panel){
-  const records=readVenueObservationSnapshot(),status=panel.querySelector('#venueObservationImportStatus');
+  const records=readVenueObservationSnapshot(),status=venueBackupControl(panel,'status');
   if(!records?.length){status.textContent='No readable personal observations to export.';return;}
   let url;
   try{
@@ -12407,15 +12426,14 @@ function exportPrivateVenueObservationBackup(panel){
   finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }
 function handleVenueObservationBackupAction(button,action){
-  const context=currentVenueObservationPanel();if(!context||!context.panel.open||!context.panel.querySelector('#venueObservationBackupDetails').open||button.hidden||button.disabled||!context.panel.contains(button)||button.closest('[hidden],[inert]'))return;
-  const {panel}=context;
-  if(action==='export-venue-observations'&&button===panel.querySelector('#venueObservationExport')){exportPrivateVenueObservationBackup(panel);return;}
-  if(action==='cancel-venue-observation-import'&&button===panel.querySelector('#venueObservationImportCancel')){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:'Import cancelled. Existing observations unchanged.'});panel.querySelector('#venueObservationImportFile').focus({preventScroll:true});return;}
-  if(action!=='merge-venue-observations'||button!==panel.querySelector('#venueObservationImportConfirm')||pendingVenueObservationImport?.panel!==panel)return;
+  const panel=currentVenueObservationBackupPanel();if(!panel||button.hidden||button.disabled||!panel.contains(button)||button.closest('[hidden],[inert]'))return;
+  if(action==='export-venue-observations'&&button===venueBackupControl(panel,'export')){exportPrivateVenueObservationBackup(panel);return;}
+  if(action==='cancel-venue-observation-import'&&button===venueBackupControl(panel,'cancel')){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:'Import cancelled. Existing observations unchanged.'});venueBackupControl(panel,'input').focus({preventScroll:true});return;}
+  if(action!=='merge-venue-observations'||button!==venueBackupControl(panel,'confirm')||pendingVenueObservationImport?.panel!==panel)return;
   let result;try{result=importVenueObservationBackup(pendingVenueObservationImport.text);}catch{clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:'Invalid private observation backup. Nothing was overwritten.'});return;}
   refreshPrivateVenueObservations();
   const summary=result.added+' added · '+result.duplicates+' already present';
-  if(result.status==='success'){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:summary+' · private observations merged on this device.'});panel.querySelector('#venueObservationExport').focus({preventScroll:true});}
+  if(result.status==='success'){clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:summary+' · private observations merged on this device.'});venueBackupControl(panel,'export').focus({preventScroll:true});}
   else if(result.status==='write-failed'||result.status==='unreadable'){setVenueObservationImportControls(panel,{message:summary+' · '+result.remaining+' not imported. Existing notes unchanged; retry when storage is available.',confirm:true,cancel:true,label:'Retry private merge'});}
   else{clearPendingVenueObservationImport();setVenueObservationImportControls(panel,{message:summary+' · '+result.remaining+' not imported due to '+(result.status==='conflict'?'conflicting IDs':'observation limit')+'. Nothing overwritten.'});}
 }
@@ -16158,8 +16176,10 @@ function renderSavedVenueObservationIndex(){
   const panel=document.querySelector('#savedVenueObservations');if(!panel)return;
   const summary=panel.querySelector('#savedVenueObservationSummary'),list=panel.querySelector('#savedVenueObservationIndex');
   panel.hidden=state.scope!=='favorites';
-  if(panel.hidden){panel.open=false;setGroupMarkup(list,'');summary.textContent='Private venue observations';return;}
-  const index=summarizeVenueObservations(readVenueObservationSnapshot(),state.entries);
+  const savedBackup=panel.querySelector('.venue-observation-backup');
+  if(panel.hidden){invalidateVenueObservationBackup(panel);savedBackup.open=false;panel.open=false;setGroupMarkup(list,'');summary.textContent='Private venue observations';return;}
+  const records=readVenueObservationSnapshot(),index=summarizeVenueObservations(records,state.entries);
+  venueBackupControl(savedBackup,'export').disabled=!records?.length;
   const text=index?'Private venue observations ('+index.total+')':'Private venue observations · cannot read';
   if(summary.textContent!==text)summary.textContent=text;
   const focused=list.contains(document.activeElement),id=focused?document.activeElement.dataset.drinkId:'';
