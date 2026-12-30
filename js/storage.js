@@ -314,6 +314,22 @@ export function projectVenueObservations(records,entries,profileId){
   const canonical=index.get(profileId)||profileId;
   return records.filter(row=>(index.get(row.profileId)||row.profileId)===canonical);
 }
+// Private Saved index only: no note text, record IDs, or raw unavailable IDs.
+export function summarizeVenueObservations(records,entries){
+  if(records===null)return null;
+  const index=new Map(entries.flatMap(entry=>[[entry.id,entry],...(entry.legacyIds||[]).map(id=>[id,entry])]));
+  const grouped=new Map();let unavailableCount=0;
+  for(const row of records){
+    const entry=index.get(row.profileId);
+    if(!entry){unavailableCount++;continue;}
+    let summary=grouped.get(entry.id);
+    if(!summary){summary={id:entry.id,name:entry.name,count:0,latestCheckedAt:row.checkedAt};grouped.set(entry.id,summary);}
+    summary.count++;
+    if(row.checkedAt>summary.latestCheckedAt)summary.latestCheckedAt=row.checkedAt;
+  }
+  const profiles=[...grouped.values()].sort((a,b)=>b.latestCheckedAt.localeCompare(a.latestCheckedAt)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+  return {total:records.length,profiles,unavailableCount};
+}
 export function createVenueObservationBackup(records,now=new Date()){
   const observations=normalizedVenueObservationList(records);
   const text=JSON.stringify({format:'voodoo-venue-observations',version:1,exportedAt:now.toISOString(),observations},null,2);

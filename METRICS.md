@@ -1,9 +1,9 @@
 # Scorecard
-[I](README.md).
+[I](README.md)
 [916](METRICS_HISTORY_through-916.md)
 359/360 profiles;265 spirits.
-Food67/70;858 editorial pairs;65/67 NA.
-25 sheets/237 lines;301 refs.
+Food67/70;858 ed. pairs;65/67 NA.
+25 sheets/237 lines;301refs.
 iPhone/VoiceOver/offline unverified.
 [1912](audits/release-1912.md):3878/zone;65 paths;25 PDFs.
 [1018](METRICS_HISTORY_through-1018.md)[992](METRICS_HISTORY_through-992.md)[976](METRICS_HISTORY_through-976.md)[499](METRICS_HISTORY_through-499.md)[635](METRICS_HISTORY_through-635.md)[710](METRICS_HISTORY_through-710.md)[813](METRICS_HISTORY_through-813.md)[899](METRICS_HISTORY_through-899.md)[1012](METRICS_HISTORY_through-1012.md)[929](METRICS_HISTORY_through-929.md)[939](METRICS_HISTORY_through-939.md)[947](METRICS_HISTORY_through-947.md)[954](METRICS_HISTORY_through-954.md)[959](METRICS_HISTORY_through-959.md)[965](METRICS_HISTORY_through-965.md)[971](METRICS_HISTORY_through-971.md)[981](METRICS_HISTORY_through-981.md)[987](METRICS_HISTORY_through-987.md)[999](METRICS_HISTORY_through-999.md)[1006](METRICS_HISTORY_through-1006.md)[1024](METRICS_HISTORY_through-1024.md)[1030](METRICS_HISTORY_through-1030.md)[1035](METRICS_HISTORY_through-1035.md)
