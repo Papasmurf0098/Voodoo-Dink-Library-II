@@ -32,9 +32,9 @@ Interface: createVenueObservation({profileId,checkedAt,note},now,id), readVenueO
 
 ## Task 2 — optional on-profile observation workflow
 Files: js/app.js, styles.css, tests/app-private-venue-observations.test.mjs.
-- [ ] Render a native optional disclosure only for unresolved label-check or an existing note; date default venue day, local-only copy, short note input, save explicit, list chronological personal observations with date.
-- [ ] Test save/reload and no change to catalog, source, label state, public reference copy/share or Saved/group; notes never injected as HTML, label and draft recovery across navigation; storage change refresh without destroying active draft.
-- [ ] Explicit delete exact immutable record and undo; test stale refusal, storage errors and focus. Style responsive and preserve all existing label-check controls. Red/green both zones and checkpoint.
+- [x] Render a native optional disclosure only for unresolved label-check or an existing note; date default venue day, local-only copy, short note input, save explicit, list chronological personal observations with date.
+- [x] Test save/reload and no change to catalog, source, label state, public reference copy/share or Saved/group; notes never injected as HTML, label and draft recovery across navigation; storage change refresh without destroying active draft.
+- [x] Explicit delete exact immutable record and undo; test stale refusal, storage errors and focus. Style responsive and preserve all existing label-check controls. Red/green both zones and checkpoint.
 
 ## Task 3 — explicit private export/import controls
 Files: js/app.js, styles.css, tests/app-private-venue-observation-backup.test.mjs.

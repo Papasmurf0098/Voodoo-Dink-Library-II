@@ -1481,3 +1481,16 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 .related-compact-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 .related-section[data-related-compact="true"] .related-card > :is(span,.related-reason,.preview-reference) { display: none; }
 .related-section[data-related-compact="true"] .related-card { padding-block: 10px; }
+
+/* Private observations are local, optional and visually separate from public sources. */
+.private-venue-observations { margin-block: .5rem; border: 1px solid var(--glass-line); border-radius: 8px; padding: .5rem; min-width: 0; overflow-wrap: anywhere; }
+.private-venue-observations > summary { min-height: 44px; display: list-item; cursor: pointer; color: var(--gold); }
+.private-venue-observations form { display: grid; gap: .375rem; min-width: 0; margin-block: .5rem; }
+.private-venue-observations label { display: block; color: var(--muted); }
+.private-venue-observations input,.private-venue-observations textarea { width: 100%; max-width: 100%; min-width: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+.private-venue-observations input,.private-venue-observations button { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.private-venue-observations textarea { min-height: 88px; resize: vertical; }
+#venueObservationList ul { list-style: none; padding: 0; margin: 0; }
+#venueObservationList li { border-top: 1px solid var(--glass-line); margin-block: .25rem; padding-block: .5rem; }
+.private-venue-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.private-venue-date,#venueObservationStatus { color: var(--muted); font-size: .875rem; }
