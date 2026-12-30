@@ -57,7 +57,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1979;
+const APP_REVISION = 1980;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1193,6 +1193,7 @@ function currentLibraryControl(target,key) {
 // input method is composing new text. Preserve the committed result deck,
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
+  clearStyleCategoryCopy();
   priceMatchesNavigation=null;refreshPriceMatchesNavigation();
   const dishSourceCount=document.querySelector('#dishItemSourceCount');if(dishSourceCount)dishSourceCount.hidden=true;
   const tableSourceCount=document.querySelector('#tableItemSourceCount');tableSourceCount.hidden=true;tableSourceCount.textContent='';
@@ -1423,6 +1424,9 @@ function bindEvents() {
   viewport.addEventListener('pointerleave', () => { pointerStart = null; });
   document.addEventListener('click', handleClick);
   document.addEventListener('change', handleChange);
+  const styleDisclosure=document.querySelector('#styleGuide');
+  styleDisclosure.addEventListener('toggle',event=>{if(event.target===styleDisclosure&&!styleDisclosure.open)clearStyleCategoryCopy();});
+  styleDisclosure.addEventListener('click',event=>{if(styleDisclosure.open&&event.target.closest('summary')===styleDisclosure.querySelector(':scope > summary'))clearStyleCategoryCopy();});
   document.querySelector('#savedVenueObservations').addEventListener('toggle',event=>{const detail=event.target;if(!detail.isConnected)return;if(!detail.open&&(detail.id==='savedVenueObservations'||detail.id==='savedVenueObservationBackupDetails'))invalidateVenueObservationBackup(detail);if(detail.id==='savedVenueObservations'||detail.id==='savedUnavailableVenueObservations')renderSavedUnavailableVenueObservations();},true);
   document.addEventListener('keydown', handleKeydown);
   document.addEventListener('focusin',event=>ensureAdjacentStudyFocusVisible(event.target));
@@ -1892,6 +1896,7 @@ function handleClick(event) {
     clearQuestionGuideReturn();mastheadQuestionGuideRoute='';help.open=false;elements.searchInput.value=words;
     document.querySelector('#librarySearch').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));return;
   }
+  if(['copy-style-category-comparison','show-style-category-comparison','hide-style-category-comparison'].includes(action)){handleStyleCategoryCopy(actionTarget,action);return;}
   if(action==='open-style-question'){
     const guide=styleQuestionProspect(),button=document.querySelector('#styleQuestionJump'),details=document.querySelector('#styleGuide');
     if(!guide||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.guide!==guide.id||button.dataset.query!==state.query||details.hidden||details.dataset.questionGuide!==guide.id)return;
@@ -3910,8 +3915,37 @@ function renderCategories(counts) {
 function styleQuestionProspect(){
   return programReferenceChooserAllowed()&&!exactDrinkQuestion()?exactStyleGuideQuestion(state.query):null;
 }
+let styleCategoryCopySequence=0,styleCategoryCopyOrigin='';
+function clearStyleCategoryCopy(){
+  styleCategoryCopySequence++;styleCategoryCopyOrigin='';
+  const fallback=document.querySelector('#styleCategoryComparisonFallback'),field=fallback?.querySelector('textarea'),manual=document.querySelector('#styleCategoryComparisonShow');
+  if(fallback)fallback.hidden=true;if(field)field.value='';if(manual)manual.setAttribute('aria-expanded','false');
+}
+function styleCategoryComparisonText(guide){
+  const {labels,rows}=guide.comparison;
+  return [guide.title,'General category education, not confirmation of a venue bottle or product compliance. These production standards do not rank flavor, quality, strength or availability.',...rows.map(row=>row.label+'\n'+row.values.map((value,index)=>labels[index]+': '+value).join('\n')),'Sources checked '+guide.checkedAt+':',...guide.sources.map(source=>source.title+' — '+source.url)].join('\n\n');
+}
+function activeStyleCategoryCopy(button,action){
+  const guide=styleQuestionProspect(),detail=document.querySelector('#styleGuide'),expected=action==='copy-style-category-comparison'?'#styleCategoryComparisonCopy':action==='show-style-category-comparison'?'#styleCategoryComparisonShow':'#styleCategoryComparisonHide';
+  return guide?.comparison&&detail.open&&!detail.hidden&&detail.dataset.questionGuide===guide.id&&button===detail.querySelector(expected)&&!button.hidden&&!button.disabled&&!button.closest('[hidden],[inert]')?guide:null;
+}
+function showStyleCategoryCopyText(value,origin){
+  const fallback=document.querySelector('#styleCategoryComparisonFallback'),field=fallback.querySelector('textarea');
+  styleCategoryCopyOrigin=origin;field.value=value;fallback.hidden=false;document.querySelector('#styleCategoryComparisonShow').setAttribute('aria-expanded','true');field.focus();field.select();
+}
+async function handleStyleCategoryCopy(button,action){
+  const guide=activeStyleCategoryCopy(button,action);if(!guide)return;
+  if(action==='hide-style-category-comparison'){
+    const origin=styleCategoryCopyOrigin;clearStyleCategoryCopy();document.querySelector(origin==='copy-style-category-comparison'?'#styleCategoryComparisonCopy':'#styleCategoryComparisonShow')?.focus({preventScroll:true});return;
+  }
+  clearStyleCategoryCopy();const sequence=styleCategoryCopySequence,text=styleCategoryComparisonText(guide),query=state.query;
+  if(action==='show-style-category-comparison'){showStyleCategoryCopyText(text,action);return;}
+  const current=()=>sequence===styleCategoryCopySequence&&state.query===query&&activeStyleCategoryCopy(button,action)?.id===guide.id;
+  try{await navigator.clipboard.writeText(text);if(current())showToast('General comparison copied');}
+  catch{if(current()){showStyleCategoryCopyText(text,action);showToast('Select and copy the general comparison');}}
+}
 function styleCategoryComparisonMarkup(comparison){
-  return `<dl class="style-category-comparison">${comparison.rows.map(row=>`<div class="style-category-comparison-row"><dt>${escapeHtml(row.label)}</dt><dd>${row.values.map((value,index)=>`<p><strong>${escapeHtml(comparison.labels[index])}</strong> ${escapeHtml(value)}</p>`).join('')}</dd></div>`).join('')}</dl><p class="style-guide-scope">These are distinct production and label standards, not a ranking of flavor, quality, strength or actual venue availability.</p>`;
+  return `<dl class="style-category-comparison">${comparison.rows.map(row=>`<div class="style-category-comparison-row"><dt>${escapeHtml(row.label)}</dt><dd>${row.values.map((value,index)=>`<p><strong>${escapeHtml(comparison.labels[index])}</strong> ${escapeHtml(value)}</p>`).join('')}</dd></div>`).join('')}</dl><p class="style-guide-scope">These are distinct production and label standards, not a ranking of flavor, quality, strength or actual venue availability.</p><div class="style-category-comparison-copy"><button type="button" class="text-button" id="styleCategoryComparisonCopy" data-action="copy-style-category-comparison" aria-controls="styleCategoryComparisonFallback">Copy category comparison</button><button type="button" class="text-button" id="styleCategoryComparisonShow" data-action="show-style-category-comparison" aria-controls="styleCategoryComparisonFallback" aria-expanded="false">Show text</button><div id="styleCategoryComparisonFallback" class="pairing-copy-fallback" hidden><label for="styleCategoryComparisonText">General comparison · select to copy</label><textarea rows="6" id="styleCategoryComparisonText" readonly></textarea><button type="button" class="text-button" id="styleCategoryComparisonHide" data-action="hide-style-category-comparison">Hide text</button></div></div>`;
 }
 function renderStyleGuide() {
   const details=document.querySelector('#styleGuide'),button=document.querySelector('#styleQuestionJump'),question=styleQuestionProspect();
@@ -3925,6 +3959,7 @@ function renderStyleGuide() {
   const heading=document.querySelector('#styleGuideSummary');const title=question?'General style guide · '+question.title:'Style guide';
   if(heading.textContent!==title)heading.textContent=title;
   if (details.dataset.selection===key) return;
+  clearStyleCategoryCopy();
   details.dataset.selection=key;
   details.open=false;
   const count=getStyleStudyCards(state.family,state.category).length;

@@ -1,7 +1,7 @@
 # Scorecard
 [I](README.md)
 [916](METRICS_HISTORY_through-916.md)
-359/360;265 spirits.
+359/360;265 spirits
 Food67/70;858 ed. pairs;65/67 NA
 25 sheets/237 lines;301refs
 iPhone/VoiceOver/offline unverified.
@@ -12,5 +12,5 @@ iPhone/VoiceOver/offline unverified.
 [1529](METRICS_HISTORY_through-1529.md):3154/zone,937files,708paths
 [1541](METRICS_HISTORY_through-1541.md)[1554](METRICS_HISTORY_through-1554.md)
 [1568](METRICS_HISTORY_through-1568.md)[1583](METRICS_HISTORY_through-1583.md)[1597](METRICS_HISTORY_through-1597.md)
-[1712](audits/service-render-phases-1712.md).
+[1712](audits/service-render-phases-1712.md)
 [1713](audits/study-control-cost-1713.md):36→2 lookups; synthetic JSDOM.

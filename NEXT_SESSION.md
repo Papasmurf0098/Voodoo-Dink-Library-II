@@ -69,3 +69,4 @@ Candidate 1976
 Candidate 1977
 Candidate 1978
 Candidate 1979
+Candidate 1980
