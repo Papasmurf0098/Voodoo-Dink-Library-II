@@ -1520,3 +1520,14 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 
 /* Keep native disclosure targets large without oversized multi-line titles at enlarged text. */
 .private-venue-observations > summary,.saved-venue-observations > summary,.saved-unavailable-venue-observations > summary,.venue-observation-backup > summary { min-height: 44px; line-height: 1.3; padding-block: 4px; align-content: center; }
+
+.style-category-comparison-copy { display: flex; flex-wrap: wrap; gap: .375rem; min-width: 0; margin-block: .5rem; }
+.style-category-comparison-copy button { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.style-category-comparison-copy .pairing-copy-fallback { flex: 1 1 100%; min-width: 0; }
+.style-category-comparison-copy textarea { width: 100%; min-width: 0; font: inherit; }
+
+.style-category-quick-answer { display: grid; gap: .375rem; margin-block: .25rem .5rem; min-width: 0; }
+.style-category-quick-answer h4 { color: var(--green); margin: 0; font-size: .875rem; }
+.style-category-quick-answer p { margin: 0; padding: .375rem; border: 1px solid var(--glass-line); border-radius: 8px; min-width: 0; overflow-wrap: anywhere; font-size: .9375rem; line-height: 1.4; }
+.style-category-quick-answer strong { color: var(--gold); }
+.style-category-full-standards > summary { min-height: 44px; line-height: 1.3; padding-block: 5px; cursor: pointer; color: var(--green); align-content: center; }
