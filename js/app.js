@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1942;
+const APP_REVISION = 1945;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7117,8 +7117,10 @@ function renderSeparateOptionsCopy(prospect){
   refreshSeparateCopyGapReturn(gap);
   const focused=host.contains(document.activeElement),focusedBrief=document.activeElement===brief.button||brief.fallback.contains(document.activeElement);
   if(key!==separateOptionsCopySignature){separateOptionsCopySignature=key;++separateOptionsCopySequence;clearSeparateCopyFallbacks();if(focused)(selected?(focusedBrief&&briefEligible?brief.button:button):document.querySelector('#tablePairingSeparateNonalcoholic summary')).focus({preventScroll:true});}
-  host.hidden=button.hidden=button.disabled=!selected;brief.button.hidden=brief.button.disabled=!briefEligible;
-  if(selected){const label=selected.whole?'Copy separate reviewed options ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(button.textContent!==label)button.textContent=label;}
+  host.hidden=button.hidden=button.disabled=!selected;brief.button.hidden=brief.button.disabled=!briefEligible;host.classList.toggle('has-brief',briefEligible);
+  if(selected){const label=selected.whole?(briefEligible?'Copy full list (':'Copy separate reviewed options (')+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(button.textContent!==label)button.textContent=label;
+    if(briefEligible&&selected.whole)button.setAttribute('aria-label',label+' · separate reviewed options with full evidence');else button.removeAttribute('aria-label');
+  }else button.removeAttribute('aria-label');
   if(briefEligible){const label=selected.whole?'Copy brief list ('+selected.rows.map(rows=>rows.length).join(' + ')+')':'Copy brief · '+selected.dishes[selected.indices[0]].name+' only ('+selected.rows[0].length+')';if(brief.button.textContent!==label)brief.button.textContent=label;}
 }
 async function copyReviewedSeparateOptions(actionTarget,brief=false){
